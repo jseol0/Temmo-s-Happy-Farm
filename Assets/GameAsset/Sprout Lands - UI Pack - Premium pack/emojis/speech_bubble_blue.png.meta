@@ -536,7 +536,22 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      speech_bubble_blue_0: -9142891179132216978
+      speech_bubble_blue_1: 1064279318223833387
+      speech_bubble_blue_10: -5549715139442478841
+      speech_bubble_blue_11: -1421621813888888868
+      speech_bubble_blue_12: -5884122196058645799
+      speech_bubble_blue_13: -3001505013872406236
+      speech_bubble_blue_14: 1906887358750001168
+      speech_bubble_blue_2: -4092613975818937028
+      speech_bubble_blue_3: 4067540291907935429
+      speech_bubble_blue_4: -1931401212465573871
+      speech_bubble_blue_5: 6116675352884673536
+      speech_bubble_blue_6: -2479073338920360433
+      speech_bubble_blue_7: 2615217488951953113
+      speech_bubble_blue_8: -6404292179319941657
+      speech_bubble_blue_9: -3339900349792348947
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
