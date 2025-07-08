@@ -19,7 +19,7 @@ public class BorderlessWindowManager : MonoBehaviour
 
     private static System.IntPtr windowHandle;
 
-    void Start()
+    void Start() // 윈도우 창 설정
     {
         windowHandle = GetActiveWindow();
 
@@ -30,7 +30,7 @@ public class BorderlessWindowManager : MonoBehaviour
         MoveWindowWithOffset(100, 100);
     }
 
-    public void MoveWindowWithOffset(int offsetX, int offsetY)
+    public void MoveWindowWithOffset(int offsetX, int offsetY) //offset 값을 받아 창 위치를 조정
     {
         SetWindowPos(windowHandle, 0, -offsetX, -offsetY, 1080, 1080, SWP_SHOWWINDOW);
     }
