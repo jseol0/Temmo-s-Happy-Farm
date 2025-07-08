@@ -250,7 +250,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8507ba87492931b4982607565110ba17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  screenWidthRatio: 0.25
+  screenWidthRatio: 0.2
 --- !u!1 &1011003377
 GameObject:
   m_ObjectHideFlags: 0
