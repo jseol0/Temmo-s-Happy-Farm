@@ -611,7 +611,25 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Fences_0: -7614176681532881009
+      Fences_1: 1159864494577512369
+      Fences_10: 2442274194106357390
+      Fences_11: -5005765205651596502
+      Fences_12: 8876550384976954016
+      Fences_13: -6733299878314265699
+      Fences_14: -8747652899597623461
+      Fences_15: -6903030073283855516
+      Fences_16: 1724228654240615512
+      Fences_17: -4430611963286773583
+      Fences_2: 3953150516908535398
+      Fences_3: 4288597548307622778
+      Fences_4: -3856745889839956931
+      Fences_5: -6471740296077092191
+      Fences_6: 6587885812606998715
+      Fences_7: 1434306972497490741
+      Fences_8: -1025194746423752744
+      Fences_9: -645392250508915148
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

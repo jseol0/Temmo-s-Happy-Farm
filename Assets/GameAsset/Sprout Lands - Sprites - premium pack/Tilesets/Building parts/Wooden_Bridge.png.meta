@@ -261,7 +261,11 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Wooden_Bridge_0: 5755492805245178551
+      Wooden_Bridge_1: -942716559211494504
+      Wooden_Bridge_2: -6753033878196379893
+      Wooden_Bridge_3: -3793211116798450983
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
