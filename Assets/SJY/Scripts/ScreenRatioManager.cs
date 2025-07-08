@@ -28,12 +28,12 @@ public class ScreenRatioManager : MonoBehaviour
     const uint WS_VISIBLE = 0x10000000;
 
     [Range(0.1f, 0.5f)]
-    public float screenHeightRatio = 0.25f;
+    public float screenWidthRatio = 0.25f;
 
     private IntPtr hwnd;
     private int screenWidth;
     private int screenHeight;
-    int targetHeight;
+    int targetWidth;
 
     void Start()
     {
@@ -43,33 +43,36 @@ public class ScreenRatioManager : MonoBehaviour
         screenWidth = Display.main.systemWidth;
         screenHeight = Display.main.systemHeight;
 
-        targetHeight = Mathf.RoundToInt(screenHeight * screenHeightRatio);
-        int x = 0;
-        int y = screenHeight - targetHeight;
+        targetWidth = Mathf.RoundToInt(screenWidth * screenWidthRatio);
+        int x = screenWidth - targetWidth;
+        int y = 0;
 
-        // borderless 스타일 적용
+        Debug.Log($"Screen Width: {screenWidth}, Screen Height: {screenHeight}");
+        Debug.Log($"Target Width: {targetWidth}, X Position: {x}, Y Position: {y}");
+
+        // borderless
         SetWindowLong(hwnd, GWL_STYLE, WS_POPUP | WS_VISIBLE);
 
         // 창 위치 및 크기 지정
-        SetWindowPos(hwnd, HWND_TOP, x, y, screenWidth, targetHeight, SWP_SHOWWINDOW);
+        SetWindowPos(hwnd, HWND_TOP, x, y, targetWidth, screenHeight, SWP_SHOWWINDOW);
     }
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.UpArrow))
+        if (Input.GetKeyDown(KeyCode.LeftArrow))
         {
-            if (screenHeightRatio <= 0.75f)
+            if (screenWidthRatio < 0.35f)
             {
-                screenHeightRatio += 0.25f;
+                screenWidthRatio += 0.10f;
 
                 UpdateWindowRatio();
             }
         }
-        else if (Input.GetKeyDown(KeyCode.DownArrow))
+        else if (Input.GetKeyDown(KeyCode.RightArrow))
         {
-            if (screenHeightRatio >= 0.5f)
+            if (screenWidthRatio > 0.15f)
             {
-                screenHeightRatio -= 0.25f;
+                screenWidthRatio -= 0.10f;
 
                 UpdateWindowRatio();
             }
@@ -78,11 +81,11 @@ public class ScreenRatioManager : MonoBehaviour
 
     private void UpdateWindowRatio()
     {
-        targetHeight = Mathf.RoundToInt(screenHeight * screenHeightRatio);
-        int x = 0;
-        int y = screenHeight - targetHeight;
+        targetWidth = Mathf.RoundToInt(screenWidth * screenWidthRatio);
+        int x = screenWidth - targetWidth;
+        int y = 0;
 
-        SetWindowPos(hwnd, HWND_TOP, x, y, screenWidth, targetHeight, SWP_SHOWWINDOW);
+        SetWindowPos(hwnd, HWND_TOP, x, y, targetWidth, screenHeight, SWP_SHOWWINDOW);
     }
 }
 #endif
