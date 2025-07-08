@@ -186,7 +186,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Ground_Hill_Tiles_Slopes_0: 1252035420303073028
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
