@@ -2,16 +2,16 @@ using UnityEngine;
 
 public class CameraMover : MonoBehaviour
 {
-    public float moveSpeed = 5f; // 이동 속도 (초당 유닛)
+    public float moveSpeed = 5f;
 
     void Update()
     {
-        float horizontal = Input.GetAxisRaw("Horizontal");
+        float vertical = Input.GetAxisRaw("Vertical");
 
         // 카메라 위치 이동
-        if (horizontal != 0)
+        if (vertical != 0)
         {
-            transform.position += new Vector3(horizontal * moveSpeed * Time.deltaTime, 0f, 0f);
+            transform.position += new Vector3(0f, vertical * moveSpeed * Time.deltaTime, 0f);
         }
     }
 }
