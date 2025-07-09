@@ -27,22 +27,22 @@ public class BuildingObjectEditor : EditorWindow
 
         EditorGUILayout.Space();
 
-        GUILayout.Label("프리뷰 프리팹 자동 생성", EditorStyles.boldLabel);
-        previewAlpha = EditorGUILayout.Slider("알파값", previewAlpha, 0f, 1f);
+        //GUILayout.Label("프리뷰 프리팹 자동 생성", EditorStyles.boldLabel);
+        //previewAlpha = EditorGUILayout.Slider("알파값", previewAlpha, 0f, 1f);
 
-        if (GUILayout.Button("🪄 Preview 프리팹 생성"))
-        {
-            CreatePreviewPrefabs();
-        }
+        //if (GUILayout.Button("🪄 Preview 프리팹 생성"))
+        //{
+        //    CreatePreviewPrefabs();
+        //}
 
-        EditorGUILayout.Space();
+        //EditorGUILayout.Space();
 
-        GUILayout.Label("전체 자동 처리 (Preview 생성 + 연결)", EditorStyles.boldLabel);
-        if (GUILayout.Button("⚙️ Preview 생성 후 연결까지"))
-        {
-            CreatePreviewPrefabs();
-            LinkAllBuildingData();
-        }
+        //GUILayout.Label("전체 자동 처리 (Preview 생성 + 연결)", EditorStyles.boldLabel);
+        //if (GUILayout.Button("⚙️ Preview 생성 후 연결까지"))
+        //{
+        //    CreatePreviewPrefabs();
+        //    LinkAllBuildingData();
+        //}
     }
 
     private void LinkAllBuildingData()
@@ -96,52 +96,66 @@ public class BuildingObjectEditor : EditorWindow
         AssetDatabase.SaveAssets();
     }
 
-    private void CreatePreviewPrefabs()
-    {
-        if (!Directory.Exists(previewOutputPath))
-            Directory.CreateDirectory(previewOutputPath);
+    //private void CreatePreviewPrefabs()
+    //{
+    //    if (!Directory.Exists(previewOutputPath))
+    //        Directory.CreateDirectory(previewOutputPath);
 
-        string[] prefabGuids = AssetDatabase.FindAssets("t:Prefab", new[] { prefabPath });
+    //    string[] prefabGuids = AssetDatabase.FindAssets("t:Prefab", new[] { prefabPath });
 
-        foreach (var guid in prefabGuids)
-        {
-            string path = AssetDatabase.GUIDToAssetPath(guid);
+    //    foreach (var guid in prefabGuids)
+    //    {
+    //        string path = AssetDatabase.GUIDToAssetPath(guid);
 
-            // preview 폴더 안은 무시
-            if (path.StartsWith(previewOutputPath))
-                continue;
+    //        // preview 폴더 안은 무시
+    //        if (path.StartsWith(previewOutputPath))
+    //            continue;
 
 
-            var original = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-            if (original == null) continue;
+    //        var original = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+    //        if (original == null) continue;
 
-            var sr = original.GetComponentInChildren<SpriteRenderer>();
-            if (sr == null)
-            {
-                Debug.LogWarning($"❌ SpriteRenderer가 {original.name}에 없습니다.");
-                continue;
-            }
+    //        var sr = original.GetComponentInChildren<SpriteRenderer>();
+    //        if (sr == null)
+    //        {
+    //            Debug.LogWarning($"❌ SpriteRenderer가 {original.name}에 없습니다.");
+    //            continue;
+    //        }
 
-            GameObject previewObj = new GameObject(original.name + "Preview");
-            var previewSR = previewObj.AddComponent<SpriteRenderer>();
-            previewSR.sprite = sr.sprite;
-            previewSR.color = new Color(1f, 1f, 1f, previewAlpha);
+    //        GameObject previewObj = new GameObject(original.name + "Preview");
+    //        var previewSR = previewObj.AddComponent<SpriteRenderer>();
+    //        previewSR.sprite = sr.sprite;
+    //        previewSR.color = new Color(1f, 1f, 1f, previewAlpha);
 
-            string savePath = Path.Combine(previewOutputPath, previewObj.name + ".prefab");
+    //        // Collider 복사
+    //        var sourceCollider = original.GetComponent<Collider2D>();
+    //        if (sourceCollider != null)
+    //        {
+    //            System.Type colliderType = sourceCollider.GetType();
+    //            var targetCollider = previewObj.AddComponent(colliderType) as Collider2D;
 
-            if (File.Exists(savePath))
-            {
-                File.Delete(savePath);
-                File.Delete(savePath + ".meta");
-            }
+    //            if (targetCollider != null)
+    //            {
+    //                EditorUtility.CopySerialized(sourceCollider, targetCollider);
+    //                targetCollider.isTrigger = true;
+    //            }
+    //        }
 
-            PrefabUtility.SaveAsPrefabAsset(previewObj, savePath);
-            Debug.Log($"✅ Preview 생성됨 (덮어쓰기): {previewObj.name}");
-            DestroyImmediate(previewObj);
+    //        string savePath = Path.Combine(previewOutputPath, previewObj.name + ".prefab");
 
-        }
+    //        if (File.Exists(savePath))
+    //        {
+    //            File.Delete(savePath);
+    //            File.Delete(savePath + ".meta");
+    //        }
 
-        AssetDatabase.Refresh();
-    }
+    //        PrefabUtility.SaveAsPrefabAsset(previewObj, savePath);
+    //        Debug.Log($"✅ Preview 생성됨 (덮어쓰기): {previewObj.name}");
+    //        DestroyImmediate(previewObj);
+
+    //    }
+
+    //    AssetDatabase.Refresh();
+    //}
 }
 #endif

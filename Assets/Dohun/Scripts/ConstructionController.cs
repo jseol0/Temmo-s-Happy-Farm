@@ -26,12 +26,16 @@ public class ConstructionController : MonoBehaviour
         // 건설 완료시
         if(buildTimer > buildTime)
         {
-            Instantiate(buildingPrefab,transform.position, Quaternion.identity);
-            Debug.Log("건설 완료");
-            isBuilding = false;
-            Destroy(gameObject);
-            
+            Build();
         }
+    }
+
+    private void Build()
+    {
+        Instantiate(buildingPrefab, transform.position, Quaternion.identity);
+        Debug.Log("건설 완료");
+        isBuilding = false;
+        Destroy(gameObject);
     }
 
     public void SetConstruction(float buildTime, GameObject buildingPrefab)

@@ -6,7 +6,8 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 {
     [SerializeField] public BuildingData data;
     [SerializeField] protected Vector2 size;
-    [SerializeField] protected bool Interacterable;
+    public Vector2 Size => size;
+    [SerializeField] protected bool interactable;
     [SerializeField] protected string objectName;
     [SerializeField] protected string tooltipString;
 
