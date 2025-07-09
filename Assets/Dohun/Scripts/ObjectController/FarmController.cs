@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class FarmController : ObjectEntity
+public class FarmController : BuildingEntity
 {
     public override void SetUp(Vector2 offset)
     {

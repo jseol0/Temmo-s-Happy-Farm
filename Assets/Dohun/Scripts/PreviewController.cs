@@ -1,19 +1,68 @@
-﻿using UnityEngine;
+﻿using Unity.VisualScripting;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UIElements;
 
 public class PreviewController : MonoBehaviour
 {
     private Camera cam;
     private Vector3 mousePos;
+    private BoxCollider2D col;
+    private Vector3 lossyScale;
     [SerializeField] private float cellSize = 1f;
     [SerializeField] private Vector2 size;
-    [SerializeField] private GameObject buildingPrefab;
+
+    private SpriteRenderer sr;
     void Start()
     {
         cam = Camera.main;
+        sr = GetComponent<SpriteRenderer>();
+        col = GetComponent<BoxCollider2D>();
+
+        gameObject.SetActive(false);
+    }
+
+    public void SetCellSize(float cellSize)
+    {
+        this.cellSize = cellSize;
+    }
+
+    public void SetPreview(BuildingData data)
+    {
+        // 스프라이트 설정
+        var original = data.Prefab;
+        var sourceSR = original.GetComponentInChildren<SpriteRenderer>();
+        sr.sprite = sourceSR.sprite;
+        sr.color = new Color(1, 1, 1, 0.4f); // 반투명
+
+        // 기존 콜라이더 제거
+        if (col != null)
+            Destroy(col);
+
+        // 콜라이더 복사
+        var sourceCol = original.GetComponent<BoxCollider2D>();
+        if (sourceCol != null)
+        {
+            col = gameObject.AddComponent(sourceCol.GetType()) as BoxCollider2D;
+            col.size = sourceCol.size;
+            col.offset = sourceCol.offset;
+            col.isTrigger = true;
+        }
+
+        lossyScale = transform.lossyScale;
+        size = data.Size;
+
+        gameObject.SetActive(true);
     }
 
     // Update is called once per frame
     void Update()
+    {
+        GridSnap();
+        sr.color = CanBuild() ? new Color(1, 1, 1, 0.4f) : new Color(1, 0, 0, 0.4f);
+    }
+
+    private void GridSnap()
     {
         mousePos = cam.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
@@ -23,4 +72,22 @@ public class PreviewController : MonoBehaviour
 
         transform.position = mousePos;
     }
+
+    public void TurnOff()
+    {
+        gameObject.SetActive(false);
+    }
+
+    private bool CanBuild()
+    {
+        Vector2 size = Vector2.Scale(col.size, lossyScale);
+        Vector2 offset = Vector2.Scale(col.offset, lossyScale);
+        Vector2 center = (Vector2)col.transform.position + offset;
+
+        int layerMask = LayerMask.GetMask("Building");
+        Collider2D hit = Physics2D.OverlapBox(center, size, 0f, layerMask);
+
+        return hit == null;
+    }
+
 }
