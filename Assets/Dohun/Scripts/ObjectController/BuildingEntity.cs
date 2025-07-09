@@ -1,16 +1,10 @@
 ﻿using UnityEngine;
 using UnityEngine.EventSystems;
 
-public enum ObjectEntityState
-{
-    building,
-    active,
-    destroying
-}
 
-public class ObjectEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
-
+    [SerializeField] public BuildingData data;
     [SerializeField] protected Vector2 size;
     [SerializeField] protected bool Interacterable;
     [SerializeField] protected string objectName;
@@ -20,8 +14,9 @@ public class ObjectEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     [SerializeField] protected Material outlineMat;
     protected Material baseMat;
 
+    
+
     protected Vector2 baseOffset; // 좌상단 좌표
-    protected ObjectEntityState state;
 
     protected Animator anim;
     protected SpriteRenderer sr;
@@ -36,7 +31,6 @@ public class ObjectEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
     protected virtual void Update()
     {
-        if (state != ObjectEntityState.active) return;
     }
 
     public virtual void SetUp(Vector2 offset)
@@ -49,12 +43,10 @@ public class ObjectEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
     private void OnBuildingAnimationEnd()
     {
-        state = ObjectEntityState.active;
     }
 
     public virtual void Destroy()
     {
-        state = ObjectEntityState.destroying;
         // 파괴 애니메이션 재생
     }
 
