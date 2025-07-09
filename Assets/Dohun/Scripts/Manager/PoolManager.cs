@@ -12,6 +12,7 @@ public class PoolManager : MonoBehaviour
     {
         get
         {
+            instance = FindFirstObjectByType<PoolManager>();
             if (instance == null)
             {
                 GameObject obj = new GameObject("PoolManager");
@@ -22,6 +23,12 @@ public class PoolManager : MonoBehaviour
         }
     }
     private static PoolManager instance;
+
+    private void Awake()
+    {
+        if(instance == null)
+        instance = this;
+    }
 
     // 프리팹 이름을 키로 사용하는 풀 딕셔너리
     private Dictionary<string, ObjectPool> pools = new Dictionary<string, ObjectPool>();

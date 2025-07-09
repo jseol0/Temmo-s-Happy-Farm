@@ -22,6 +22,11 @@ public class PreviewController : MonoBehaviour
         gameObject.SetActive(false);
     }
 
+    public void SetCellSize(float cellSize)
+    {
+        this.cellSize = cellSize;
+    }
+
     public void SetPreview(BuildingData data)
     {
         // 스프라이트 설정
@@ -45,6 +50,7 @@ public class PreviewController : MonoBehaviour
         }
 
         lossyScale = transform.lossyScale;
+        size = data.Size;
 
         gameObject.SetActive(true);
     }

@@ -1,15 +1,14 @@
-﻿// BuildingObjectEditor.cs
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using UnityEngine;
 using UnityEditor;
 using System.IO;
 
 public class BuildingObjectEditor : EditorWindow
 {
-    private float previewAlpha = 0.4f;
+    //private float previewAlpha = 0.4f;
     private string buildingDataPath = "Assets/Dohun/BuildingData";
-    private string prefabPath = "Assets/Dohun/BuildingPrefabs";
-    private string previewOutputPath = "Assets/Dohun/BuildingPrefabs/Preview";
+    private string prefabPath = "Assets/Dohun/Prefabs/BuildingPrefabs";
+    //private string previewOutputPath = "Assets/Dohun/BuildingPrefabs/Preview";
 
     [MenuItem("Tools/Building/Building Object Editor")]
     public static void ShowWindow()
@@ -66,16 +65,16 @@ public class BuildingObjectEditor : EditorWindow
 
             buildingData.Prefab = prefab;
 
-            string previewPath = Path.Combine(previewOutputPath, name + "Preview.prefab");
-            var preview = AssetDatabase.LoadAssetAtPath<GameObject>(previewPath);
-            if (preview != null)
-            {
-                buildingData.PreviewPrefab = preview;
-            }
-            else
-            {
-                Debug.LogWarning($"⚠️ Preview 프리팹이 {name} 에 대해 존재하지 않습니다.");
-            }
+            //string previewPath = Path.Combine(previewOutputPath, name + "Preview.prefab");
+            //var preview = AssetDatabase.LoadAssetAtPath<GameObject>(previewPath);
+            //if (preview != null)
+            //{
+            //    buildingData.PreviewPrefab = preview;
+            //}
+            //else
+            //{
+            //    Debug.LogWarning($"⚠️ Preview 프리팹이 {name} 에 대해 존재하지 않습니다.");
+            //}
 
             EditorUtility.SetDirty(buildingData);
 
