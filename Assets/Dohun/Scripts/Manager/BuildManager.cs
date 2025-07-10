@@ -8,26 +8,12 @@ public class BuildManager : MonoBehaviour
 
 
 
-    public static BuildManager Instance
-    {
-        get
-        {
-            instance = FindFirstObjectByType<BuildManager>();
-            if (instance == null)
-            {
-                GameObject obj = new GameObject("BuildManager");
-                instance = obj.AddComponent<BuildManager>();
-                DontDestroyOnLoad(obj);
-            }
-            return instance;
-        }
-    }
-    private static BuildManager instance;
-
+    public static BuildManager Instance;
+    
     [SerializeField] private PreviewController preview;
     [SerializeField] private List<BuildingData> buildingDataList;
     [SerializeField] private float cellSize;
-    private Dictionary<BuildingType, BuildingData> buildingDataDic = new();
+    private readonly Dictionary<BuildingType, BuildingData> buildingDataDic = new();
 
 
 
@@ -36,10 +22,14 @@ public class BuildManager : MonoBehaviour
 
     private void Awake()
     {
-        if (instance == null)
+        if (Instance != null && Instance != this)
         {
-            instance = this;
+            Destroy(gameObject); // 중복 방지
+            return;
         }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
 
         foreach (var data in buildingDataList)
         {
@@ -58,7 +48,7 @@ public class BuildManager : MonoBehaviour
 #if UNITY_EDITOR
     private void OnValidate()
     {
-        buildingDataList = UnityEditor.AssetDatabase.FindAssets("t:BuildingData", new[] { "Assets/Dohun/BuildingData" })
+        buildingDataList = UnityEditor.AssetDatabase.FindAssets("t:BuildingData", new[] { "Assets/Dohun/Data/BuildingData" })
             .Select(guid => UnityEditor.AssetDatabase.LoadAssetAtPath<BuildingData>(
                 UnityEditor.AssetDatabase.GUIDToAssetPath(guid))).ToList();
     }
