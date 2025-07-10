@@ -27,12 +27,12 @@ public class BorderlessWindowManager : MonoBehaviour
         SetWindowLong(windowHandle, GWL_STYLE, WS_POPUP);
 
         // 처음 창 위치 설정 (예: 100, 100)
-        MoveWindowWithOffset(100, 100);
+        MoveWindowWithOffset(1920-1080/2, 0);
     }
 
     public void MoveWindowWithOffset(int offsetX, int offsetY) //offset 값을 받아 창 위치를 조정
     {
-        SetWindowPos(windowHandle, 0, -offsetX, -offsetY, 1080, 1080, SWP_SHOWWINDOW);
+        SetWindowPos(windowHandle, 0, -offsetX, -offsetY, 1080/2, 1920/2, SWP_SHOWWINDOW);
     }
 #endif
 }

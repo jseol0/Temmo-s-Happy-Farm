@@ -6,7 +6,7 @@ public class WindowOffsetUI : MonoBehaviour
 {
     public TMP_InputField xInput;
     public TMP_InputField yInput;
-    public BorderlessWindowManager windowManager;
+    public WindowManager windowManager;
 
     void Update()
     {
