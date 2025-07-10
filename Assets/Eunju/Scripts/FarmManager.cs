@@ -31,9 +31,9 @@ public class FarmManager : MonoBehaviour
     {
         if (character.taskQueue.Count == 0)
         {
-            if (TryFindDryTile(out Vector3Int dryTilePos))
+            if (FindClosestDryTile(character.transform.position, out Vector3Int dryTilePos))
             {
-                Debug.Log($"[FarmManager] Dry 타일 발견 → 작업 추가 {dryTilePos}");
+                Debug.Log($"[FarmManager] 가장 가까운 Dry 타일 → {dryTilePos}");
                 character.EnqueueTask(new Task(TaskType.Water, tilemap.GetCellCenterWorld(dryTilePos)));
             }
         }
@@ -68,7 +68,7 @@ public class FarmManager : MonoBehaviour
 
             Debug.Log($"[FarmManager] {cellPos}에 물을 주었습니다!");
 
-            StartCoroutine(BackToDryAfterDelay(cellPos, 8f));
+            StartCoroutine(BackToDryAfterDelay(cellPos, 20f));
         }
     }
 
@@ -84,18 +84,31 @@ public class FarmManager : MonoBehaviour
         }
     }
 
-    public bool TryFindDryTile(out Vector3Int dryTilePos)
+    /// <summary>
+    /// 현재 위치 기준으로 가장 가까운 Dry 타일을 찾는다.
+    /// </summary>
+    public bool FindClosestDryTile(Vector3 worldPosition, out Vector3Int closestPos)
     {
+        float closestDistance = float.MaxValue;
+        closestPos = default;
+        bool found = false;
+
         foreach (var kvp in tileStates)
         {
             if (kvp.Value == TileState.Dry)
             {
-                dryTilePos = kvp.Key;
-                return true;
+                Vector3 tileWorldPos = tilemap.GetCellCenterWorld(kvp.Key);
+                float distance = Vector3.Distance(worldPosition, tileWorldPos);
+
+                if (distance < closestDistance)
+                {
+                    closestDistance = distance;
+                    closestPos = kvp.Key;
+                    found = true;
+                }
             }
         }
 
-        dryTilePos = default;
-        return false;
+        return found;
     }
 }
