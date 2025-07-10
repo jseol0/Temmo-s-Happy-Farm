@@ -2,6 +2,7 @@
 using System;
 using System.Runtime.InteropServices;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ScreenRatioManager : MonoBehaviour
 {
@@ -32,7 +33,10 @@ public class ScreenRatioManager : MonoBehaviour
     private IntPtr hwnd;
     private int screenWidth;
     private int screenHeight;
-    int targetWidth;
+    private int targetWidth;
+
+    //캔버스 사이즈 조절
+    public CanvasScaler canvasScaler;
 
     void Start()
     {
@@ -46,14 +50,13 @@ public class ScreenRatioManager : MonoBehaviour
         int x = screenWidth - targetWidth;
         int y = 0;
 
-        Debug.Log($"Screen Width: {screenWidth}, Screen Height: {screenHeight}");
-        Debug.Log($"Target Width: {targetWidth}, X Position: {x}, Y Position: {y}");
-
         // borderless
         SetWindowLong(hwnd, GWL_STYLE, WS_POPUP | WS_VISIBLE);
 
         // 창 위치 및 크기 지정
         SetWindowPos(hwnd, HWND_TOP, x, y, targetWidth, screenHeight, SWP_SHOWWINDOW);
+
+        UpdateCanvasScaler();
     }
 
     private void Update()
@@ -85,6 +88,30 @@ public class ScreenRatioManager : MonoBehaviour
         int y = 0;
 
         SetWindowPos(hwnd, HWND_TOP, x, y, targetWidth, screenHeight, SWP_SHOWWINDOW);
+
+        UpdateCanvasScaler();
+    }
+
+    private void UpdateCanvasScaler()
+    {
+        if (canvasScaler == null) return;
+
+        canvasScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+
+        // 기준 해상도는 고정
+        canvasScaler.referenceResolution = new Vector2(1080, 1920);
+
+        // 현재 해상도 비율 구하기
+        float aspectRatio = (float)targetWidth / screenHeight;
+
+        // 비율에 따라 match 설정
+        canvasScaler.matchWidthOrHeight = aspectRatio < 0.5f ? 0f : 1f;
+
+        // 캔버스 강제 리빌드
+        Canvas.ForceUpdateCanvases();
+
+        // 추가: RectTransform에 강제로 리빌드 트리거 (옵션)
+        LayoutRebuilder.ForceRebuildLayoutImmediate(canvasScaler.GetComponent<RectTransform>());
     }
 }
 #endif
