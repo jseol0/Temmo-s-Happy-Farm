@@ -149,9 +149,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   controller: {fileID: 721750600}
-  preview: {fileID: 289209045}
-  data: {fileID: 11400000, guid: a7d036b7457ccd0479fbdc97f7353e58, type: 2}
-  buildingPrefab: {fileID: 3668808576605005347, guid: 78460209cff237b44a04647a38708ea6, type: 3}
 --- !u!4 &278362155
 Transform:
   m_ObjectHideFlags: 0
@@ -495,7 +492,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cace41d1e29dce4798f86bd6d825a4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  preview: {fileID: 8452294094848303495, guid: abd5ed2a0dd68744faf190642e9d9412, type: 3}
+  preview: {fileID: 289209045}
   buildingDataList:
   - {fileID: 11400000, guid: a7d036b7457ccd0479fbdc97f7353e58, type: 2}
   cellSize: 1
