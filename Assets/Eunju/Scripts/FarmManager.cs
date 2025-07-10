@@ -91,7 +91,7 @@ public class FarmManager : MonoBehaviour
 
             Debug.Log($"[FarmManager] {cellPos}에 물을 주었습니다!");
 
-            StartCoroutine(BackToDryAfterDelay(cellPos, 20f));
+            StartCoroutine(BackToDryAfterDelay(cellPos, 10f));
         }
     }
 
