@@ -6,20 +6,28 @@ public enum CropType
     corn,
 }
 [CreateAssetMenu(menuName = "Building/CropData")]
-public class CropData : ScriptableObject
+public class CropData : ItemDataParent, IDataWithKey<CropType>
 {
-    public int index;
+    [Header("작물 데이터")]
     public CropType type;
-    public string Name;
-    public string Tooltip;
-    public float Cost;
-    public float SellPrice;
+    public Sprite SeedIcon;
     public int MaxGrowthStage;
     public Sprite[] Sprites; // 각 성장 단계에서 스프라이트
-    public Sprite Icon;
 
+    public CropType GetKey()
+    {
+        return type;
+    }
+
+#if UNITY_EDITOR
     private void OnValidate()
     {
+        if (ItemType != ItemDataType.Building)
+        {
+            ItemType = ItemDataType.Building;
+            UnityEditor.EditorUtility.SetDirty(this);
+        }
+
         if (MaxGrowthStage < 0)
             Debug.LogWarning($"{Name} 작물의 최대 성장 단계가 음수입니다");
         if (Sprites != null && MaxGrowthStage < Sprites.Length)
@@ -35,10 +43,9 @@ public class CropData : ScriptableObject
             {
                 newSprite[i] = Sprites[i];
             }
-#if UNITY_EDITOR
             UnityEditor.Undo.RecordObject(this, "Resize Sprite Array");
             UnityEditor.EditorUtility.SetDirty(this);
-#endif
+
             Sprites = newSprite;
         }
 
@@ -51,4 +58,5 @@ public class CropData : ScriptableObject
         if (missingIndex != "")
             Debug.LogWarning($"{Name} 작물의 {missingIndex} 스프라이트가 비어있습니다");
     }
+#endif
 }
