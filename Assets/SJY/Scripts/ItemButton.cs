@@ -6,7 +6,8 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 {
     public Image itemImage;
     public GameObject mouseOnImage;
-    public GameObject LockImage;
+    public GameObject lockImage;
+    public GameObject toolTip;
 
     public bool isSelected = false;
     public bool isLocked = false;
@@ -15,26 +16,43 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     {
         itemImage.sprite = data.icon;
         if (isLocked)
-            LockImage.SetActive(true);
+            lockImage.SetActive(true);
+
+        if (toolTip == null)
+        {
+            toolTip = GameObject.Find("ToolTip");
+        }
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (mouseOnImage != null || !LockImage.activeSelf)
+        if (mouseOnImage != null || !lockImage.activeSelf)
             mouseOnImage.SetActive(true);
+
+        if (toolTip != null)
+        {
+            toolTip.GetComponent<CanvasGroup>().alpha = 1;
+            toolTip.GetComponent<CanvasGroup>().blocksRaycasts = true;
+        }
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         if (mouseOnImage != null)
             mouseOnImage.SetActive(false);
+
+        if (toolTip != null)
+        {
+            toolTip.GetComponent<CanvasGroup>().alpha = 0;
+            toolTip.GetComponent<CanvasGroup>().blocksRaycasts = false;
+        }
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (isLocked == false || LockImage.activeSelf)
+        if (isLocked == true || lockImage.activeSelf)
         {
-            LockImage.SetActive(true);
+            lockImage.SetActive(false);
         }
     }
 }

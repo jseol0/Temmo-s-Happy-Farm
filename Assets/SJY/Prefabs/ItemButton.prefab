@@ -288,7 +288,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemImage: {fileID: 995960273003463193}
   mouseOnImage: {fileID: 1470996554587344893}
-  Lock: {fileID: 1523325595050725831}
+  lockImage: {fileID: 1523325595050725831}
+  toolTip: {fileID: 0}
   isSelected: 0
   isLocked: 0
 --- !u!1 &4147632002194477587
