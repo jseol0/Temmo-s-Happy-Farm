@@ -32,10 +32,10 @@ public class MovingToTargetState : IState
                     character.ChangeState(new WateringState(character, task.targetPosition));
                     break;
                 case TaskType.Hoe:
-                    character.ChangeState(new HoeingState(character));
+                    character.ChangeState(new HoeingState(character, task.targetPosition));
                     break;
                 case TaskType.Chop:
-                    character.ChangeState(new ChoppingState(character));
+                    character.ChangeState(new ChoppingState(character, task.targetPosition));
                     break;
             }
 

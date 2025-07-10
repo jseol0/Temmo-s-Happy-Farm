@@ -14,7 +14,8 @@ public class FarmManager : MonoBehaviour
     public TileBase dryTile;
     public CharacterController character;
 
-    Dictionary<Vector3Int, TileState> tileStates = new();
+    public Dictionary<Vector3Int, TileState> tileStates = new();
+    public List<Tree> treesWithFruit = new();
 
     void Awake()
     {
@@ -29,12 +30,34 @@ public class FarmManager : MonoBehaviour
 
     void Update()
     {
+        // 마우스로 클릭하면 Hoe 작업
+        if (Input.GetMouseButtonDown(0))
+        {
+            Vector3 worldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            Vector3Int cellPos = tilemap.WorldToCell(worldPos);
+
+            Debug.Log($"[FarmManager] 마우스로 클릭한 위치: {cellPos}");
+
+            character.EnqueueTask(new Task(TaskType.Hoe, tilemap.GetCellCenterWorld(cellPos)));
+        }
+
+        // 자동 작업 처리
         if (character.taskQueue.Count == 0)
         {
+            // Dry → Water
             if (FindClosestDryTile(character.transform.position, out Vector3Int dryTilePos))
             {
                 Debug.Log($"[FarmManager] 가장 가까운 Dry 타일 → {dryTilePos}");
                 character.EnqueueTask(new Task(TaskType.Water, tilemap.GetCellCenterWorld(dryTilePos)));
+            }
+            // 열매 달린 나무 → Chop
+            else if (treesWithFruit.Count > 0)
+            {
+                Tree tree = treesWithFruit[0];
+                treesWithFruit.RemoveAt(0);
+
+                Debug.Log($"[FarmManager] 열매 수확 작업 추가: {tree.name}");
+                character.EnqueueTask(new Task(TaskType.Chop, tree.transform.position));
             }
         }
     }
@@ -110,5 +133,17 @@ public class FarmManager : MonoBehaviour
         }
 
         return found;
+    }
+
+    /// <summary>
+    /// 열매 달린 나무를 등록
+    /// </summary>
+    public void RegisterTreeWithFruit(Tree tree)
+    {
+        if (!treesWithFruit.Contains(tree))
+        {
+            treesWithFruit.Add(tree);
+            Debug.Log($"[FarmManager] 열매 달린 나무 등록: {tree.name}");
+        }
     }
 }
