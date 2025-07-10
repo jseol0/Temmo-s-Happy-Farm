@@ -1,0 +1,103 @@
+﻿using System.Collections.Generic;
+using UnityEngine;
+using System.Linq;
+
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
+/// <summary>
+/// 각종 아이템들에 대한 데이터를 딕셔너리로 관리하는 매니저
+/// 
+/// 데이터 타입이 추가될 때 해야 할 일
+/// 1. List<T> TDataList 추가
+/// 2. DataTable<Tkey,TData> TDataTable 추가
+/// 3. string TPath 추가
+/// 4. InitializeAllDataTable 안에 해당 테이블 이니셜라이즈
+/// 5. LoadAllDataList 안에 리스트에 CustomLoadAssetFromPath<T> 하기
+/// </summary>
+public class DataManager : MonoBehaviour
+{
+
+    public static DataManager Instance;
+
+
+    [SerializeField] private List<BuildingData> buildingDataList;
+    [SerializeField] private List<CropData> cropDataList;
+
+    private readonly DataTable<BuildingType, BuildingData> buildingDataTable = new();
+    private readonly DataTable<CropType, CropData> cropDataTable = new();
+
+#if UNITY_EDITOR
+    [SerializeField] private string buildingPath = "Assets/Dohun/Data/BuildingData";
+    [SerializeField] private string cropPath = "Assets/Dohun/Data/CropData";
+#endif
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject); // 중복 방지
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+
+        InitializeAllDataTable();
+    }
+
+    private void InitializeAllDataTable()
+    {
+        buildingDataTable.Initialize(buildingDataList);
+        cropDataTable.Initialize(cropDataList);
+    }
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        LoadAllDataList();
+    }
+
+    public void LoadAllDataList()
+    {
+        // 건물 데이터
+        buildingDataList = CustomLoadAssetFromPath<BuildingData>(buildingPath);
+        cropDataList = CustomLoadAssetFromPath<CropData>(cropPath);
+        // 작물 데이터
+    }
+
+    private List<T> CustomLoadAssetFromPath<T>(string path) where T : UnityEngine.Object
+    {
+        List<T> list = new();
+        list = AssetDatabase.FindAssets($"t:{typeof(T).Name}", new[] { path })
+    .Select(guid => AssetDatabase.LoadAssetAtPath<T>(
+        AssetDatabase.GUIDToAssetPath(guid))).ToList();
+
+        return list;
+    }
+#endif
+
+    public BuildingData GetBuildingData(BuildingType type)
+    {
+        BuildingData data;
+        if (buildingDataTable.TryGetData(type, out data))
+            return data;
+
+        Debug.LogWarning($"{type} : 형태의 건물이 없습니다.");
+        return null;
+    }
+
+    public List<BuildingData> GetBuildingDataList() => buildingDataList;
+
+    public CropData GetCropData(CropType type)
+    {
+        CropData data;
+        if (cropDataTable.TryGetData(type, out data))
+            return data;
+
+        Debug.LogWarning($"{type} : 형태의 작물이 없습니다.");
+        return null;
+    }
+
+    public List<CropData> GetCropDataList() => cropDataList;
+}

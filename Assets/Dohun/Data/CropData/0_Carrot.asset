@@ -19,8 +19,9 @@ MonoBehaviour:
   Cost: 8
   SellPrice: 20
   MaxGrowthStage: 4
-  sprites:
+  Sprites:
   - {fileID: 1116706725642825598, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
   - {fileID: 8796380703106566107, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
   - {fileID: -3098547097148736168, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
   - {fileID: 136203948458210870, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  Icon: {fileID: 136203948458210870, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
