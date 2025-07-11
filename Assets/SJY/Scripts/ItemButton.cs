@@ -14,14 +14,15 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     public void SetData(ItemDataParent data)
     {
-        //itemImage.sprite = data.icon;
-        //if (isLocked)
-        //    lockImage.SetActive(true);
+        itemImage.sprite = data.Icon;
+        if (isLocked)
+            lockImage.SetActive(true);
 
-        //if (toolTip == null)
-        //{
-        //    toolTip = GameObject.Find("ToolTip");
-        //}
+        if (toolTip == null)
+        {
+            toolTip = GameObject.Find("ToolTip");
+            toolTip.GetComponent<ToolTip>().UpdateToolTip(data);
+        }
     }
 
     public void OnPointerEnter(PointerEventData eventData)
