@@ -13,15 +13,18 @@ MonoBehaviour:
   m_Name: 0_Carrot
   m_EditorClassIdentifier: 
   index: 0
-  type: 0
   Name: "\uB2F9\uADFC"
-  Tooltip: "\uB2F9\uADFC\uB2F9\uADFC"
+  Description: 
   Cost: 8
   SellPrice: 20
+  Icon: {fileID: 136203948458210870, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  MaxStackSize: 0
+  type: 0
+  SeedIcon: {fileID: 2161777497763536343, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxGrowthStage: 4
+  TimeToGrow: 10
   Sprites:
   - {fileID: 1116706725642825598, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
   - {fileID: 8796380703106566107, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
   - {fileID: -3098547097148736168, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
   - {fileID: 136203948458210870, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
-  Icon: {fileID: 136203948458210870, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}

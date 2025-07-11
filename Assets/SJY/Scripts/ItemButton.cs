@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -12,7 +12,7 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     public bool isSelected = false;
     public bool isLocked = false;
 
-    public void SetData(ItemDataParent data)
+    public void SetData(ItemData data)
     {
         //itemImage.sprite = data.icon;
         //if (isLocked)

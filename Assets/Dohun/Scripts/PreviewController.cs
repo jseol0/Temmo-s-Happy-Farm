@@ -50,7 +50,6 @@ public class PreviewController : MonoBehaviour
         }
 
         lossyScale = transform.lossyScale;
-        size = data.Size;
 
         gameObject.SetActive(true);
     }
