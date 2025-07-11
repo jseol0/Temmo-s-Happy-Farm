@@ -53,17 +53,17 @@ public class DataManager : MonoBehaviour
     }
 
 #if UNITY_EDITOR
-    private void OnValidate()
-    {
-        LoadAllDataList();
-    }
+    //private void OnValidate()
+    //{
+    //    LoadAllDataList();
+    //}
 
     public void LoadAllDataList()
     {
         // 건물 데이터
         buildingDataList = CustomLoadAssetFromPath<BuildingData>(buildingPath);
-        cropDataList = CustomLoadAssetFromPath<CropData>(cropPath);
         // 작물 데이터
+        cropDataList = CustomLoadAssetFromPath<CropData>(cropPath);
     }
 
     private List<T> CustomLoadAssetFromPath<T>(string path) where T : UnityEngine.Object
