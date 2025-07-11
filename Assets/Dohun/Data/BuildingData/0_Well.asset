@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: 0_Well
   m_EditorClassIdentifier: 
   index: 0
-  type: 1
   Name: "\uC6B0\uBB3C"
-  Tooltip: "\uC6B0\uBB3C\uC785\uB2C8\uB2F9"
+  Description: 
   Cost: 5
+  SellPrice: 0
+  Icon: {fileID: 0}
+  IsTrigger_Collider: 0
+  type: 1
   BuildTime: 5
   Prefab: {fileID: 6447913248183521988, guid: 5c9461c93179f55498f0b8173557a489, type: 3}
-  PreviewPrefab: {fileID: 6502656665053282440, guid: f2b8d73243b65e14c8c678cfe6c7c5b3, type: 3}

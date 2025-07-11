@@ -1,11 +1,11 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class ItemListGenerator : MonoBehaviour
 {
     public Transform contentParent;
     public GameObject itemButtonPrefab;
-    public List<ItemDataParent> itemDataList;
+    public List<ItemData> itemDataList;
 
     private bool isPopulated = false;
 
