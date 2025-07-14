@@ -18,6 +18,7 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         if (isLocked)
             lockImage.SetActive(true);
 
+        //생성순서 때문에 멤버변수로 선언하지 않고 GameObject.Find로 찾는 방식으로 구현
         if (toolTip == null)
         {
             toolTip = GameObject.Find("ToolTip");
@@ -32,8 +33,7 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
         if (toolTip != null)
         {
-            toolTip.GetComponent<CanvasGroup>().alpha = 1;
-            toolTip.GetComponent<CanvasGroup>().blocksRaycasts = true;
+            toolTip.GetComponent<ToolTip>().ShowToolTip();
         }
     }
 
@@ -44,8 +44,7 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
         if (toolTip != null)
         {
-            toolTip.GetComponent<CanvasGroup>().alpha = 0;
-            toolTip.GetComponent<CanvasGroup>().blocksRaycasts = false;
+            toolTip.GetComponent<ToolTip>().HideToolTip();
         }
     }
 
