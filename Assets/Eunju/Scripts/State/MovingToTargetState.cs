@@ -24,14 +24,11 @@ public class MovingToTargetState : IState
     {
         if (IsAtTarget())
         {
-            // 셀 중심으로 정확히 이동시킴
-            Vector3Int cellPos = FarmManager.Instance.tilemap.WorldToCell(task.targetPosition);
-            Vector3 center = FarmManager.Instance.tilemap.GetCellCenterWorld(cellPos);
-            character.transform.position = center;
-
             character.anim.SetBool("IsMoving", false);
 
-            // 작업 종류에 따라 상태 전환
+            // 더 이상 셀 중심 정렬
+            // 캐릭터가 현 위치에서 작업 시작하도록 유지
+
             switch (task.type)
             {
                 case TaskType.WaterGround:
@@ -56,6 +53,23 @@ public class MovingToTargetState : IState
 
     public void Exit() { }
 
+    /// 목표 타일 중심에서 0.7 이내 거리면 도달로 간주
+    bool IsAtTarget()
+    {
+        Vector3Int targetCell = FarmManager.Instance.tilemap.WorldToCell(task.targetPosition);
+        Vector3 center = FarmManager.Instance.tilemap.GetCellCenterWorld(targetCell);
+        return Vector2.Distance(character.transform.position, center) <= 0.7f;
+    }
+
+    void MoveTowardsTarget()
+    {
+        Vector2 dir = (task.targetPosition - (Vector2)character.transform.position).normalized;
+        character.transform.position += (Vector3)dir * character.moveSpeed * Time.deltaTime;
+
+        character.anim.SetFloat("MoveX", animDir.x);
+        character.anim.SetFloat("MoveY", animDir.y);
+    }
+
     Vector2 GetFixedDirection()
     {
         Vector2 dir = (task.targetPosition - (Vector2)character.transform.position).normalized;
@@ -69,22 +83,5 @@ public class MovingToTargetState : IState
         character.lastMoveDir = dir;
         character.anim.SetFloat("MoveX", dir.x);
         character.anim.SetFloat("MoveY", dir.y);
-    }
-
-    /// 셀 좌표 기준으로 도달 여부를 판정 (정확도 개선)
-    bool IsAtTarget()
-    {
-        Vector3Int currentCell = FarmManager.Instance.tilemap.WorldToCell(character.transform.position);
-        Vector3Int targetCell = FarmManager.Instance.tilemap.WorldToCell(task.targetPosition);
-        return currentCell == targetCell;
-    }
-
-    void MoveTowardsTarget()
-    {
-        Vector2 dir = (task.targetPosition - (Vector2)character.transform.position).normalized;
-        character.transform.position += (Vector3)dir * character.moveSpeed * Time.deltaTime;
-
-        character.anim.SetFloat("MoveX", animDir.x);
-        character.anim.SetFloat("MoveY", animDir.y);
     }
 }
