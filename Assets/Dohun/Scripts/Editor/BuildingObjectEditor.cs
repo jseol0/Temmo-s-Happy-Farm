@@ -6,7 +6,7 @@ using System.IO;
 public class BuildingObjectEditor : EditorWindow
 {
     //private float previewAlpha = 0.4f;
-    private string buildingDataPath = "Assets/Dohun/BuildingData";
+    private string buildingDataPath = "Assets/Dohun/Data/BuildingData";
     private string prefabPath = "Assets/Dohun/Prefabs/BuildingPrefabs";
     //private string previewOutputPath = "Assets/Dohun/BuildingPrefabs/Preview";
 
