@@ -1,8 +1,15 @@
 ﻿using UnityEngine;
 
+public enum DataType
+{
+    BuildingData,
+    CropData,
+
+}
 public class BaseData : ScriptableObject
 {
     [Header("공통 데이터")]
+    public DataType DataType;
     public int index;
     public string NameString;
     public string DescriptionString;
