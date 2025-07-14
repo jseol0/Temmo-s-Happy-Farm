@@ -1,5 +1,7 @@
 using UnityEngine;
 
+/// 괭이질 작업 처리 상태
+/// 타일을 Dry 상태로 만들어 농작 가능 상태로 전환
 public class HoeingState : IState
 {
     CharacterController character;
@@ -25,9 +27,10 @@ public class HoeingState : IState
         FarmManager.Instance.tilemap.SetTile(cellPos, FarmManager.Instance.dryTile);
         FarmManager.Instance.tileStates[cellPos] = TileState.Dry;
 
-        Debug.Log($"[HoeingState] {cellPos}에 밭을 갈아 Dry로 만들었습니다.");
+        Debug.Log($"[HoeingState] {cellPos} 위치를 Dry로 설정");
 
-        character.ChangeState(new IdleState(character));
+        // 작업 완료 처리
+        character.CompleteCurrentTaskAndIdle();
     }
 
     public void Exit() { }
@@ -37,4 +40,3 @@ public class HoeingState : IState
         animationDone = true;
     }
 }
-

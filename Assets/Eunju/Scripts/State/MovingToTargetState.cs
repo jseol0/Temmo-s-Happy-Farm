@@ -1,5 +1,6 @@
 using UnityEngine;
 
+/// 목표 위치까지 이동하고 도달하면 작업 상태로 전환
 public class MovingToTargetState : IState
 {
     CharacterController character;
@@ -23,12 +24,17 @@ public class MovingToTargetState : IState
     {
         if (IsAtTarget())
         {
-            character.transform.position = task.targetPosition;
+            // 셀 중심으로 정확히 이동시킴
+            Vector3Int cellPos = FarmManager.Instance.tilemap.WorldToCell(task.targetPosition);
+            Vector3 center = FarmManager.Instance.tilemap.GetCellCenterWorld(cellPos);
+            character.transform.position = center;
+
             character.anim.SetBool("IsMoving", false);
 
+            // 작업 종류에 따라 상태 전환
             switch (task.type)
             {
-                case TaskType.Water:
+                case TaskType.WaterGround:
                     character.ChangeState(new WateringState(character, task.targetPosition));
                     break;
                 case TaskType.Hoe:
@@ -36,6 +42,9 @@ public class MovingToTargetState : IState
                     break;
                 case TaskType.Chop:
                     character.ChangeState(new ChoppingState(character, task.targetPosition));
+                    break;
+                case TaskType.FillTrough:
+                    character.ChangeState(new FillTroughState(character, task.targetPosition));
                     break;
             }
 
@@ -62,9 +71,12 @@ public class MovingToTargetState : IState
         character.anim.SetFloat("MoveY", dir.y);
     }
 
+    /// 셀 좌표 기준으로 도달 여부를 판정 (정확도 개선)
     bool IsAtTarget()
     {
-        return ((Vector2)character.transform.position - task.targetPosition).sqrMagnitude <= character.stopDistance * character.stopDistance;
+        Vector3Int currentCell = FarmManager.Instance.tilemap.WorldToCell(character.transform.position);
+        Vector3Int targetCell = FarmManager.Instance.tilemap.WorldToCell(task.targetPosition);
+        return currentCell == targetCell;
     }
 
     void MoveTowardsTarget()

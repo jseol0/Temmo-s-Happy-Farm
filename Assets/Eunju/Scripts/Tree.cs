@@ -1,5 +1,6 @@
 using UnityEngine;
 
+/// 나무가 일정 시간마다 열매를 맺고, 수확 시 다시 타이머 초기화됨
 public class Tree : MonoBehaviour
 {
     public SpriteRenderer spriteRenderer;
@@ -11,7 +12,7 @@ public class Tree : MonoBehaviour
     void Start()
     {
         spriteRenderer.sprite = noFruitSprite;
-        Invoke(nameof(GrowFruit), 5f); // 5초 뒤에 열매가 달림
+        Invoke(nameof(GrowFruit), 5f); // 초기 5초 후 열매 맺음
     }
 
     void GrowFruit()
@@ -25,7 +26,8 @@ public class Tree : MonoBehaviour
     {
         hasFruit = false;
         spriteRenderer.sprite = noFruitSprite;
-        Debug.Log($"[Tree] {name} → 열매 수확됨");
+        FarmManager.Instance.UnregisterTree(this);
+
         Invoke(nameof(GrowFruit), 5f);
     }
 }
