@@ -20,7 +20,7 @@ public class TaskSelector : MonoBehaviour
 
     void InitializeMappings()
     {
-        // 그룹 우선순위 기본값
+        // 그룹 우선순위 기본값 (원하는 순서로 수정 가능)
         taskGroupPriorities = new Dictionary<TaskGroup, int>()
         {
             { TaskGroup.Water, 2 },
@@ -50,11 +50,13 @@ public class TaskSelector : MonoBehaviour
             if (task.isAssigned || task.reservedBy != null)
                 continue;
 
-            if (!typeToGroup.ContainsKey(task.type))
-            {
-                Debug.LogWarning($"[TaskSelector] typeToGroup에 {task.type} 키가 없습니다.");
+            // 1. 캐릭터가 허용하지 않은 작업은 스킵
+            if (!self.allowedTaskTypes.Contains(task.type))
                 continue;
-            }
+
+            // 2. 그룹 매핑 안 되어있으면 스킵
+            if (!typeToGroup.ContainsKey(task.type))
+                continue;
 
             var group = typeToGroup[task.type];
             int priority = taskGroupPriorities.ContainsKey(group) ? taskGroupPriorities[group] : 99;

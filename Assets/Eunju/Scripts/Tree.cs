@@ -12,7 +12,7 @@ public class Tree : MonoBehaviour
     void Start()
     {
         spriteRenderer.sprite = noFruitSprite;
-        Invoke(nameof(GrowFruit), 5f); // 초기 5초 후 열매 맺음
+        Invoke(nameof(GrowFruit), 10f); // 초기 5초 후 열매 맺음
     }
 
     void GrowFruit()

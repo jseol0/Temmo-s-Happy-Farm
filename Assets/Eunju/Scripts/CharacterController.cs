@@ -14,6 +14,10 @@ public class CharacterController : MonoBehaviour
 
     public Queue<Task> taskQueue = new();     // 캐릭터 작업 큐
     public Task currentTask;                  // 현재 수행 중인 작업
+    public TaskSelector mySelector;
+
+    public List<TaskType> allowedTaskTypes = new();  // 어떤 작업을 수행할 수 있는지 명시
+
 
     // 물 시스템 관련
     public int maxWater = 3;
@@ -21,8 +25,6 @@ public class CharacterController : MonoBehaviour
     public Transform wellTarget;              // 우물 위치 (Inspector 연결)
 
     private IState currentState;
-
-    public TaskSelector mySelector;
 
     void Start()
     {
