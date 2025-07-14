@@ -15,6 +15,7 @@ using UnityEditor;
 /// 3. string TPath 추가
 /// 4. InitializeAllDataTable 안에 해당 테이블 이니셜라이즈
 /// 5. LoadAllDataList 안에 리스트에 CustomLoadAssetFromPath<T> 하기
+/// 6. BaseData에 DataType enum에 추가 
 /// </summary>
 public class DataManager : MonoBehaviour
 {

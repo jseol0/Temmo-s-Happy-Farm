@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: 0_Carrot
   m_EditorClassIdentifier: 
   index: 0
-  Name: "\uB2F9\uADFC"
-  Description: 
+  NameString: 
+  DescriptionString: 
   Cost: 8
   SellPrice: 20
-  Icon: {fileID: 136203948458210870, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  Icon: {fileID: -1407192652626693244, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxStackSize: 0
   type: 0
   SeedIcon: {fileID: 2161777497763536343, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}

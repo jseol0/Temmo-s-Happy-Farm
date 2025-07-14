@@ -2,7 +2,7 @@
 
 public class BuildTester : MonoBehaviour
 {
-    public ConstructionController controller;
+    public ConstructionFieldController controller;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -15,7 +15,7 @@ public class BuildTester : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.Space))
         {
-            
+            controller.SetConstruction(BuildingType.Well);
         }
 
         if(Input.GetKeyDown(KeyCode.Alpha1))
