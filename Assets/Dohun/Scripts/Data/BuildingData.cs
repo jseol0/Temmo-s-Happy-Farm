@@ -2,8 +2,9 @@
 
 public enum BuildingType
 {
-    Farm,
     Well,
+    Farm,
+    AppleTree,
 }
 
 [CreateAssetMenu(menuName = "Data/BuildingData")]
@@ -23,11 +24,11 @@ public class BuildingData : BaseData, IDataWithKey<BuildingType>
 #if UNITY_EDITOR
     private void OnValidate()
     {
-        //    if(ItemType != ItemDataType.Building)
-        //    {
-        //        ItemType = ItemDataType.Building;
-        //        UnityEditor.EditorUtility.SetDirty(this);
-        //    }
+        if (DataType != DataType.BuildingData)
+        {
+            DataType = DataType.BuildingData;
+            UnityEditor.EditorUtility.SetDirty(this);
+        }
     }
 #endif
 }

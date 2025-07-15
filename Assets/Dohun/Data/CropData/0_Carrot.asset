@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4fa16d7bb0c74341beac6a5afc68131, type: 3}
   m_Name: 0_Carrot
   m_EditorClassIdentifier: 
+  DataType: 1
   index: 0
   NameString: 
   DescriptionString: 

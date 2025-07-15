@@ -23,6 +23,11 @@ public class CropData : ItemData, IDataWithKey<CropType>
 #if UNITY_EDITOR
     private void OnValidate()
     {
+        if (DataType != DataType.CropData)
+        {
+            DataType = DataType.CropData;
+            UnityEditor.EditorUtility.SetDirty(this);
+        }
 
         if (MaxGrowthStage < 0)
             Debug.LogWarning($"{NameString} 작물의 최대 성장 단계가 음수입니다");

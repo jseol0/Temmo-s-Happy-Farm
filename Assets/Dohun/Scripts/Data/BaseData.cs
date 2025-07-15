@@ -4,7 +4,7 @@ public enum DataType
 {
     BuildingData,
     CropData,
-
+    FruitData,
 }
 public class BaseData : ScriptableObject
 {
