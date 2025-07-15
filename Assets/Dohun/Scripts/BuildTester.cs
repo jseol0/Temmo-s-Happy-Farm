@@ -2,8 +2,7 @@
 
 public class BuildTester : MonoBehaviour
 {
-    public ConstructionFieldController controller;
-
+    private FruitTreeController tree;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -15,12 +14,22 @@ public class BuildTester : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.Space))
         {
-            controller.SetConstruction(BuildingType.Well);
+            BuildManager.Instance.Build(BuildingType.Well);
         }
 
         if(Input.GetKeyDown(KeyCode.Alpha1))
         {
             BuildManager.Instance.SetPreview(BuildingType.Well);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            BuildManager.Instance.SetPreview(BuildingType.AppleTree);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha4))
+        {
+            BuildManager.Instance.Build(BuildingType.AppleTree);
         }
     }
 }

@@ -43,15 +43,22 @@ public class ConstructionFieldController : MonoBehaviour
 
     private void Build()
     {
-        Instantiate(buildingPrefab, transform.position, Quaternion.identity);
+        GameObject building = Instantiate(buildingPrefab, transform.position, Quaternion.identity);
+        var buildingScript = building.GetComponent<BuildingEntity>();
+
+        buildingScript.SetUp(transform.position);
+
         Debug.Log("건설 완료");
         isBuilding = false;
         gameObject.SetActive(false);
         barObject.gameObject.SetActive(false);
     }
 
-    public void SetConstruction(BuildingType type)
+    public void SetConstruction(BuildingType type, Vector3 pos)
     {
+        transform.position = pos;
+
+
         var data = DataManager.Instance.GetBuildingData(type);
         buildTimer = 0;
         this.buildTime = data.BuildTime;
