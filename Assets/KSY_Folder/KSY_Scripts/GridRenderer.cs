@@ -7,46 +7,53 @@ public class GridRenderer : MonoBehaviour
     public float cellSize = 1f;
     public Material lineMaterial;
 
-    void Start()
+    private bool isGridVisible = false;
+
+    public void ToggleGrid()
     {
-        DrawGrid();
+        isGridVisible = !isGridVisible;
+
+        // 이전 격자 제거
+        foreach (Transform child in transform)
+        {
+            Destroy(child.gameObject);
+        }
+
+        if (isGridVisible)
+        {
+            DrawGrid();
+        }
     }
 
     void DrawGrid()
     {
         for (int x = 0; x <= width; x++)
         {
-            DrawLine(
-                new Vector3(x * cellSize, 0, -0.1f),
-                new Vector3(x * cellSize, height * cellSize, -0.1f)
-            );
+            DrawLine(new Vector3(x * cellSize, 0, -0.1f), new Vector3(x * cellSize, height * cellSize, -0.1f));
         }
 
         for (int y = 0; y <= height; y++)
         {
-            DrawLine(
-                new Vector3(0, y * cellSize, -0.1f),
-                new Vector3(width * cellSize, y * cellSize, -0.1f)
-            );
+            DrawLine(new Vector3(0, y * cellSize, -0.1f), new Vector3(width * cellSize, y * cellSize, -0.1f));
         }
+    }
+    public bool IsGridVisible()
+    {
+        return isGridVisible;
     }
 
     void DrawLine(Vector3 start, Vector3 end)
     {
-        GameObject lineObj = new GameObject("GridLine");
-        lineObj.transform.SetParent(transform);
+        GameObject line = new GameObject("GridLine");
+        line.transform.SetParent(transform);
 
-        LineRenderer lr = lineObj.AddComponent<LineRenderer>();
+        LineRenderer lr = line.AddComponent<LineRenderer>();
         lr.positionCount = 2;
-
-        start.z = -0.1f;
-        end.z = -0.1f;
-
         lr.SetPosition(0, start);
         lr.SetPosition(1, end);
         lr.material = lineMaterial;
         lr.widthMultiplier = 0.02f;
         lr.useWorldSpace = true;
+        lr.sortingOrder = 10; // 그리드가 위에 표시되도록
     }
-
 }
