@@ -1,12 +1,20 @@
-﻿using UnityEngine;
+﻿using TMPro;
+using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+
+//작물, 동물, 건물에 따른 아이템버튼 요소를 다르게 설정하쟈
+//작물, 동물 - cost, currentCount
+//건물 - cost만
 
 public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     public Image itemImage;
     public GameObject mouseOnImage;
     public GameObject lockImage;
+    public TextMeshProUGUI cost;
+    public TextMeshProUGUI currentCount;
+
     public GameObject toolTip;
 
     public bool isSelected = false;
@@ -15,6 +23,7 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     public void SetData(ItemData data)
     {
         itemImage.sprite = data.Icon;
+        cost.text = data.Cost.ToString();
         if (isLocked)
             lockImage.SetActive(true);
 
