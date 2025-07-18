@@ -40,12 +40,6 @@ public class CameraMover : MonoBehaviour
             lastMousePosition = Input.mousePosition;
         }
 
-        float horizontal = Input.GetAxisRaw("Horizontal"); // 좌우 방향키 입력
-        if (horizontal != 0)
-        {
-            transform.position += new Vector3(horizontal * moveSpeed * Time.deltaTime, 0, 0);
-        }
-
         if (Input.GetKeyDown(KeyCode.S))
         {
             if (isFarmCamera)
