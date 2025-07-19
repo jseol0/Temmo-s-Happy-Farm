@@ -47,13 +47,6 @@ public class ScreenRatioManager : MonoBehaviour
         hwnd = FindWindow(null, Application.productName);
         if (hwnd == IntPtr.Zero) return;
 
-        screenWidth = Display.main.systemWidth;
-        screenHeight = Display.main.systemHeight;
-
-        targetWidth = Mathf.RoundToInt(screenWidth * screenWidthRatio);
-        int x = screenWidth - targetWidth;
-        int y = 0;
-
         // borderless
         SetWindowLong(hwnd, GWL_STYLE, WS_POPUP | WS_VISIBLE);
 
