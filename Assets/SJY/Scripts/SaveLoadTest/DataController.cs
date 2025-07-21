@@ -58,5 +58,17 @@ public class DataController : MonoBehaviour
         nowSlot = -1;
         nowPlayer = new PlayerData();
     }
+
+    public void DeleteAllSaves()
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            string filePath = path + i.ToString();
+            if (File.Exists(filePath))
+            {
+                File.Delete(filePath);
+            }
+        }
+    }
 }
 
