@@ -10,11 +10,11 @@ public class DataManagerEditor : Editor
 
         DataManager manager = (DataManager)target;
 
-        if (GUILayout.Button("💾 BuildingData 다시 불러오기"))
+        if (GUILayout.Button("💾 Data 다시 불러오기"))
         {
             manager.LoadAllDataList(); // 데이터 갱신 메서드
             EditorUtility.SetDirty(manager); // 변경 내용 저장
-            Debug.Log("BuildingData 리스트 갱신 완료!");
+            Debug.Log("Data 리스트 갱신 완료!");
         }
     }
 }
