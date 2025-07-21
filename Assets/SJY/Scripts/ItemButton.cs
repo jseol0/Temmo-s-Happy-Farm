@@ -1,12 +1,20 @@
-﻿using UnityEngine;
+﻿using TMPro;
+using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+
+//작물, 동물, 건물에 따른 아이템버튼 요소를 다르게 설정하쟈
+//작물, 동물 - cost, currentCount
+//건물 - cost만
 
 public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     public Image itemImage;
     public GameObject mouseOnImage;
     public GameObject lockImage;
+    public TextMeshProUGUI cost;
+    public TextMeshProUGUI currentCount;
+
     public GameObject toolTip;
 
     public bool isSelected = false;
@@ -14,14 +22,17 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     public void SetData(ItemData data)
     {
-        //itemImage.sprite = data.icon;
-        //if (isLocked)
-        //    lockImage.SetActive(true);
+        itemImage.sprite = data.Icon;
+        cost.text = data.Cost.ToString();
+        if (isLocked)
+            lockImage.SetActive(true);
 
-        //if (toolTip == null)
-        //{
-        //    toolTip = GameObject.Find("ToolTip");
-        //}
+        //생성순서 때문에 멤버변수로 선언하지 않고 GameObject.Find로 찾는 방식으로 구현
+        if (toolTip == null)
+        {
+            toolTip = GameObject.Find("ToolTip");
+            toolTip.GetComponent<ToolTip>().UpdateToolTip(data);
+        }
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -31,8 +42,7 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
         if (toolTip != null)
         {
-            toolTip.GetComponent<CanvasGroup>().alpha = 1;
-            toolTip.GetComponent<CanvasGroup>().blocksRaycasts = true;
+            toolTip.GetComponent<ToolTip>().ShowToolTip();
         }
     }
 
@@ -43,8 +53,7 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
         if (toolTip != null)
         {
-            toolTip.GetComponent<CanvasGroup>().alpha = 0;
-            toolTip.GetComponent<CanvasGroup>().blocksRaycasts = false;
+            toolTip.GetComponent<ToolTip>().HideToolTip();
         }
     }
 
