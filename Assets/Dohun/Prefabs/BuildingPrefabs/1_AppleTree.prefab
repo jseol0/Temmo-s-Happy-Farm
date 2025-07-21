@@ -43,7 +43,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 903578396106517548}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 14e6415c9004af94f9139998ada5fce1, type: 3}
+  m_Script: {fileID: 11500000, guid: 32839aac5e2c1bb4fae18f6d67e285b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   bar: {fileID: 2601154410573671373}
@@ -361,8 +361,6 @@ MonoBehaviour:
   buildingData: {fileID: 11400000, guid: 08208d3c9a5e08541a466ad782caf73c, type: 2}
   size: {x: 0, y: 0}
   interactable: 0
-  objectName: 
-  tooltipString: 
   outlineMat: {fileID: 2100000, guid: be9afe1e6bb0c9c47bf4c97a19eec0a3, type: 2}
   TreeBaseObj: {fileID: 1521512141281802455}
   TreeAnimationObj: {fileID: 8315743979194080748}

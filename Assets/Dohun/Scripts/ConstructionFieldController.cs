@@ -4,7 +4,7 @@ public class ConstructionFieldController : MonoBehaviour
 {
     [SerializeField] private float alpha = 0.6f;
     [SerializeField] private SpriteRenderer buildingSprite;
-    [SerializeField] private ConstructionFieldProgressBar barObject;
+    [SerializeField] private ProgressBarController barObject;
     private float buildTimer;
     private float buildTime;
     private float buildPercent;

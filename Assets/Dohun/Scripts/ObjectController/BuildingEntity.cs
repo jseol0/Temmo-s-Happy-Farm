@@ -10,8 +10,8 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     [SerializeField] protected Vector2 size;
     public Vector2 Size => size;
     [SerializeField] protected bool interactable;
-    [SerializeField] protected string objectName;
-    [SerializeField] protected string tooltipString;
+    protected string objectName;
+    protected string description;
 
     [Header("외곽선 마테리얼")]
     [SerializeField] protected Material outlineMat;
@@ -25,6 +25,12 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     protected virtual void Awake()
     {
         baseMat = sr.material;
+    }
+
+    protected virtual void Start()
+    {
+        objectName = buildingData.name;
+        description = buildingData.DescriptionString;
     }
 
     protected virtual void Update()

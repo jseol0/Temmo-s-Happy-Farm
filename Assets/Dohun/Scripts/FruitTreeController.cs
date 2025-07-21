@@ -10,7 +10,7 @@ public class FruitTreeController : BuildingEntity
     [Header("과일나무 속성")]
     [SerializeField] private GameObject TreeBaseObj;
     [SerializeField] private GameObject TreeAnimationObj;
-    [SerializeField] private ConstructionFieldProgressBar barObject;
+    [SerializeField] private ProgressBarController barObject;
     [SerializeField] private FruitType type;
 
     private FruitData fruit;

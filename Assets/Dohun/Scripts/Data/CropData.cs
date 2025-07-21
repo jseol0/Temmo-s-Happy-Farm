@@ -4,6 +4,7 @@ public enum CropType
 {
     carrot,
     corn,
+    nothing
 }
 [CreateAssetMenu(menuName = "Data/CropData")]
 public class CropData : ItemData, IDataWithKey<CropType>
