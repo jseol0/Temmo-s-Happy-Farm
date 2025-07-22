@@ -204,6 +204,15 @@ namespace Gpm.Ui
             }
         }
 
+        public void Deselect(Tab selectTab)
+        {
+            selectTab.Deselect();
+            if (selectedTab == selectTab)
+            {
+                selectedTab = null;
+            }
+        }
+
 #if UNITY_EDITOR
         private void OnValidate()
         {

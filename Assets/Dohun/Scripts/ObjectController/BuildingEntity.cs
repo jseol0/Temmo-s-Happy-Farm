@@ -2,32 +2,39 @@
 using UnityEngine.EventSystems;
 
 
-public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler, ISaveable, IDynamicSpawned
 {
-    [SerializeField] public BuildingData data;
+    [SerializeField] protected SpriteRenderer sr;
+    [SerializeField] protected Animator anim;
+    [SerializeField] public BuildingData buildingData;
     [SerializeField] protected Vector2 size;
+    [SerializeField] protected string PrefabName;
+
     public Vector2 Size => size;
     [SerializeField] protected bool interactable;
-    [SerializeField] protected string objectName;
-    [SerializeField] protected string tooltipString;
+    protected string objectName;
+    protected string description;
 
     [Header("외곽선 마테리얼")]
     [SerializeField] protected Material outlineMat;
     protected Material baseMat;
 
+    protected string UniqueID = "11";
     
+
 
     protected Vector2 baseOffset; // 좌상단 좌표
 
-    protected Animator anim;
-    protected SpriteRenderer sr;
 
     protected virtual void Awake()
     {
-        anim = GetComponent<Animator>();
-        sr = GetComponent<SpriteRenderer>();
-
         baseMat = sr.material;
+    }
+
+    protected virtual void Start()
+    {
+        objectName = buildingData.name;
+        description = buildingData.DescriptionString;
     }
 
     protected virtual void Update()
@@ -37,13 +44,13 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     public virtual void SetUp(Vector2 offset)
     {
         baseOffset = offset;
-        // 건설 애니메이션 재생
-        // 건설 애니메이션 마지막 프레임에 애니매이션 이벤트로 OnBuildingAnimationEnd()
+        transform.position = baseOffset;
+        Initialize();
     }
 
-
-    private void OnBuildingAnimationEnd()
+    protected virtual void Initialize()
     {
+
     }
 
     public virtual void Destroy()
@@ -58,6 +65,8 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     protected virtual void OnPointerEnterEvent()
     {
+        if(outlineMat == null)
+            Debug.LogWarning($"{gameObject.name} : 아웃라인 메테리얼이 비어있습니다 ");
         // 마우스 오버시 테두리 및 툴팁 표시
         sr.material = outlineMat;
     }
@@ -82,5 +91,30 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     {
         // 클릭시 상호작용, 자식클래스에서 재정의
         Debug.Log($"{objectName} clicked");
+    }
+
+    public string GetUniqueID()
+    {
+        return UniqueID;
+    }
+
+    public virtual object CaptureState()
+    {
+        return null;
+    }
+
+    public virtual void RestoreState(object state)
+    {
+        
+    }
+
+    public string GetPrefabName()
+    {
+        return PrefabName;
+    }
+
+    public void SetUniqueID(string id)
+    {
+        UniqueID = id;
     }
 }

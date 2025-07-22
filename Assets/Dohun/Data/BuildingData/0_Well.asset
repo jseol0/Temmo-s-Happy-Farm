@@ -12,13 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02c0f5072ba61894da57aebf19661050, type: 3}
   m_Name: 0_Well
   m_EditorClassIdentifier: 
+  DataType: 0
   index: 0
-  Name: "\uC6B0\uBB3C"
-  Description: 
+  NameString: 
+  DescriptionString: 
   Cost: 5
   SellPrice: 0
   Icon: {fileID: 0}
   IsTrigger_Collider: 0
-  type: 1
+  type: 0
   BuildTime: 5
   Prefab: {fileID: 6447913248183521988, guid: 5c9461c93179f55498f0b8173557a489, type: 3}

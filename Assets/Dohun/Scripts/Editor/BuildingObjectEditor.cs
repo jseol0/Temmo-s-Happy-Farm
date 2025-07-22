@@ -81,7 +81,7 @@ public class BuildingObjectEditor : EditorWindow
             var entity = prefab.GetComponent<BuildingEntity>();
             if (entity != null)
             {
-                entity.data = buildingData;
+                entity.buildingData = buildingData;
                 EditorUtility.SetDirty(entity);
             }
             else

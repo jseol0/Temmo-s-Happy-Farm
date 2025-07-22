@@ -2,9 +2,13 @@
 
 public class BuildTester : MonoBehaviour
 {
-    public ConstructionController controller;
-
+    private FruitTreeController tree;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    public FarmController farm;
+    public GameObject farmPrefab;
+
+    public object obj = new();
     void Start()
     {
         
@@ -15,12 +19,36 @@ public class BuildTester : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.Space))
         {
-            
+            BuildManager.Instance.Build(BuildingType.Well);
         }
 
         if(Input.GetKeyDown(KeyCode.Alpha1))
         {
             BuildManager.Instance.SetPreview(BuildingType.Well);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            BuildManager.Instance.SetPreview(BuildingType.AppleTree);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha4))
+        {
+            BuildManager.Instance.Build(BuildingType.AppleTree);
+        }
+
+        // 세이브 로드 테스트
+        if(Input.GetKeyDown(KeyCode.S))
+        {
+            obj = farm.CaptureState();
+            Destroy(farm.gameObject);
+        }
+
+        if(Input.GetKeyDown(KeyCode.L))
+        {
+            var go = Instantiate(farmPrefab);
+            var newfarm = go.GetComponent<FarmController>();
+            newfarm.RestoreState(obj);
         }
     }
 }
