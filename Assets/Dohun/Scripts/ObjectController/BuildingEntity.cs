@@ -41,8 +41,13 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     {
         baseOffset = offset;
         transform.position = baseOffset;
+        Initialize();
     }
 
+    protected virtual void Initialize()
+    {
+
+    }
 
     public virtual void Destroy()
     {
