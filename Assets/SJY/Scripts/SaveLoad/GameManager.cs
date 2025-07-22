@@ -14,18 +14,19 @@ public class GameManager : MonoBehaviour
 
     public void MoneyUp()
     {
-        SaveManager.Instance.nowPlayer.money += 10;
+        SaveManager.Instance.nowPlayer.gold += 10;
         UpdateInfo();
     }
 
     public void UpdateInfo()
     {
-        money.text = "Money : " + SaveManager.Instance.nowPlayer.money.ToString();
+        money.text = "Money : " + SaveManager.Instance.nowPlayer.gold.ToString();
         startTime.text = SaveManager.Instance.nowPlayer.startTime;
     }
 
     public void Save()
     {
         SaveManager.Instance.SaveData();
+        //SaveManager.Instance.SaveData1();
     }
 }

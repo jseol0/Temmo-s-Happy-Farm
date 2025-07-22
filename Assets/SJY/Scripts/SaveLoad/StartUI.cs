@@ -25,6 +25,7 @@ public class StartUI : MonoBehaviour
         if (File.Exists(filePath))
         {
             SaveManager.Instance.LoadData();
+            //SaveManager.Instance.LoadData1();
 
             startButton.SetActive(false);
             continueButton.SetActive(true);
@@ -41,8 +42,8 @@ public class StartUI : MonoBehaviour
     public void OnStartButtonClick()
     {
         SaveManager.Instance.nowPlayer.startTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-        Debug.Log(SaveManager.Instance.nowPlayer.startTime);
         SaveManager.Instance.SaveData();
+        //SaveManager.Instance.SaveData1();
 
         selectPanel.SetActive(false);
         infoPanel.SetActive(true);
@@ -51,8 +52,7 @@ public class StartUI : MonoBehaviour
     public void OnContinueButtonClick()
     {
         SaveManager.Instance.LoadData();
-
-        Debug.Log(SaveManager.Instance.nowPlayer.startTime);
+        //SaveManager.Instance.LoadData1();
 
         selectPanel.SetActive(false);
         infoPanel.SetActive(true);
