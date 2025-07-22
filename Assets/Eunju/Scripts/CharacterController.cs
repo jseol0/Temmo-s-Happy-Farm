@@ -1,28 +1,37 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+
+/// 캐릭터 역할 구분
+public enum CharacterRole
+{
+    Main,    // 여러 작업 수행, 우선순위 기반
+    Worker   // 단일 작업만 수행
+}
 
 /// 캐릭터 자동 행동을 제어하는 FSM 컨트롤러
 /// 현재 상태에 따라 움직이며, 우선순위에 따라 작업을 선택해 수행
 public class CharacterController : MonoBehaviour
 {
-    public float moveSpeed = 1.7f;              // 캐릭터 이동 속도
-    public float stopDistance = 0.1f;         // 목표 도착 판정 거리
-    public Color debugColor = Color.white; // 캐릭터마다 할당할 디버그 색상
+    public float moveSpeed = 1.7f;                   // 캐릭터 이동 속도
+    public float stopDistance = 0.1f;                // 목표 도착 판정 거리
+    public Color debugColor = Color.white;           // 캐릭터마다 할당할 디버그 색상
 
     [HideInInspector] public Animator anim;
     [HideInInspector] public Vector2 lastMoveDir = Vector2.down;
 
-    public Queue<Task> taskQueue = new();     // 캐릭터 작업 큐
-    public Task currentTask;                  // 현재 수행 중인 작업
+    public Queue<Task> taskQueue = new();            // 캐릭터 작업 큐
+    public Task currentTask;                         // 현재 수행 중인 작업
     public TaskSelector mySelector;
 
     public List<TaskType> allowedTaskTypes = new();  // 어떤 작업을 수행할 수 있는지 명시
 
+    public CharacterRole role = CharacterRole.Main;  // 캐릭터 역할 (기본값은 Main)
 
     // 물 시스템 관련
     public int maxWater = 3;
     public int currentWater = 3;
-    public Transform wellTarget;              // 우물 위치 (Inspector 연결)
+    public Transform wellTarget;
 
     private IState currentState;
 
@@ -37,10 +46,12 @@ public class CharacterController : MonoBehaviour
     {
         currentState?.Update();
 
+        // Idle 상태이고 작업이 없을 때 → 작업 선택
         if (currentState is IdleState && taskQueue.Count == 0)
         {
-            Task task = mySelector.GetBestTask(this);
+            Task task = SelectNextTask();
 
+            // 물 관련 작업인데 물이 없으면 스킵
             if (task != null &&
                 (task.type == TaskType.WaterGround || task.type == TaskType.FillTrough) &&
                 currentWater <= 0)
@@ -49,9 +60,9 @@ public class CharacterController : MonoBehaviour
                 return;
             }
 
+            // 작업 예약
             if (task != null)
             {
-                // Debug.Log($"캐릭터가 선택한 작업: {task.type} | 위치: {task.targetPosition}");
                 task.reservedBy = this;
                 task.isAssigned = true;
                 EnqueueTask(task);
@@ -60,13 +71,29 @@ public class CharacterController : MonoBehaviour
     }
 
 
+    /// 캐릭터 역할에 따라 적절한 작업을 선택
+    private Task SelectNextTask()
+    {
+        if (role == CharacterRole.Main && mySelector != null)
+        {
+            // 우선순위 + 거리 기반
+            return mySelector.GetBestTask(this);
+        }
 
+        if (role == CharacterRole.Worker && allowedTaskTypes.Count > 0)
+        {
+            // Worker는 첫 번째 TaskType만 처리
+            TaskType type = allowedTaskTypes[0];
+            return TaskManager.Instance.allTasks
+                .FirstOrDefault(t => !t.IsReservedOrAssigned() && t.type == type);
+        }
 
+        return null;
+    }
 
-    /// 상태 전환 메서드 (애니메이션 포함)
+    /// FSM 상태 전환
     public void ChangeState(IState newState)
     {
-        // Debug.Log($"[Character] 상태 전환: {currentState?.GetType().Name} → {newState.GetType().Name}");
         currentState?.Exit();
         currentState = newState;
         currentState.Enter();
@@ -76,17 +103,17 @@ public class CharacterController : MonoBehaviour
     public void EnqueueTask(Task task)
     {
         taskQueue.Enqueue(task);
-        //Debug.Log($"[Character] Task 추가: {task.type} @ {task.targetPosition} / 큐 크기: {taskQueue.Count}");
     }
 
-    /// 애니메이션 완료 시 콜백 처리
+    /// 애니메이션 완료 콜백 처리
     public void OnWorkAnimationComplete()
     {
         if (currentState is WateringState ws) ws.OnAnimationComplete();
-        else if (currentState is HoeingState hs) hs.OnAnimationComplete();
+        else if (currentState is PlantingState hs) hs.OnAnimationComplete();
         else if (currentState is ChoppingState cs) cs.OnAnimationComplete();
     }
 
+    /// 현재 작업 완료 후 Idle로 복귀
     public void CompleteCurrentTaskAndIdle()
     {
         if (currentTask != null)
@@ -98,6 +125,7 @@ public class CharacterController : MonoBehaviour
         ChangeState(new IdleState(this));
     }
 
+    /*/// 타겟에 도착했는지 판별
     void OnTriggerEnter2D(Collider2D other)
     {
         if (currentTask == null || currentTask.targetObject == null) return;
@@ -114,14 +142,13 @@ public class CharacterController : MonoBehaviour
                 case TaskType.Chop:
                     ChangeState(new ChoppingState(this, currentTask.targetPosition));
                     break;
-                case TaskType.Hoe:
-                    ChangeState(new HoeingState(this, currentTask.targetPosition));
+                case TaskType.Plant:
+                    ChangeState(new PlantingState(this, currentTask.targetPosition));
                     break;
                 case TaskType.WaterGround:
                     ChangeState(new WateringState(this, currentTask.targetPosition));
                     break;
             }
         }
-    }
-
+    }*/
 }

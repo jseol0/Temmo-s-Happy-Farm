@@ -78,16 +78,23 @@ public class FollowPathState : IState
             case TaskType.WaterGround:
                 character.ChangeState(new WateringState(character, task.targetPosition));
                 break;
-            case TaskType.Hoe:
-                character.ChangeState(new HoeingState(character, task.targetPosition));
+            case TaskType.FillTrough:
+                character.ChangeState(new FillTroughState(character, task.targetPosition));
+                break;
+            case TaskType.Plant:
+                character.ChangeState(new PlantingState(character, task.targetPosition));
+                break;
+            case TaskType.Harvest:
+                character.ChangeState(new HarvestingState(character, task.targetPosition));
                 break;
             case TaskType.Chop:
                 character.ChangeState(new ChoppingState(character, task.targetPosition));
                 break;
-            case TaskType.FillTrough:
-                character.ChangeState(new FillTroughState(character, task.targetPosition));
+            case TaskType.Potion:
+                character.ChangeState(new PotionState(character));
                 break;
         }
+
     }
 
     /// <summary>

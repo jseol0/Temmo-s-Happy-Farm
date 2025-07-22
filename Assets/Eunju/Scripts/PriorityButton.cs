@@ -71,6 +71,14 @@ public class PriorityButton : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
                 ownerSelector.taskGroupPriorities[btn.taskGroup] = i + 1;
             }
         }
+
+        // 우선순위 적용 직후: 메인 캐릭터의 taskQueue 초기화 (다음 작업부터 새 기준)
+        var character = ownerSelector.GetComponent<CharacterController>();
+        if (character != null && character.role == CharacterRole.Main)
+        {
+            character.taskQueue.Clear();
+            Debug.Log("[우선순위 변경] 메인 캐릭터의 taskQueue 초기화됨 → 다음 작업부터 새 기준 적용");
+        }
     }
 
     float CanvasScale()

@@ -1,14 +1,13 @@
 using UnityEngine;
 
-/// 괭이질 작업 처리 상태
-/// 타일을 Dry 상태로 만들어 농작 가능 상태로 전환
-public class HoeingState : IState
+/// 밭에 씨앗을 심는 상태
+public class PlantingState : IState
 {
     CharacterController character;
     bool animationDone = false;
     Vector3 targetPosition;
 
-    public HoeingState(CharacterController character, Vector3 targetPosition)
+    public PlantingState(CharacterController character, Vector3 targetPosition)
     {
         this.character = character;
         this.targetPosition = targetPosition;
@@ -16,7 +15,7 @@ public class HoeingState : IState
 
     public void Enter()
     {
-        character.anim.SetTrigger("Hoe");
+        character.anim.SetTrigger("Hoe"); // 기존 애니메이션 그대로 사용
     }
 
     public void Update()
@@ -24,12 +23,11 @@ public class HoeingState : IState
         if (!animationDone) return;
 
         Vector3Int cellPos = FarmManager.Instance.tilemap.WorldToCell(targetPosition);
-        FarmManager.Instance.tilemap.SetTile(cellPos, FarmManager.Instance.dryTile);
+
+        // 타일을 "심은 상태"로 처리 (아직 정확한 정보 없음 → 심플 구현)
         FarmManager.Instance.tileStates[cellPos] = TileState.Dry;
+        Debug.Log($"[PlantingState] {cellPos} 위치에 씨앗 심음");
 
-        Debug.Log($"[HoeingState] {cellPos} 위치를 Dry로 설정");
-
-        // 작업 완료 처리
         character.CompleteCurrentTaskAndIdle();
     }
 

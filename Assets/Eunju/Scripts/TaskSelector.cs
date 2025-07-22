@@ -23,18 +23,22 @@ public class TaskSelector : MonoBehaviour
         // 그룹 우선순위 기본값 (원하는 순서로 수정 가능)
         taskGroupPriorities = new Dictionary<TaskGroup, int>()
         {
-            { TaskGroup.Water, 2 },
-            { TaskGroup.Hoe, 1 },
-            { TaskGroup.Chop, 3 }
+            { TaskGroup.Plant,   1 },
+            { TaskGroup.Water,   2 },
+            { TaskGroup.Harvest, 3 },
+            { TaskGroup.Chop,    4 },
+            { TaskGroup.Potion,  5 }
         };
 
         // TaskType → TaskGroup 매핑
         typeToGroup = new Dictionary<TaskType, TaskGroup>()
         {
             { TaskType.WaterGround, TaskGroup.Water },
-            { TaskType.FillTrough, TaskGroup.Water },
-            { TaskType.Hoe, TaskGroup.Hoe },
-            { TaskType.Chop, TaskGroup.Chop }
+            { TaskType.FillTrough,  TaskGroup.Water },
+            { TaskType.Plant,       TaskGroup.Plant },
+            { TaskType.Harvest,     TaskGroup.Harvest },
+            { TaskType.Chop,        TaskGroup.Chop },
+            { TaskType.Potion,      TaskGroup.Potion }
         };
     }
 

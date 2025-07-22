@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 /// 마우스 클릭 입력을 감지하여 괭이질 작업 생성
 public class MouseInputHandler : MonoBehaviour
 {
-    public TaskType currentTool = TaskType.Hoe; // 기본 도구는 괭이
+    public TaskType currentTool = TaskType.Plant; // 기본 도구는 괭이
 
     void Update()
     {
@@ -22,9 +22,9 @@ public class MouseInputHandler : MonoBehaviour
             Vector3Int cellPos = FarmManager.Instance.tilemap.WorldToCell(mouseWorldPos);
             Vector3 centerWorldPos = FarmManager.Instance.tilemap.GetCellCenterWorld(cellPos);
 
-            if (currentTool == TaskType.Hoe)
+            if (currentTool == TaskType.Plant)
             {
-                Task hoeTask = new Task(TaskType.Hoe, centerWorldPos);
+                Task hoeTask = new Task(TaskType.Plant, centerWorldPos);
                 TaskManager.Instance.AddTask(hoeTask);
                 Debug.Log($"[MouseInput] 괭이질 작업 등록됨 @ {cellPos}");
             }
