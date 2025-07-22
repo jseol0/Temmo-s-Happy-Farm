@@ -31,7 +31,8 @@ public class WaterTrough : MonoBehaviour
             state = TroughState.Empty;
             spriteRenderer.sprite = emptySprite;
 
-            TaskManager.Instance.AddTask(new Task(TaskType.FillTrough, transform.position));
+            TaskManager.Instance.AddTask(new Task(TaskType.FillTrough, transform.position, gameObject));
+
         }
     }
 

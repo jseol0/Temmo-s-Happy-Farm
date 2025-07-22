@@ -21,18 +21,21 @@ public enum TaskGroup
 public class Task
 {
     public TaskType type;
-    public Vector2 targetPosition;
+    public Vector2 targetPosition;              // 경로 목적지 (주변 비어있는 셀)
+    public Vector2 originalTargetPosition;      // 실제 오브젝트 위치 ← 방향 계산에 사용
+    public GameObject targetObject;
     public bool isAssigned = false;
     public CharacterController reservedBy = null;
 
-    public Task(TaskType type, Vector2 targetPosition)
+    public Task(TaskType type, Vector2 targetPos, GameObject obj = null)
     {
         this.type = type;
-        this.targetPosition = targetPosition;
+        this.targetPosition = targetPos;
+        this.originalTargetPosition = obj != null ? (Vector2)obj.transform.position : targetPos;
+        this.targetObject = obj;
     }
 
-    public bool IsReservedOrAssigned()
-    {
-        return reservedBy != null || isAssigned;
-    }
+    public bool IsReservedOrAssigned() => reservedBy != null || isAssigned;
 }
+
+

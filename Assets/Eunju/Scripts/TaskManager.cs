@@ -45,7 +45,7 @@ public class TaskManager : MonoBehaviour
             Vector2 pos = tree.transform.position;
             if (allTasks.Any(t => t.targetPosition == pos && t.type == TaskType.Chop)) continue;
 
-            AddTask(new Task(TaskType.Chop, pos));
+            AddTask(new Task(TaskType.Chop, pos, tree.gameObject));
         }
 
         // 동물 물통 → FillTrough Task 생성
@@ -53,7 +53,7 @@ public class TaskManager : MonoBehaviour
         {
             if (trough.IsEmpty() && !allTasks.Any(t => t.targetPosition == (Vector2)trough.transform.position && t.type == TaskType.FillTrough))
             {
-                AddTask(new Task(TaskType.FillTrough, trough.transform.position));
+                AddTask(new Task(TaskType.FillTrough, trough.transform.position, trough.gameObject));
             }
         }
     }

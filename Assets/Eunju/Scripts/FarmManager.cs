@@ -52,12 +52,12 @@ public class FarmManager : MonoBehaviour
         {
             tileStates[cellPos] = TileState.Wet;
             tilemap.SetTile(cellPos, wetTile);
-            StartCoroutine(BackToDryAfterDelay(cellPos, 20f));
-            Debug.Log($"[SetTileWet] {cellPos} → Dry → Wet");
+            StartCoroutine(BackToDryAfterDelay(cellPos, 15f));
+            //Debug.Log($"[SetTileWet] {cellPos} → Dry → Wet");
         }
         else
         {
-            Debug.Log($"[SetTileWet] {cellPos} 이미 Wet 상태");
+            //Debug.Log($"[SetTileWet] {cellPos} 이미 Wet 상태");
         }
     }
 

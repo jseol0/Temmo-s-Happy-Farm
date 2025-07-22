@@ -51,7 +51,7 @@ public class CharacterController : MonoBehaviour
 
             if (task != null)
             {
-                Debug.Log($"캐릭터가 선택한 작업: {task.type} | 위치: {task.targetPosition}");
+                // Debug.Log($"캐릭터가 선택한 작업: {task.type} | 위치: {task.targetPosition}");
                 task.reservedBy = this;
                 task.isAssigned = true;
                 EnqueueTask(task);
@@ -76,7 +76,7 @@ public class CharacterController : MonoBehaviour
     public void EnqueueTask(Task task)
     {
         taskQueue.Enqueue(task);
-        Debug.Log($"[Character] Task 추가: {task.type} @ {task.targetPosition} / 큐 크기: {taskQueue.Count}");
+        //Debug.Log($"[Character] Task 추가: {task.type} @ {task.targetPosition} / 큐 크기: {taskQueue.Count}");
     }
 
     /// 애니메이션 완료 시 콜백 처리
@@ -96,6 +96,32 @@ public class CharacterController : MonoBehaviour
         }
 
         ChangeState(new IdleState(this));
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (currentTask == null || currentTask.targetObject == null) return;
+
+        if (other.gameObject == currentTask.targetObject)
+        {
+            Debug.Log($"[도착 감지] {other.name}에 도착!");
+
+            switch (currentTask.type)
+            {
+                case TaskType.FillTrough:
+                    ChangeState(new FillTroughState(this, currentTask.targetPosition));
+                    break;
+                case TaskType.Chop:
+                    ChangeState(new ChoppingState(this, currentTask.targetPosition));
+                    break;
+                case TaskType.Hoe:
+                    ChangeState(new HoeingState(this, currentTask.targetPosition));
+                    break;
+                case TaskType.WaterGround:
+                    ChangeState(new WateringState(this, currentTask.targetPosition));
+                    break;
+            }
+        }
     }
 
 }

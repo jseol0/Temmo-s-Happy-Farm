@@ -1,10 +1,12 @@
 using UnityEngine;
 
-/// 캐릭터가 아무 작업도 없을 때 대기하는 상태.
-/// taskQueue가 비어 있지 않으면 다음 작업을 받아 이동을 시작함.
+/// <summary>
+/// 캐릭터가 아무 작업도 없을 때 대기하는 상태
+/// 작업 큐가 존재하면 A* 경로 탐색을 시도하고 FollowPathState로 전환
+/// </summary>
 public class IdleState : IState
 {
-    CharacterController character;
+    private CharacterController character;
 
     public IdleState(CharacterController character)
     {
@@ -18,23 +20,31 @@ public class IdleState : IState
 
     public void Update()
     {
-        // 큐에 작업이 남아있으면 처리 시작
-        if (character.taskQueue.Count > 0)
+        if (character.taskQueue.Count == 0) return;
+
+        var nextTask = character.taskQueue.Dequeue();
+        character.currentTask = nextTask;
+
+        // 물 부족 시, 우물로 먼저 이동
+        if ((nextTask.type == TaskType.WaterGround || nextTask.type == TaskType.FillTrough)
+            && character.currentWater <= 0)
         {
-            var nextTask = character.taskQueue.Dequeue();
-            character.currentTask = nextTask;
+            character.taskQueue.Enqueue(nextTask); // 다음 작업 다시 큐에 삽입
+            character.ChangeState(new FillWaterState(character));
+            return;
+        }
 
-            // 물이 없으면 우물로 가서 채우기
-            if ((nextTask.type == TaskType.WaterGround || nextTask.type == TaskType.FillTrough)
-                && character.currentWater <= 0)
-            {
-                character.taskQueue.Enqueue(nextTask); // 다시 대기열에 추가
-                character.ChangeState(new FillWaterState(character));
-                return;
-            }
+        // A* 경로 탐색
+        var path = Pathfinding.Instance.FindPath(character.transform.position, nextTask.targetPosition);
+        Debug.Log($"[IdleState] 경로 탐색 요청: from {character.transform.position} to {nextTask.targetPosition}");
 
-            // 이동 상태로 전환
-            character.ChangeState(new MovingToTargetState(character, nextTask));
+        if (path != null && path.Count > 0)
+        {
+            character.ChangeState(new FollowPathState(character, nextTask, path));
+        }
+        else
+        {
+            Debug.LogWarning("경로를 찾을 수 없습니다. 작업을 수행할 수 없음.");
         }
     }
 
