@@ -5,7 +5,6 @@
 /// </summary>
 public class FarmSaveData
 {
-    public Vector3 TransformPosition;
     public CropData CurrentCropData;
     public CropData NextCropData;
     public FarmState State;

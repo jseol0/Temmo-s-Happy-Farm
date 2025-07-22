@@ -1,4 +1,4 @@
-using UnityEngine;
+Ôªøusing UnityEngine;
 using System.IO;
 using System.Linq;
 
@@ -26,82 +26,83 @@ public class SaveManager : MonoBehaviour
         Debug.Log("Save Path: " + path);
     }
 
-    //public void SaveData1()
-    //{
-    //    SaveFileData saveFile = new SaveFileData();
-    //    saveFile.playerData = nowPlayer;
-
-    //    var saveables = FindObjectsOfType<MonoBehaviour>().OfType<ISaveable>()
-    //        .Where(s => s is IDynamicSpawned);
-
-    //    foreach (var saveable in saveables)
-    //    {
-    //        var mono = (MonoBehaviour)saveable;
-    //        var dynamic = (IDynamicSpawned)saveable;
-
-    //        var data = new DynamicObjectSaveData()
-    //        {
-    //            prefabName = dynamic.GetPrefabName(),
-    //            uniqueID = saveable.GetUniqueID(),
-    //            position = mono.transform.position,
-    //            //rotation = mono.transform.rotation,
-    //            stateJson = JsonUtility.ToJson(saveable.CaptureState())
-    //        };
-
-    //        saveFile.dynamicObjects.Add(data);
-    //    }
-
-    //    string json = JsonUtility.ToJson(saveFile, true);
-    //    File.WriteAllText(path + "0", json);
-    //}
-
-    public void SaveData()
+    public void SaveData1()
     {
-        string data = JsonUtility.ToJson(nowPlayer);
-        File.WriteAllText(path + "0", data);
+        SaveFileData saveFile = new SaveFileData();
+        saveFile.playerData = nowPlayer;
+
+        var saveables = FindObjectsOfType<MonoBehaviour>().OfType<ISaveable>()
+            .Where(s => s is IDynamicSpawned);
+
+        foreach (var saveable in saveables)
+        {
+            var mono = (MonoBehaviour)saveable;
+            var dynamic = (IDynamicSpawned)saveable;
+
+            var data = new DynamicObjectSaveData()
+            {
+                prefabName = dynamic.GetPrefabName(),
+                uniqueID = saveable.GetUniqueID(),
+                position = mono.transform.position,
+                //rotation = mono.transform.rotation,
+                stateJson = JsonUtility.ToJson(saveable.CaptureState())
+            };
+
+            saveFile.dynamicObjects.Add(data);
+        }
+
+        string json = JsonUtility.ToJson(saveFile, true);
+        File.WriteAllText(path + "0", json);
     }
 
-    //public void LoadData1()
+    //public void SaveData()
     //{
-    //    string file = path + "0";
-    //    if (!File.Exists(file))
-    //    {
-    //        Debug.LogWarning("Save file not found: " + file);
-    //        return;
-    //    }
-
-    //    string json = File.ReadAllText(file);
-    //    SaveFileData saveFile = JsonUtility.FromJson<SaveFileData>(json);
-
-    //    nowPlayer = saveFile.playerData;
-    //    if (nowPlayer == null)
-    //        Debug.LogWarning("Player data is null after loading.");
-
-    //    foreach (var obj in FindObjectsOfType<MonoBehaviour>().OfType<IDynamicSpawned>())
-    //    {
-    //        Destroy(((MonoBehaviour)obj).gameObject);
-    //    }
-
-    //    // ø¿∫Í¡ß∆Æ ª˝º∫ π◊ ∫πø¯
-    //    foreach (var data in saveFile.dynamicObjects)
-    //    {
-    //        GameObject obj = DynamicObjectFactory.Instance.Create(data.prefabName, data.position);
-    //        if (obj.TryGetComponent<ISaveable>(out var saveable))
-    //        {
-    //            if (saveable is IDynamicSpawned dyn)
-    //                dyn.SetUniqueID(data.uniqueID);
-
-    //            var stateObj = JsonUtility.FromJson(data.stateJson, saveable.CaptureState().GetType());
-    //            saveable.RestoreState(stateObj);
-    //        }
-    //    }
+    //    string data = JsonUtility.ToJson(nowPlayer);
+    //    File.WriteAllText(path + "0", data);
     //}
 
-    public void LoadData()
+    public void LoadData1()
     {
-        string data = File.ReadAllText(path + "0");
-        nowPlayer = JsonUtility.FromJson<PlayerData>(data);
+        string file = path + "0";
+        if (!File.Exists(file))
+        {
+            Debug.LogWarning("Save file not found: " + file);
+            return;
+        }
+
+        string json = File.ReadAllText(file);
+        SaveFileData saveFile = JsonUtility.FromJson<SaveFileData>(json);
+
+        nowPlayer = saveFile.playerData;
+        if (nowPlayer == null)
+            Debug.LogWarning("Player data is null after loading.");
+
+        foreach (var obj in FindObjectsOfType<MonoBehaviour>().OfType<IDynamicSpawned>())
+        {
+            Destroy(((MonoBehaviour)obj).gameObject);
+        }
+
+        // Ïò§Î∏åÏ†ùÌä∏ ÏÉùÏÑ± Î∞è Î≥µÏõê
+        foreach (var data in saveFile.dynamicObjects)
+        {
+            Debug.Log($"{data.prefabName} ÏÉùÏÑ±Ï§ë");
+            GameObject obj = DynamicObjectFactory.Instance.Create(data.prefabName, data.position);
+            if (obj.TryGetComponent<ISaveable>(out var saveable))
+            {
+                if (saveable is IDynamicSpawned dyn)
+                    dyn.SetUniqueID(data.uniqueID);
+
+                var stateObj = JsonUtility.FromJson(data.stateJson, saveable.CaptureState().GetType());
+                saveable.RestoreState(stateObj);
+            }
+        }
     }
+
+    //public void LoadData()
+    //{
+    //    string data = File.ReadAllText(path + "0");
+    //    nowPlayer = JsonUtility.FromJson<PlayerData>(data);
+    //}
 
     public void DeleteSave()
     {
