@@ -15,6 +15,8 @@ using UnityEditor;
 /// 3. string TPath 추가
 /// 4. InitializeAllDataTable 안에 해당 테이블 이니셜라이즈
 /// 5. LoadAllDataList 안에 리스트에 CustomLoadAssetFromPath<T> 하기
+/// 6. BaseData.cs에 DataType enum에 추가 
+/// 7. GetData 메서드 추가하기
 /// </summary>
 public class DataManager : MonoBehaviour
 {
@@ -24,13 +26,16 @@ public class DataManager : MonoBehaviour
 
     [SerializeField] private List<BuildingData> buildingDataList;
     [SerializeField] private List<CropData> cropDataList;
+    [SerializeField] private List<FruitData> fruitDataList;
 
     private readonly DataTable<BuildingType, BuildingData> buildingDataTable = new();
     private readonly DataTable<CropType, CropData> cropDataTable = new();
+    private readonly DataTable<FruitType, FruitData> fruitDataTable = new();
 
 #if UNITY_EDITOR
     [SerializeField] private string buildingPath = "Assets/Dohun/Data/BuildingData";
     [SerializeField] private string cropPath = "Assets/Dohun/Data/CropData";
+    [SerializeField] private string fruitPath = "Assets/Dohun/Data/FruitData";
 #endif
 
     private void Awake()
@@ -50,20 +55,18 @@ public class DataManager : MonoBehaviour
     {
         buildingDataTable.Initialize(buildingDataList);
         cropDataTable.Initialize(cropDataList);
+        fruitDataTable.Initialize(fruitDataList);
     }
 
 #if UNITY_EDITOR
-    //private void OnValidate()
-    //{
-    //    LoadAllDataList();
-    //}
-
     public void LoadAllDataList()
     {
         // 건물 데이터
         buildingDataList = CustomLoadAssetFromPath<BuildingData>(buildingPath);
         // 작물 데이터
         cropDataList = CustomLoadAssetFromPath<CropData>(cropPath);
+        // 과일 데이터
+        fruitDataList = CustomLoadAssetFromPath<FruitData>(fruitPath);
     }
 
     private List<T> CustomLoadAssetFromPath<T>(string path) where T : UnityEngine.Object
@@ -100,4 +103,16 @@ public class DataManager : MonoBehaviour
     }
 
     public List<CropData> GetCropDataList() => cropDataList;
+
+    public FruitData GetFruitData(FruitType type)
+    {
+        FruitData data;
+        if (fruitDataTable.TryGetData(type, out data))
+            return data;
+
+        Debug.LogWarning($"{type} : 형태의 과일이 없습니다.");
+        return null;
+    }
+    public List<FruitData> GetFruitDataList() => fruitDataList;
+
 }

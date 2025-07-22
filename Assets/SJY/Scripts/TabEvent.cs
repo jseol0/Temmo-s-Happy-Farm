@@ -1,15 +1,23 @@
 using UnityEngine;
 using DG.Tweening;
 using Gpm.Ui;
+using Gpm.Ui.Internal;
+using NUnit.Framework;
 
 public class TabEvent : MonoBehaviour
 {
     private TabController tabController;
     public RectTransform tabRect;
 
+    [Header("Farm Tab")]
+    public GameObject[] farmTabs;
+
+    [Header("Stor Tab")]
+    public GameObject[] storeTabs;
+
     private void Start()
     {
-        tabController = FindObjectOfType<TabController>();
+        tabController = Object.FindFirstObjectByType<TabController>();
         if (tabController == null)
         {
             Debug.LogError("TabController not found in the scene.");
@@ -27,6 +35,45 @@ public class TabEvent : MonoBehaviour
         Tab selected = tabController.GetSelectedTab();
 
         tabRect.DOAnchorPosY(-480f, 0.3f).SetEase(Ease.InCubic);
-        selected.Deselect();
+        tabController.Deselect(selected);
+    }
+
+    public void ShowFarmTab()
+    {
+        SetGroupActive(farmTabs, true);
+
+        Tab selected = tabController.GetSelectedTab();
+        if (selected != null)
+        {
+            selected = tabController.GetTab(0);
+            selected.Select();
+            selected.NotifyPage();
+        }
+
+        SetGroupActive(storeTabs, false);
+    }
+
+    public void ShowStoreTab()
+    {
+        SetGroupActive(storeTabs, true);
+
+        Tab selected = tabController.GetSelectedTab();
+        if (selected != null)
+        {
+            selected = tabController.GetTab(5);
+            selected.Select();
+            selected.NotifyPage();
+        }
+
+        SetGroupActive(farmTabs, false);
+    }
+
+    void SetGroupActive(GameObject[] group, bool isActive)
+    {
+        foreach (var obj in group)
+        {
+            if (obj != null)
+                obj.SetActive(isActive);
+        }
     }
 }

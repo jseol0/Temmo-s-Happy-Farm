@@ -1,0 +1,896 @@
+fileFormatVersion: 2
+guid: 2169a70f0e0483142887d212f07450b3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5137609002930321590
+    second: no_tree_peach_sprites_0
+  - first:
+      213: 860299211753714699
+    second: no_tree_peach_sprites_1
+  - first:
+      213: -1898376451885309271
+    second: no_tree_peach_sprites_2
+  - first:
+      213: -1820875648382541033
+    second: no_tree_peach_sprites_3
+  - first:
+      213: -4915406571827532922
+    second: no_tree_peach_sprites_4
+  - first:
+      213: 7970415686639133463
+    second: no_tree_peach_sprites_5
+  - first:
+      213: -3645316068481676272
+    second: no_tree_peach_sprites_6
+  - first:
+      213: 5465703152966878997
+    second: no_tree_peach_sprites_7
+  - first:
+      213: -8832349710715552772
+    second: no_tree_peach_sprites_8
+  - first:
+      213: 6329106354743514981
+    second: no_tree_peach_sprites_9
+  - first:
+      213: 3592560014669539468
+    second: no_tree_peach_sprites_10
+  - first:
+      213: -4818584618600097975
+    second: no_tree_peach_sprites_11
+  - first:
+      213: -2505337273736010318
+    second: no_tree_peach_sprites_12
+  - first:
+      213: -5682597034907545496
+    second: no_tree_peach_sprites_13
+  - first:
+      213: -5168348931768154959
+    second: no_tree_peach_sprites_14
+  - first:
+      213: -6850249701081799462
+    second: no_tree_peach_sprites_15
+  - first:
+      213: -7504812087635290571
+    second: no_tree_peach_sprites_16
+  - first:
+      213: 3480488402117147556
+    second: no_tree_peach_sprites_17
+  - first:
+      213: 2234092096178323459
+    second: no_tree_peach_sprites_18
+  - first:
+      213: -3561692483826917099
+    second: no_tree_peach_sprites_19
+  - first:
+      213: 2825815163412450755
+    second: no_tree_peach_sprites_20
+  - first:
+      213: -4354971279489719824
+    second: no_tree_peach_sprites_21
+  - first:
+      213: -2282888952689820320
+    second: no_tree_peach_sprites_22
+  - first:
+      213: -5896867454277507763
+    second: no_tree_peach_sprites_23
+  - first:
+      213: -3183773434515854001
+    second: no_tree_peach_sprites_24
+  - first:
+      213: 1004820231791641502
+    second: no_tree_peach_sprites_25
+  - first:
+      213: 2783468423880049706
+    second: no_tree_peach_sprites_26
+  - first:
+      213: -3434037103535960015
+    second: no_tree_peach_sprites_27
+  - first:
+      213: -2441590405586526525
+    second: no_tree_peach_sprites_28
+  - first:
+      213: 4181422149642203136
+    second: no_tree_peach_sprites_29
+  - first:
+      213: -4771242825012838018
+    second: no_tree_peach_sprites_30
+  - first:
+      213: 6333270151271296048
+    second: no_tree_peach_sprites_31
+  - first:
+      213: -9013062928172671622
+    second: no_tree_peach_sprites_32
+  - first:
+      213: -3691415406017347533
+    second: no_tree_peach_sprites_33
+  - first:
+      213: 3433092145850991331
+    second: no_tree_peach_sprites_34
+  - first:
+      213: 2545591118216871899
+    second: no_tree_peach_sprites_35
+  - first:
+      213: -7450496669996694132
+    second: no_tree_peach_sprites_36
+  - first:
+      213: 3644161020364300858
+    second: no_tree_peach_sprites_37
+  - first:
+      213: 5761216730484836785
+    second: no_tree_peach_sprites_38
+  - first:
+      213: 3582336466723104842
+    second: no_tree_peach_sprites_39
+  - first:
+      213: 4228708885840023095
+    second: no_tree_peach_sprites_40
+  - first:
+      213: -6454137963721792104
+    second: no_tree_peach_sprites_41
+  - first:
+      213: 8682148829172370730
+    second: no_tree_peach_sprites_42
+  - first:
+      213: -9209069585820549953
+    second: no_tree_peach_sprites_43
+  - first:
+      213: -5796620559733093542
+    second: no_tree_peach_sprites_44
+  - first:
+      213: -2003562327644764090
+    second: no_tree_peach_sprites_45
+  - first:
+      213: 377664520568032681
+    second: no_tree_peach_sprites_46
+  - first:
+      213: 981583198453553981
+    second: no_tree_peach_sprites_47
+  - first:
+      213: -5832680576251167280
+    second: no_tree_peach_sprites_48
+  - first:
+      213: 3991708206153653477
+    second: no_tree_peach_sprites_49
+  - first:
+      213: 1845079926825984253
+    second: no_tree_peach_sprites_50
+  - first:
+      213: 3218395723956983871
+    second: no_tree_peach_sprites_51
+  - first:
+      213: 2493926377511032151
+    second: no_tree_peach_sprites_52
+  - first:
+      213: 7912804190867124685
+    second: no_tree_peach_sprites_53
+  - first:
+      213: -4241988152124185610
+    second: no_tree_peach_sprites_54
+  - first:
+      213: -2278306655737252564
+    second: no_tree_peach_sprites_55
+  - first:
+      213: 5856244376446119659
+    second: no_tree_peach_sprites_56
+  - first:
+      213: 2485561023565798161
+    second: no_tree_peach_sprites_57
+  - first:
+      213: 7510809892776309187
+    second: no_tree_peach_sprites_58
+  - first:
+      213: -3486765898924514982
+    second: no_tree_peach_sprites_59
+  - first:
+      213: 3655045188201010243
+    second: no_tree_peach_sprites_60
+  - first:
+      213: -486166600319860910
+    second: no_tree_peach_sprites_61
+  - first:
+      213: -6353105753784497244
+    second: no_tree_peach_sprites_62
+  - first:
+      213: -9120936820784733677
+    second: no_tree_peach_sprites_63
+  - first:
+      213: 5004865646721637773
+    second: no_tree_peach_sprites_64
+  - first:
+      213: -2634695142991540196
+    second: no_tree_peach_sprites_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a474d7105db83b8b0800000000000000
+      internalID: -5137609002930321590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b04f025339560fb00800000000000000
+      internalID: 860299211753714699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_2
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a2e86fccac97a5e0800000000000000
+      internalID: -1898376451885309271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 713eff5ce33fab6e0800000000000000
+      internalID: -1820875648382541033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_4
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68b699f04c7f8cbb0800000000000000
+      internalID: -4915406571827532922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 713a35286da9c9e60800000000000000
+      internalID: 7970415686639133463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_6
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01c4024795c396dc0800000000000000
+      internalID: -3645316068481676272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_7
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 517c2502f041adb40800000000000000
+      internalID: 5465703152966878997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_8
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfb76c0ebb03d6580800000000000000
+      internalID: -8832349710715552772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_9
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 567972452b085d750800000000000000
+      internalID: 6329106354743514981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_10
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8866a49c465bd130800000000000000
+      internalID: 3592560014669539468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9471e20c1d2f02db0800000000000000
+      internalID: -4818584618600097975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_12
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b56b6cf5014b3dd0800000000000000
+      internalID: -2505337273736010318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_13
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 860d5acba1c5321b0800000000000000
+      internalID: -5682597034907545496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_14
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b480b697065648b0800000000000000
+      internalID: -5168348931768154959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_15
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad42b48e0360fe0a0800000000000000
+      internalID: -6850249701081799462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_16
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 536d0722b2d89d790800000000000000
+      internalID: -7504812087635290571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_17
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ab3f05e2cd2d4030800000000000000
+      internalID: 3480488402117147556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_18
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 300873cbce6110f10800000000000000
+      internalID: 2234092096178323459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 511615e7e83529ec0800000000000000
+      internalID: -3561692483826917099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_20
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cd8c185bef473720800000000000000
+      internalID: 2825815163412450755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_21
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f1acf6e1b80093c0800000000000000
+      internalID: -4354971279489719824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: no_tree_peach_sprites_22
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06d7241c79c8150e0800000000000000
+      internalID: -2282888952689820320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6ed5aea98be2cdf4d9fdba6d511ddfe0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      no_tree_peach_sprites_0: -5137609002930321590
+      no_tree_peach_sprites_1: 860299211753714699
+      no_tree_peach_sprites_10: 3592560014669539468
+      no_tree_peach_sprites_11: -4818584618600097975
+      no_tree_peach_sprites_12: -2505337273736010318
+      no_tree_peach_sprites_13: -5682597034907545496
+      no_tree_peach_sprites_14: -5168348931768154959
+      no_tree_peach_sprites_15: -6850249701081799462
+      no_tree_peach_sprites_16: -7504812087635290571
+      no_tree_peach_sprites_17: 3480488402117147556
+      no_tree_peach_sprites_18: 2234092096178323459
+      no_tree_peach_sprites_19: -3561692483826917099
+      no_tree_peach_sprites_2: -1898376451885309271
+      no_tree_peach_sprites_20: 2825815163412450755
+      no_tree_peach_sprites_21: -4354971279489719824
+      no_tree_peach_sprites_22: -2282888952689820320
+      no_tree_peach_sprites_3: -1820875648382541033
+      no_tree_peach_sprites_4: -4915406571827532922
+      no_tree_peach_sprites_5: 7970415686639133463
+      no_tree_peach_sprites_6: -3645316068481676272
+      no_tree_peach_sprites_7: 5465703152966878997
+      no_tree_peach_sprites_8: -8832349710715552772
+      no_tree_peach_sprites_9: 6329106354743514981
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

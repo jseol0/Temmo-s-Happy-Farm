@@ -11,6 +11,7 @@ public class BuildManager : MonoBehaviour
     public static BuildManager Instance;
     
     [SerializeField] private PreviewController preview;
+    [SerializeField] private GameObject constructionField;
     [SerializeField] private float cellSize;
 
 
@@ -56,11 +57,24 @@ public class BuildManager : MonoBehaviour
 
     public void Build(BuildingType type)
     {
-        var data = Get(type);
-        
-        //data로 건섫
-            
+        if(!preview.gameObject.activeSelf)
+        {
+            Debug.LogWarning("건설 미리보기가 없는 상태에서 건설명령 호출");
+            return;
+        }
 
+        //type로 건섫
+        var field = PoolManager.Instance.Get(constructionField);
+        if (field.TryGetComponent<ConstructionFieldController>(out var fieldController))
+        {
+            fieldController.SetConstruction(type, preview.transform.position);
+        }
+        else
+        {
+            Debug.LogWarning("BuildManager의 ConstructionFieldController가 없습니다");
+        }
+
+        preview.TurnOff();
     }
 
     private BuildingData Get(BuildingType type)

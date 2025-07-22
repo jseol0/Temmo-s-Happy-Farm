@@ -26,6 +26,8 @@ public class DataTable<Tkey, Tdata> where Tdata : ScriptableObject, IDataWithKey
     {
         if(dic.TryGetValue(key, out data))
             return true;
+
+        Debug.LogWarning($"{key} : 데이터가 존재하지 않습니다");
         return false;
     }
 
