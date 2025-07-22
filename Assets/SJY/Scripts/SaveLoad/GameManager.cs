@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -26,7 +26,7 @@ public class GameManager : MonoBehaviour
 
     public void Save()
     {
-        SaveManager.Instance.SaveData();
-        //SaveManager.Instance.SaveData1();
+        //SaveManager.Instance.SaveData();
+        SaveManager.Instance.SaveData1();
     }
 }

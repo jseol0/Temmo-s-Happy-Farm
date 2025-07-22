@@ -259,7 +259,7 @@ public class FarmController : BuildingEntity
         Debug.Log($"{gameObject.name}: 농장 초기화 완료");
     }
 
-    public object CaptureState()
+    public override object CaptureState()
     {
 
         var data = new FarmSaveData();
@@ -274,7 +274,7 @@ public class FarmController : BuildingEntity
         return data;
     }
 
-    public void RestoreState(object state)
+    public override void RestoreState(object state)
     {
         Debug.Log("Farm 데이터 로드 시작");
         var data = (FarmSaveData)state;
