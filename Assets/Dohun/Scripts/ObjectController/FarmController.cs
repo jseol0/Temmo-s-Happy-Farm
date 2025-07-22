@@ -263,6 +263,7 @@ public class FarmController : BuildingEntity
     {
 
         var data = new FarmSaveData();
+        data.TransformPosition = transform.position;
         data.CurrentCropData = CurrentCropData;
         data.NextCropData = NextCropData;
         data.State = state;
@@ -279,6 +280,7 @@ public class FarmController : BuildingEntity
         Debug.Log("Farm 데이터 로드 시작");
         var data = (FarmSaveData)state;
 
+        transform.position = data.TransformPosition;
         CurrentCropData = data.CurrentCropData;
         NextCropData = data.NextCropData;
 
