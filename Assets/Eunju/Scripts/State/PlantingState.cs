@@ -24,7 +24,7 @@ public class PlantingState : IState
 
         Vector3Int cellPos = FarmManager.Instance.tilemap.WorldToCell(targetPosition);
 
-        // 타일을 "심은 상태"로 처리 (아직 정확한 정보 없음 → 심플 구현)
+        // 타일을 "심은 상태"로 처리 (임시)
         FarmManager.Instance.tileStates[cellPos] = TileState.Dry;
         Debug.Log($"[PlantingState] {cellPos} 위치에 씨앗 심음");
 

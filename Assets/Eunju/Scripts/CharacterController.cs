@@ -13,7 +13,7 @@ public enum CharacterRole
 /// 현재 상태에 따라 움직이며, 우선순위에 따라 작업을 선택해 수행
 public class CharacterController : MonoBehaviour
 {
-    public float moveSpeed = 1.7f;                   // 캐릭터 이동 속도
+    public float moveSpeed = 1.6f;                   // 캐릭터 이동 속도
     public float stopDistance = 0.1f;                // 목표 도착 판정 거리
     public Color debugColor = Color.white;           // 캐릭터마다 할당할 디버그 색상
 
