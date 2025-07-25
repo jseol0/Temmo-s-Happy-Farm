@@ -20,7 +20,7 @@ public class ToolTip : MonoBehaviour
         HideToolTip();
     }
 
-    public void UpdateToolTip(ItemData itemData)
+    public void UpdateToolTip(BaseData itemData)
     {
         //BaseData에서 datatype을 받아와서 형변환 후 정보 받기
         //crop = itemData as CropData;
