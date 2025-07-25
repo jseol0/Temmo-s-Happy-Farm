@@ -1,7 +1,10 @@
-﻿using Gpm.Common.ThirdParty.MessagePack.Resolvers;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// 작물을 기르는 농장 컨트롤러
+/// 생성 시 초기화 따로 필요 없음
+/// </summary>
 public enum FarmState
 {
     None, // 건설 직후 아무것도 안하는 상태
@@ -27,8 +30,9 @@ public class FarmController : BuildingEntity
 
     private float growTime;
     private float growTimer;
-    private float maxGrowthStage;
+    private int maxGrowthStage;
     private int currentGrowhStage;
+    float timePerStage;
 
     public void SetNextCrop(CropType type)
     {
@@ -47,21 +51,37 @@ public class FarmController : BuildingEntity
         {
             Debug.LogWarning($"농장건물에 작물 종류를 설정하기 전에 씨앗심기 호출");
         }
+        SetCropData();
+
         foreach (var crop in crops)
         {
-            crop.SetCropData(CurrentCropData);
             crop.Plant();
         }
 
-        growTime = CurrentCropData.TimeToGrow;
         growTimer = 0;
         currentGrowhStage = 0;
-        maxGrowthStage = CurrentCropData.MaxGrowthStage;
 
         barObject.SetBar(true);
         state = FarmState.Growing;
 
         Debug.Log($"{gameObject.name}: 씨앗 심기 완료");
+    }
+
+    private void SetCropData()
+    {
+        if (CurrentCropData == null)
+        {
+            return;
+        }
+        foreach (var crop in crops)
+        {
+            crop.SetCropData(CurrentCropData);
+        }
+
+        growTime = CurrentCropData.TimeToGrow;
+        maxGrowthStage = CurrentCropData.MaxGrowthStage;
+
+        timePerStage = growTime / maxGrowthStage;
     }
 
     protected override void Awake()
@@ -72,6 +92,11 @@ public class FarmController : BuildingEntity
     protected override void Start()
     {
         base.Start();
+    }
+
+    protected override void Initialize()
+    {
+        base.Initialize();
         ResetFarm();
     }
 
@@ -140,13 +165,12 @@ public class FarmController : BuildingEntity
                         SetFieldsDry();
 
                     growTimer += Time.deltaTime;
-                    float timePerStage = growTime / maxGrowthStage;
                     float growthPercentage = growTimer / growTime;
                     barObject.SetBarScale(growthPercentage);
                     // 성장 단계에 맞춰 작물 스프라이트 변경
                     while (growTimer > (currentGrowhStage + 1) * timePerStage && currentGrowhStage < maxGrowthStage)
                     {
-                        Debug.Log($"{gameObject.name}: 농작물 성장 {currentGrowhStage} 단계 => {currentGrowhStage+1} 단계");
+                        Debug.Log($"{gameObject.name}: 농작물 성장 {currentGrowhStage} 단계 => {currentGrowhStage + 1} 단계");
                         currentGrowhStage++;
                         foreach (var crop in crops)
                         {
@@ -199,7 +223,7 @@ public class FarmController : BuildingEntity
 
     public void SetFieldsWet()
     {
-        
+
         isTileWet = true;
         wetTimer = wetTileDuration;
         foreach (var crop in crops)
@@ -233,5 +257,94 @@ public class FarmController : BuildingEntity
         }
 
         Debug.Log($"{gameObject.name}: 농장 초기화 완료");
+    }
+
+    public override object CaptureState()
+    {
+
+        var data = new FarmSaveData();
+        data.CurrentCropData = CurrentCropData;
+        data.NextCropData = NextCropData;
+        data.State = state;
+        data.IsTileWet = isTileWet;
+        data.GrowTimer = growTimer;
+        data.WetTimer = wetTimer;
+
+
+        return data;
+    }
+
+    public override void RestoreState(object state)
+    {
+        Debug.Log("Farm 데이터 로드 시작");
+        var data = (FarmSaveData)state;
+
+        CurrentCropData = data.CurrentCropData;
+        NextCropData = data.NextCropData;
+
+        isTileWet = data.IsTileWet;
+        growTimer = data.GrowTimer;
+
+        SetCropData();
+
+        switch (data.State)
+        {
+            case FarmState.None:
+                Debug.Log("Farm 데이터 로드 : None");
+                break;
+            case FarmState.CropSelected:
+                Debug.Log("Farm 데이터 로드 : CropSelected");
+                break;
+            case FarmState.Growing:
+                Debug.Log("Farm 데이터 로드 : Growing");
+                RestoreGrowingData();
+                break;
+            case FarmState.ReadyToHarvest:
+                Debug.Log("Farm 데이터 로드 : ReadyToHarvest");
+                foreach (var crop in crops)
+                {
+                    crop.SetSpriteByGrowthStage(maxGrowthStage);
+                }
+                break;
+        }
+
+
+        wetTimer = data.WetTimer;
+        this.state = data.State;
+    }
+
+    private void RestoreGrowingData()
+    {
+        // 타일 젖은상태 로드
+        if (isTileWet)
+        {
+            SetFieldsWet();
+        }
+        else
+        {
+            SetFieldsDry();
+        }
+
+        // 작물 성장상태 로드
+        currentGrowhStage = (int) (growTimer / timePerStage);
+        
+        if(currentGrowhStage == 0)
+        {
+            foreach(var crop in crops)
+            {
+                crop.Plant();
+            }
+        }
+        else if(currentGrowhStage <= maxGrowthStage)
+        {
+            foreach (var crop in crops)
+            {
+                crop.SetSpriteByGrowthStage(currentGrowhStage);
+            }
+        }
+
+        barObject.SetBar(true);
+        float growthPercentage = growTimer / growTime;
+        barObject.SetBarScale(growthPercentage);
     }
 }

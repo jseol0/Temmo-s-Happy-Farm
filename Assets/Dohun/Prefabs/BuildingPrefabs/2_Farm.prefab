@@ -71,7 +71,7 @@ MonoBehaviour:
   - {fileID: 8419923398817708163}
   - {fileID: 3240778948144735840}
   - {fileID: 8875944975520507174}
-  wetTileDuration: 3
+  wetTileDuration: 6
 --- !u!212 &6891381055131568424
 SpriteRenderer:
   m_ObjectHideFlags: 0

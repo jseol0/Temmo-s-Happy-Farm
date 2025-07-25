@@ -2,12 +2,14 @@
 using UnityEngine.EventSystems;
 
 
-public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler, ISaveable, IDynamicSpawned
 {
     [SerializeField] protected SpriteRenderer sr;
     [SerializeField] protected Animator anim;
     [SerializeField] public BuildingData buildingData;
     [SerializeField] protected Vector2 size;
+    [SerializeField] protected string PrefabName;
+
     public Vector2 Size => size;
     [SerializeField] protected bool interactable;
     protected string objectName;
@@ -17,7 +19,9 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     [SerializeField] protected Material outlineMat;
     protected Material baseMat;
 
+    protected string UniqueID = "11";
     
+
 
     protected Vector2 baseOffset; // 좌상단 좌표
 
@@ -41,8 +45,13 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     {
         baseOffset = offset;
         transform.position = baseOffset;
+        Initialize();
     }
 
+    protected virtual void Initialize()
+    {
+
+    }
 
     public virtual void Destroy()
     {
@@ -82,5 +91,30 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     {
         // 클릭시 상호작용, 자식클래스에서 재정의
         Debug.Log($"{objectName} clicked");
+    }
+
+    public string GetUniqueID()
+    {
+        return UniqueID;
+    }
+
+    public virtual object CaptureState()
+    {
+        return null;
+    }
+
+    public virtual void RestoreState(object state)
+    {
+        
+    }
+
+    public string GetPrefabName()
+    {
+        return PrefabName;
+    }
+
+    public void SetUniqueID(string id)
+    {
+        UniqueID = id;
     }
 }
