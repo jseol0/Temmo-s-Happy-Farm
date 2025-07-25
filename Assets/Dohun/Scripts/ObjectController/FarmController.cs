@@ -4,6 +4,14 @@ using UnityEngine;
 /// <summary>
 /// 작물을 기르는 농장 컨트롤러
 /// 생성 시 초기화 따로 필요 없음
+/// 
+/// 매니저에서 사용할 메서드
+/// 씨앗 변경 : SetNextCrop(Croptype type)
+/// 
+/// 캐릭터가 수행 할 작업
+/// 씨앗 심기 완료 후 : CompletePlantSeed();
+/// 물 주기 완료 후 : CompleteWatering();
+/// 수확 완료 후 : CompleteHarvest();
 /// </summary>
 public enum FarmState
 {
@@ -41,10 +49,12 @@ public class FarmController : BuildingEntity
         else
             NextCropData = DataManager.Instance.GetCropData(type);
 
+
+
         Debug.Log($"{gameObject.name}: 다음 심을 작물 설정 됨 : {type}");
     }
 
-    public void PlantSeed()
+    public void CompletePlantSeed()
     {
         CurrentCropData = NextCropData;
         if (CurrentCropData == null)
@@ -128,7 +138,7 @@ public class FarmController : BuildingEntity
         if (Input.GetKeyDown(KeyCode.B))
         {
             Debug.Log("B");
-            PlantSeed();
+            CompletePlantSeed();
         }
         if (Input.GetKeyDown(KeyCode.C))
         {
@@ -138,7 +148,7 @@ public class FarmController : BuildingEntity
         if (Input.GetKeyDown(KeyCode.D))
         {
             Debug.Log("D");
-            Harvest();
+            CompleteHarvest();
         }
 
         if (Input.GetKeyDown(KeyCode.E))
@@ -203,7 +213,7 @@ public class FarmController : BuildingEntity
     /// <summary>
     /// 캐릭터가 작물 수확 시 농작물 필드 리셋
     /// </summary>
-    public void Harvest()
+    public void CompleteHarvest()
     {
         // 농작물 획득 이벤트 트리거
         Debug.Log($"{gameObject.name}: 수확 완료");
@@ -221,7 +231,12 @@ public class FarmController : BuildingEntity
 
     }
 
-    public void SetFieldsWet()
+    public void CompleteWatering()
+    {
+        SetFieldsWet();
+    }
+
+    private void SetFieldsWet()
     {
 
         isTileWet = true;
@@ -326,16 +341,16 @@ public class FarmController : BuildingEntity
         }
 
         // 작물 성장상태 로드
-        currentGrowhStage = (int) (growTimer / timePerStage);
-        
-        if(currentGrowhStage == 0)
+        currentGrowhStage = (int)(growTimer / timePerStage);
+
+        if (currentGrowhStage == 0)
         {
-            foreach(var crop in crops)
+            foreach (var crop in crops)
             {
                 crop.Plant();
             }
         }
-        else if(currentGrowhStage <= maxGrowthStage)
+        else if (currentGrowhStage <= maxGrowthStage)
         {
             foreach (var crop in crops)
             {
