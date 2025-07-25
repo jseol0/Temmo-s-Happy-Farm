@@ -3,7 +3,7 @@
 public enum FruitTreeState
 {
     Grow,
-    Harvest,
+    ReadyToHarvest,
 }
 public class FruitTreeController : BuildingEntity
 {
@@ -49,18 +49,18 @@ public class FruitTreeController : BuildingEntity
         if (!isSet) return;
         base.Update();
 
-        if(state == FruitTreeState.Grow)
+        if (state == FruitTreeState.Grow)
         {
             growTimer += Time.deltaTime;
-            if(growTimer > timeToGrow)
+            if (growTimer > timeToGrow)
             {
-                SetHarvest();
+                SetReadyAToHarvest();
             }
             growthPercent = growTimer / timeToGrow;
             barObject.SetBarScale(growthPercent);
         }
 
-        if (state == FruitTreeState.Harvest)
+        if (state == FruitTreeState.ReadyToHarvest)
         {
         }
     }
@@ -73,21 +73,25 @@ public class FruitTreeController : BuildingEntity
     /// <summary>
     /// 과일 성장 완료 후 수확이 준비됐음을 알림
     /// </summary>
-    private void SetHarvest()
+    private void SetReadyAToHarvest()
     {
-        Debug.Log("asdf");
+        SetReadyToHarvestAnim();
+        // 수확 작업 발생 이벤트 트리거
+    }
+
+    private void SetReadyToHarvestAnim()
+    {
         TreeBaseObj.SetActive(false);
         TreeAnimationObj.SetActive(true);
         anim.SetTrigger("Appear");
-        state = FruitTreeState.Harvest;
+        state = FruitTreeState.ReadyToHarvest;
         barObject.gameObject.SetActive(false);
-        // 수확 작업 발생 이벤트 트리거
     }
 
     public void Shake()
     {
-        if(state == FruitTreeState.Harvest)
-        anim.SetTrigger("Shake");
+        if (state == FruitTreeState.ReadyToHarvest)
+            anim.SetTrigger("Shake");
     }
 
     public void Harvest()
@@ -98,11 +102,46 @@ public class FruitTreeController : BuildingEntity
 
     private void SetGrow()
     {
-        barObject.gameObject.SetActive(true);
-        TreeBaseObj.SetActive(true);
-     TreeAnimationObj.SetActive(false);
+        SetGrowAnim();
 
         growTimer = 0f;
         state = FruitTreeState.Grow;
+    }
+
+    private void SetGrowAnim()
+    {
+        barObject.gameObject.SetActive(true);
+        TreeBaseObj.SetActive(true);
+        TreeAnimationObj.SetActive(false);
+    }
+
+    public override object CaptureState()
+    {
+        var data = new FruitTreeSaveData();
+        data.state = this.state;
+        data.growTimer = this.growTimer;
+        return data;
+    }
+
+    public override void RestoreState(object state)
+    {
+        FruitTreeSaveData data = (FruitTreeSaveData)state;
+        this.growTimer = data.growTimer;
+
+        SetFruitData();
+        timeToGrow = fruit.TimeToGrow;
+
+        if (data.state == FruitTreeState.Grow)
+        {
+            TreeAnimationObj.SetActive(false);
+            SetGrowAnim();
+        }
+        else if (data.state == FruitTreeState.ReadyToHarvest)
+        {
+            SetReadyToHarvestAnim();
+        }
+
+        this.state = data.state;
+        isSet = true;
     }
 }

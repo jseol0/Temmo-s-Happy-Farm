@@ -117,4 +117,9 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     {
         UniqueID = id;
     }
+
+    public void SetPrefabName(string name)
+    {
+        PrefabName = name;
+    }
 }

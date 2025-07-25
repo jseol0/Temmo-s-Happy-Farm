@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8270918612658817779
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6641541600955068239}
+  - component: {fileID: 9095563911343478665}
+  m_Layer: 0
+  m_Name: DataManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6641541600955068239
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8270918612658817779}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -7.9463644, y: -0.69805217, z: -0.03951124}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9095563911343478665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8270918612658817779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c8e79b645dba7b429c0b78b23a3f2ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buildingDataList:
+  - {fileID: 11400000, guid: a7d036b7457ccd0479fbdc97f7353e58, type: 2}
+  - {fileID: 11400000, guid: 08208d3c9a5e08541a466ad782caf73c, type: 2}
+  - {fileID: 11400000, guid: ebe653f24db18974f8c03f6ab5d5d54a, type: 2}
+  cropDataList:
+  - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
+  fruitDataList:
+  - {fileID: 11400000, guid: 7b31fc9698191e3408e6fd2cf8868a47, type: 2}
+  buildingPath: Assets/Dohun/Data/BuildingData
+  cropPath: Assets/Dohun/Data/CropData
+  fruitPath: Assets/Dohun/Data/FruitData
