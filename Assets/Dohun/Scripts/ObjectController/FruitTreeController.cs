@@ -5,6 +5,15 @@ public enum FruitTreeState
     Grow,
     ReadyToHarvest,
 }
+/// <summary>
+/// 과일 나무, 프리펩별로 과일타입은 지정돼있음
+/// 설치후 Setup 호출
+/// 
+/// 
+/// 캐릭터가 수행 할 작업
+/// 과일 수확 중 : Shake(); //수확중에 과일나무 흔들리는 애니메이션 1회 재생, 필요시 일정 간격으로 반복 호출
+/// 과일 수확 완료 후 : CompleteHarvest();
+/// </summary>
 public class FruitTreeController : BuildingEntity
 {
     [Header("과일나무 속성")]
@@ -23,13 +32,6 @@ public class FruitTreeController : BuildingEntity
     public override void SetUp(Vector2 offset)
     {
         base.SetUp(offset);
-        SetFruitData();
-
-        TreeAnimationObj.SetActive(false);
-        growTimer = 0f;
-        timeToGrow = fruit.TimeToGrow;
-        state = FruitTreeState.Grow;
-        isSet = true;
     }
 
     protected override void Awake()
@@ -37,6 +39,14 @@ public class FruitTreeController : BuildingEntity
         base.Awake();
 
         anim = TreeAnimationObj.GetComponent<Animator>();
+    }
+
+    protected override void Start()
+    {
+        base.Start();
+        SetFruitData();
+        SetGrow();
+        isSet = true;
     }
 
     protected override void OnPointerClickEvent()
@@ -57,17 +67,30 @@ public class FruitTreeController : BuildingEntity
                 SetReadyAToHarvest();
             }
             growthPercent = growTimer / timeToGrow;
+            Debug.Log(growthPercent);
             barObject.SetBarScale(growthPercent);
         }
 
         if (state == FruitTreeState.ReadyToHarvest)
         {
         }
+
+
+        //테스트용
+        if (Input.GetKeyDown(KeyCode.J))
+        {
+            Shake();
+        }
+            if (Input.GetKeyDown(KeyCode.H))
+        {
+            CompleteHarvest();
+        }
     }
 
     private void SetFruitData()
     {
         fruit = DataManager.Instance.GetFruitData(type);
+        timeToGrow = fruit.TimeToGrow;
     }
 
     /// <summary>
@@ -94,7 +117,7 @@ public class FruitTreeController : BuildingEntity
             anim.SetTrigger("Shake");
     }
 
-    public void Harvest()
+    public void CompleteHarvest()
     {
         anim.SetTrigger("Fall");
         Invoke(nameof(SetGrow), 1f);

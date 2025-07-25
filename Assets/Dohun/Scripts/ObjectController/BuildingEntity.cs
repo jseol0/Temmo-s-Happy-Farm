@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using UnityEngine.EventSystems;
 
 
@@ -28,7 +29,12 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     protected virtual void Awake()
     {
-        baseMat = sr.material;
+        baseMat = sr.material; 
+        
+        if (string.IsNullOrEmpty(GetUniqueID()))
+        {
+            SetUniqueID(Guid.NewGuid().ToString());
+        }
     }
 
     protected virtual void Start()
