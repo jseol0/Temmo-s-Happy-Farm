@@ -5,7 +5,7 @@ public class ItemListGenerator : MonoBehaviour
 {
     public Transform contentParent;
     public GameObject itemButtonPrefab;
-    public List<ItemData> itemDataList;
+    public List<BaseData> itemDataList;
 
     private bool isPopulated = false;
 

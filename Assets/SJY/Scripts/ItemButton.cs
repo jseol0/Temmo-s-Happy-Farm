@@ -14,13 +14,17 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     public GameObject lockImage;
     public TextMeshProUGUI cost;
     public TextMeshProUGUI currentCount;
+    public TextMeshProUGUI itemName;
+    public TextMeshProUGUI point;
+    public TextMeshProUGUI watering;
+    public TextMeshProUGUI growTime;
 
     public GameObject toolTip;
 
     public bool isSelected = false;
     public bool isLocked = false;
 
-    public void SetData(ItemData data)
+    public void SetData(BaseData data)
     {
         itemImage.sprite = data.Icon;
         cost.text = data.Cost.ToString();

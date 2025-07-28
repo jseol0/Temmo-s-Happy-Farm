@@ -22,4 +22,4 @@ MonoBehaviour:
   IsTrigger_Collider: 0
   type: 0
   BuildTime: 5
-  Prefab: {fileID: 6447913248183521988, guid: 5c9461c93179f55498f0b8173557a489, type: 3}
+  Prefab: {fileID: 6447913248183521988, guid: 6a1670735f89582449bb294d7b25902b, type: 3}
