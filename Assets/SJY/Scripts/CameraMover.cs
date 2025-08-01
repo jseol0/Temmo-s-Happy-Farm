@@ -61,12 +61,16 @@ public class CameraMover : MonoBehaviour
         {
             transform.position = storePostition;
             tabEvent.ShowStoreTab();
+            tabEvent.SetTabPosX(isFarmCamera);
+
             isFarmCamera = false;
         }
         else
         {
             transform.position = farmPostition;
             tabEvent.ShowFarmTab();
+            tabEvent.SetTabPosX(isFarmCamera);
+
             isFarmCamera = true;
         }
     }

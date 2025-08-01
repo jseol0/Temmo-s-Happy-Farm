@@ -1,23 +1,35 @@
-﻿using TMPro;
+﻿using NUnit.Framework;
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-//작물, 동물, 건물에 따른 아이템버튼 요소를 다르게 설정하쟈
-//작물, 동물 - cost, currentCount
-//건물 - cost만
-
 public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
+    [Header("공용")]
     public Image itemImage;
     public GameObject mouseOnImage;
     public GameObject lockImage;
     public TextMeshProUGUI cost;
-    public TextMeshProUGUI currentCount;
     public TextMeshProUGUI itemName;
+
+    /*
+      currentCount : 건물 빼고 모두   if)가마솥이 건물이면 가마솥은 갯수가 있어야함
+      point : 작물 : 새싹포인트, 과일 : 나무포인트, 포션 : 돈
+      watering : 작물, 과일
+      growTime : 작물, 과일, 건물, 포션
+      ingredient : 포션
+
+      포션 : 포션 재료 itemdata를 가지고 있어야함
+      
+    */
+    [Header("작물, 과일, 가축, 건축, 포션, 가마솥")]
+    public TextMeshProUGUI currentCount;
     public TextMeshProUGUI point;
     public TextMeshProUGUI watering;
     public TextMeshProUGUI growTime;
+    public List<Image> ingredient;
 
     public GameObject toolTip;
 
@@ -28,6 +40,17 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     {
         itemImage.sprite = data.Icon;
         cost.text = data.Cost.ToString();
+        itemName.text = data.NameString;
+
+        if (data.DataType == DataType.CropData)
+            SetCropData(data);
+        else if (data.DataType == DataType.FruitData)
+            SetFruitData(data);
+        else if (data.DataType == DataType.BuildingData)
+            SetBuildingData(data);
+        //else if (data.DataType == DataType.PotionData)
+        //    SetPotionData(data);
+
         if (isLocked)
             lockImage.SetActive(true);
 
@@ -37,6 +60,39 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             toolTip = GameObject.Find("ToolTip");
             toolTip.GetComponent<ToolTip>().UpdateToolTip(data);
         }
+    }
+
+    private void SetCropData(BaseData data)
+    {
+
+        CropData cropData = data as CropData;
+        point.text = data.SellPrice.ToString();
+        growTime.text = cropData.TimeToGrow.ToString();
+
+        //currentCount.text = data.currentCount.ToString(현재 개수);
+        //watering.text = cropData.WateringTime.ToString();
+    }
+
+    private void SetFruitData(BaseData data)
+    {
+        FruitData fruitData = data as FruitData;
+        point.text = data.SellPrice.ToString();
+        growTime.text = fruitData.TimeToGrow.ToString();
+
+        //currentCount.text = data.currentCount.ToString(현재 개수);
+        //watering.text = cropData.WateringTime.ToString();
+    }
+
+    private void SetBuildingData(BaseData data)
+    {
+        BuildingData buildingData = data as BuildingData;
+        growTime.text = buildingData.BuildTime.ToString();
+    }
+
+    private void SetPotionData(BaseData data)
+    {
+        //PotionData potionData = data as PotionData;
+        //growTime.text = potionData.BuildTime.ToString();
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -63,9 +119,10 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (isLocked == true || lockImage.activeSelf)
-        {
-            lockImage.SetActive(false);
-        }
+        //if (isLocked == true || lockImage.activeSelf)
+        //{
+        //    isLocked = false;
+        //    lockImage.SetActive(false);
+        //}
     }
 }
