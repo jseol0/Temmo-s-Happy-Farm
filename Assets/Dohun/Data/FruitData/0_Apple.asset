@@ -17,8 +17,8 @@ MonoBehaviour:
   NameString: "\uC0AC\uACFC"
   DescriptionString: "\uC0AC\uACFC\uC785\uB2C8\uB2F9"
   Cost: 0
-  SellPrice: 10
-  Icon: {fileID: 0}
+  SellPrice: 100
+  Icon: {fileID: -3164799044130434495, guid: c3fd4f50b93258b4db034ff275bb21e7, type: 3}
   MaxStackSize: 0
   type: 0
   TimeToGrow: 10

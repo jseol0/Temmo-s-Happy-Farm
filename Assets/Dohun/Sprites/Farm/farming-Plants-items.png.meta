@@ -337,7 +337,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_5
+      name: CabbageSeed
       rect:
         serializedVersion: 2
         x: 0
@@ -359,7 +359,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_6
+      name: Cabbage
       rect:
         serializedVersion: 2
         x: 16
@@ -381,7 +381,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_7
+      name: TomatoSeed
       rect:
         serializedVersion: 2
         x: 0
@@ -403,7 +403,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_8
+      name: Tomato
       rect:
         serializedVersion: 2
         x: 16
@@ -425,7 +425,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_9
+      name: EggPlantSeed
       rect:
         serializedVersion: 2
         x: 0
@@ -447,7 +447,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_10
+      name: EggPlant
       rect:
         serializedVersion: 2
         x: 16
@@ -513,7 +513,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_13
+      name: NapaCabbageSeed
       rect:
         serializedVersion: 2
         x: 0
@@ -535,7 +535,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_14
+      name: NapaCabbage
       rect:
         serializedVersion: 2
         x: 16
@@ -557,7 +557,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_15
+      name: RiceSeed
       rect:
         serializedVersion: 2
         x: 0
@@ -579,7 +579,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_16
+      name: Rice
       rect:
         serializedVersion: 2
         x: 16
@@ -601,7 +601,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_17
+      name: PumpkinSeed
       rect:
         serializedVersion: 2
         x: 0
@@ -623,7 +623,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_18
+      name: Pumpkin
       rect:
         serializedVersion: 2
         x: 16
@@ -645,7 +645,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_19
+      name: RadishSeed
       rect:
         serializedVersion: 2
         x: 0
@@ -667,7 +667,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_20
+      name: Radish
       rect:
         serializedVersion: 2
         x: 16
@@ -821,7 +821,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_27
+      name: CucumberSeed
       rect:
         serializedVersion: 2
         x: 0
@@ -843,7 +843,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_28
+      name: Cucumber
       rect:
         serializedVersion: 2
         x: 16
@@ -878,35 +878,35 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      Cabbage: 1520462160614537146
+      CabbageSeed: -2245968639394081413
       Carrot: -1407192652626693244
       CarrotSeed: 2161777497763536343
       Corn: -2785801568943743307
       CornSeed: 3690553341567383519
+      Cucumber: -241653719
+      CucumberSeed: -64899695
+      EggPlant: 9158497917273618566
+      EggPlantSeed: -3873690624852436281
       EmptySeed: 8360184974953933675
-      farming-Plants-items_10: 9158497917273618566
+      NapaCabbage: 6895149698704476563
+      NapaCabbageSeed: 8734304156336022443
+      Pumpkin: 8927835903354673726
+      PumpkinSeed: -7299006765846471599
+      Radish: -7351753687751529859
+      RadishSeed: -5171272838537600577
+      Rice: 7206217728049200231
+      RiceSeed: 4183160700423988859
+      Tomato: -3202463750465312422
+      TomatoSeed: 9121260504622065833
       farming-Plants-items_11: -9115433689785856990
       farming-Plants-items_12: -4292873818880085496
-      farming-Plants-items_13: 8734304156336022443
-      farming-Plants-items_14: 6895149698704476563
-      farming-Plants-items_15: 4183160700423988859
-      farming-Plants-items_16: 7206217728049200231
-      farming-Plants-items_17: -7299006765846471599
-      farming-Plants-items_18: 8927835903354673726
-      farming-Plants-items_19: -5171272838537600577
-      farming-Plants-items_20: -7351753687751529859
       farming-Plants-items_21: 8952335624232391845
       farming-Plants-items_22: -6803644669709754648
       farming-Plants-items_23: 1703367809675064884
       farming-Plants-items_24: 1484927363220884529
       farming-Plants-items_25: 1337806114678918342
       farming-Plants-items_26: -25512357
-      farming-Plants-items_27: -64899695
-      farming-Plants-items_28: -241653719
-      farming-Plants-items_5: -2245968639394081413
-      farming-Plants-items_6: 1520462160614537146
-      farming-Plants-items_7: 9121260504622065833
-      farming-Plants-items_8: -3202463750465312422
-      farming-Plants-items_9: -3873690624852436281
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

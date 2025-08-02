@@ -10,20 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a4fa16d7bb0c74341beac6a5afc68131, type: 3}
-  m_Name: 0_Carrot
+  m_Name: 1_Carrot
   m_EditorClassIdentifier: 
   DataType: 1
-  index: 0
-  NameString: 
+  index: 1
+  NameString: "\uB2F9\uADFC"
   DescriptionString: 
-  Cost: 8
-  SellPrice: 20
+  Cost: 0
+  SellPrice: 2
   Icon: {fileID: -1407192652626693244, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxStackSize: 0
   type: 0
   SeedIcon: {fileID: 2161777497763536343, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxGrowthStage: 4
   TimeToGrow: 10
+  WateringCount: 1
   Sprites:
   - {fileID: 1116706725642825598, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
   - {fileID: 8796380703106566107, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}

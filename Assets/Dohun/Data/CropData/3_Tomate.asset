@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4fa16d7bb0c74341beac6a5afc68131, type: 3}
+  m_Name: 3_Tomate
+  m_EditorClassIdentifier: 
+  DataType: 1
+  index: 3
+  NameString: "\uD1A0\uB9C8\uD1A0"
+  DescriptionString: 
+  Cost: 0
+  SellPrice: 5
+  Icon: {fileID: -3202463750465312422, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
+  MaxStackSize: 0
+  type: 3
+  SeedIcon: {fileID: 9121260504622065833, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
+  MaxGrowthStage: 4
+  TimeToGrow: 0
+  WateringCount: 2
+  Sprites:
+  - {fileID: 2738774946353408788, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  - {fileID: -666210954468627096, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  - {fileID: 1774109583823818138, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  - {fileID: -3183003883038844764, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}

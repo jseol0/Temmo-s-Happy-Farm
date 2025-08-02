@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e38e206f45127034d96bb2dcd3e18283, type: 3}
+  m_Name: 2_Pear
+  m_EditorClassIdentifier: 
+  DataType: 2
+  index: 2
+  NameString: "\uBC30"
+  DescriptionString: 
+  Cost: 0
+  SellPrice: 300
+  Icon: {fileID: -9196075536273081938, guid: 867d2f2c006c2c24084054b32c66e884, type: 3}
+  MaxStackSize: 0
+  type: 3
+  TimeToGrow: 10

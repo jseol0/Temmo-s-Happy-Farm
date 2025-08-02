@@ -24038,7 +24038,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd1c0358d3494644697349a54ff3b5a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Debug: {fileID: 712123293}
   tabEvent: {fileID: 158650566}
   screenRatioManager: {fileID: 594767729}
   moveSpeed: 8
@@ -33704,20 +33703,20 @@ MonoBehaviour:
   contentParent: {fileID: 1984903995}
   itemButtonPrefab: {fileID: 2244166494818973433, guid: f8e89cef5a38e5342a2ee54f1c11a59f, type: 3}
   itemDataList:
+  - {fileID: 11400000, guid: 5cc8bc8b7ca495e4d95fd2c5b1ed306b, type: 2}
   - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
-  - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
-  - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
-  - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
-  - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
-  - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
-  - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
-  - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
-  - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
-  - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
-  - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
-  - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
-  - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
-  - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
+  - {fileID: 11400000, guid: 79c4104a9f691214b924fb4d8436529a, type: 2}
+  - {fileID: 11400000, guid: a4f74fbf00b206346870d4fcb0814e4d, type: 2}
+  - {fileID: 11400000, guid: 000b5f86b68b95242a31672a34a88864, type: 2}
+  - {fileID: 11400000, guid: fd39d2b3807f09f4aa6de5b56c73cebd, type: 2}
+  - {fileID: 11400000, guid: 7cf42eea1846baa43bc326c2bc89ec6e, type: 2}
+  - {fileID: 11400000, guid: 53537374d3d574a4a908afb370373baf, type: 2}
+  - {fileID: 11400000, guid: cf6525027eaed3749a42a6cb953530f4, type: 2}
+  - {fileID: 11400000, guid: f243d5c6750e4964ba554b6316f4b87f, type: 2}
+  - {fileID: 11400000, guid: 6f112e7b505fcab4685efc2f6ec21037, type: 2}
+  - {fileID: 11400000, guid: bb1f4d74a59f24b47942c5cf51ffbed5, type: 2}
+  - {fileID: 11400000, guid: 1ad871bb07cfc9749b8cec2aef73c079, type: 2}
+  - {fileID: 11400000, guid: 1c4be15d3e22a3b48880b3e2cb92ea21, type: 2}
 --- !u!1 &1262137073
 GameObject:
   m_ObjectHideFlags: 0
@@ -40030,6 +40029,9 @@ MonoBehaviour:
   itemButtonPrefab: {fileID: 2244166494818973433, guid: f8e89cef5a38e5342a2ee54f1c11a59f, type: 3}
   itemDataList:
   - {fileID: 11400000, guid: 7b31fc9698191e3408e6fd2cf8868a47, type: 2}
+  - {fileID: 11400000, guid: b4c0fd8c522a0504cb8aa979c104cc3f, type: 2}
+  - {fileID: 11400000, guid: edcd869cc5be7bd41bcb0ed061221f51, type: 2}
+  - {fileID: 11400000, guid: b8275e0bfbfb91d4596ea976f856927f, type: 2}
 --- !u!1 &1939858737
 GameObject:
   m_ObjectHideFlags: 0
