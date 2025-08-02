@@ -4,11 +4,13 @@ public class ObjectManager : MonoBehaviour
 {
     public GameObject objectPrefab;
     public GameObject ghostPrefab;
-    public GridRenderer gridRenderer;
+    public PlacementUI placementUI;  
     public float gridSize = 1f;
 
     private GameObject currentGhost;
     private SpriteRenderer ghostRenderer;
+    public GridRenderer gridRenderer;
+    private GameObject selectedObject;
 
     private int placeableMask;
 
@@ -19,6 +21,8 @@ public class ObjectManager : MonoBehaviour
         currentGhost = Instantiate(ghostPrefab);
         ghostRenderer = currentGhost.GetComponent<SpriteRenderer>();
         currentGhost.SetActive(false);
+
+        placementUI.gameObject.SetActive(false); // 초기에는 꺼두기
     }
 
     void Update()
@@ -39,7 +43,6 @@ public class ObjectManager : MonoBehaviour
             0f
         );
 
-        // 고스트
         currentGhost.SetActive(true);
         currentGhost.transform.position = snappedPos;
 
@@ -49,16 +52,41 @@ public class ObjectManager : MonoBehaviour
             new Color(0f, 1f, 0f, 0.5f) :
             new Color(1f, 0f, 0f, 0.5f);
 
-        // 배치
         if (Input.GetMouseButtonDown(0) && hit == null)
         {
-            Instantiate(objectPrefab, snappedPos, Quaternion.identity);
+            GameObject placed = Instantiate(objectPrefab, snappedPos, Quaternion.identity);
+            SelectObject(placed);
         }
 
-        // 삭제
-        if (Input.GetMouseButtonDown(1) && hit != null)
+        if (Input.GetMouseButtonDown(0) && hit != null)
         {
-            Destroy(hit.gameObject);
+            SelectObject(hit.gameObject);
         }
+    }
+
+    void SelectObject(GameObject obj)
+    {
+        selectedObject = obj;
+
+        placementUI.gameObject.SetActive(true);
+        placementUI.FollowTarget(obj.transform);
+        placementUI.SetupButtons(obj, MoveObject, ConfirmPlacement, DeleteObject);
+    }
+
+    void MoveObject(GameObject obj)
+    {
+        obj.GetComponent<PlaceableObject>().EnableDragging();
+    }
+
+    void ConfirmPlacement(GameObject obj)
+    {
+        placementUI.Hide();
+        obj.GetComponent<PlaceableObject>().DisableDragging();
+    }
+
+    void DeleteObject(GameObject obj)
+    {
+        Destroy(obj);
+        placementUI.Hide();
     }
 }
