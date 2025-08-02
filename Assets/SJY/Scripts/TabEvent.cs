@@ -15,6 +15,9 @@ public class TabEvent : MonoBehaviour
     [Header("Stor Tab")]
     public GameObject[] storeTabs;
 
+    public int[] farmPosX = { -400, -267, -134, 0, 134, 267, 400 };
+    public int[] storePosX = { -400, -240, -80, 80, 240, 400 };
+
     private void Start()
     {
         tabController = Object.FindFirstObjectByType<TabController>();
@@ -40,6 +43,8 @@ public class TabEvent : MonoBehaviour
 
     public void ShowFarmTab()
     {
+        SetGroupActive(storeTabs, false);
+
         SetGroupActive(farmTabs, true);
 
         Tab selected = tabController.GetSelectedTab();
@@ -50,11 +55,13 @@ public class TabEvent : MonoBehaviour
             selected.NotifyPage();
         }
 
-        SetGroupActive(storeTabs, false);
+
     }
 
     public void ShowStoreTab()
     {
+        SetGroupActive(farmTabs, false);
+
         SetGroupActive(storeTabs, true);
 
         Tab selected = tabController.GetSelectedTab();
@@ -65,7 +72,7 @@ public class TabEvent : MonoBehaviour
             selected.NotifyPage();
         }
 
-        SetGroupActive(farmTabs, false);
+
     }
 
     void SetGroupActive(GameObject[] group, bool isActive)
@@ -74,6 +81,24 @@ public class TabEvent : MonoBehaviour
         {
             if (obj != null)
                 obj.SetActive(isActive);
+        }
+    }
+
+    public void SetTabPosX(bool isFarmCamera)
+    {
+        if (!isFarmCamera)
+        {
+            for (int i = 0; i < farmTabs.Length; i++)
+            {
+                farmTabs[i].GetComponent<RectTransform>().anchoredPosition = new Vector2(farmPosX[i], 480f);
+            }
+        }
+        else
+        {
+            for (int i = 0; i < storeTabs.Length; i++)
+            {
+                storeTabs[i].GetComponent<RectTransform>().anchoredPosition = new Vector2(storePosX[i], 480f);
+            }
         }
     }
 }
