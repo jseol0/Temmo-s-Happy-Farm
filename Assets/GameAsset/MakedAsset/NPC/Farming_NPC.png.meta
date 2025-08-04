@@ -1,0 +1,2769 @@
+fileFormatVersion: 2
+guid: 54c3b6e4a28d9cf4dbe576e818b89f34
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7053084325457763307
+    second: Farming_NPC_0
+  - first:
+      213: -7719264279260614170
+    second: Farming_NPC_1
+  - first:
+      213: -8957273658546098475
+    second: Farming_NPC_2
+  - first:
+      213: -6111406039329973993
+    second: Farming_NPC_3
+  - first:
+      213: 5752269155889189270
+    second: Farming_NPC_4
+  - first:
+      213: -1944912038227789191
+    second: Farming_NPC_5
+  - first:
+      213: -2657455368369659904
+    second: Farming_NPC_6
+  - first:
+      213: 6038201688890294486
+    second: Farming_NPC_7
+  - first:
+      213: 8822093283080632287
+    second: Farming_NPC_8
+  - first:
+      213: 6232759501031681379
+    second: Farming_NPC_9
+  - first:
+      213: 1763045525927477852
+    second: Farming_NPC_10
+  - first:
+      213: 6932426198378384424
+    second: Farming_NPC_11
+  - first:
+      213: 6491844052025911581
+    second: Farming_NPC_12
+  - first:
+      213: -2075369903333165871
+    second: Farming_NPC_13
+  - first:
+      213: 8928234940363771448
+    second: Farming_NPC_14
+  - first:
+      213: 4922734548732078430
+    second: Farming_NPC_15
+  - first:
+      213: 7852803016118359658
+    second: Farming_NPC_16
+  - first:
+      213: 1320448429002068057
+    second: Farming_NPC_17
+  - first:
+      213: -1341166134246335114
+    second: Farming_NPC_18
+  - first:
+      213: 5042211540093514012
+    second: Farming_NPC_19
+  - first:
+      213: -5952317638842318106
+    second: Farming_NPC_20
+  - first:
+      213: 3854579860998150401
+    second: Farming_NPC_21
+  - first:
+      213: -7823171529377540672
+    second: Farming_NPC_22
+  - first:
+      213: -8119237683175073737
+    second: Farming_NPC_23
+  - first:
+      213: -3730818171054500601
+    second: Farming_NPC_24
+  - first:
+      213: -8030696818180309299
+    second: Farming_NPC_25
+  - first:
+      213: 5534275339916019906
+    second: Farming_NPC_26
+  - first:
+      213: 1657912019346317609
+    second: Farming_NPC_27
+  - first:
+      213: 2035475018473934100
+    second: Farming_NPC_28
+  - first:
+      213: -5814137370185619010
+    second: Farming_NPC_29
+  - first:
+      213: -5447016783512340718
+    second: Farming_NPC_30
+  - first:
+      213: 1037612944014788670
+    second: Farming_NPC_31
+  - first:
+      213: -5450916373752559821
+    second: Farming_NPC_32
+  - first:
+      213: -4665712077780358219
+    second: Farming_NPC_33
+  - first:
+      213: 4451645645267096832
+    second: Farming_NPC_34
+  - first:
+      213: -4147220353666980751
+    second: Farming_NPC_35
+  - first:
+      213: 7772935926536854981
+    second: Farming_NPC_36
+  - first:
+      213: -1927522450548020980
+    second: Farming_NPC_37
+  - first:
+      213: 3065487132116632239
+    second: Farming_NPC_38
+  - first:
+      213: 5358955456383828302
+    second: Farming_NPC_39
+  - first:
+      213: 5464219430737859437
+    second: Farming_NPC_40
+  - first:
+      213: -5828496777628305
+    second: Farming_NPC_41
+  - first:
+      213: -6604557115059176378
+    second: Farming_NPC_42
+  - first:
+      213: -4371335984863256576
+    second: Farming_NPC_43
+  - first:
+      213: 5803369114598110745
+    second: Farming_NPC_44
+  - first:
+      213: -2213913930086912036
+    second: Farming_NPC_45
+  - first:
+      213: 2380693786342864228
+    second: Farming_NPC_46
+  - first:
+      213: 1923800494668252308
+    second: Farming_NPC_47
+  - first:
+      213: 6802091145054055394
+    second: Farming_NPC_48
+  - first:
+      213: -6619823500204139541
+    second: Farming_NPC_49
+  - first:
+      213: 2553309066433900626
+    second: Farming_NPC_50
+  - first:
+      213: 9098982463026253098
+    second: Farming_NPC_51
+  - first:
+      213: -1099226798571639826
+    second: Farming_NPC_52
+  - first:
+      213: 3515887033786782365
+    second: Farming_NPC_53
+  - first:
+      213: 2769300473452988209
+    second: Farming_NPC_54
+  - first:
+      213: -9189103455189229894
+    second: Farming_NPC_55
+  - first:
+      213: 583926745453927529
+    second: Farming_NPC_56
+  - first:
+      213: -7510716115447097627
+    second: Farming_NPC_57
+  - first:
+      213: -3880555588828730186
+    second: Farming_NPC_58
+  - first:
+      213: -8085881097474211117
+    second: Farming_NPC_59
+  - first:
+      213: -4321942818619232209
+    second: Farming_NPC_60
+  - first:
+      213: -4581259294144334020
+    second: Farming_NPC_61
+  - first:
+      213: 924751415460288970
+    second: Farming_NPC_62
+  - first:
+      213: -5916822310791589149
+    second: Farming_NPC_63
+  - first:
+      213: -8166327155126116040
+    second: Farming_NPC_64
+  - first:
+      213: -3962713079017615810
+    second: Farming_NPC_65
+  - first:
+      213: 1696691262958438340
+    second: Farming_NPC_66
+  - first:
+      213: 5038547424479700433
+    second: Farming_NPC_67
+  - first:
+      213: 1008186629753091381
+    second: Farming_NPC_68
+  - first:
+      213: 3108904406185334764
+    second: Farming_NPC_69
+  - first:
+      213: 1566820917973704693
+    second: Farming_NPC_70
+  - first:
+      213: -6694456045867492921
+    second: Farming_NPC_71
+  - first:
+      213: 7331335115671509812
+    second: Farming_NPC_72
+  - first:
+      213: -5023715212762615699
+    second: Farming_NPC_73
+  - first:
+      213: 3226370377218106414
+    second: Farming_NPC_74
+  - first:
+      213: 5147691803765538748
+    second: Farming_NPC_75
+  - first:
+      213: -7223221863734255938
+    second: Farming_NPC_76
+  - first:
+      213: 5258938026471457264
+    second: Farming_NPC_77
+  - first:
+      213: -6163534186801151756
+    second: Farming_NPC_78
+  - first:
+      213: 5630949212297323789
+    second: Farming_NPC_79
+  - first:
+      213: 2835439235935821107
+    second: Farming_NPC_80
+  - first:
+      213: 8358331758913003673
+    second: Farming_NPC_81
+  - first:
+      213: 8812016450001928612
+    second: Farming_NPC_82
+  - first:
+      213: -5601228336681403129
+    second: Farming_NPC_83
+  - first:
+      213: -4181930396617019064
+    second: Farming_NPC_84
+  - first:
+      213: 7052015314877040265
+    second: Farming_NPC_85
+  - first:
+      213: -8375776436847594780
+    second: Farming_NPC_86
+  - first:
+      213: 4067659931954828275
+    second: Farming_NPC_87
+  - first:
+      213: 2099365006336046996
+    second: Farming_NPC_88
+  - first:
+      213: 3680192917387858571
+    second: Farming_NPC_89
+  - first:
+      213: 6706527426144553894
+    second: Farming_NPC_90
+  - first:
+      213: -3675190997771111505
+    second: Farming_NPC_91
+  - first:
+      213: -3956856797489184383
+    second: Farming_NPC_92
+  - first:
+      213: -126906886188002023
+    second: Farming_NPC_93
+  - first:
+      213: 2649092079172366601
+    second: Farming_NPC_94
+  - first:
+      213: 5350345774287293189
+    second: Farming_NPC_95
+  - first:
+      213: 1477775879593103613
+    second: Farming_NPC_96
+  - first:
+      213: -5548664157030370030
+    second: Farming_NPC_97
+  - first:
+      213: -2044142101313200126
+    second: Farming_NPC_98
+  - first:
+      213: 2877890662563049171
+    second: Farming_NPC_99
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Farming_NPC_0
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 543
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beb19cd33d691e160800000000000000
+      internalID: 7053084325457763307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 543
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e13f43590aafd490800000000000000
+      internalID: -7719264279260614170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_2
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 543
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5de6562b01f51b380800000000000000
+      internalID: -8957273658546098475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_3
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 543
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7195f8b369cef2ba0800000000000000
+      internalID: -6111406039329973993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_4
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 543
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6911639025a24df40800000000000000
+      internalID: 5752269155889189270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_5
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 543
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97a3d0a4ec84205e0800000000000000
+      internalID: -1944912038227789191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_6
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 543
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0002fd91c62de1bd0800000000000000
+      internalID: -2657455368369659904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_7
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 543
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d0487cb1700cc350800000000000000
+      internalID: 6038201688890294486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_8
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 495
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd77169791f5e6a70800000000000000
+      internalID: 8822093283080632287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_9
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 495
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36d2f6d5eb53f7650800000000000000
+      internalID: 6232759501031681379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_10
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 495
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c52cfb79098977810800000000000000
+      internalID: 1763045525927477852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_11
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 495
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c84f9d5ece43060800000000000000
+      internalID: 6932426198378384424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_12
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 495
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d19ac3225c9a71a50800000000000000
+      internalID: 6491844052025911581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_13
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 495
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d43a46911ec233e0800000000000000
+      internalID: -2075369903333165871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_14
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 495
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83e0d9bdf5677eb70800000000000000
+      internalID: 8928234940363771448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_15
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 495
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e59e7b48df0115440800000000000000
+      internalID: 4922734548732078430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_16
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 447
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a66d9dabcb2cafc60800000000000000
+      internalID: 7852803016118359658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_17
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 447
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95014e2a9dc235210800000000000000
+      internalID: 1320448429002068057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_18
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 447
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67d9677b188336de0800000000000000
+      internalID: -1341166134246335114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_19
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 447
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1136a15ea889f540800000000000000
+      internalID: 5042211540093514012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_20
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 447
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e2038ae4ae156da0800000000000000
+      internalID: -5952317638842318106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_21
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 447
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1095b2d06f73e7530800000000000000
+      internalID: 3854579860998150401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_22
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 447
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c5908661f28e6390800000000000000
+      internalID: -7823171529377540672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_23
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 447
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 738526f385ca25f80800000000000000
+      internalID: -8119237683175073737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_24
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 399
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70559b0e3a8793cc0800000000000000
+      internalID: -3730818171054500601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_25
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 399
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dceb085dacb3d8090800000000000000
+      internalID: -8030696818180309299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_26
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 399
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c806ec8912bdcc40800000000000000
+      internalID: 5534275339916019906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_27
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 399
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 921ecf59236120710800000000000000
+      internalID: 1657912019346317609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_28
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 399
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41d0251beb57f3c10800000000000000
+      internalID: 2035475018473934100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_29
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 399
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb923cecdd8005fa0800000000000000
+      internalID: -5814137370185619010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_30
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 399
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 217f72d481f4864b0800000000000000
+      internalID: -5447016783512340718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_31
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 399
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e38495e9977566e00800000000000000
+      internalID: 1037612944014788670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_32
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 352
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3374e1230747a54b0800000000000000
+      internalID: -5450916373752559821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_33
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 351
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bbe6a3d59f004fb0800000000000000
+      internalID: -4665712077780358219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_34
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 351
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0055f08e02c67cd30800000000000000
+      internalID: 4451645645267096832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_35
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 351
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 174e86eaf0d1276c0800000000000000
+      internalID: -4147220353666980751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_36
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 352
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cdd91bda040fdb60800000000000000
+      internalID: 7772935926536854981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_37
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 351
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c09ae7e2b801045e0800000000000000
+      internalID: -1927522450548020980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_38
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 351
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa2c7551e4cca8a20800000000000000
+      internalID: 3065487132116632239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_39
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 351
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4146e83895de5a40800000000000000
+      internalID: 5358955456383828302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_40
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 304
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d63daef1f9ec4db40800000000000000
+      internalID: 5464219430737859437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_41
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 303
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f65bef7530b4beff0800000000000000
+      internalID: -5828496777628305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_42
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 303
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64c7e1adb46e754a0800000000000000
+      internalID: -6604557115059176378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_43
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 303
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 000e7540515e553c0800000000000000
+      internalID: -4371335984863256576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_44
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 304
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 916f7105675b98050800000000000000
+      internalID: 5803369114598110745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_45
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 303
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdf61e9a2099641e0800000000000000
+      internalID: -2213913930086912036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_46
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 303
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46532fd926ce90120800000000000000
+      internalID: 2380693786342864228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_47
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 303
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4940c6f6b56b2ba10800000000000000
+      internalID: 1923800494668252308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_48
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 255
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ebe6ce7bd1e56e50800000000000000
+      internalID: 6802091145054055394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_49
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 255
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beb9c829999a124a0800000000000000
+      internalID: -6619823500204139541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_50
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 255
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 250b392611d2f6320800000000000000
+      internalID: 2553309066433900626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_51
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 255
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2d40367754164e70800000000000000
+      internalID: 9098982463026253098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_52
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 255
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeb2c87fc03ceb0f0800000000000000
+      internalID: -1099226798571639826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_53
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 255
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d92534711a0fac030800000000000000
+      internalID: 3515887033786782365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_54
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 255
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1378c74bb188e6620800000000000000
+      internalID: 2769300473452988209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_55
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 255
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abe912de71fb97080800000000000000
+      internalID: -9189103455189229894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_56
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 207
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96c91adf7468a1800800000000000000
+      internalID: 583926745453927529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_57
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 207
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e659f98c7394c790800000000000000
+      internalID: -7510716115447097627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_58
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 207
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bce4b4804f752ac0800000000000000
+      internalID: -3880555588828730186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_59
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 207
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d201019bfd29cf80800000000000000
+      internalID: -8085881097474211117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_60
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 207
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2076a4b7ef5504c0800000000000000
+      internalID: -4321942818619232209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_61
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 207
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c37f19cc1f81c60c0800000000000000
+      internalID: -4581259294144334020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_62
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 207
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac9dc08438065dc00800000000000000
+      internalID: 924751415460288970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_63
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 207
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e2592ef47933eda0800000000000000
+      internalID: -5916822310791589149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_64
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 159
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 831e41f28b06bae80800000000000000
+      internalID: -8166327155126116040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_65
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 159
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3e4c52337d9109c0800000000000000
+      internalID: -3962713079017615810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_66
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 159
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c78526d6bbdb8710800000000000000
+      internalID: 1696691262958438340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_67
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 159
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d5621cef248ce540800000000000000
+      internalID: 5038547424479700433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_68
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 155
+        width: 16
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5353bbde56ccdfd00800000000000000
+      internalID: 1008186629753091381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_69
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 156
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce7d253f51c052b20800000000000000
+      internalID: 3108904406185334764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_70
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 156
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ff5972d2577eb510800000000000000
+      internalID: 1566820917973704693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_71
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 158
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c91a9de1b38813a0800000000000000
+      internalID: -6694456045867492921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_72
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 111
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43b92f2d1722eb560800000000000000
+      internalID: 7331335115671509812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_73
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 111
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d60fe8a71ad284ab0800000000000000
+      internalID: -5023715212762615699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_74
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 111
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e24ade793ce56cc20800000000000000
+      internalID: 3226370377218106414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_75
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 111
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbf72a00c66407740800000000000000
+      internalID: 5147691803765538748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_76
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 113
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebed8463cf5f1cb90800000000000000
+      internalID: -7223221863734255938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_77
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 113
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f100a3a5408bf840800000000000000
+      internalID: 5258938026471457264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_78
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 113
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f0cdba105ab67aa0800000000000000
+      internalID: -6163534186801151756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_79
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 112
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d056f3b7976252e40800000000000000
+      internalID: 5630949212297323789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_80
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 63
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33dd82856f0895720800000000000000
+      internalID: 2835439235935821107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_81
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 63
+        width: 14
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99020ec4372cef370800000000000000
+      internalID: 8358331758913003673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_82
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 63
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a18341f5429a4a70800000000000000
+      internalID: 8812016450001928612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_83
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 63
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70db04e11807442b0800000000000000
+      internalID: -5601228336681403129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_84
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 62
+        width: 12
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 841fb3a067cc6f5c0800000000000000
+      internalID: -4181930396617019064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_85
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 63
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9864cd1d09acdd160800000000000000
+      internalID: 7052015314877040265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_86
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 62
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e2bc9b15b343cb80800000000000000
+      internalID: -8375776436847594780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_87
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 63
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f3d14f182b337830800000000000000
+      internalID: 4067659931954828275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_88
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 62
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 497bb80b951722d10800000000000000
+      internalID: 2099365006336046996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_89
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 62
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b82dfc9b5fba21330800000000000000
+      internalID: 3680192917387858571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_90
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 15
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6abc2cf492f521d50800000000000000
+      internalID: 6706527426144553894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_91
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 15
+        width: 14
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa3b32072491ffcc0800000000000000
+      internalID: -3675190997771111505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_92
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 15
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 181419ef4bb6619c0800000000000000
+      internalID: -3956856797489184383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_93
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 15
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91596310cd22d3ef0800000000000000
+      internalID: -126906886188002023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_94
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 14
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 901be54e53773c420800000000000000
+      internalID: 2649092079172366601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_95
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 15
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50b08e5622f304a40800000000000000
+      internalID: 5350345774287293189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_96
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 15
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df099c8355d128410800000000000000
+      internalID: 1477775879593103613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_97
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 14
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2153346e85f2ff2b0800000000000000
+      internalID: -5548664157030370030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_98
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 14
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2006ec4d69fb1a3e0800000000000000
+      internalID: -2044142101313200126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Farming_NPC_99
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 14
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3deeb745f4250f720800000000000000
+      internalID: 2877890662563049171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Farming_NPC_0: 7053084325457763307
+      Farming_NPC_1: -7719264279260614170
+      Farming_NPC_10: 1763045525927477852
+      Farming_NPC_11: 6932426198378384424
+      Farming_NPC_12: 6491844052025911581
+      Farming_NPC_13: -2075369903333165871
+      Farming_NPC_14: 8928234940363771448
+      Farming_NPC_15: 4922734548732078430
+      Farming_NPC_16: 7852803016118359658
+      Farming_NPC_17: 1320448429002068057
+      Farming_NPC_18: -1341166134246335114
+      Farming_NPC_19: 5042211540093514012
+      Farming_NPC_2: -8957273658546098475
+      Farming_NPC_20: -5952317638842318106
+      Farming_NPC_21: 3854579860998150401
+      Farming_NPC_22: -7823171529377540672
+      Farming_NPC_23: -8119237683175073737
+      Farming_NPC_24: -3730818171054500601
+      Farming_NPC_25: -8030696818180309299
+      Farming_NPC_26: 5534275339916019906
+      Farming_NPC_27: 1657912019346317609
+      Farming_NPC_28: 2035475018473934100
+      Farming_NPC_29: -5814137370185619010
+      Farming_NPC_3: -6111406039329973993
+      Farming_NPC_30: -5447016783512340718
+      Farming_NPC_31: 1037612944014788670
+      Farming_NPC_32: -5450916373752559821
+      Farming_NPC_33: -4665712077780358219
+      Farming_NPC_34: 4451645645267096832
+      Farming_NPC_35: -4147220353666980751
+      Farming_NPC_36: 7772935926536854981
+      Farming_NPC_37: -1927522450548020980
+      Farming_NPC_38: 3065487132116632239
+      Farming_NPC_39: 5358955456383828302
+      Farming_NPC_4: 5752269155889189270
+      Farming_NPC_40: 5464219430737859437
+      Farming_NPC_41: -5828496777628305
+      Farming_NPC_42: -6604557115059176378
+      Farming_NPC_43: -4371335984863256576
+      Farming_NPC_44: 5803369114598110745
+      Farming_NPC_45: -2213913930086912036
+      Farming_NPC_46: 2380693786342864228
+      Farming_NPC_47: 1923800494668252308
+      Farming_NPC_48: 6802091145054055394
+      Farming_NPC_49: -6619823500204139541
+      Farming_NPC_5: -1944912038227789191
+      Farming_NPC_50: 2553309066433900626
+      Farming_NPC_51: 9098982463026253098
+      Farming_NPC_52: -1099226798571639826
+      Farming_NPC_53: 3515887033786782365
+      Farming_NPC_54: 2769300473452988209
+      Farming_NPC_55: -9189103455189229894
+      Farming_NPC_56: 583926745453927529
+      Farming_NPC_57: -7510716115447097627
+      Farming_NPC_58: -3880555588828730186
+      Farming_NPC_59: -8085881097474211117
+      Farming_NPC_6: -2657455368369659904
+      Farming_NPC_60: -4321942818619232209
+      Farming_NPC_61: -4581259294144334020
+      Farming_NPC_62: 924751415460288970
+      Farming_NPC_63: -5916822310791589149
+      Farming_NPC_64: -8166327155126116040
+      Farming_NPC_65: -3962713079017615810
+      Farming_NPC_66: 1696691262958438340
+      Farming_NPC_67: 5038547424479700433
+      Farming_NPC_68: 1008186629753091381
+      Farming_NPC_69: 3108904406185334764
+      Farming_NPC_7: 6038201688890294486
+      Farming_NPC_70: 1566820917973704693
+      Farming_NPC_71: -6694456045867492921
+      Farming_NPC_72: 7331335115671509812
+      Farming_NPC_73: -5023715212762615699
+      Farming_NPC_74: 3226370377218106414
+      Farming_NPC_75: 5147691803765538748
+      Farming_NPC_76: -7223221863734255938
+      Farming_NPC_77: 5258938026471457264
+      Farming_NPC_78: -6163534186801151756
+      Farming_NPC_79: 5630949212297323789
+      Farming_NPC_8: 8822093283080632287
+      Farming_NPC_80: 2835439235935821107
+      Farming_NPC_81: 8358331758913003673
+      Farming_NPC_82: 8812016450001928612
+      Farming_NPC_83: -5601228336681403129
+      Farming_NPC_84: -4181930396617019064
+      Farming_NPC_85: 7052015314877040265
+      Farming_NPC_86: -8375776436847594780
+      Farming_NPC_87: 4067659931954828275
+      Farming_NPC_88: 2099365006336046996
+      Farming_NPC_89: 3680192917387858571
+      Farming_NPC_9: 6232759501031681379
+      Farming_NPC_90: 6706527426144553894
+      Farming_NPC_91: -3675190997771111505
+      Farming_NPC_92: -3956856797489184383
+      Farming_NPC_93: -126906886188002023
+      Farming_NPC_94: 2649092079172366601
+      Farming_NPC_95: 5350345774287293189
+      Farming_NPC_96: 1477775879593103613
+      Farming_NPC_97: -5548664157030370030
+      Farming_NPC_98: -2044142101313200126
+      Farming_NPC_99: 2877890662563049171
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
