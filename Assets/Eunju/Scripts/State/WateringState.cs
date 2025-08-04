@@ -22,10 +22,10 @@ public class WateringState : IState
     {
         if (!animationDone) return;
 
-        // 정확한 타일 위치를 구해 타일 상태 변경
-        Vector3Int cellPos = FarmManager.Instance.tilemap.WorldToCell(targetPosition);
-        Vector3 cellCenter = FarmManager.Instance.tilemap.GetCellCenterWorld(cellPos);
-        FarmManager.Instance.SetTileWet(cellCenter);
+        if (character.currentTask.targetObject.TryGetComponent(out FarmController farm))
+        {
+            farm.CompleteWatering();
+        }
 
         character.currentWater--;
 

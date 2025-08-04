@@ -24,11 +24,10 @@ public class ChoppingState : IState
         if (!animationDone) return;
 
         // 도착 위치에 있는 Tree를 탐색하여 열매 수확
-        Collider2D hit = Physics2D.OverlapPoint(targetPosition);
-        if (hit != null && hit.TryGetComponent(out Tree tree))
+        if (character.currentTask.targetObject.TryGetComponent(out FruitTreeController fruitTree))
         {
-            tree.PickFruit();
-            Debug.Log($"[ChoppingState] {tree.name} → 열매 수확 완료");
+            fruitTree.Shake();
+            fruitTree.CompleteHarvest();
         }
 
         // 작업 종료 처리
