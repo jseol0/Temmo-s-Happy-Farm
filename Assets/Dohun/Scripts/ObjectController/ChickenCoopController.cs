@@ -1,0 +1,67 @@
+﻿using System.Collections.Generic;
+using UnityEngine;
+
+public class ChickenCoopController : BuildingEntity
+{
+
+    public int maxChickens;
+
+    private List<ChickenController> chickens = new();
+    private int currentChickens;
+    private AnimalData chickenData;
+
+    public bool TryAddChicken()
+    {
+        if (currentChickens >= maxChickens)
+        {
+            Debug.Log($"{name} 최대 닭 제한 초과");
+            return false;
+        }
+
+        var go = Instantiate(chickenData.Prefab,transform.position,Quaternion.identity);
+        var chicken = go.GetComponent<ChickenController>();
+        if (chicken != null)
+        {
+            chicken.SetUp(gameObject);
+            chickens.Add(chicken);
+            currentChickens++;
+            return true;
+        }
+        else
+        {
+            Debug.LogWarning("닭 데이터 및 프리펩 체크 필요");
+            return false;
+        }
+
+    }
+
+    protected override void Awake()
+    {
+        base.Awake();
+
+    }
+
+    protected override void Initialize()
+    {
+        // 데이터매니저에서 닭 데이터 가져오기
+        chickenData = DataManager.Instance.GetAnimalData(AnimalType.Chicken);
+    }
+
+    protected override void Start()
+    {
+        base.Start();
+    }
+
+    protected override void Update()
+    {
+        base.Update();
+
+        if(Input.GetKeyDown(KeyCode.M))
+        {
+            TryAddChicken();
+        }
+    }
+
+
+
+}

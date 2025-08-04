@@ -19,12 +19,12 @@ public class BuildTester : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.Space))
         {
-            BuildManager.Instance.Build(BuildingType.Well);
+            BuildManager.Instance.Build(BuildingType.ChickenCoop);
         }
 
         if(Input.GetKeyDown(KeyCode.Alpha1))
         {
-            BuildManager.Instance.SetPreview(BuildingType.Well);
+            BuildManager.Instance.SetPreview(BuildingType.ChickenCoop);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha3))

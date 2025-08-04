@@ -445,13 +445,20 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a7d036b7457ccd0479fbdc97f7353e58, type: 2}
   - {fileID: 11400000, guid: 08208d3c9a5e08541a466ad782caf73c, type: 2}
   - {fileID: 11400000, guid: ebe653f24db18974f8c03f6ab5d5d54a, type: 2}
+  - {fileID: 11400000, guid: 65736a5fdf057a74e88e27db4078957f, type: 2}
   cropDataList:
   - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
   fruitDataList:
   - {fileID: 11400000, guid: 7b31fc9698191e3408e6fd2cf8868a47, type: 2}
+  animalDataList:
+  - {fileID: 11400000, guid: 813213f1b91c729449395523ae5ed47e, type: 2}
+  droppedItemDataList:
+  - {fileID: 11400000, guid: e17ebb12798d4684e8709de275b44672, type: 2}
   buildingPath: Assets/Dohun/Data/BuildingData
   cropPath: Assets/Dohun/Data/CropData
   fruitPath: Assets/Dohun/Data/FruitData
+  animalPath: Assets/Dohun/Data/AnimalData
+  droppedItemPath: Assets/Dohun/Data/DroppedItemData
 --- !u!4 &1195729644
 Transform:
   m_ObjectHideFlags: 0
