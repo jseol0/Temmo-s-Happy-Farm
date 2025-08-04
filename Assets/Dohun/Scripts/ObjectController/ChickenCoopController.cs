@@ -10,6 +10,30 @@ public class ChickenCoopController : BuildingEntity
     private int currentChickens;
     private AnimalData chickenData;
 
+    public override object CaptureState()
+    {
+        ChickenCoopSaveData data = new();
+
+        data.currentChickensNum = currentChickens;
+        foreach(var chicken in chickens)
+        {
+            data.chickenSaveData.Add((ChickenSaveData)chicken.CaptureState());
+        }
+        return data;
+    }
+
+    public override void RestoreState(object state)
+    {
+        Initialize();
+        ChickenCoopSaveData data = (ChickenCoopSaveData)state;
+        
+        for(int i = 0; i < data.currentChickensNum; i++)
+        {
+            TryAddChicken();
+            chickens[i].RestoreState(data.chickenSaveData[i],gameObject);
+        }
+    }
+
     public bool TryAddChicken()
     {
         if (currentChickens >= maxChickens)

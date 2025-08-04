@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveRange: 2
-  moveSpeed: 10
+  moveSpeed: 3
   movePeriod: 3
   chickenAOC: {fileID: 22100000, guid: 915011bb52a379f4496db66633e3bf34, type: 2}
   EggData: {fileID: 11400000, guid: e17ebb12798d4684e8709de275b44672, type: 2}

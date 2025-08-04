@@ -8,6 +8,9 @@ public class AnimalData : BaseData, IDataWithKey<AnimalType>
     public AnimalType Type;
     public float SpawnTime; // 생산물 생산 시간
     public float GrowTime; // 새끼에서 성체가 될때까지 걸리는 시간
+    public float MoveRange;
+    public float MoveSpeed;
+    public float MovePeriod;
     public DroppedItemData DroppedItemData; // 생산하는 아이템 데이터
     public GameObject Prefab;
 

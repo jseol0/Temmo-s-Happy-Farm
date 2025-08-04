@@ -40,14 +40,15 @@ public class BuildTester : MonoBehaviour
         // 세이브 로드 테스트
         if(Input.GetKeyDown(KeyCode.S))
         {
-            obj = farm.CaptureState();
-            Destroy(farm.gameObject);
+            var go = Object.FindFirstObjectByType<ChickenCoopController>();
+            obj = go.CaptureState();
+            Destroy(go.gameObject);
         }
 
         if(Input.GetKeyDown(KeyCode.L))
         {
             var go = Instantiate(farmPrefab);
-            var newfarm = go.GetComponent<FarmController>();
+            var newfarm = go.GetComponent<ChickenCoopController>();
             newfarm.RestoreState(obj);
         }
     }

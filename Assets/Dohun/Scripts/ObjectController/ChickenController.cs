@@ -6,8 +6,8 @@ public class ChickenController : AnimalController
 {
     private float spawnTime;
     private float spawnTimer = 0f;
-    private float growtTime;
-    private float growtTimer = 0f;
+    private float growTime;
+    private float growTimer = 0f;
 
     [SerializeField] private AnimatorOverrideController chickenAOC;
 
@@ -19,9 +19,6 @@ public class ChickenController : AnimalController
 
     private void Start()
     {
-        centerPos = Vector3.zero;
-
-        state = ChickenState.BabyChick;
     }
 
     protected override void Update()
@@ -46,11 +43,11 @@ public class ChickenController : AnimalController
     /// </summary>
     private void GrowSequence()
     {
-        growtTimer += Time.deltaTime;
-        if (growtTimer > growtTime)
+        growTimer += Time.deltaTime;
+        if (growTimer > growTime)
         {
             Grow();
-            growtTimer = 0f;
+            growTimer = 0f;
         }
     }
 
@@ -91,16 +88,64 @@ public class ChickenController : AnimalController
 
     public override void SetUp(GameObject go)
     {
+        Initialize(go);
+
+        this.spawnTime = data.SpawnTime;
+        this.growTime = data.GrowTime;
+        this.moveRange = data.MoveRange;
+        this.moveSpeed = data.MoveSpeed;
+        this.movePeriod = data.MovePeriod;
+
+        state = ChickenState.BabyChick;
+    }
+
+    private void Initialize(GameObject go)
+    {
         centerPos = go.transform.position;
         chickenCoop = go.GetComponent<ChickenCoopController>();
-        if(chickenCoop == null)
+        if (chickenCoop == null)
             Debug.LogWarning($"{go.name} is not a chicken coop");
         data = DataManager.Instance.GetAnimalData(AnimalType.Chicken);
         EggData = data.DroppedItemData;
+    }
 
-        this.spawnTime = data.SpawnTime;
-        this.growtTime = data.GrowTime;
+    public override object CaptureState()
+    {
+        ChickenSaveData data = new()
+        {
+            SpawnTimer = spawnTimer,
+            GrowTimer = growTimer,
+            State = state,
+            Position = transform.position,
+            Destination = this.destination,
+            IsMoving = isMoving,
+            MoveTimer = moveTimer,
+        };
 
-        state = ChickenState.BabyChick;
+        return data;
+    }
+
+    public override void RestoreState(object state, GameObject go)
+    {
+        ChickenSaveData data = (ChickenSaveData)state;
+
+        Initialize(go);
+        spawnTimer = data.SpawnTimer;
+        growTimer = data.GrowTimer;
+        this.state = data.State;
+        isMoving = data.IsMoving;
+        this.destination = data.Destination;
+        this.transform.position = data.Position;
+        this.moveTimer = data.MoveTimer;
+
+        if (this.state == ChickenState.Chicken)
+        {
+            anim.runtimeAnimatorController = chickenAOC;
+        }
+
+        if(data.IsMoving)
+        {
+            anim.SetBool("Move", true);
+        }
     }
 }

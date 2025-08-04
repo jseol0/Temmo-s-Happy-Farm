@@ -5,16 +5,16 @@ public abstract class AnimalController : MonoBehaviour
     protected Animator anim;
     protected SpriteRenderer sr;
 
-    public float moveRange;
-    public float moveSpeed;
-    public float movePeriod;
+    protected float moveRange;
+    protected float moveSpeed;
+    protected float movePeriod;
     protected float moveTimer;
 
     protected bool isMoving;
     protected Vector2 destination;
     protected Vector2 centerPos;
 
-    protected static LayerMask buildingLayerMask ;
+    protected LayerMask buildingLayerMask ;
 
     /// <summary>
     /// 소속될 건물 기준으로 셋업
@@ -23,6 +23,8 @@ public abstract class AnimalController : MonoBehaviour
     /// </summary>
     /// <param name="go"></param>
     public abstract void SetUp(GameObject go);
+    public abstract object CaptureState();
+    public abstract void RestoreState(object state, GameObject go);
 
     private void Awake()
     {

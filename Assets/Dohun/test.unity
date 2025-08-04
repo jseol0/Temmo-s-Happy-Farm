@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   farm: {fileID: 0}
-  farmPrefab: {fileID: 3199045259100764333, guid: bed4b33e39520874f868e0bd071621b7, type: 3}
+  farmPrefab: {fileID: 6078239902555643936, guid: d8c04572c9689bc4aac82b6c5b66aa76, type: 3}
 --- !u!4 &278362155
 Transform:
   m_ObjectHideFlags: 0
