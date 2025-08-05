@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e38e206f45127034d96bb2dcd3e18283, type: 3}
+  m_Name: 0_Apple
+  m_EditorClassIdentifier: 
+  DataType: 2
+  index: 0
+  NameString: "\uC0AC\uACFC"
+  DescriptionString: "\uC0AC\uACFC\uC785\uB2C8\uB2F9"
+  Cost: 0
+  SellPrice: 100
+  Icon: {fileID: -3164799044130434495, guid: c3fd4f50b93258b4db034ff275bb21e7, type: 3}
+  MaxStackSize: 0
+  type: 0
+  TimeToGrow: 10

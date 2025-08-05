@@ -8,26 +8,11 @@ public class BuildManager : MonoBehaviour
 
 
 
-    public static BuildManager Instance
-    {
-        get
-        {
-            instance = FindFirstObjectByType<BuildManager>();
-            if (instance == null)
-            {
-                GameObject obj = new GameObject("BuildManager");
-                instance = obj.AddComponent<BuildManager>();
-                DontDestroyOnLoad(obj);
-            }
-            return instance;
-        }
-    }
-    private static BuildManager instance;
-
+    public static BuildManager Instance;
+    
     [SerializeField] private PreviewController preview;
-    [SerializeField] private List<BuildingData> buildingDataList;
+    [SerializeField] private GameObject constructionField;
     [SerializeField] private float cellSize;
-    private Dictionary<BuildingType, BuildingData> buildingDataDic = new();
 
 
 
@@ -36,33 +21,16 @@ public class BuildManager : MonoBehaviour
 
     private void Awake()
     {
-        if (instance == null)
+        if (Instance != null && Instance != this)
         {
-            instance = this;
+            Destroy(gameObject); // 중복 방지
+            return;
         }
 
-        foreach (var data in buildingDataList)
-        {
-            if (!buildingDataDic.ContainsKey(data.type))
-            {
-                buildingDataDic.Add(data.type, data);
-            }
-            else
-            {
-                Debug.Log($"중복된 BuildingType! {data.type}");
-            }
-        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
-
-#if UNITY_EDITOR
-    private void OnValidate()
-    {
-        buildingDataList = UnityEditor.AssetDatabase.FindAssets("t:BuildingData", new[] { "Assets/Dohun/BuildingData" })
-            .Select(guid => UnityEditor.AssetDatabase.LoadAssetAtPath<BuildingData>(
-                UnityEditor.AssetDatabase.GUIDToAssetPath(guid))).ToList();
-    }
-#endif
 
 
     private void Start()
@@ -75,18 +43,10 @@ public class BuildManager : MonoBehaviour
         preview.SetCellSize(cellSize);
     }
 
-    private BuildingData GetBuildingData(BuildingType type)
-    {
-        if(!buildingDataDic.TryGetValue(type, out var data))
-        {
-            Debug.Log("해당 타입의 건물이 없습니다!");
-        }
-        return data;
-    }
 
     public void SetPreview(BuildingType type)
     {
-        var data = GetBuildingData(type);
+        var data = Get(type);
         preview.SetPreview(data);
     }
 
@@ -97,10 +57,31 @@ public class BuildManager : MonoBehaviour
 
     public void Build(BuildingType type)
     {
-        var data = GetBuildingData(type);
-        
-        //data로 건섫
-            
+        if(!preview.gameObject.activeSelf)
+        {
+            Debug.LogWarning("건설 미리보기가 없는 상태에서 건설명령 호출");
+            return;
+        }
 
+        //type로 건섫
+        var field = PoolManager.Instance.Get(constructionField);
+        if (field.TryGetComponent<ConstructionFieldController>(out var fieldController))
+        {
+            fieldController.SetConstruction(type, preview.transform.position);
+        }
+        else
+        {
+            Debug.LogWarning("BuildManager의 ConstructionFieldController가 없습니다");
+        }
+
+        preview.TurnOff();
+    }
+
+    private BuildingData Get(BuildingType type)
+    {
+        var data = DataManager.Instance.GetBuildingData(type);
+        if (data == null)
+            Debug.LogWarning($"{type} 건물의 데이터를 불러올 수 없습니다!");
+        return data;
     }
 }

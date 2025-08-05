@@ -41,6 +41,11 @@ public class PreviewController : MonoBehaviour
 
         // 콜라이더 복사
         var sourceCol = original.GetComponent<BoxCollider2D>();
+        if(sourceCol == null)
+        {
+            Debug.LogWarning($"{original.name} 의 콜라이더가 없습니다");
+            return;
+        }
         if (sourceCol != null)
         {
             col = gameObject.AddComponent(sourceCol.GetType()) as BoxCollider2D;
@@ -50,7 +55,6 @@ public class PreviewController : MonoBehaviour
         }
 
         lossyScale = transform.lossyScale;
-        size = data.Size;
 
         gameObject.SetActive(true);
     }
@@ -80,6 +84,7 @@ public class PreviewController : MonoBehaviour
 
     private bool CanBuild()
     {
+        
         Vector2 size = Vector2.Scale(col.size, lossyScale);
         Vector2 offset = Vector2.Scale(col.offset, lossyScale);
         Vector2 center = (Vector2)col.transform.position + offset;

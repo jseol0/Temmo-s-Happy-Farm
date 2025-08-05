@@ -1,10 +1,20 @@
+using System.Collections;
 using UnityEngine;
 
 public class CameraMover : MonoBehaviour
 {
+    public TabEvent tabEvent;
+    public ScreenRatioManager screenRatioManager;
+
     public float moveSpeed = 5f;
+    public bool isFarmCamera = true;
 
     private Vector3 lastMousePosition;
+    //offset값을 조정해주어야 합니다
+    [SerializeField]
+    private Vector3 storePostition = new Vector3(-20.34f, -9.84f, -10f);
+    [SerializeField]
+    private Vector3 farmPostition = new Vector3(0f, -9.84f, -10f);
 
     void Update()
     {
@@ -29,6 +39,41 @@ public class CameraMover : MonoBehaviour
             transform.position -= new Vector3(0f, moveY, 0f);
 
             lastMousePosition = Input.mousePosition;
+        }
+    }
+
+    public void ChangeCameraPosition()
+    {
+        if (isFarmCamera)
+        {
+            transform.position = storePostition;
+            tabEvent.ShowStoreTab();
+            tabEvent.SetTabPosX(isFarmCamera);
+
+            // 1프레임 뒤에 카메라 뷰 조정
+            StartCoroutine(DelayedCameraUpdate(6f));
+
+            isFarmCamera = false;
+        }
+        else
+        {
+            transform.position = farmPostition;
+            tabEvent.ShowFarmTab();
+            tabEvent.SetTabPosX(isFarmCamera);
+
+            StartCoroutine(DelayedCameraUpdate(15f));
+
+            isFarmCamera = true;
+        }
+    }
+
+    private IEnumerator DelayedCameraUpdate(float newSize)
+    {
+        yield return null; // 1프레임 대기
+        if (screenRatioManager != null)
+        {
+            screenRatioManager.baseOrthographicSize = newSize;
+            screenRatioManager.UpdateCameraView();
         }
     }
 }

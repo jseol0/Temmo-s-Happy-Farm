@@ -1,24 +1,17 @@
-using System.Runtime.Serialization;
 using UnityEngine;
 
 public class PlaceableObject : MonoBehaviour
 {
     private bool isDragging = false;
     private Vector3 offset;
+    private float zDepth = 5f;
 
-    void OnMouseDown()
+    public void EnableDragging()
     {
-        if (ObjectManager.Instance.deleteMode)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
         isDragging = true;
-        offset = transform.position - GetMouseWorldPosition();
     }
 
-    void OnMouseUp()
+    public void DisableDragging()
     {
         isDragging = false;
     }
@@ -27,14 +20,24 @@ public class PlaceableObject : MonoBehaviour
     {
         if (isDragging)
         {
-            transform.position = GetMouseWorldPosition() + offset;
+            Vector3 pos = GetMouseWorldPosition() + offset;
+            float gridSize = 1f;
+            float x = Mathf.Round(pos.x / gridSize) * gridSize;
+            float y = Mathf.Round(pos.y / gridSize) * gridSize;
+
+            transform.position = new Vector3(x, y, transform.position.z);
         }
+    }
+
+    void OnMouseDown()
+    {
+        offset = transform.position - GetMouseWorldPosition();
     }
 
     Vector3 GetMouseWorldPosition()
     {
-        Vector3 mousePos = Input.mousePosition;
-        mousePos.z = 5f; // 카메라에서 얼마나 떨어질지
-        return Camera.main.ScreenToWorldPoint(mousePos);
+        Vector3 screenPos = Input.mousePosition;
+        screenPos.z = zDepth;
+        return Camera.main.ScreenToWorldPoint(screenPos);
     }
 }

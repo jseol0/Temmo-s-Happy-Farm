@@ -1,73 +1,92 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class ObjectManager : MonoBehaviour
 {
-    public static ObjectManager Instance;
-
     public GameObject objectPrefab;
     public GameObject ghostPrefab;
-    public bool deleteMode = false;
-    public Button toggleDeleteButton;
+    public PlacementUI placementUI;  
+    public float gridSize = 1f;
 
     private GameObject currentGhost;
+    private SpriteRenderer ghostRenderer;
+    public GridRenderer gridRenderer;
+    private GameObject selectedObject;
 
-    void Awake()
-    {
-        Instance = this;
-    }
+    private int placeableMask;
 
     void Start()
     {
-        if (toggleDeleteButton != null)
-        {
-            toggleDeleteButton.onClick.AddListener(ToggleDeleteMode);
-        }
+        placeableMask = LayerMask.GetMask("Placeable");
 
-        // 초기 미리보기 오브젝트 생성
         currentGhost = Instantiate(ghostPrefab);
+        ghostRenderer = currentGhost.GetComponent<SpriteRenderer>();
+        currentGhost.SetActive(false);
+
+        placementUI.gameObject.SetActive(false); // 초기에는 꺼두기
     }
 
     void Update()
     {
-        Vector3 gridPos = GetMouseGridPosition();
-
-        // 배치 모드일 때만 미리보기 보이기
-        if (!deleteMode && currentGhost != null)
+        if (!gridRenderer || !gridRenderer.IsGridVisible())
         {
-            currentGhost.SetActive(true);
-            currentGhost.transform.position = gridPos;
-        }
-        else if (currentGhost != null)
-        {
-            currentGhost.SetActive(false);
+            if (currentGhost != null)
+                currentGhost.SetActive(false);
+            return;
         }
 
-        // 실제 배치
-        if (Input.GetMouseButtonDown(0) && !deleteMode)
+        Vector3 mouseWorld = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        mouseWorld.z = 0;
+
+        Vector3 snappedPos = new Vector3(
+            Mathf.Round(mouseWorld.x / gridSize) * gridSize,
+            Mathf.Round(mouseWorld.y / gridSize) * gridSize,
+            0f
+        );
+
+        currentGhost.SetActive(true);
+        currentGhost.transform.position = snappedPos;
+
+        Collider2D hit = Physics2D.OverlapCircle(snappedPos, 0.1f, placeableMask);
+
+        ghostRenderer.color = (hit == null) ?
+            new Color(0f, 1f, 0f, 0.5f) :
+            new Color(1f, 0f, 0f, 0.5f);
+
+        if (Input.GetMouseButtonDown(0) && hit == null)
         {
-            Instantiate(objectPrefab, gridPos, Quaternion.identity);
+            GameObject placed = Instantiate(objectPrefab, snappedPos, Quaternion.identity);
+            SelectObject(placed);
+        }
+
+        if (Input.GetMouseButtonDown(0) && hit != null)
+        {
+            SelectObject(hit.gameObject);
         }
     }
 
-    public void ToggleDeleteMode()
+    void SelectObject(GameObject obj)
     {
-        deleteMode = !deleteMode;
-        Debug.Log("Delete Mode: " + deleteMode);
+        selectedObject = obj;
+
+        placementUI.gameObject.SetActive(true);
+        placementUI.FollowTarget(obj.transform);
+        placementUI.SetupButtons(obj, MoveObject, ConfirmPlacement, DeleteObject);
     }
 
-    Vector3 GetMouseGridPosition()
+    void MoveObject(GameObject obj)
     {
-        Vector3 mousePos = Input.mousePosition;
-        mousePos.z = 5f; // 카메라 거리
-        Vector3 worldPos = Camera.main.ScreenToWorldPoint(mousePos);
+        obj.GetComponent<PlaceableObject>().EnableDragging();
+    }
 
-        // 격자 스냅
-        float gridSize = 1f;
-        float x = Mathf.Round(worldPos.x / gridSize) * gridSize;
-        float y = Mathf.Round(worldPos.y / gridSize) * gridSize;
-        float z = Mathf.Round(worldPos.z / gridSize) * gridSize;
+    void ConfirmPlacement(GameObject obj)
+    {
+        placementUI.Hide();
+        obj.GetComponent<PlaceableObject>().DisableDragging();
+    }
 
-        return new Vector3(x, y, z);
+    void DeleteObject(GameObject obj)
+    {
+        Destroy(obj);
+        placementUI.Hide();
     }
 }
