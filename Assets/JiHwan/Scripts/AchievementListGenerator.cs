@@ -13,7 +13,8 @@ public class AchievementListGenerator : MonoBehaviour
 
     void Start()
     {
-        achievementDataList = AchievementManager.Instance.achievementProgresses;
+        //achievementDataList = AchievementManager.Instance.achievementProgresses;
+        achievementDataList = SaveManager.Instance.nowPlayer.achievementProgresses;
         if (!isPopulated)
         {
             Populate();

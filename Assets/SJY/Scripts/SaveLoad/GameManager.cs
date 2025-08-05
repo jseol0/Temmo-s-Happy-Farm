@@ -23,6 +23,15 @@ public class GameManager : MonoBehaviour
 
     public void Save()
     {
+        SaveManager.Instance.nowPlayer.isSaved = true;
         SaveManager.Instance.SaveData1();
+
+        //Debug.Log(SaveManager.Instance.nowPlayer.achievementProgresses[0].achievementName);
+    }
+
+    public void addGold()
+    {
+        SaveManager.Instance.nowPlayer.gold += 10;
+        UpdateInfo();
     }
 }
