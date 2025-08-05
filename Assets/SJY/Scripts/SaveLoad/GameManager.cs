@@ -5,9 +5,24 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
+    public static GameManager Instance { get; private set; }
+
     public TextMeshProUGUI cropPoint;
     public TextMeshProUGUI treePoint;
     public TextMeshProUGUI gold;
+
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
 
     private void Start()
     {
@@ -23,10 +38,7 @@ public class GameManager : MonoBehaviour
 
     public void Save()
     {
-        SaveManager.Instance.nowPlayer.isSaved = true;
         SaveManager.Instance.SaveData1();
-
-        //Debug.Log(SaveManager.Instance.nowPlayer.achievementProgresses[0].achievementName);
     }
 
     public void addGold()
