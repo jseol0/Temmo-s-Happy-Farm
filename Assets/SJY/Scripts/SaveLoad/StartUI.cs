@@ -9,8 +9,6 @@ public class StartUI : MonoBehaviour
     public GameObject selectPanel;
 
     public GameObject startButton;
-    public GameObject continueButton;
-    public GameObject resetButton;
 
     private string filePath => SaveManager.Instance.path + "0";
 
@@ -26,22 +24,24 @@ public class StartUI : MonoBehaviour
         {
             SaveManager.Instance.LoadData1();
 
+            selectPanel.SetActive(false);
+
             startButton.SetActive(false);
-            continueButton.SetActive(true);
-            resetButton.SetActive(true);
         }
         else
         {
+            selectPanel.SetActive(true);
+
             startButton.SetActive(true);
-            continueButton.SetActive(false);
-            resetButton.SetActive(false);
         }
+        GameManager.Instance.UpdateInfo();
     }
 
     public void OnStartButtonClick()
     {
         SaveManager.Instance.nowPlayer.startTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
         SaveManager.Instance.SaveData1();
+        SaveManager.Instance.LoadData1();
 
         selectPanel.SetActive(false);
         infoPanel.SetActive(true);

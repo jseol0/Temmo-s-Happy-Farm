@@ -28,6 +28,8 @@ public class SaveManager : MonoBehaviour
 
     public void SaveData1()
     {
+        Debug.Log("Save");
+
         SaveFileData saveFile = new SaveFileData();
         saveFile.playerData = nowPlayer;
 
@@ -56,6 +58,8 @@ public class SaveManager : MonoBehaviour
 
     public void LoadData1()
     {
+        Debug.Log("Load");
+
         string file = path + "0";
         if (!File.Exists(file))
         {
@@ -96,11 +100,15 @@ public class SaveManager : MonoBehaviour
 
     public void DeleteSave()
     {
+        Debug.Log("Delete Save");
+
         string filePath = path + "0";
         if (File.Exists(filePath))
         {
             File.Delete(filePath);
         }
+        AchievementManager.Instance.achievementProgresses.Clear();
+        DataClear();
     }
 
     public void DataClear()
