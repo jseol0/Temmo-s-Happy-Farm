@@ -14,4 +14,5 @@ public class PlayerData
     //ex) �ɼ� ������
 
     public List<AchievementProgress> achievementProgresses = new List<AchievementProgress>();
+    public bool isSaved = false;
 }
