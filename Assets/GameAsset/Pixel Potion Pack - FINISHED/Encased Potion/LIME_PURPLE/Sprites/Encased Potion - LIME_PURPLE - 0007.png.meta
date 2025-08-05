@@ -186,7 +186,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Encased Potion - LIME_PURPLE - 0007_0: -8107588965308130884
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

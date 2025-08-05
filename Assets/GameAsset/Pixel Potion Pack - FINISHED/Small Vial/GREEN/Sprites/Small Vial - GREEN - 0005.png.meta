@@ -186,7 +186,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Small Vial - GREEN - 0005_0: -346342280833655976
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

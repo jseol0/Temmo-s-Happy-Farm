@@ -186,7 +186,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Round Potion - MAGENTA - 0006_0: 5658582279531229983
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
