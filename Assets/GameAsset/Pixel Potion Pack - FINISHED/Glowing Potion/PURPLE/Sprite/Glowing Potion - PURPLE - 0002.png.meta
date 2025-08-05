@@ -186,7 +186,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Glowing Potion - PURPLE - 0002_0: -5909993589304673976
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

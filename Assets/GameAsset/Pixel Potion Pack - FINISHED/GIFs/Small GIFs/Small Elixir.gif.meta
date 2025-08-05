@@ -186,7 +186,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Small Elixir_0: 2640791703409402305
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

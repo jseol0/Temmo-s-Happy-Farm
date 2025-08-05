@@ -186,7 +186,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Small Bottle - RED_YELLOW - 0002_0: 1105510915818872250
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
