@@ -7,31 +7,47 @@ public class AchievementListGenerator : MonoBehaviour
     public Transform contentParent;
     public GameObject achievementPrefab;
     public ScrollRect scrollRect; // 인스펙터에서 연결
-    private List<AchievementProgress> achievementDataList;
 
-    private bool isPopulated = false;
+    private List<GameObject> spawnedItems = new List<GameObject>();
 
-    void Start()
+    // 탭이 열릴 때 호출
+    public void OpenTab()
     {
-        achievementDataList = AchievementManager.Instance.achievementProgresses;
-        if (!isPopulated)
-        {
-            Populate();
-            isPopulated = true;
-        }
+        Populate();
+        gameObject.SetActive(true);
+    }
+
+    // 탭이 닫힐 때 호출
+    public void CloseTab()
+    {
+        Clear();
+        gameObject.SetActive(false);
     }
 
     public void Populate()
     {
+        Clear();
+
+        var achievementDataList = AchievementManager.Instance.achievementProgresses;
         foreach (var achievementData in achievementDataList)
         {
             GameObject go = Instantiate(achievementPrefab, contentParent);
             go.GetComponent<AchievementUI>().SetData(achievementData);
-
-            // 스크롤을 맨 위로 이동
-            Canvas.ForceUpdateCanvases();
-            if (scrollRect != null)
-                scrollRect.verticalNormalizedPosition = 1f;
+            spawnedItems.Add(go);
         }
+
+        // 스크롤을 맨 위로 이동
+        Canvas.ForceUpdateCanvases();
+        if (scrollRect != null)
+            scrollRect.verticalNormalizedPosition = 1f;
+    }
+
+    public void Clear()
+    {
+        foreach (var go in spawnedItems)
+        {
+            Destroy(go);
+        }
+        spawnedItems.Clear();
     }
 }

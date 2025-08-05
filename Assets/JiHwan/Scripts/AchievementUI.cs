@@ -10,6 +10,7 @@ public class AchievementUI : MonoBehaviour
     public TextMeshProUGUI requiredCountText;
     public TextMeshProUGUI statusText;
     public Button claimButton;
+    public RectTransform claimedImage;
 
     private AchievementProgress progress;
 
@@ -26,6 +27,7 @@ public class AchievementUI : MonoBehaviour
 
     public void OnClickClaim()
     {
+        claimedImage.gameObject.SetActive(true);
         AchievementManager.Instance.ClaimReward(progress.achievementName);
     }
 

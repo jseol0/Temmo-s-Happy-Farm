@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using DG.Tweening.Core.Easing;
 
 #region Achievement Data
-// 업적 정의용 ScriptableObject (생성용)
-[CreateAssetMenu(fileName = "AchievementDefinition", menuName = "Achievement/AchievementDefinition")]
-public class AchievementDefinition : ScriptableObject
-{
-    public string achievementName;
-    public string achievementDescription;
-    public int requiredCount;
-}
+// // 업적 정의용 ScriptableObject (생성용)
+// [CreateAssetMenu(fileName = "AchievementDefinition", menuName = "Achievement/AchievementDefinition")]
+// public class AchievementDefinition : ScriptableObject
+// {
+//     public string achievementName;
+//     public string achievementDescription;
+//     public int requiredCount;
+// }
 
 // 플레이어 진행 데이터 (저장용)
 [System.Serializable]
