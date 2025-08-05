@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e38e206f45127034d96bb2dcd3e18283, type: 3}
+  m_Name: 3_Peach
+  m_EditorClassIdentifier: 
+  DataType: 2
+  index: 3
+  NameString: "\uBCF5\uC22D\uC544"
+  DescriptionString: 
+  Cost: 0
+  SellPrice: 400
+  Icon: {fileID: -1898376451885309271, guid: 2169a70f0e0483142887d212f07450b3, type: 3}
+  MaxStackSize: 0
+  type: 2
+  TimeToGrow: 10
