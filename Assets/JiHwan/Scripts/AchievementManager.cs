@@ -32,7 +32,6 @@ public class AchievementManager : MonoBehaviour
     public List<AchievementDefinition> achievementDefinitions = new List<AchievementDefinition>(); // 업적 정의 리스트
     public List<AchievementProgress> achievementProgresses = new List<AchievementProgress>(); // 플레이어 진행 데이터 리스트
     public event System.Action<string> OnAchievementChanged; // 업적 변경 이벤트
-    //public PlayerData playerData; // 플레이어 데이터 (저장용)
 
     private void Awake()
     {
@@ -41,7 +40,7 @@ public class AchievementManager : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            LoadAchievements();
+            //LoadAchievements();
         }
         else
         {
@@ -50,7 +49,7 @@ public class AchievementManager : MonoBehaviour
     }
 
     // 업적 정의를 기반으로 진행 데이터 초기화
-    private void LoadAchievements()
+    public void LoadAchievements()
     {
         achievementDefinitions = new List<AchievementDefinition>(Resources.LoadAll<AchievementDefinition>("Achievements")); // "Achievements" 폴더에서 업적 정의 로드
 
@@ -59,12 +58,10 @@ public class AchievementManager : MonoBehaviour
             AchievementProgress saved = SaveManager.Instance.nowPlayer.achievementProgresses.Find(p => p.achievementName == def.achievementName);
             if (saved != null)
             {
-                Debug.Log("0000000000000000000");
                 AchievementManager.Instance.achievementProgresses.Add(saved);
             }
             else
             {
-                Debug.Log("11111111111111111111");
                 // 저장 데이터에 없으면 새로 생성
                 AchievementManager.Instance.achievementProgresses.Add(new AchievementProgress
                 {
@@ -77,66 +74,6 @@ public class AchievementManager : MonoBehaviour
                 });
             }
         }
-
-        //Debug.Log(SaveManager.Instance.nowPlayer.isSaved);
-
-        //achievementDefinitions = new List<AchievementDefinition>(Resources.LoadAll<AchievementDefinition>("Achievements")); // "Achievements" 폴더에서 업적 정의 로드
-
-        //// 저장 데이터 불러오기 로직 추가 예정
-        ////foreach (var def in AchievementManager.Instance.achievementDefinitions)
-        ////{
-        ////var saved = SaveManager.Instance.nowPlayer.achievementProgresses.Find(p => p.achievementName == def.achievementName);
-        //if (SaveManager.Instance.nowPlayer.isSaved)
-        //{
-        //    Debug.Log("!!!!!!!!!!!!!!!!!!!!!");
-        //    AchievementManager.Instance.achievementProgresses = SaveManager.Instance.nowPlayer.achievementProgresses;
-        //    //AchievementManager.Instance.achievementProgresses.Add(saved);
-        //    //AchievementManager.Instance.achievementProgresses = SaveManager.Instance.nowPlayer.achievementProgresses;
-        //}
-        //else
-        //        Debug.Log("@@@@@@@@@@@@@@@@@@");
-        //        // 저장 데이터에 없으면 새로 생성
-        //        AchievementManager.Instance.achievementProgresses.Add(new AchievementProgress
-        //        {
-        //            achievementName = def.achievementName,
-        //            achievementDescription = def.achievementDescription,
-        //            actionCount = 0,
-        //            requiredCount = def.requiredCount,
-        //            isAchieved = false,
-        //            isRewardClaimed = false
-        //        });
-        //    SaveManager.Instance.nowPlayer.achievementProgresses = AchievementManager.Instance.achievementProgresses;
-        //}
-        ////}
-
-        //SaveManager.Instance.nowPlayer.isSaved = false;
-
-
-
-        //foreach (var ac in AchievementManager.Instance.achievementProgresses)
-        //{
-        //    Debug.Log($"Achievement Loaded: {ac.achievementName}, Count: {ac.actionCount}, Required: {ac.requiredCount}, Achieved: {ac.isAchieved}, Reward Claimed: {ac.isRewardClaimed}");
-        //}
-        ////if (false) // 저장 데이터가 있는 경우
-        ////{
-        ////    // 저장 데이터 불러오기 로직 추가 예정
-        ////}
-        ////else // 최초 실행 시
-        ////{
-        ////    achievementProgresses.Clear(); // 진행 데이터 초기화
-        ////    foreach (var def in achievementDefinitions)
-        ////    {
-        ////        achievementProgresses.Add(new AchievementProgress
-        ////        {
-        ////            achievementName = def.achievementName,
-        ////            achievementDescription = def.achievementDescription,
-        ////            actionCount = 0,
-        ////            requiredCount = def.requiredCount,
-        ////            isAchieved = false,
-        ////            isRewardClaimed = false
-        ////        });
-        ////    }
-        ////}
     }
 
     // 업적 행동 카운트 증가
@@ -161,7 +98,6 @@ public class AchievementManager : MonoBehaviour
         OnAchievementChanged?.Invoke(achievementName); // 업적 변경 이벤트 호출
 
         SaveManager.Instance.nowPlayer.achievementProgresses = AchievementManager.Instance.achievementProgresses;
-        //playerData.achievementProgresses = AchievementManager.Instance.achievementProgresses;
     }
 
     // 보상 수령 처리

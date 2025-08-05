@@ -40,6 +40,7 @@ public class AchievementUI : MonoBehaviour
     private void OnAchievementChanged(string name)
     {
         if (progress.achievementName == name)
+            SaveManager.Instance.nowPlayer.achievementProgresses = AchievementManager.Instance.achievementProgresses;
             SetData(progress);
     }
 }
