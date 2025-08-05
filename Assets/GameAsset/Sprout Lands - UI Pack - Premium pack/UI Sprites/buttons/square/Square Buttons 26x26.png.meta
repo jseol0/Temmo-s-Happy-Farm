@@ -226,7 +226,7 @@ TextureImporter:
         height: 30
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 8, y: 8, z: 8, w: 8}
       customData: 
       outline: []
       physicsShape: []
@@ -260,6 +260,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Square Buttons 26x26_4
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 8
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 8, y: 8, z: 8, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51fd4a8feb1f2464ab6cd505e3c0adbd
+      internalID: -2098736581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -278,6 +300,7 @@ TextureImporter:
       Square Buttons 26x26_1: -287882081924121010
       Square Buttons 26x26_2: -7987267596004983246
       Square Buttons 26x26_3: -6705105495724326696
+      Square Buttons 26x26_4: -2098736581
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
