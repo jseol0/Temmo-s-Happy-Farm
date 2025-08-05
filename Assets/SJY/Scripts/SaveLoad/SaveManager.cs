@@ -44,7 +44,6 @@ public class SaveManager : MonoBehaviour
                 prefabName = dynamic.GetPrefabName(),
                 uniqueID = saveable.GetUniqueID(),
                 position = mono.transform.position,
-                //rotation = mono.transform.rotation,
                 stateJson = JsonUtility.ToJson(saveable.CaptureState())
             };
 
@@ -54,12 +53,6 @@ public class SaveManager : MonoBehaviour
         string json = JsonUtility.ToJson(saveFile, true);
         File.WriteAllText(path + "0", json);
     }
-
-    //public void SaveData()
-    //{
-    //    string data = JsonUtility.ToJson(nowPlayer);
-    //    File.WriteAllText(path + "0", data);
-    //}
 
     public void LoadData1()
     {
@@ -97,12 +90,6 @@ public class SaveManager : MonoBehaviour
             }
         }
     }
-
-    //public void LoadData()
-    //{
-    //    string data = File.ReadAllText(path + "0");
-    //    nowPlayer = JsonUtility.FromJson<PlayerData>(data);
-    //}
 
     public void DeleteSave()
     {

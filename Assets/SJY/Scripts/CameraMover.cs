@@ -40,20 +40,6 @@ public class CameraMover : MonoBehaviour
 
             lastMousePosition = Input.mousePosition;
         }
-
-        if (Input.GetKeyDown(KeyCode.S))
-        {
-            if (isFarmCamera)
-            {
-                transform.position = storePostition;
-                isFarmCamera = false;
-            }
-            else
-            {
-                transform.position = farmPostition;
-                isFarmCamera = true;
-            }
-        }
     }
 
     public void ChangeCameraPosition()
