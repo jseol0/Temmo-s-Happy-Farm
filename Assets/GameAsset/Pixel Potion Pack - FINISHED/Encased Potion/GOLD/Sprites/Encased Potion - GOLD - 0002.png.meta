@@ -186,7 +186,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Encased Potion - GOLD - 0002_0: 5661415502660454601
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

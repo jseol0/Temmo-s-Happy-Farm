@@ -186,7 +186,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Encased Potion - BROWN_RED - 0004_0: 3637915480732222218
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

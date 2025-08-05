@@ -186,7 +186,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Round Potion - GREEN - 0008_0: 5140273051656736771
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

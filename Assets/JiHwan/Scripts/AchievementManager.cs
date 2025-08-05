@@ -31,6 +31,7 @@ public class AchievementManager : MonoBehaviour
     public List<AchievementDefinition> achievementDefinitions = new List<AchievementDefinition>(); // 업적 정의 리스트
     public List<AchievementProgress>   achievementProgresses  = new List<AchievementProgress>()  ; // 플레이어 진행 데이터 리스트
     public event System.Action<string> OnAchievementChanged; // 업적 변경 이벤트
+    public PlayerData playerData; // 플레이어 데이터 (저장용)
 
     private void Awake()
     {
@@ -51,8 +52,29 @@ public class AchievementManager : MonoBehaviour
     private void LoadAchievements()
     {
         achievementDefinitions = new List<AchievementDefinition>(Resources.LoadAll<AchievementDefinition>("Achievements")); // "Achievements" 폴더에서 업적 정의 로드
-        
+
         // 저장 데이터 불러오기 로직 추가 예정
+        foreach (var def in AchievementManager.Instance.achievementDefinitions)
+        {
+            var saved = playerData.achievementProgresses.Find(p => p.achievementName == def.achievementName);
+            if (saved != null)
+            {
+                AchievementManager.Instance.achievementProgresses.Add(saved);
+            }
+            else
+            {
+                // 저장 데이터에 없으면 새로 생성
+                AchievementManager.Instance.achievementProgresses.Add(new AchievementProgress
+                {
+                    achievementName = def.achievementName,
+                    achievementDescription = def.achievementDescription,
+                    actionCount = 0,
+                    requiredCount = def.requiredCount,
+                    isAchieved = false,
+                    isRewardClaimed = false
+                });
+            }
+        }
 
         if (false) // 저장 데이터가 있는 경우
         {
