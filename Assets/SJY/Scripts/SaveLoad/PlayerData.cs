@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
@@ -9,6 +10,8 @@ public class PlayerData
     public int gold = 10;
     public int cropPoint = 0;
     public int treePoint = 0;
-    //±× ¿Ü Á¤ÀûÀÎ µ¥ÀÌÅÍµé
-    //ex) ¿É¼Ç ¼³Á¤°ª
+    //ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Íµï¿½
+    //ex) ï¿½É¼ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+
+    public List<AchievementProgress> achievementProgresses = new List<AchievementProgress>();
 }
