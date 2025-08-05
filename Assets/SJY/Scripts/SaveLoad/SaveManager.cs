@@ -59,6 +59,7 @@ public class SaveManager : MonoBehaviour
         string file = path + "0";
         if (!File.Exists(file))
         {
+            AchievementManager.Instance?.LoadAchievements();
             Debug.LogWarning("Save file not found: " + file);
             return;
         }
@@ -89,6 +90,8 @@ public class SaveManager : MonoBehaviour
                 saveable.RestoreState(stateObj);
             }
         }
+
+        AchievementManager.Instance?.LoadAchievements();
     }
 
     public void DeleteSave()
