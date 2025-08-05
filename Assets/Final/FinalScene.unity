@@ -4590,7 +4590,7 @@ MonoBehaviour:
   onChangeValue:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 505085201}
+      - m_Target: {fileID: 11500000, guid: 5e07c3c0320d6564b895174c2dd56137, type: 3}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 0
@@ -20937,7 +20937,6 @@ MonoBehaviour:
   infoPanel: {fileID: 1491507056}
   selectPanel: {fileID: 1740674365}
   startButton: {fileID: 2035805192}
-  resetButton: {fileID: 1255251063}
 --- !u!114 &1740674368
 MonoBehaviour:
   m_ObjectHideFlags: 0
