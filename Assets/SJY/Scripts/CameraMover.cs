@@ -1,9 +1,10 @@
+using System.Collections;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class CameraMover : MonoBehaviour
 {
     public TabEvent tabEvent;
+    public ScreenRatioManager screenRatioManager;
 
     public float moveSpeed = 5f;
     public bool isFarmCamera = true;
@@ -39,20 +40,6 @@ public class CameraMover : MonoBehaviour
 
             lastMousePosition = Input.mousePosition;
         }
-
-        if (Input.GetKeyDown(KeyCode.S))
-        {
-            if (isFarmCamera)
-            {
-                transform.position = storePostition;
-                isFarmCamera = false;
-            }
-            else
-            {
-                transform.position = farmPostition;
-                isFarmCamera = true;
-            }
-        }
     }
 
     public void ChangeCameraPosition()
@@ -63,6 +50,9 @@ public class CameraMover : MonoBehaviour
             tabEvent.ShowStoreTab();
             tabEvent.SetTabPosX(isFarmCamera);
 
+            // 1프레임 뒤에 카메라 뷰 조정
+            StartCoroutine(DelayedCameraUpdate(6f));
+
             isFarmCamera = false;
         }
         else
@@ -71,7 +61,19 @@ public class CameraMover : MonoBehaviour
             tabEvent.ShowFarmTab();
             tabEvent.SetTabPosX(isFarmCamera);
 
+            StartCoroutine(DelayedCameraUpdate(15f));
+
             isFarmCamera = true;
+        }
+    }
+
+    private IEnumerator DelayedCameraUpdate(float newSize)
+    {
+        yield return null; // 1프레임 대기
+        if (screenRatioManager != null)
+        {
+            screenRatioManager.baseOrthographicSize = newSize;
+            screenRatioManager.UpdateCameraView();
         }
     }
 }

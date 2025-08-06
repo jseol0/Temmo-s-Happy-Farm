@@ -28,6 +28,8 @@ public class SaveManager : MonoBehaviour
 
     public void SaveData1()
     {
+        Debug.Log("Save");
+
         SaveFileData saveFile = new SaveFileData();
         saveFile.playerData = nowPlayer;
 
@@ -44,7 +46,6 @@ public class SaveManager : MonoBehaviour
                 prefabName = dynamic.GetPrefabName(),
                 uniqueID = saveable.GetUniqueID(),
                 position = mono.transform.position,
-                //rotation = mono.transform.rotation,
                 stateJson = JsonUtility.ToJson(saveable.CaptureState())
             };
 
@@ -55,17 +56,14 @@ public class SaveManager : MonoBehaviour
         File.WriteAllText(path + "0", json);
     }
 
-    //public void SaveData()
-    //{
-    //    string data = JsonUtility.ToJson(nowPlayer);
-    //    File.WriteAllText(path + "0", data);
-    //}
-
     public void LoadData1()
     {
+        Debug.Log("Load");
+
         string file = path + "0";
         if (!File.Exists(file))
         {
+            AchievementManager.Instance?.LoadAchievements();
             Debug.LogWarning("Save file not found: " + file);
             return;
         }
@@ -96,21 +94,21 @@ public class SaveManager : MonoBehaviour
                 saveable.RestoreState(stateObj);
             }
         }
-    }
 
-    //public void LoadData()
-    //{
-    //    string data = File.ReadAllText(path + "0");
-    //    nowPlayer = JsonUtility.FromJson<PlayerData>(data);
-    //}
+        AchievementManager.Instance?.LoadAchievements();
+    }
 
     public void DeleteSave()
     {
+        Debug.Log("Delete Save");
+
         string filePath = path + "0";
         if (File.Exists(filePath))
         {
             File.Delete(filePath);
         }
+        AchievementManager.Instance.achievementProgresses.Clear();
+        DataClear();
     }
 
     public void DataClear()
