@@ -23,6 +23,6 @@ MonoBehaviour:
   type: 0
   SeedIcon: {fileID: 0}
   MaxGrowthStage: 0
-  TimeToGrow: 0
+  TimeToGrow: 450
   WateringCount: 0
   Sprites: []
