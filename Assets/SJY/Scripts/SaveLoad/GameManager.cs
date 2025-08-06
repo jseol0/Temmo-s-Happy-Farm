@@ -41,9 +41,33 @@ public class GameManager : MonoBehaviour
         SaveManager.Instance.SaveData1();
     }
 
-    public void addGold()
+    public void Exit()
     {
-        SaveManager.Instance.nowPlayer.gold += 10;
+        Save();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+    }
+
+
+
+    public void AddGold(int value)
+    {
+        SaveManager.Instance.nowPlayer.gold += value;
+        UpdateInfo();
+    }
+
+    public void AddCropPoint(int value)
+    {
+        SaveManager.Instance.nowPlayer.cropPoint += value;
+        UpdateInfo();
+    }
+
+    public void AddTreePoint(int value)
+    {
+        SaveManager.Instance.nowPlayer.cropPoint += value;
         UpdateInfo();
     }
 }

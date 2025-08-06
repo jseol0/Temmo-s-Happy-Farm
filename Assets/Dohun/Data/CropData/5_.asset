@@ -13,16 +13,20 @@ MonoBehaviour:
   m_Name: 5_
   m_EditorClassIdentifier: 
   DataType: 1
-  index: 0
+  index: 5
   NameString: 
   DescriptionString: 
   Cost: 0
-  SellPrice: 0
-  Icon: {fileID: 0}
+  SellPrice: 11
+  Icon: {fileID: -4292873818880085496, guid: 0ddbdd3fc0ef4244686f2455d51a4244, type: 3}
   MaxStackSize: 0
-  type: 0
-  SeedIcon: {fileID: 0}
-  MaxGrowthStage: 0
+  type: 10
+  SeedIcon: {fileID: -9115433689785856990, guid: 0ddbdd3fc0ef4244686f2455d51a4244, type: 3}
+  MaxGrowthStage: 4
   TimeToGrow: 0
-  WateringCount: 0
-  Sprites: []
+  WateringCount: 2
+  Sprites:
+  - {fileID: 3220655293762564766, guid: aaa86e5aabc961e4cbfd528187d2d9bf, type: 3}
+  - {fileID: 8170261900100007297, guid: aaa86e5aabc961e4cbfd528187d2d9bf, type: 3}
+  - {fileID: -3231000803385817452, guid: aaa86e5aabc961e4cbfd528187d2d9bf, type: 3}
+  - {fileID: 1818892797483825402, guid: aaa86e5aabc961e4cbfd528187d2d9bf, type: 3}
