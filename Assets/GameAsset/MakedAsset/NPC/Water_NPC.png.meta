@@ -1,0 +1,3081 @@
+fileFormatVersion: 2
+guid: a5bd8c7449311b04482f286993726bd7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7160612004906939669
+    second: Water_NPC_0
+  - first:
+      213: -3125383337800223753
+    second: Water_NPC_1
+  - first:
+      213: 6178801028980257709
+    second: Water_NPC_2
+  - first:
+      213: 9193720692236574259
+    second: Water_NPC_3
+  - first:
+      213: 2330665137074154348
+    second: Water_NPC_4
+  - first:
+      213: -8779232451882936670
+    second: Water_NPC_5
+  - first:
+      213: 9118327043623510579
+    second: Water_NPC_6
+  - first:
+      213: -4021986709555438085
+    second: Water_NPC_7
+  - first:
+      213: -3492645208499912257
+    second: Water_NPC_8
+  - first:
+      213: -5431389898564284612
+    second: Water_NPC_9
+  - first:
+      213: -8276474481235552834
+    second: Water_NPC_10
+  - first:
+      213: -7404804469612863714
+    second: Water_NPC_11
+  - first:
+      213: 6123741192251539514
+    second: Water_NPC_12
+  - first:
+      213: -1872124455680237854
+    second: Water_NPC_13
+  - first:
+      213: -5903865856559831958
+    second: Water_NPC_14
+  - first:
+      213: 381251989139839615
+    second: Water_NPC_15
+  - first:
+      213: 7873269860636300499
+    second: Water_NPC_16
+  - first:
+      213: 7870999153227322445
+    second: Water_NPC_17
+  - first:
+      213: 8869093270431261028
+    second: Water_NPC_18
+  - first:
+      213: -7780204262318543319
+    second: Water_NPC_19
+  - first:
+      213: 3975230327015776720
+    second: Water_NPC_20
+  - first:
+      213: -479411633836507380
+    second: Water_NPC_21
+  - first:
+      213: -5397065945434535509
+    second: Water_NPC_22
+  - first:
+      213: -6625890568110816868
+    second: Water_NPC_23
+  - first:
+      213: -8131324856493145046
+    second: Water_NPC_24
+  - first:
+      213: 603991443382063737
+    second: Water_NPC_25
+  - first:
+      213: -7311028180610520341
+    second: Water_NPC_26
+  - first:
+      213: -5527132934790434651
+    second: Water_NPC_27
+  - first:
+      213: -8393537391777756699
+    second: Water_NPC_28
+  - first:
+      213: 4910607513606179010
+    second: Water_NPC_29
+  - first:
+      213: 2985428589935240559
+    second: Water_NPC_30
+  - first:
+      213: -4623451918924680476
+    second: Water_NPC_31
+  - first:
+      213: -8282354336639929995
+    second: Water_NPC_32
+  - first:
+      213: 577193582721612599
+    second: Water_NPC_33
+  - first:
+      213: -3827458414134784011
+    second: Water_NPC_34
+  - first:
+      213: -4665009758664953686
+    second: Water_NPC_35
+  - first:
+      213: 2252531914936890903
+    second: Water_NPC_36
+  - first:
+      213: 7886904969053028825
+    second: Water_NPC_37
+  - first:
+      213: 4802862054659830084
+    second: Water_NPC_38
+  - first:
+      213: -8594986318687870817
+    second: Water_NPC_39
+  - first:
+      213: 4387183405932899261
+    second: Water_NPC_40
+  - first:
+      213: 8745133762361633062
+    second: Water_NPC_41
+  - first:
+      213: -1357503983041669718
+    second: Water_NPC_42
+  - first:
+      213: 1599977468707920120
+    second: Water_NPC_43
+  - first:
+      213: -7491898839159854509
+    second: Water_NPC_44
+  - first:
+      213: 5019399130382972792
+    second: Water_NPC_45
+  - first:
+      213: -1764660992065916515
+    second: Water_NPC_46
+  - first:
+      213: -5324596173441702963
+    second: Water_NPC_47
+  - first:
+      213: -7783740189246207772
+    second: Water_NPC_48
+  - first:
+      213: 8162860870243935393
+    second: Water_NPC_49
+  - first:
+      213: -5288232678566073148
+    second: Water_NPC_50
+  - first:
+      213: 4807099591924658436
+    second: Water_NPC_51
+  - first:
+      213: 2935884728444918563
+    second: Water_NPC_52
+  - first:
+      213: 6183002963646052953
+    second: Water_NPC_53
+  - first:
+      213: -4461643333582135979
+    second: Water_NPC_54
+  - first:
+      213: 7199637438628644952
+    second: Water_NPC_55
+  - first:
+      213: -7441886927464944619
+    second: Water_NPC_56
+  - first:
+      213: 5564634802003030598
+    second: Water_NPC_57
+  - first:
+      213: 1084574298088656901
+    second: Water_NPC_58
+  - first:
+      213: -1516954618620345903
+    second: Water_NPC_59
+  - first:
+      213: 8342828600089148389
+    second: Water_NPC_60
+  - first:
+      213: 1525763819597674065
+    second: Water_NPC_61
+  - first:
+      213: 7098059354968037387
+    second: Water_NPC_62
+  - first:
+      213: -3896352609914118039
+    second: Water_NPC_63
+  - first:
+      213: 7679807813374352067
+    second: Water_NPC_64
+  - first:
+      213: 174663785125306574
+    second: Water_NPC_65
+  - first:
+      213: 7285867021723652482
+    second: Water_NPC_66
+  - first:
+      213: -435402525494731974
+    second: Water_NPC_67
+  - first:
+      213: 8601520410513395108
+    second: Water_NPC_68
+  - first:
+      213: 2164422207178908922
+    second: Water_NPC_69
+  - first:
+      213: 6210626097763086254
+    second: Water_NPC_70
+  - first:
+      213: -4477428883047634042
+    second: Water_NPC_71
+  - first:
+      213: 6340128888919244917
+    second: Water_NPC_72
+  - first:
+      213: -6741113675304479580
+    second: Water_NPC_73
+  - first:
+      213: 7249705109730351127
+    second: Water_NPC_74
+  - first:
+      213: -3013987924225960510
+    second: Water_NPC_75
+  - first:
+      213: -2112877294232330509
+    second: Water_NPC_76
+  - first:
+      213: 8666433376831468901
+    second: Water_NPC_77
+  - first:
+      213: 2817122163413974119
+    second: Water_NPC_78
+  - first:
+      213: 2323930702867758826
+    second: Water_NPC_79
+  - first:
+      213: -6708394830330645922
+    second: Water_NPC_80
+  - first:
+      213: -8524404828396956420
+    second: Water_NPC_81
+  - first:
+      213: 3398390955743286400
+    second: Water_NPC_82
+  - first:
+      213: 6722057521562762065
+    second: Water_NPC_83
+  - first:
+      213: -6522637054150955172
+    second: Water_NPC_84
+  - first:
+      213: 429383195890430459
+    second: Water_NPC_85
+  - first:
+      213: 882951063637846960
+    second: Water_NPC_86
+  - first:
+      213: -3449543435127042951
+    second: Water_NPC_87
+  - first:
+      213: 772375006308079991
+    second: Water_NPC_88
+  - first:
+      213: 4770660457950315182
+    second: Water_NPC_89
+  - first:
+      213: -1251855452849069996
+    second: Water_NPC_90
+  - first:
+      213: -4710242999034750151
+    second: Water_NPC_91
+  - first:
+      213: 4594796271552639041
+    second: Water_NPC_92
+  - first:
+      213: 2362701483087865920
+    second: Water_NPC_93
+  - first:
+      213: 1290950895506441754
+    second: Water_NPC_94
+  - first:
+      213: -3841566161561851997
+    second: Water_NPC_95
+  - first:
+      213: -8601243251673435974
+    second: Water_NPC_96
+  - first:
+      213: -3395444863374785991
+    second: Water_NPC_97
+  - first:
+      213: 1410125059924511585
+    second: Water_NPC_98
+  - first:
+      213: 225195379880140958
+    second: Water_NPC_99
+  - first:
+      213: -5720041979577847458
+    second: Water_NPC_100
+  - first:
+      213: -5787909097648176551
+    second: Water_NPC_101
+  - first:
+      213: -2668950482680483012
+    second: Water_NPC_102
+  - first:
+      213: -5668110072992540361
+    second: Water_NPC_103
+  - first:
+      213: -3088517228663157585
+    second: Water_NPC_104
+  - first:
+      213: 3977363262999430613
+    second: Water_NPC_105
+  - first:
+      213: -4688819295164484024
+    second: Water_NPC_106
+  - first:
+      213: 8713945339524481335
+    second: Water_NPC_107
+  - first:
+      213: -2557293688925330654
+    second: Water_NPC_108
+  - first:
+      213: 5182692647734352756
+    second: Water_NPC_109
+  - first:
+      213: 29585523442406284
+    second: Water_NPC_110
+  - first:
+      213: -8960597707503319829
+    second: Water_NPC_111
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Water_NPC_0
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 543
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51530ee0eaa9f5360800000000000000
+      internalID: 7160612004906939669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 543
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f33e7bc96860a4d0800000000000000
+      internalID: -3125383337800223753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_2
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 543
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da3bf269cc28fb550800000000000000
+      internalID: 6178801028980257709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_3
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 543
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33e5be85248a69f70800000000000000
+      internalID: 9193720692236574259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_4
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 543
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6b21b1089f285020800000000000000
+      internalID: 2330665137074154348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_5
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 543
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a69fe07996e92680800000000000000
+      internalID: -8779232451882936670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_6
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 543
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 332640d922eca8e70800000000000000
+      internalID: 9118327043623510579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_7
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 543
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfd1b95a5680f28c0800000000000000
+      internalID: -4021986709555438085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_8
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 495
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb184ec00b1a78fc0800000000000000
+      internalID: -3492645208499912257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_9
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 495
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3f4e6bf9a3df94b0800000000000000
+      internalID: -5431389898564284612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_10
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 495
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb59e595f4e042d80800000000000000
+      internalID: -8276474481235552834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_11
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 495
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1f10853199dc3990800000000000000
+      internalID: -7404804469612863714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_12
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 495
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a30849c5b26ebf450800000000000000
+      internalID: 6123741192251539514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_13
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 495
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ee9bdbf9b0e406e0800000000000000
+      internalID: -1872124455680237854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_14
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 495
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a64a1329841411ea0800000000000000
+      internalID: -5903865856559831958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_15
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 495
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a57960aaa7a4500800000000000000
+      internalID: 381251989139839615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_16
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 447
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d414005939734d60800000000000000
+      internalID: 7873269860636300499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_17
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 447
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d44d38b07086b3d60800000000000000
+      internalID: 7870999153227322445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_18
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 447
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 461ecd7c659551b70800000000000000
+      internalID: 8869093270431261028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_19
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 447
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92ee588d179270490800000000000000
+      internalID: -7780204262318543319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_20
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 447
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d1a226bbeada2730800000000000000
+      internalID: 3975230327015776720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_21
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 447
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0f3cf7b8a9c859f0800000000000000
+      internalID: -479411633836507380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_22
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 447
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba944051e15c915b0800000000000000
+      internalID: -5397065945434535509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_23
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 447
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c91c42f32ab1c04a0800000000000000
+      internalID: -6625890568110816868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_24
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 399
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a240c67ef1bb72f80800000000000000
+      internalID: -8131324856493145046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_25
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 399
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 972d926840fc16800800000000000000
+      internalID: 603991443382063737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_26
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 399
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beae6dfea920a8a90800000000000000
+      internalID: -7311028180610520341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_27
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 399
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0347b31edab43b0800000000000000
+      internalID: -5527132934790434651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_28
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 399
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e9c02a863a248b80800000000000000
+      internalID: -8393537391777756699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_29
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 399
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c84cdf148bf52440800000000000000
+      internalID: 4910607513606179010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_30
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 399
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f65a26d2c7f5e6920800000000000000
+      internalID: 2985428589935240559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_31
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 399
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e27560d9f236dfb0800000000000000
+      internalID: -4623451918924680476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_32
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 352
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57139a4dc9a2f0d80800000000000000
+      internalID: -8282354336639929995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_33
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 351
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73bb1c0618a920800800000000000000
+      internalID: 577193582721612599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_34
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 351
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ff8ae0e9d222eac0800000000000000
+      internalID: -3827458414134784011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_35
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 351
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa07b0d375e824fb0800000000000000
+      internalID: -4665009758664953686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_36
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 352
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7163b0b97d9924f10800000000000000
+      internalID: 2252531914936890903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_37
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 351
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d14ba1684ae37d60800000000000000
+      internalID: 7886904969053028825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_38
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 351
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 441b331979137a240800000000000000
+      internalID: 4802862054659830084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_39
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 351
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9064493b7978b880800000000000000
+      internalID: -8594986318687870817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_40
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 304
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb6e1b301862ec30800000000000000
+      internalID: 4387183405932899261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_41
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 303
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62927dab2d4fc5970800000000000000
+      internalID: 8745133762361633062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_42
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 303
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa59f9dd15d292de0800000000000000
+      internalID: -1357503983041669718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_43
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 303
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f8d6fed703443610800000000000000
+      internalID: 1599977468707920120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_44
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 304
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35a27b613bd670890800000000000000
+      internalID: -7491898839159854509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_45
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 303
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 877b1684aec78a540800000000000000
+      internalID: 5019399130382972792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_46
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 303
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d913ce26d2aa287e0800000000000000
+      internalID: -1764660992065916515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_47
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 303
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc36a9dbdfb3b16b0800000000000000
+      internalID: -5324596173441702963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_48
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 255
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e84c04b9899af390800000000000000
+      internalID: -7783740189246207772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_49
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 255
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a463d976be484170800000000000000
+      internalID: 8162860870243935393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_50
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 255
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cce478a56c6c96b0800000000000000
+      internalID: -5288232678566073148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_51
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 255
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40138981c9f36b240800000000000000
+      internalID: 4807099591924658436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_52
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 255
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32b14740b9b5eb820800000000000000
+      internalID: 2935884728444918563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_53
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 255
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95a7f4dbf607ec550800000000000000
+      internalID: 6183002963646052953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_54
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 255
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55dd853e60f0512c0800000000000000
+      internalID: -4461643333582135979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_55
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 255
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8584019ea104ae360800000000000000
+      internalID: 7199637438628644952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_56
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 207
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51c24dda44b19b890800000000000000
+      internalID: -7441886927464944619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_57
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 207
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 642ba26aedd893d40800000000000000
+      internalID: 5564634802003030598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_58
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 207
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 500d71ae39e2d0f00800000000000000
+      internalID: 1084574298088656901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_59
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 207
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d10fb0cfc1b2fae0800000000000000
+      internalID: -1516954618620345903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_60
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 207
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eb784ad86ea7c370800000000000000
+      internalID: 8342828600089148389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_61
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 207
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 156334e2c1a9c2510800000000000000
+      internalID: 1525763819597674065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_62
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 207
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b08128f406f518260800000000000000
+      internalID: 7098059354968037387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_63
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 207
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 960276ee1ff5de9c0800000000000000
+      internalID: -3896352609914118039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_64
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 157
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ca92735488249a60800000000000000
+      internalID: 7679807813374352067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_65
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 159
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec0e48389c78c6200800000000000000
+      internalID: 174663785125306574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_66
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 159
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 281529e34799c1560800000000000000
+      internalID: 7285867021723652482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_67
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 159
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3b149db5b325f9f0800000000000000
+      internalID: -435402525494731974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_68
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 159
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ad4ce49d3dbe5770800000000000000
+      internalID: 8601520410513395108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_69
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 159
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af4add2a782990e10800000000000000
+      internalID: 2164422207178908922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_70
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 159
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaf60f5d783903650800000000000000
+      internalID: 6210626097763086254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_71
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 157
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68b2fde372afcd1c0800000000000000
+      internalID: -4477428883047634042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_72
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 111
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 570493e02a9acf750800000000000000
+      internalID: 6340128888919244917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_73
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 111
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a4d2f804d0c272a0800000000000000
+      internalID: -6741113675304479580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_74
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 111
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 718dfcff2602c9460800000000000000
+      internalID: 7249705109730351127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_75
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 111
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c5d133a3f92c26d0800000000000000
+      internalID: -3013987924225960510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_76
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 111
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fe1b4f9b4d8da2e0800000000000000
+      internalID: -2112877294232330509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_77
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 111
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 565f0af4d3b554870800000000000000
+      internalID: 8666433376831468901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_78
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 111
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76c7b2f8ead681720800000000000000
+      internalID: 2817122163413974119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_79
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 111
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aee7e0b59a2404020800000000000000
+      internalID: 2323930702867758826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_80
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 63
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e523315c17ef6e2a0800000000000000
+      internalID: -6708394830330645922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_81
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 63
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf456c909fa33b980800000000000000
+      internalID: -8524404828396956420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_82
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 69
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0849afc9192892f20800000000000000
+      internalID: 3398390955743286400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_83
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 63
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15bbd7c63bb894d50800000000000000
+      internalID: 6722057521562762065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_84
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 67
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5f288c5820fa75a0800000000000000
+      internalID: -6522637054150955172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_85
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 63
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf1329fddb975f500800000000000000
+      internalID: 429383195890430459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_86
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 67
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bbef26705fd04c00800000000000000
+      internalID: 882951063637846960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_87
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 63
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97cc8ffa582c020d0800000000000000
+      internalID: -3449543435127042951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_88
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 67
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 779126cd9f608ba00800000000000000
+      internalID: 772375006308079991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_89
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 63
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea28124196ac43240800000000000000
+      internalID: 4770660457950315182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_90
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 67
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 450abc6291480aee0800000000000000
+      internalID: -1251855452849069996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_91
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 63
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b53c4c2fad1aeb0800000000000000
+      internalID: -4710242999034750151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_92
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 69
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1403f2d5ddef3cf30800000000000000
+      internalID: 4594796271552639041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_93
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 63
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 048adb11b700ac020800000000000000
+      internalID: 2362701483087865920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_94
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 63
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a16422deff06ae110800000000000000
+      internalID: 1290950895506441754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_95
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 63
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a7e1f6fde300bac0800000000000000
+      internalID: -3841566161561851997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_96
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 15
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab0774d75de32a880800000000000000
+      internalID: -8601243251673435974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_97
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 15
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9320f18f2e4f0e0d0800000000000000
+      internalID: -3395444863374785991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_98
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 15
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16b4da55545c19310800000000000000
+      internalID: 1410125059924511585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_99
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 21
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e90a0de310e002300800000000000000
+      internalID: 225195379880140958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_100
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 15
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e51b0fa20245e90b0800000000000000
+      internalID: -5720041979577847458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_101
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 19
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 952cd6267573dafa0800000000000000
+      internalID: -5787909097648176551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_102
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 15
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c33f8bc3dabf5fad0800000000000000
+      internalID: -2668950482680483012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_103
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 19
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73957776be3d651b0800000000000000
+      internalID: -5668110072992540361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_104
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 15
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faccbd6b1f16325d0800000000000000
+      internalID: -3088517228663157585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_105
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 19
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d505c190de623730800000000000000
+      internalID: 3977363262999430613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_106
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 15
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84639b781b7fdeeb0800000000000000
+      internalID: -4688819295164484024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_107
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 19
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 731078a2e172ee870800000000000000
+      internalID: 8713945339524481335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_108
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 15
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 223e14560faa28cd0800000000000000
+      internalID: -2557293688925330654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_109
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 21
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47b1c38018f9ce740800000000000000
+      internalID: 5182692647734352756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_110
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 15
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c83574770eb196000800000000000000
+      internalID: 29585523442406284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water_NPC_111
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 15
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be4c51d3cdf85a380800000000000000
+      internalID: -8960597707503319829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Water_NPC_0: 7160612004906939669
+      Water_NPC_1: -3125383337800223753
+      Water_NPC_10: -8276474481235552834
+      Water_NPC_100: -5720041979577847458
+      Water_NPC_101: -5787909097648176551
+      Water_NPC_102: -2668950482680483012
+      Water_NPC_103: -5668110072992540361
+      Water_NPC_104: -3088517228663157585
+      Water_NPC_105: 3977363262999430613
+      Water_NPC_106: -4688819295164484024
+      Water_NPC_107: 8713945339524481335
+      Water_NPC_108: -2557293688925330654
+      Water_NPC_109: 5182692647734352756
+      Water_NPC_11: -7404804469612863714
+      Water_NPC_110: 29585523442406284
+      Water_NPC_111: -8960597707503319829
+      Water_NPC_12: 6123741192251539514
+      Water_NPC_13: -1872124455680237854
+      Water_NPC_14: -5903865856559831958
+      Water_NPC_15: 381251989139839615
+      Water_NPC_16: 7873269860636300499
+      Water_NPC_17: 7870999153227322445
+      Water_NPC_18: 8869093270431261028
+      Water_NPC_19: -7780204262318543319
+      Water_NPC_2: 6178801028980257709
+      Water_NPC_20: 3975230327015776720
+      Water_NPC_21: -479411633836507380
+      Water_NPC_22: -5397065945434535509
+      Water_NPC_23: -6625890568110816868
+      Water_NPC_24: -8131324856493145046
+      Water_NPC_25: 603991443382063737
+      Water_NPC_26: -7311028180610520341
+      Water_NPC_27: -5527132934790434651
+      Water_NPC_28: -8393537391777756699
+      Water_NPC_29: 4910607513606179010
+      Water_NPC_3: 9193720692236574259
+      Water_NPC_30: 2985428589935240559
+      Water_NPC_31: -4623451918924680476
+      Water_NPC_32: -8282354336639929995
+      Water_NPC_33: 577193582721612599
+      Water_NPC_34: -3827458414134784011
+      Water_NPC_35: -4665009758664953686
+      Water_NPC_36: 2252531914936890903
+      Water_NPC_37: 7886904969053028825
+      Water_NPC_38: 4802862054659830084
+      Water_NPC_39: -8594986318687870817
+      Water_NPC_4: 2330665137074154348
+      Water_NPC_40: 4387183405932899261
+      Water_NPC_41: 8745133762361633062
+      Water_NPC_42: -1357503983041669718
+      Water_NPC_43: 1599977468707920120
+      Water_NPC_44: -7491898839159854509
+      Water_NPC_45: 5019399130382972792
+      Water_NPC_46: -1764660992065916515
+      Water_NPC_47: -5324596173441702963
+      Water_NPC_48: -7783740189246207772
+      Water_NPC_49: 8162860870243935393
+      Water_NPC_5: -8779232451882936670
+      Water_NPC_50: -5288232678566073148
+      Water_NPC_51: 4807099591924658436
+      Water_NPC_52: 2935884728444918563
+      Water_NPC_53: 6183002963646052953
+      Water_NPC_54: -4461643333582135979
+      Water_NPC_55: 7199637438628644952
+      Water_NPC_56: -7441886927464944619
+      Water_NPC_57: 5564634802003030598
+      Water_NPC_58: 1084574298088656901
+      Water_NPC_59: -1516954618620345903
+      Water_NPC_6: 9118327043623510579
+      Water_NPC_60: 8342828600089148389
+      Water_NPC_61: 1525763819597674065
+      Water_NPC_62: 7098059354968037387
+      Water_NPC_63: -3896352609914118039
+      Water_NPC_64: 7679807813374352067
+      Water_NPC_65: 174663785125306574
+      Water_NPC_66: 7285867021723652482
+      Water_NPC_67: -435402525494731974
+      Water_NPC_68: 8601520410513395108
+      Water_NPC_69: 2164422207178908922
+      Water_NPC_7: -4021986709555438085
+      Water_NPC_70: 6210626097763086254
+      Water_NPC_71: -4477428883047634042
+      Water_NPC_72: 6340128888919244917
+      Water_NPC_73: -6741113675304479580
+      Water_NPC_74: 7249705109730351127
+      Water_NPC_75: -3013987924225960510
+      Water_NPC_76: -2112877294232330509
+      Water_NPC_77: 8666433376831468901
+      Water_NPC_78: 2817122163413974119
+      Water_NPC_79: 2323930702867758826
+      Water_NPC_8: -3492645208499912257
+      Water_NPC_80: -6708394830330645922
+      Water_NPC_81: -8524404828396956420
+      Water_NPC_82: 3398390955743286400
+      Water_NPC_83: 6722057521562762065
+      Water_NPC_84: -6522637054150955172
+      Water_NPC_85: 429383195890430459
+      Water_NPC_86: 882951063637846960
+      Water_NPC_87: -3449543435127042951
+      Water_NPC_88: 772375006308079991
+      Water_NPC_89: 4770660457950315182
+      Water_NPC_9: -5431389898564284612
+      Water_NPC_90: -1251855452849069996
+      Water_NPC_91: -4710242999034750151
+      Water_NPC_92: 4594796271552639041
+      Water_NPC_93: 2362701483087865920
+      Water_NPC_94: 1290950895506441754
+      Water_NPC_95: -3841566161561851997
+      Water_NPC_96: -8601243251673435974
+      Water_NPC_97: -3395444863374785991
+      Water_NPC_98: 1410125059924511585
+      Water_NPC_99: 225195379880140958
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

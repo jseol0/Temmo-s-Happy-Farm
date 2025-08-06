@@ -4,8 +4,17 @@ public enum CropType
 {
     carrot,
     corn,
+    cabbage,
+    tomato,
+    eggplant,
+    napacabbage,
+    rice,
+    pumpkin,
+    radish,
+    cucumber,
     nothing
 }
+
 [CreateAssetMenu(menuName = "Data/CropData")]
 public class CropData : ItemData, IDataWithKey<CropType>
 {
@@ -14,6 +23,7 @@ public class CropData : ItemData, IDataWithKey<CropType>
     public Sprite SeedIcon;
     public int MaxGrowthStage;
     public float TimeToGrow;
+    public int WateringCount;
     public Sprite[] Sprites; // 각 성장 단계에서 스프라이트
 
     public CropType GetKey()
@@ -35,13 +45,13 @@ public class CropData : ItemData, IDataWithKey<CropType>
         if (Sprites != null && MaxGrowthStage < Sprites.Length)
         {
             Debug.LogWarning($"{NameString} 작물의 최대 성장 단계보다 스프라이트의 수가 많습니다");
-            return; 
+            return;
         }
 
         if (Sprites == null || Sprites.Length != MaxGrowthStage)
         {
             Sprite[] newSprite = new Sprite[MaxGrowthStage];
-            for(int i = 0; i < (Sprites?.Length ?? 0) ; i++)
+            for (int i = 0; i < (Sprites?.Length ?? 0); i++)
             {
                 newSprite[i] = Sprites[i];
             }

@@ -6,23 +6,12 @@ public class PlaceableObject : MonoBehaviour
     private Vector3 offset;
     private float zDepth = 5f;
 
-    void OnMouseDown()
+    public void EnableDragging()
     {
-        if (Input.GetMouseButton(1)) // 우클릭이면 삭제
-        {
-            Destroy(gameObject);
-            return;
-        }
-
-        // 좌클릭 → 드래그 시작
-        if (Input.GetMouseButton(0))
-        {
-            isDragging = true;
-            offset = transform.position - GetMouseWorldPosition();
-        }
+        isDragging = true;
     }
 
-    void OnMouseUp()
+    public void DisableDragging()
     {
         isDragging = false;
     }
@@ -32,14 +21,17 @@ public class PlaceableObject : MonoBehaviour
         if (isDragging)
         {
             Vector3 pos = GetMouseWorldPosition() + offset;
-
-            // 격자 스냅 적용
             float gridSize = 1f;
             float x = Mathf.Round(pos.x / gridSize) * gridSize;
             float y = Mathf.Round(pos.y / gridSize) * gridSize;
 
             transform.position = new Vector3(x, y, transform.position.z);
         }
+    }
+
+    void OnMouseDown()
+    {
+        offset = transform.position - GetMouseWorldPosition();
     }
 
     Vector3 GetMouseWorldPosition()
