@@ -8,24 +8,24 @@ public class AchievementListGenerator : MonoBehaviour
     public GameObject achievementPrefab;
     public ScrollRect scrollRect; // 인스펙터에서 연결
 
+    [SerializeField]
     private List<GameObject> spawnedItems = new List<GameObject>();
 
     // 탭이 열릴 때 호출
     public void OpenTab()
     {
         Populate();
-        gameObject.SetActive(true);
     }
 
     // 탭이 닫힐 때 호출
     public void CloseTab()
     {
         Clear();
-        gameObject.SetActive(false);
     }
 
     public void Populate()
     {
+        Debug.Log("Populating Achievement List");
         Clear();
 
         var achievementDataList = AchievementManager.Instance.achievementProgresses;

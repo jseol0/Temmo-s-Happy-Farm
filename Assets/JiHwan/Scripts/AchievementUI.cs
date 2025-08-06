@@ -14,6 +14,10 @@ public class AchievementUI : MonoBehaviour
 
     private AchievementProgress progress;
 
+    public void Awake()
+    {
+        claimedImage.gameObject.SetActive(false);
+    }
     public void SetData(AchievementProgress data)
     {
         progress = data;
@@ -23,6 +27,7 @@ public class AchievementUI : MonoBehaviour
         requiredCountText.text = $"{AchievementManager.Instance.achievementDefinitions.Find(d => d.achievementName == progress.achievementName)?.requiredCount}";
         statusText.text = progress.isAchieved ? progress.isRewardClaimed ? "Claimed" : "Clear" : "In Progress";
         claimButton.interactable = progress.isAchieved && !progress.isRewardClaimed;
+        claimedImage.gameObject.SetActive(progress.isRewardClaimed);
     }
 
     public void OnClickClaim()
