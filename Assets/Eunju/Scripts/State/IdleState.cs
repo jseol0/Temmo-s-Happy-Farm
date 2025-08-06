@@ -36,7 +36,7 @@ public class IdleState : IState
 
         // A* °æ·Î Å½»ö
         var path = Pathfinding.Instance.FindPath(character.transform.position, nextTask.targetPosition);
-        Debug.Log($"[IdleState] °æ·Î Å½»ö ¿äÃ»: from {character.transform.position} to {nextTask.targetPosition}");
+        //Debug.Log($"[IdleState] °æ·Î Å½»ö ¿äÃ»: from {character.transform.position} to {nextTask.targetPosition}");
 
         if (path != null && path.Count > 0)
         {

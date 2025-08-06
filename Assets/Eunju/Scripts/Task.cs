@@ -8,17 +8,19 @@ public enum TaskType
     Plant,         // 씨앗 심기 (→ PlantingState)
     Harvest,       // 작물 수확 (→ HarvestingState)
     Chop,          // 나무 열매 수확 (→ ChoppingState)
-    Potion         // 포션 제작 (→ PotionState)
+    Potion ,       // 포션 제작 (→ PotionState)
+    Storage        // 창고로 운반
 }
 
 /// 우선순위 조정을 위한 작업 그룹 분류
 public enum TaskGroup
 {
     Water,  // 모든 물 관련 작업
-    Plant,    // 괭이질 관련
-    Chop,    // 나무 관련
+    Plant,    // 씨앗심기
+    Chop,
     Harvest,
-    Potion
+    Potion,
+    Storage // 창고로 운반
 }
 
 /// 실제로 처리되는 작업 정보 클래스

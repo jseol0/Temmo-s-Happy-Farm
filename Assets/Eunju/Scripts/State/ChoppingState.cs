@@ -1,3 +1,4 @@
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 /// 도끼질(Chop) 작업 처리 상태
@@ -29,6 +30,14 @@ public class ChoppingState : IState
             fruitTree.Shake();
             fruitTree.CompleteHarvest();  // 과일 나무 수확 처리
         }
+
+        // 벌목 후 Storage Task 자동 추가
+        Vector2 storagePos = character.storagePoint.position;
+        Task storageTask = new Task(TaskType.Storage, storagePos);
+        character.EnqueueTask(storageTask);
+
+        Debug.Log($"[ChoppingState] Storage Task 캐릭터에게 직접 큐잉됨!");
+
 
         // 작업 종료 처리
         character.CompleteCurrentTaskAndIdle();

@@ -33,6 +33,9 @@ public class CharacterController : MonoBehaviour
     public int currentWater = 3;
     public Transform wellTarget;
 
+    // 창고 위치
+    public Transform storagePoint;  // 창고 위치 직접 참조
+
     private IState currentState;
 
     void Start()
@@ -109,9 +112,11 @@ public class CharacterController : MonoBehaviour
     public void OnWorkAnimationComplete()
     {
         if (currentState is WateringState ws) ws.OnAnimationComplete();
-        else if (currentState is PlantingState hs) hs.OnAnimationComplete();
+        else if (currentState is PlantingState ps) ps.OnAnimationComplete();
         else if (currentState is ChoppingState cs) cs.OnAnimationComplete();
+        else if (currentState is HarvestingState hs) hs.OnAnimationComplete();
     }
+
 
     /// 현재 작업 완료 후 Idle로 복귀
     public void CompleteCurrentTaskAndIdle()
@@ -124,31 +129,4 @@ public class CharacterController : MonoBehaviour
 
         ChangeState(new IdleState(this));
     }
-
-    /*/// 타겟에 도착했는지 판별
-    void OnTriggerEnter2D(Collider2D other)
-    {
-        if (currentTask == null || currentTask.targetObject == null) return;
-
-        if (other.gameObject == currentTask.targetObject)
-        {
-            Debug.Log($"[도착 감지] {other.name}에 도착!");
-
-            switch (currentTask.type)
-            {
-                case TaskType.FillTrough:
-                    ChangeState(new FillTroughState(this, currentTask.targetPosition));
-                    break;
-                case TaskType.Chop:
-                    ChangeState(new ChoppingState(this, currentTask.targetPosition));
-                    break;
-                case TaskType.Plant:
-                    ChangeState(new PlantingState(this, currentTask.targetPosition));
-                    break;
-                case TaskType.WaterGround:
-                    ChangeState(new WateringState(this, currentTask.targetPosition));
-                    break;
-            }
-        }
-    }*/
 }

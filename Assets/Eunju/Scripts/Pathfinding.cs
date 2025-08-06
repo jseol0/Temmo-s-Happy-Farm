@@ -21,23 +21,23 @@ public class Pathfinding : MonoBehaviour
         Vector3Int start = tilemap.WorldToCell(new Vector3(startWorldPos.x, startWorldPos.y, 0));
         Vector3Int goal = tilemap.WorldToCell(new Vector3(goalWorldPos.x, goalWorldPos.y, 0));
 
-        Debug.Log($"[A*] 요청: start={start} / goal={goal}");
+        //Debug.Log($"[A*] 요청: start={start} / goal={goal}");
 
         // 시작 지점에 타일이 없으면 경로 못 찾음
         if (!tilemap.HasTile(start))
         {
-            Debug.LogWarning($"[A*] 시작 타일 없음: {start}");
+            //Debug.LogWarning($"[A*] 시작 타일 없음: {start}");
             return null;
         }
 
         // 목표 지점이 장애물일 경우: 근처의 가장 가까운 이동 가능한 셀로 변경
         if (!IsWalkable(goal))
         {
-            Debug.LogWarning($"[A*] 도착 셀에 장애물 존재: {goal}");
+            //Debug.LogWarning($"[A*] 도착 셀에 장애물 존재: {goal}");
             goal = GetNearestWalkable(goal, startWorldPos);
             if (!tilemap.HasTile(goal))
             {
-                Debug.LogWarning("[A*] 주변에도 유효한 목표 없음");
+                //Debug.LogWarning("[A*] 주변에도 유효한 목표 없음");
                 return null;
             }
         }

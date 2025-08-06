@@ -17,7 +17,7 @@ public class TaskManager : MonoBehaviour
 
         allTasks.Add(task);
 
-        Debug.Log($"[TaskManager] Task Ãß°¡µÊ: {task.type} @ {task.targetPosition}");
+        //Debug.Log($"[TaskManager] Task Ãß°¡µÊ: {task.type} @ {task.targetPosition}");
     }
 
     public void RemoveTask(Task task) => allTasks.Remove(task);

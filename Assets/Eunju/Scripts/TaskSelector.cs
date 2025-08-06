@@ -66,7 +66,7 @@ public class TaskSelector : MonoBehaviour
             int priority = taskGroupPriorities.ContainsKey(group) ? taskGroupPriorities[group] : 99;
             float dist = Vector3.Distance(self.transform.position, task.targetPosition);
 
-            Debug.Log($"[Selector] 후보: {task.type} | 그룹: {group} | 우선순위: {priority} | 거리: {dist}");
+            //Debug.Log($"[Selector] 후보: {task.type} | 그룹: {group} | 우선순위: {priority} | 거리: {dist}");
 
             if (priority < bestPriority || (priority == bestPriority && dist < bestDist))
             {
@@ -79,7 +79,7 @@ public class TaskSelector : MonoBehaviour
         if (bestTask != null)
         {
             var group = typeToGroup[bestTask.type];
-            Debug.Log($"선택됨: {bestTask.type} @ {bestTask.targetPosition} | 그룹: {group} | 우선순위: {taskGroupPriorities[group]}");
+            //Debug.Log($"선택됨: {bestTask.type} @ {bestTask.targetPosition} | 그룹: {group} | 우선순위: {taskGroupPriorities[group]}");
         }
 
         return bestTask;

@@ -93,6 +93,9 @@ public class FollowPathState : IState
             case TaskType.Potion:
                 character.ChangeState(new PotionState(character));
                 break;
+            case TaskType.Storage:
+                character.ChangeState(new StorageState(character, task.targetPosition));
+                break;
         }
 
     }
