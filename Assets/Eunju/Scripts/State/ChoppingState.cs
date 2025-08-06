@@ -27,7 +27,7 @@ public class ChoppingState : IState
         if (character.currentTask.targetObject.TryGetComponent(out FruitTreeController fruitTree))
         {
             fruitTree.Shake();
-            fruitTree.CompleteHarvest();
+            fruitTree.CompleteHarvest();  // 과일 나무 수확 처리
         }
 
         // 작업 종료 처리

@@ -22,9 +22,9 @@ public class WateringState : IState
     {
         if (!animationDone) return;
 
-        if (character.currentTask.targetObject.TryGetComponent(out FarmController farm))
+        if (character.currentTask.targetObject.TryGetComponent(out CropFieldController cropTile))
         {
-            farm.CompleteWatering();
+            cropTile.NotifyWateredToFarm();  // 타일 상태 변경 & FarmController에게 알림
         }
 
         character.currentWater--;

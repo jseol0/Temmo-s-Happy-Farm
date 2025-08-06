@@ -19,10 +19,11 @@ public class HarvestingState : IState
 
     public void Update()
     {
-        if (character.currentTask.targetObject.TryGetComponent(out FarmController farm))
+        if (character.currentTask.targetObject.TryGetComponent(out CropFieldController cropTile))
         {
-            farm.CompleteHarvest();
+            cropTile.NotifyHarvestedToFarm();  // 타일 상태 변경 & FarmController에게 알림
         }
+
         character.CompleteCurrentTaskAndIdle();
 
     }

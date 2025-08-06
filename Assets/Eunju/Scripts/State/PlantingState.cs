@@ -28,9 +28,9 @@ public class PlantingState : IState
         Vector3Int cellPos = FarmManager.Instance.tilemap.WorldToCell(targetPosition);
 
         // 타일을 "심은 상태"로 처리
-        if (character.currentTask.targetObject.TryGetComponent(out FarmController farm))
+        if (character.currentTask.targetObject.TryGetComponent(out CropFieldController cropTile))
         {
-            farm.CompletePlantSeed();
+            cropTile.NotifyPlantedToFarm();  // 타일 상태 변경 & FarmController에게 알림
         }
 
         character.CompleteCurrentTaskAndIdle();
