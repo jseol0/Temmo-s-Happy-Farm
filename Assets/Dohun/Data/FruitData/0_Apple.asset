@@ -21,4 +21,4 @@ MonoBehaviour:
   Icon: {fileID: 155226232213925447, guid: 42cc6331bf2dd37438046a6602e2e312, type: 3}
   MaxStackSize: 0
   type: 0
-  TimeToGrow: 10
+  TimeToGrow: 180
