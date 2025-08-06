@@ -13,7 +13,6 @@ public class PlayerData
 
     //업적
     public List<AchievementProgress> achievementProgresses = new List<AchievementProgress>();
-    public bool isSaved = false;
 
     //public float inputX;
     //public float inputY;
