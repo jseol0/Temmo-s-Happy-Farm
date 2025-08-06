@@ -41,6 +41,16 @@ public class GameManager : MonoBehaviour
         SaveManager.Instance.SaveData1();
     }
 
+    public void Exit()
+    {
+        Save();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+    }
+
     public void addGold()
     {
         SaveManager.Instance.nowPlayer.gold += 10;
