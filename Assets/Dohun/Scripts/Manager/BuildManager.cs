@@ -57,6 +57,7 @@ public class BuildManager : MonoBehaviour
 
     public void Build(BuildingType type)
     {
+        //
         if(!preview.gameObject.activeSelf)
         {
             Debug.LogWarning("건설 미리보기가 없는 상태에서 건설명령 호출");
