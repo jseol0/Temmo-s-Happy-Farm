@@ -3,14 +3,6 @@ using System.Collections.Generic;
 using DG.Tweening.Core.Easing;
 
 #region Achievement Data
-// // 업적 정의용 ScriptableObject (생성용)
-// [CreateAssetMenu(fileName = "AchievementDefinition", menuName = "Achievement/AchievementDefinition")]
-// public class AchievementDefinition : ScriptableObject
-// {
-//     public string achievementName;
-//     public string achievementDescription;
-//     public int requiredCount;
-// }
 
 // 플레이어 진행 데이터 (저장용)
 [System.Serializable]
@@ -22,6 +14,15 @@ public class AchievementProgress
     public int requiredCount;
     public bool isAchieved;
     public bool isRewardClaimed;
+    public RewardType rewardType; // 업적 완료 시 보상 타입
+}
+
+public enum RewardType
+{
+    Default,
+    Gold,
+    Crop,
+    Tree
 }
 #endregion
 
@@ -70,7 +71,9 @@ public class AchievementManager : MonoBehaviour
                     actionCount = 0,
                     requiredCount = def.requiredCount,
                     isAchieved = false,
-                    isRewardClaimed = false
+                    isRewardClaimed = false,
+                    rewardType = def.rewardType // 보상 타입 추가
+
                 });
             }
         }
@@ -101,14 +104,31 @@ public class AchievementManager : MonoBehaviour
     }
 
     // 보상 수령 처리
-    public void ClaimReward(string achievementName)
+    public void ClaimReward(string achievementName, RewardType rewardType = RewardType.Default)
     {
         var progress = achievementProgresses.Find(a => a.achievementName == achievementName);
 
         if (progress != null && progress.isAchieved && !progress.isRewardClaimed)
         {
             progress.isRewardClaimed = true;
-            // 보상 지급 처리 가능
+            switch (rewardType)
+            {
+                case RewardType.Gold:
+                    // 골드 지급
+                    break;
+                case RewardType.Crop:
+                    // 새싹 지급
+                    Debug.Log($"Special reward claimed for achievement '{achievementName}'");
+                    break;
+                case RewardType.Tree:
+                    // 나무 지급
+                    Debug.Log($"Special reward claimed for achievement '{achievementName}'");
+                    break;
+                default:
+                    // 기타 (캐릭터 등)
+                    // isRewardClaimed를 체크해서 캐릭터 활성화
+                    break;
+            }
         }
         else if (progress != null && !progress.isAchieved) // 업적이 아직 달성되지 않은 경우
             Debug.LogWarning($"Achievement '{achievementName}' not achieved yet.");
@@ -117,5 +137,16 @@ public class AchievementManager : MonoBehaviour
         else // 업적 정의가 없는 경우
             Debug.LogWarning($"Achievement '{achievementName}' not found.");
         OnAchievementChanged?.Invoke(achievementName); // 업적 변경 이벤트 호출
+    }
+    
+    public bool isClaimed(string achievementName)
+    {
+        var progress = achievementProgresses.Find(a => a.achievementName == achievementName);
+        if (progress != null)
+        {
+            return progress.isRewardClaimed;
+        }
+        Debug.LogWarning($"Achievement '{achievementName}' not found.");
+        return false;
     }
 }

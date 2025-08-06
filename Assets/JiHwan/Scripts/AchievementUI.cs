@@ -6,16 +6,20 @@ public class AchievementUI : MonoBehaviour
 {
     public TextMeshProUGUI nameText;
     public TextMeshProUGUI descriptionText;
+
     public TextMeshProUGUI actionCountText;
     public TextMeshProUGUI requiredCountText;
-    public TextMeshProUGUI statusText;
+
+    public Image achievedImage; // 업적 완료 이미지
+
     public Button claimButton;
-    public RectTransform claimedImage;
+    public GameObject claimedImage; // 보상 수령 완료 이미지
 
     private AchievementProgress progress;
 
     public void Awake()
     {
+        achievedImage.gameObject.SetActive(false);
         claimedImage.gameObject.SetActive(false);
     }
     public void SetData(AchievementProgress data)
@@ -25,15 +29,16 @@ public class AchievementUI : MonoBehaviour
         descriptionText.text = progress.achievementDescription;
         actionCountText.text = $"{progress.actionCount}";
         requiredCountText.text = $"{AchievementManager.Instance.achievementDefinitions.Find(d => d.achievementName == progress.achievementName)?.requiredCount}";
-        statusText.text = progress.isAchieved ? progress.isRewardClaimed ? "Claimed" : "Clear" : "In Progress";
+        achievedImage.gameObject.SetActive(progress.isAchieved && !progress.isRewardClaimed);
+        claimButton.gameObject.SetActive(progress.isAchieved);
         claimButton.interactable = progress.isAchieved && !progress.isRewardClaimed;
-        claimedImage.gameObject.SetActive(progress.isRewardClaimed);
+        claimedImage.SetActive(progress.isRewardClaimed);
     }
 
     public void OnClickClaim()
     {
-        claimedImage.gameObject.SetActive(true);
-        AchievementManager.Instance.ClaimReward(progress.achievementName);
+        claimedImage.SetActive(true);
+        AchievementManager.Instance.ClaimReward(progress.achievementName, progress.rewardType);
     }
 
     private void OnEnable()

@@ -44,6 +44,7 @@ public class AchievementListGenerator : MonoBehaviour
 
     public void Clear()
     {
+        Debug.Log("Clearing Achievement List");
         foreach (var go in spawnedItems)
         {
             Destroy(go);

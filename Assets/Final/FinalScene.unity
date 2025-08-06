@@ -6418,6 +6418,7 @@ MonoBehaviour:
   contentParent: {fileID: 680475741}
   achievementPrefab: {fileID: 4251246174004585123, guid: 0a9faa2fe1c0b6046877087efddf7e13, type: 3}
   scrollRect: {fileID: 1857044394}
+  spawnedItems: []
 --- !u!114 &680475743
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20937,7 +20938,6 @@ MonoBehaviour:
   infoPanel: {fileID: 1491507056}
   selectPanel: {fileID: 1740674365}
   startButton: {fileID: 2035805192}
-  resetButton: {fileID: 1255251063}
 --- !u!114 &1740674368
 MonoBehaviour:
   m_ObjectHideFlags: 0
