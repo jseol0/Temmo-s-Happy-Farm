@@ -23,7 +23,7 @@ MonoBehaviour:
   type: 7
   SeedIcon: {fileID: -7299006765846471599, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxGrowthStage: 4
-  TimeToGrow: 0
+  TimeToGrow: 10
   WateringCount: 3
   Sprites:
   - {fileID: 9113586584930331469, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}

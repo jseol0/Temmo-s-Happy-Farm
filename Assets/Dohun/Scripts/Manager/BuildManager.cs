@@ -55,7 +55,12 @@ public class BuildManager : MonoBehaviour
         preview.TurnOff();
     }
 
-    public void Build(BuildingType type)
+    public void abcd(BuildingType type)
+    {
+
+    }
+
+    public void Build()
     {
         //
         if(!preview.gameObject.activeSelf)
@@ -63,6 +68,7 @@ public class BuildManager : MonoBehaviour
             Debug.LogWarning("건설 미리보기가 없는 상태에서 건설명령 호출");
             return;
         }
+        BuildingType type = preview.buildingType;
 
         //type로 건섫
         var field = PoolManager.Instance.Get(constructionField);
