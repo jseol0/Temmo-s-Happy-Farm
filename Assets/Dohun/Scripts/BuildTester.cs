@@ -17,15 +17,29 @@ public class BuildTester : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.Space))
+        // 닭장 테스트
+        if (Input.GetKeyDown(KeyCode.Space))
         {
             BuildManager.Instance.Build(BuildingType.ChickenCoop);
         }
 
-        if(Input.GetKeyDown(KeyCode.Alpha1))
+        if (Input.GetKeyDown(KeyCode.Alpha1))
         {
             BuildManager.Instance.SetPreview(BuildingType.ChickenCoop);
         }
+
+        // 소 테스트
+        //if (Input.GetKeyDown(KeyCode.Space))
+        //{
+        //    BuildManager.Instance.Build(BuildingType.CowWaterTrough);
+        //}
+
+        //if (Input.GetKeyDown(KeyCode.Alpha1))
+        //{
+        //    BuildManager.Instance.SetPreview(BuildingType.CowWaterTrough);
+        //}
+
+
 
         if (Input.GetKeyDown(KeyCode.Alpha3))
         {

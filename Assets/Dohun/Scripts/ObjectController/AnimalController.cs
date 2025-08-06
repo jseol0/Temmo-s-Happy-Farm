@@ -67,18 +67,41 @@ public abstract class AnimalController : MonoBehaviour
         moveTimer = movePeriod;
 
         anim.SetBool("Move", false);
+
+        CheckStopStatus();
+    }
+
+    /// <summary>
+    /// 목적지에 도착했을 때 각자 상태에 따라 수행할 일이 있는지 체크용
+    /// 소가 물마시러 갈 때 등
+    /// </summary>
+    protected virtual void CheckStopStatus()
+    {
+
     }
 
     protected void StartMove()
     {
         SetDestination();
 
+        OnStartMove();
+    }
+
+    private void OnStartMove()
+    {
         Vector2 dir = (destination - (Vector2)transform.position).normalized;
         sr.flipX = dir.x < 0;
 
         isMoving = true;
 
         anim.SetBool("Move", true);
+    }
+
+    protected void StartMove(Vector2 destination)
+    {
+        this.destination = destination;
+        OnStartMove();
+
     }
 
     protected virtual void SetDestination()

@@ -51,12 +51,18 @@ public class ChickenController : AnimalController
         }
     }
 
+    /// <summary>
+    /// 성장 타이머가 끝나면 성장 애니메이션 재생
+    /// </summary>
     private void Grow()
     {
         state = ChickenState.None;
         anim.SetTrigger("Grow");
     }
 
+    /// <summary>
+    /// 성장 애니매이션이 끝나면 성장 처리
+    /// </summary>
     private void OnGrowComplete()
     {
         // 애니메이션클립 오버라이드

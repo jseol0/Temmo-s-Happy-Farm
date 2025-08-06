@@ -163,7 +163,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -177,7 +177,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -281,12 +281,12 @@ TextureImporter:
       name: baby light cow animations sprites_0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 257
-        width: 21
-        height: 16
+        x: 0
+        y: 256
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -303,12 +303,12 @@ TextureImporter:
       name: baby light cow animations sprites_1
       rect:
         serializedVersion: 2
-        x: 39
-        y: 257
-        width: 21
-        height: 16
+        x: 32
+        y: 256
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -322,15 +322,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: baby light cow animations sprites_2
+      name: babycow_idle_0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 225
-        width: 21
-        height: 16
+        x: 0
+        y: 224
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -344,15 +344,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: baby light cow animations sprites_3
+      name: babycow_idle_1
       rect:
         serializedVersion: 2
-        x: 39
-        y: 225
-        width: 21
-        height: 16
+        x: 32
+        y: 224
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -366,15 +366,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: baby light cow animations sprites_4
+      name: babycow_idle_2
       rect:
         serializedVersion: 2
-        x: 71
-        y: 225
-        width: 21
-        height: 15
+        x: 64
+        y: 224
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -388,15 +388,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: baby light cow animations sprites_5
+      name: babycow_idle_3
       rect:
         serializedVersion: 2
-        x: 103
-        y: 225
-        width: 21
-        height: 16
+        x: 96
+        y: 224
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -410,15 +410,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: baby light cow animations sprites_6
+      name: babycow_move_0
       rect:
         serializedVersion: 2
-        x: 8
-        y: 193
-        width: 22
-        height: 16
+        x: 0
+        y: 192
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -432,15 +432,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: baby light cow animations sprites_7
+      name: babycow_move_1
       rect:
         serializedVersion: 2
-        x: 39
-        y: 193
-        width: 21
-        height: 18
+        x: 32
+        y: 192
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -454,15 +454,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: baby light cow animations sprites_8
+      name: babycow_move_2
       rect:
         serializedVersion: 2
-        x: 71
-        y: 193
-        width: 21
-        height: 16
+        x: 64
+        y: 192
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -476,15 +476,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: baby light cow animations sprites_9
+      name: babycow_move_3
       rect:
         serializedVersion: 2
-        x: 103
-        y: 193
-        width: 21
-        height: 18
+        x: 96
+        y: 192
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -501,12 +501,12 @@ TextureImporter:
       name: baby light cow animations sprites_10
       rect:
         serializedVersion: 2
-        x: 7
-        y: 161
-        width: 23
-        height: 14
+        x: 0
+        y: 160
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -523,12 +523,12 @@ TextureImporter:
       name: baby light cow animations sprites_11
       rect:
         serializedVersion: 2
-        x: 40
-        y: 161
-        width: 21
-        height: 18
+        x: 32
+        y: 160
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -545,12 +545,12 @@ TextureImporter:
       name: baby light cow animations sprites_12
       rect:
         serializedVersion: 2
-        x: 72
-        y: 161
-        width: 21
-        height: 15
+        x: 64
+        y: 160
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -567,12 +567,12 @@ TextureImporter:
       name: baby light cow animations sprites_13
       rect:
         serializedVersion: 2
-        x: 7
-        y: 129
-        width: 21
-        height: 15
+        x: 0
+        y: 128
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -589,12 +589,12 @@ TextureImporter:
       name: baby light cow animations sprites_14
       rect:
         serializedVersion: 2
-        x: 39
-        y: 129
-        width: 21
-        height: 14
+        x: 32
+        y: 128
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -611,12 +611,12 @@ TextureImporter:
       name: baby light cow animations sprites_15
       rect:
         serializedVersion: 2
-        x: 71
-        y: 129
-        width: 21
-        height: 16
+        x: 64
+        y: 128
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -633,12 +633,12 @@ TextureImporter:
       name: baby light cow animations sprites_16
       rect:
         serializedVersion: 2
-        x: 103
-        y: 129
-        width: 21
-        height: 16
+        x: 96
+        y: 128
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -655,12 +655,12 @@ TextureImporter:
       name: baby light cow animations sprites_17
       rect:
         serializedVersion: 2
-        x: 7
-        y: 97
-        width: 21
-        height: 14
+        x: 0
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -677,12 +677,12 @@ TextureImporter:
       name: baby light cow animations sprites_18
       rect:
         serializedVersion: 2
-        x: 39
-        y: 97
-        width: 21
-        height: 13
+        x: 32
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -699,12 +699,12 @@ TextureImporter:
       name: baby light cow animations sprites_19
       rect:
         serializedVersion: 2
-        x: 7
-        y: 65
-        width: 21
-        height: 16
+        x: 0
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -721,12 +721,12 @@ TextureImporter:
       name: baby light cow animations sprites_20
       rect:
         serializedVersion: 2
-        x: 39
-        y: 65
-        width: 21
-        height: 14
+        x: 32
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -743,12 +743,12 @@ TextureImporter:
       name: baby light cow animations sprites_21
       rect:
         serializedVersion: 2
-        x: 71
-        y: 65
-        width: 22
-        height: 13
+        x: 64
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -765,12 +765,12 @@ TextureImporter:
       name: baby light cow animations sprites_22
       rect:
         serializedVersion: 2
-        x: 103
-        y: 65
-        width: 22
-        height: 12
+        x: 96
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -787,12 +787,12 @@ TextureImporter:
       name: baby light cow animations sprites_23
       rect:
         serializedVersion: 2
-        x: 135
-        y: 65
-        width: 22
-        height: 12
+        x: 128
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -809,12 +809,12 @@ TextureImporter:
       name: baby light cow animations sprites_24
       rect:
         serializedVersion: 2
-        x: 167
-        y: 65
-        width: 21
-        height: 13
+        x: 160
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -831,12 +831,12 @@ TextureImporter:
       name: baby light cow animations sprites_25
       rect:
         serializedVersion: 2
-        x: 199
-        y: 65
-        width: 21
-        height: 15
+        x: 192
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -853,12 +853,12 @@ TextureImporter:
       name: baby light cow animations sprites_26
       rect:
         serializedVersion: 2
-        x: 231
-        y: 65
-        width: 21
-        height: 16
+        x: 224
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -875,12 +875,12 @@ TextureImporter:
       name: baby light cow animations sprites_27
       rect:
         serializedVersion: 2
-        x: 7
-        y: 33
-        width: 21
-        height: 17
+        x: 0
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -897,12 +897,12 @@ TextureImporter:
       name: baby light cow animations sprites_28
       rect:
         serializedVersion: 2
-        x: 39
-        y: 33
-        width: 21
-        height: 17
+        x: 32
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -919,12 +919,12 @@ TextureImporter:
       name: baby light cow animations sprites_29
       rect:
         serializedVersion: 2
-        x: 71
-        y: 33
-        width: 21
-        height: 17
+        x: 64
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -941,12 +941,12 @@ TextureImporter:
       name: baby light cow animations sprites_30
       rect:
         serializedVersion: 2
-        x: 103
-        y: 33
-        width: 21
-        height: 17
+        x: 96
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -963,12 +963,12 @@ TextureImporter:
       name: baby light cow animations sprites_31
       rect:
         serializedVersion: 2
-        x: 17
-        y: 16
-        width: 7
-        height: 7
+        x: 0
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -985,12 +985,12 @@ TextureImporter:
       name: baby light cow animations sprites_32
       rect:
         serializedVersion: 2
-        x: 47
-        y: 18
-        width: 11
-        height: 9
+        x: 32
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1007,12 +1007,12 @@ TextureImporter:
       name: baby light cow animations sprites_33
       rect:
         serializedVersion: 2
-        x: 80
-        y: 18
-        width: 9
-        height: 8
+        x: 64
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1029,12 +1029,12 @@ TextureImporter:
       name: baby light cow animations sprites_34
       rect:
         serializedVersion: 2
-        x: 112
-        y: 17
-        width: 9
-        height: 8
+        x: 96
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1051,12 +1051,12 @@ TextureImporter:
       name: baby light cow animations sprites_35
       rect:
         serializedVersion: 2
-        x: 144
-        y: 16
-        width: 9
-        height: 8
+        x: 128
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1073,12 +1073,12 @@ TextureImporter:
       name: baby light cow animations sprites_36
       rect:
         serializedVersion: 2
-        x: 176
-        y: 17
-        width: 9
-        height: 8
+        x: 160
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1091,143 +1091,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: baby light cow animations sprites_37
-      rect:
-        serializedVersion: 2
-        x: 7
-        y: 1
-        width: 21
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1c74cb176b381a9e0800000000000000
-      internalID: -1611862372006475839
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: baby light cow animations sprites_38
-      rect:
-        serializedVersion: 2
-        x: 39
-        y: 1
-        width: 21
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c70379efbc066a2d0800000000000000
-      internalID: -3267818050344767364
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: baby light cow animations sprites_39
-      rect:
-        serializedVersion: 2
-        x: 71
-        y: 1
-        width: 21
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 91817f8c4b4f8eb80800000000000000
-      internalID: -8365167250537768935
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: baby light cow animations sprites_40
-      rect:
-        serializedVersion: 2
-        x: 103
-        y: 1
-        width: 21
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d9d1a51093f1465e0800000000000000
-      internalID: -1917373211656708707
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: baby light cow animations sprites_41
-      rect:
-        serializedVersion: 2
-        x: 135
-        y: 1
-        width: 21
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 71924e7f33e767c80800000000000000
-      internalID: -8325328099480426217
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: baby light cow animations sprites_42
-      rect:
-        serializedVersion: 2
-        x: 167
-        y: 1
-        width: 21
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e51d7004ad563fdf0800000000000000
-      internalID: -147662374721564322
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 1379ceac8f65e5443a4b80a142f2fd96
     internalID: 0
     vertices: []
     indices: 
@@ -1249,7 +1117,6 @@ TextureImporter:
       baby light cow animations sprites_17: 8001284249533647333
       baby light cow animations sprites_18: -5178916916709949514
       baby light cow animations sprites_19: -8413539177544092023
-      baby light cow animations sprites_2: -141384801297214380
       baby light cow animations sprites_20: -3381067821584596723
       baby light cow animations sprites_21: -1301232618277432010
       baby light cow animations sprites_22: -5294326159689784615
@@ -1260,7 +1127,6 @@ TextureImporter:
       baby light cow animations sprites_27: -3215486135685784515
       baby light cow animations sprites_28: 5141166254648754894
       baby light cow animations sprites_29: -63221912519062503
-      baby light cow animations sprites_3: -2252069900686777173
       baby light cow animations sprites_30: -263764133064538836
       baby light cow animations sprites_31: 4824207072407616772
       baby light cow animations sprites_32: 2828436437691905459
@@ -1268,18 +1134,14 @@ TextureImporter:
       baby light cow animations sprites_34: -6752585010127509189
       baby light cow animations sprites_35: -6581836174168691565
       baby light cow animations sprites_36: -1471521412587891864
-      baby light cow animations sprites_37: -1611862372006475839
-      baby light cow animations sprites_38: -3267818050344767364
-      baby light cow animations sprites_39: -8365167250537768935
-      baby light cow animations sprites_4: 3160885250032278112
-      baby light cow animations sprites_40: -1917373211656708707
-      baby light cow animations sprites_41: -8325328099480426217
-      baby light cow animations sprites_42: -147662374721564322
-      baby light cow animations sprites_5: 7649081708197184917
-      baby light cow animations sprites_6: 5228767833969764422
-      baby light cow animations sprites_7: -4734061165990448014
-      baby light cow animations sprites_8: 3353269585590281237
-      baby light cow animations sprites_9: 8535305559671082516
+      babycow_idle_0: -141384801297214380
+      babycow_idle_1: -2252069900686777173
+      babycow_idle_2: 3160885250032278112
+      babycow_idle_3: 7649081708197184917
+      babycow_move_0: 5228767833969764422
+      babycow_move_1: -4734061165990448014
+      babycow_move_2: 3353269585590281237
+      babycow_move_3: 8535305559671082516
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
