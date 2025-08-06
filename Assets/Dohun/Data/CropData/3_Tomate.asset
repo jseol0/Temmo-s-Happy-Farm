@@ -16,7 +16,7 @@ MonoBehaviour:
   index: 3
   NameString: "\uD1A0\uB9C8\uD1A0"
   DescriptionString: 
-  Cost: 0
+  Cost: 3
   SellPrice: 5
   Icon: {fileID: -3202463750465312422, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxStackSize: 0

@@ -18,7 +18,7 @@ MonoBehaviour:
   DescriptionString: 
   Cost: 0
   SellPrice: 300
-  Icon: {fileID: -9196075536273081938, guid: 867d2f2c006c2c24084054b32c66e884, type: 3}
+  Icon: {fileID: 6393717078046357689, guid: 41abd3b23eeb98d449a20e33f525783f, type: 3}
   MaxStackSize: 0
   type: 3
   TimeToGrow: 10
