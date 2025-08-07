@@ -7,9 +7,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    public TextMeshProUGUI cropPoint;
-    public TextMeshProUGUI treePoint;
-    public TextMeshProUGUI gold;
+    public PlayerInfo playerInfoUI;
 
     private void Awake()
     {
@@ -24,17 +22,17 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private void Start()
-    {
-        UpdateInfo();
-    }
+    //private void Start()
+    //{
+    //    UpdateInfo();
+    //}
 
-    public void UpdateInfo()
-    {
-        cropPoint.text = SaveManager.Instance.nowPlayer.cropPoint.ToString();
-        treePoint.text = SaveManager.Instance.nowPlayer.treePoint.ToString();
-        gold.text = SaveManager.Instance.nowPlayer.gold.ToString();
-    }
+    //public void UpdateInfo()
+    //{
+    //    cropPoint.text = SaveManager.Instance.nowPlayer.cropPoint.ToString();
+    //    treePoint.text = SaveManager.Instance.nowPlayer.treePoint.ToString();
+    //    gold.text = SaveManager.Instance.nowPlayer.gold.ToString();
+    //}
 
     public void Save()
     {
@@ -56,18 +54,18 @@ public class GameManager : MonoBehaviour
     public void AddGold(int value)
     {
         SaveManager.Instance.nowPlayer.gold += value;
-        UpdateInfo();
+        playerInfoUI.UpdateInfo();
     }
 
     public void AddCropPoint(int value)
     {
         SaveManager.Instance.nowPlayer.cropPoint += value;
-        UpdateInfo();
+        playerInfoUI.UpdateInfo();
     }
 
     public void AddTreePoint(int value)
     {
         SaveManager.Instance.nowPlayer.cropPoint += value;
-        UpdateInfo();
+        playerInfoUI.UpdateInfo();
     }
 }
