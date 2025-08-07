@@ -67,7 +67,6 @@ public class FruitTreeController : BuildingEntity
                 SetReadyAToHarvest();
             }
             growthPercent = growTimer / timeToGrow;
-            Debug.Log(growthPercent);
             barObject.SetBarScale(growthPercent);
         }
 

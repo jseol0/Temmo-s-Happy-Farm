@@ -1,12 +1,13 @@
 ﻿using UnityEngine;
 
 public enum BuildingType
-{
+{ 
     Well,
     Farm,
     AppleTree,
     ChickenCoop,
     CowWaterTrough,
+    None,
 }
 
 [CreateAssetMenu(menuName = "Data/BuildingData")]

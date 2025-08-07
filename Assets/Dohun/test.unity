@@ -448,9 +448,25 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 65736a5fdf057a74e88e27db4078957f, type: 2}
   - {fileID: 11400000, guid: 8d33ff08450cd3243bd0e791086db999, type: 2}
   cropDataList:
+  - {fileID: 11400000, guid: 5cc8bc8b7ca495e4d95fd2c5b1ed306b, type: 2}
   - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
+  - {fileID: 11400000, guid: 79c4104a9f691214b924fb4d8436529a, type: 2}
+  - {fileID: 11400000, guid: a4f74fbf00b206346870d4fcb0814e4d, type: 2}
+  - {fileID: 11400000, guid: 000b5f86b68b95242a31672a34a88864, type: 2}
+  - {fileID: 11400000, guid: fd39d2b3807f09f4aa6de5b56c73cebd, type: 2}
+  - {fileID: 11400000, guid: 7cf42eea1846baa43bc326c2bc89ec6e, type: 2}
+  - {fileID: 11400000, guid: 53537374d3d574a4a908afb370373baf, type: 2}
+  - {fileID: 11400000, guid: cf6525027eaed3749a42a6cb953530f4, type: 2}
+  - {fileID: 11400000, guid: f243d5c6750e4964ba554b6316f4b87f, type: 2}
+  - {fileID: 11400000, guid: 6f112e7b505fcab4685efc2f6ec21037, type: 2}
+  - {fileID: 11400000, guid: bb1f4d74a59f24b47942c5cf51ffbed5, type: 2}
+  - {fileID: 11400000, guid: 1ad871bb07cfc9749b8cec2aef73c079, type: 2}
+  - {fileID: 11400000, guid: 1c4be15d3e22a3b48880b3e2cb92ea21, type: 2}
   fruitDataList:
   - {fileID: 11400000, guid: 7b31fc9698191e3408e6fd2cf8868a47, type: 2}
+  - {fileID: 11400000, guid: b4c0fd8c522a0504cb8aa979c104cc3f, type: 2}
+  - {fileID: 11400000, guid: edcd869cc5be7bd41bcb0ed061221f51, type: 2}
+  - {fileID: 11400000, guid: b8275e0bfbfb91d4596ea976f856927f, type: 2}
   animalDataList:
   - {fileID: 11400000, guid: 813213f1b91c729449395523ae5ed47e, type: 2}
   - {fileID: 11400000, guid: f38a29337a35fae4c99af3db79c6de23, type: 2}

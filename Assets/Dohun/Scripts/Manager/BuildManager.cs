@@ -50,6 +50,24 @@ public class BuildManager : MonoBehaviour
         preview.SetPreview(data);
     }
 
+    public void SetPreview(FruitType type)
+    {
+        BuildingType buildtype = type switch
+        {
+            FruitType.Apple => BuildingType.AppleTree,
+            _ => BuildingType.None
+        };
+
+        if (buildtype == BuildingType.None)
+        {
+            Debug.Log($"과일 타입애 매치되는 건물이 없음 (아직 사과나무만 만들어져있습니다)");
+            return;
+        }
+
+        var data = Get(buildtype);
+        preview.SetPreview(data);
+    }
+
     public void CancelPreview()
     {
         preview.TurnOff();
