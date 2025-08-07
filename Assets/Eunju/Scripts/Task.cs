@@ -5,6 +5,7 @@ public enum TaskType
 {
     WaterGround,   // 밭에 물주기
     FillTrough,    // 물통에 물 채우기
+    FillWater,     // 물 채우기 (우물)
     Plant,         // 씨앗 심기 (→ PlantingState)
     Harvest,       // 작물 수확 (→ HarvestingState)
     Chop,          // 나무 열매 수확 (→ ChoppingState)
@@ -19,8 +20,7 @@ public enum TaskGroup
     Plant,    // 씨앗심기
     Chop,
     Harvest,
-    Potion,
-    Storage // 창고로 운반
+    Potion
 }
 
 /// 실제로 처리되는 작업 정보 클래스

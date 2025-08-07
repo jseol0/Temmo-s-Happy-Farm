@@ -1,46 +1,38 @@
+using System.Collections;
 using UnityEngine;
 
 public class StorageState : IState
 {
     CharacterController character;
-    Vector3 storagePosition;
+    bool isStoring = false;
 
     public StorageState(CharacterController character, Vector3 storagePosition)
     {
         this.character = character;
-        this.storagePosition = storagePosition;
     }
 
     public void Enter()
     {
-        character.anim.SetBool("IsMoving", true);
+        Debug.Log("[StorageState] Enter - 창고 도착");
+        character.anim.SetBool("IsMoving", false);
+        character.anim.SetTrigger("Idle"); // 저장 애니메이션 없으면 Idle 유지
     }
 
     public void Update()
     {
-        float dist = Vector3.Distance(character.transform.position, storagePosition);
-
-        if (dist > character.stopDistance)
+        if (!isStoring)
         {
-            Vector2 dir = (storagePosition - character.transform.position).normalized;
-            character.transform.position += (Vector3)dir * character.moveSpeed * Time.deltaTime;
-
-            character.lastMoveDir = dir;
-            character.anim.SetFloat("MoveX", dir.x);
-            character.anim.SetFloat("MoveY", dir.y);
-        }
-        else
-        {
-            Debug.Log($"[StorageState] 창고 도착! 아이템 저장 완료");
-
-            // 여기서 아이템을 창고에 저장하는 로직 추가 가능
-
-            character.CompleteCurrentTaskAndIdle();
+            isStoring = true;
+            character.StartCoroutine(StoreRoutine());
         }
     }
 
-    public void Exit()
+    IEnumerator StoreRoutine()
     {
-        character.anim.SetBool("IsMoving", false);
+        yield return new WaitForSeconds(1.5f);  // 저장 시간 대기
+        Debug.Log("[StorageState] 저장 완료!");
+        character.CompleteCurrentTaskAndIdle();
     }
+
+    public void Exit() { }
 }

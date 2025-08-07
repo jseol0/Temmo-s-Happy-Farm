@@ -31,9 +31,12 @@ public class HarvestingState : IState
             cropTile.NotifyHarvestedToFarm();  // 타일 상태 변경 & FarmController에게 알림
         }
 
-        // Storage Task를 캐릭터 큐에 바로 넣기 (TaskManager 등록 X)
+        // Storage Task 큐에 추가만
         Vector2 storagePos = character.storagePoint.position;
-        Task storageTask = new Task(TaskType.Storage, storagePos);
+        Vector3Int cell = Pathfinding.Instance.tilemap.WorldToCell(storagePos);
+        Vector3 center = Pathfinding.Instance.tilemap.GetCellCenterWorld(cell);
+
+        Task storageTask = new Task(TaskType.Storage, center);
         character.EnqueueTask(storageTask);
 
         Debug.Log($"[HarvestingState] Storage Task 캐릭터에게 직접 큐잉됨!");

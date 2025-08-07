@@ -115,7 +115,11 @@ public class CharacterController : MonoBehaviour
         else if (currentState is PlantingState ps) ps.OnAnimationComplete();
         else if (currentState is ChoppingState cs) cs.OnAnimationComplete();
         else if (currentState is HarvestingState hs) hs.OnAnimationComplete();
+        else if (currentState is FillWaterState fw) fw.OnAnimationComplete();
+        else if (currentState is FillTroughState ft) ft.OnAnimationComplete();
     }
+
+
 
 
     /// 현재 작업 완료 후 Idle로 복귀
@@ -129,4 +133,46 @@ public class CharacterController : MonoBehaviour
 
         ChangeState(new IdleState(this));
     }
+
+    public Vector2 SimplifyDirection(Vector2 dir)
+{
+    if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y))
+    {
+        return new Vector2(Mathf.Sign(dir.x), 0);  // 좌/우 우선
+    }
+    else
+    {
+        return new Vector2(0, Mathf.Sign(dir.y));  // 상/하 우선
+    }
+}
+
+
+    /*
+void OnTriggerEnter2D(Collider2D other)
+{
+    if (currentTask == null || currentTask.targetObject == null) return;
+
+    if (other.gameObject == currentTask.targetObject)
+    {
+        Debug.Log($"[도착 감지] {other.name}에 도착!");
+
+        switch (currentTask.type)
+        {
+            case TaskType.FillTrough:
+                ChangeState(new FillTroughState(this, currentTask.targetPosition));
+                break;
+            case TaskType.Chop:
+                ChangeState(new ChoppingState(this, currentTask.targetPosition));
+                break;
+            case TaskType.Plant:
+                ChangeState(new PlantingState(this, currentTask.targetPosition));
+                break;
+            case TaskType.WaterGround:
+                ChangeState(new WateringState(this, currentTask.targetPosition));
+                break;
+        }
+    }
+}
+*/
+
 }

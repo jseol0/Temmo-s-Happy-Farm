@@ -81,6 +81,9 @@ public class FollowPathState : IState
             case TaskType.FillTrough:
                 character.ChangeState(new FillTroughState(character, task.targetPosition));
                 break;
+            case TaskType.FillWater:
+                character.ChangeState(new FillWaterState(character));
+                break;
             case TaskType.Plant:
                 character.ChangeState(new PlantingState(character, task.targetPosition));
                 break;

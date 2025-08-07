@@ -26,20 +26,27 @@ public class Pathfinding : MonoBehaviour
         // 시작 지점에 타일이 없으면 경로 못 찾음
         if (!tilemap.HasTile(start))
         {
-            //Debug.LogWarning($"[A*] 시작 타일 없음: {start}");
+            Debug.LogWarning($"[A*] 시작 타일 없음: {start}");
             return null;
         }
 
-        // 목표 지점이 장애물일 경우: 근처의 가장 가까운 이동 가능한 셀로 변경
-        if (!IsWalkable(goal))
+        // 자동 분기 처리
+        if (IsObstacle(goal))
         {
-            //Debug.LogWarning($"[A*] 도착 셀에 장애물 존재: {goal}");
-            goal = GetNearestWalkable(goal, startWorldPos);
-            if (!tilemap.HasTile(goal))
+            // Step 1: 목표 오브젝트가 포함된 장애물 셀 그룹 탐색
+            HashSet<Vector3Int> obstacleGroup = GetObstacleGroup(goal);
+
+            // Step 2: 외곽 후보 타일 찾기
+            List<Vector3Int> outerCells = GetOuterAdjacentCells(obstacleGroup);
+
+            if (outerCells.Count == 0)
             {
-                //Debug.LogWarning("[A*] 주변에도 유효한 목표 없음");
+                Debug.LogWarning("[A*] 외곽 이동 가능 셀 없음");
                 return null;
             }
+
+            // Step 3: 캐릭터 기준 가장 가까운 외곽 셀 Goal로 설정
+            goal = GetNearestGoalCell(outerCells, startWorldPos);
         }
 
         // A* 탐색 초기화
@@ -92,6 +99,93 @@ public class Pathfinding : MonoBehaviour
         return null;
     }
 
+    private HashSet<Vector3Int> GetObstacleGroup(Vector3Int startCell)
+    {
+        HashSet<Vector3Int> obstacleGroup = new();
+        Queue<Vector3Int> toVisit = new();
+        toVisit.Enqueue(startCell);
+
+        while (toVisit.Count > 0)
+        {
+            Vector3Int current = toVisit.Dequeue();
+
+            if (obstacleGroup.Contains(current)) continue;
+            if (!tilemap.HasTile(current)) continue;
+
+            Vector3 worldPos = tilemap.GetCellCenterWorld(current);
+            Collider2D hit = Physics2D.OverlapCircle(worldPos, 0.15f);
+
+            if (hit != null && !hit.CompareTag("Player"))
+            {
+                obstacleGroup.Add(current);
+
+                // 상하좌우 연결된 셀들만 검사 (대각선 X)
+                var neighbors = new Vector3Int[]
+                {
+                current + Vector3Int.up,
+                current + Vector3Int.down,
+                current + Vector3Int.left,
+                current + Vector3Int.right
+                };
+
+                foreach (var neighbor in neighbors)
+                {
+                    if (!obstacleGroup.Contains(neighbor))
+                        toVisit.Enqueue(neighbor);
+                }
+            }
+        }
+
+        return obstacleGroup;
+    }
+
+    private List<Vector3Int> GetOuterAdjacentCells(HashSet<Vector3Int> obstacleGroup)
+    {
+        List<Vector3Int> outerCells = new();
+
+        foreach (var cell in obstacleGroup)
+        {
+            var neighbors = new Vector3Int[]
+            {
+            cell + Vector3Int.up,
+            cell + Vector3Int.down,
+            cell + Vector3Int.left,
+            cell + Vector3Int.right
+            };
+
+            foreach (var neighbor in neighbors)
+            {
+                if (obstacleGroup.Contains(neighbor)) continue;  // 장애물 그룹 내부는 제외
+                if (!tilemap.HasTile(neighbor)) continue;
+                if (!IsWalkable(neighbor)) continue;
+
+                if (!outerCells.Contains(neighbor))
+                    outerCells.Add(neighbor);
+            }
+        }
+
+        return outerCells;
+    }
+
+    /// 장애물일 경우: 주변에 있는 가장 가까운 이동 가능한 셀 반환
+    private Vector3Int GetNearestGoalCell(List<Vector3Int> candidates, Vector3 characterWorldPos)
+    {
+        Vector3Int bestCell = candidates[0];
+        float bestDist = float.MaxValue;
+
+        foreach (var cell in candidates)
+        {
+            float dist = Vector3.Distance(tilemap.GetCellCenterWorld(cell), characterWorldPos);
+            if (dist < bestDist)
+            {
+                bestDist = dist;
+                bestCell = cell;
+            }
+        }
+
+        return bestCell;
+    }
+
     /// 상하좌우 4방향 이웃 셀 반환
     private List<Vector3Int> GetNeighbors(Vector3Int pos)
     {
@@ -135,35 +229,8 @@ public class Pathfinding : MonoBehaviour
         return hit == null || hit.CompareTag("Player"); // 콜라이더가 없거나, Player는 무시
     }
 
-    /// 장애물일 경우: 주변에 있는 가장 가까운 이동 가능한 셀 반환
-    private Vector3Int GetNearestWalkable(Vector3Int goal, Vector3 playerWorldPos)
-    {
-        var directions = new Vector3Int[]
-        {
-            Vector3Int.up,
-            Vector3Int.down,
-            Vector3Int.left,
-            Vector3Int.right
-        };
+    
 
-        Vector3Int best = goal;
-        float bestDist = float.MaxValue;
-
-        foreach (var dir in directions)
-        {
-            Vector3Int neighbor = goal + dir;
-            if (!tilemap.HasTile(neighbor) || !IsWalkable(neighbor)) continue;
-
-            float dist = Vector3.Distance(tilemap.GetCellCenterWorld(neighbor), playerWorldPos);
-            if (dist < bestDist)
-            {
-                best = neighbor;
-                bestDist = dist;
-            }
-        }
-
-        return best;
-    }
 
 #if UNITY_EDITOR
     /// 디버그용: 이동 가능 타일은 초록색, 장애물은 빨간색으로 표시
@@ -199,4 +266,15 @@ public class Pathfinding : MonoBehaviour
             return cost.CompareTo(other.cost);
         }
     }
+
+    private bool IsObstacle(Vector3Int cellPos)
+    {
+        if (!tilemap.HasTile(cellPos)) return false;
+
+        Vector3 world = tilemap.GetCellCenterWorld(cellPos);
+        Collider2D hit = Physics2D.OverlapCircle(world, 0.15f);
+
+        return hit != null && !hit.CompareTag("Player");
+    }
+
 }

@@ -35,6 +35,7 @@ public class TaskSelector : MonoBehaviour
         {
             { TaskType.WaterGround, TaskGroup.Water },
             { TaskType.FillTrough,  TaskGroup.Water },
+            { TaskType.FillWater,  TaskGroup.Water },
             { TaskType.Plant,       TaskGroup.Plant },
             { TaskType.Harvest,     TaskGroup.Harvest },
             { TaskType.Chop,        TaskGroup.Chop },
