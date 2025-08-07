@@ -9,13 +9,15 @@ public class BuildingObject : MonoBehaviour
     public TextMeshProUGUI itemPoint;
     public Sprite itemImage;
 
-    private void Start()
+    public void SetData(int i)
     {
-
+        //ObjectManager.Instantiate. 인덱스를 받아서 프리팹을 받기
+        //itemImage = buildingObject.GetComponent<SpriteRenderer>().sprite;
+        //itemName.text = buildingObject.name;
     }
-    public void SetData()
+
+    public void OnClick()
     {
-        itemImage = buildingObject.GetComponent<SpriteRenderer>().sprite;
-        itemName.text = buildingObject.name;
+        //ObjectManager에서 건물생성 메서드 실행;
     }
 }

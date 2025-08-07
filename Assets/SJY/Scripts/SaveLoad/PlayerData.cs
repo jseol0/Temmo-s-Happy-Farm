@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,4 +14,9 @@ public class PlayerData
 
     //업적
     public List<AchievementProgress> achievementProgresses = new List<AchievementProgress>();
+
+    //작물수확
+    public List<int> CropCount = new List<int>();
+    public List<int> FruitCount = new List<int>();
+
 }
