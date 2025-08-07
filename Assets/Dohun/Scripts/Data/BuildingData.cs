@@ -5,6 +5,8 @@ public enum BuildingType
     Well,
     Farm,
     AppleTree,
+    ChickenCoop,
+    CowWaterTrough,
 }
 
 [CreateAssetMenu(menuName = "Data/BuildingData")]

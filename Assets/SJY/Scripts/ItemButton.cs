@@ -1,6 +1,7 @@
 ﻿using NUnit.Framework;
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor.Overlays;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -36,18 +37,22 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     public bool isSelected = false;
     public bool isLocked = false;
 
+    private BaseData baseData;
+
     public void SetData(BaseData data)
     {
-        itemImage.sprite = data.Icon;
-        cost.text = data.Cost.ToString();
-        itemName.text = data.NameString;
+        baseData = data;
 
-        if (data.DataType == DataType.CropData)
-            SetCropData(data);
-        else if (data.DataType == DataType.FruitData)
-            SetFruitData(data);
-        else if (data.DataType == DataType.BuildingData)
-            SetBuildingData(data);
+        itemImage.sprite = baseData.Icon;
+        cost.text = baseData.Cost.ToString();
+        itemName.text = baseData.NameString;
+
+        if (baseData.DataType == DataType.CropData)
+            SetCropData(baseData);
+        else if (baseData.DataType == DataType.FruitData)
+            SetFruitData(baseData);
+        else if (baseData.DataType == DataType.BuildingData)
+            SetBuildingData(baseData);
         //else if (data.DataType == DataType.PotionData)
         //    SetPotionData(data);
 
@@ -58,7 +63,7 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         if (toolTip == null)
         {
             toolTip = GameObject.Find("ToolTip");
-            toolTip.GetComponent<ToolTip>().UpdateToolTip(data);
+            toolTip.GetComponent<ToolTip>().UpdateToolTip(baseData);
         }
     }
 
@@ -70,7 +75,7 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         growTime.text = cropData.TimeToGrow.ToString();
 
         //currentCount.text = data.currentCount.ToString(현재 개수);
-        //watering.text = cropData.WateringTime.ToString();
+        watering.text = cropData.WateringCount.ToString();
     }
 
     private void SetFruitData(BaseData data)
@@ -80,7 +85,6 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         growTime.text = fruitData.TimeToGrow.ToString();
 
         //currentCount.text = data.currentCount.ToString(현재 개수);
-        //watering.text = cropData.WateringTime.ToString();
     }
 
     private void SetBuildingData(BaseData data)
@@ -124,5 +128,13 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         //    isLocked = false;
         //    lockImage.SetActive(false);
         //}
+
+        switch (baseData.DataType)
+        {
+            case DataType.BuildingData:
+                var buildingData = baseData as BuildingData;
+                BuildManager.Instance.SetPreview(buildingData.type);
+                break;
+        }
     }
 }
