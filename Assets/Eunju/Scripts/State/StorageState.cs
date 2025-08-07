@@ -23,8 +23,6 @@ public class StorageState : IState
         character.anim.SetFloat("MoveX", simpleDir.x);
         character.anim.SetFloat("MoveY", simpleDir.y);
         character.lastMoveDir = simpleDir;
-
-        character.anim.SetTrigger("Idle"); // 저장 애니메이션 없으면 Idle 유지
     }
 
     public void Update()

@@ -25,8 +25,6 @@ public class PlantingState : IState
     {
         if (!animationDone) return;
 
-        Vector3Int cellPos = FarmManager.Instance.tilemap.WorldToCell(targetPosition);
-
         // 타일을 "심은 상태"로 처리
         if (character.currentTask.targetObject.TryGetComponent(out CropFieldController cropTile))
         {
