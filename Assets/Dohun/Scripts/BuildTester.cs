@@ -17,15 +17,29 @@ public class BuildTester : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.Space))
+        // 닭장 테스트
+        if (Input.GetKeyDown(KeyCode.Space))
         {
-            BuildManager.Instance.Build(BuildingType.Well);
+            BuildManager.Instance.Build(BuildingType.ChickenCoop);
         }
 
-        if(Input.GetKeyDown(KeyCode.Alpha1))
+        if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            BuildManager.Instance.SetPreview(BuildingType.Well);
+            BuildManager.Instance.SetPreview(BuildingType.ChickenCoop);
         }
+
+        // 소 테스트
+        //if (Input.GetKeyDown(KeyCode.Space))
+        //{
+        //    BuildManager.Instance.Build(BuildingType.CowWaterTrough);
+        //}
+
+        //if (Input.GetKeyDown(KeyCode.Alpha1))
+        //{
+        //    BuildManager.Instance.SetPreview(BuildingType.CowWaterTrough);
+        //}
+
+
 
         if (Input.GetKeyDown(KeyCode.Alpha3))
         {
@@ -40,14 +54,15 @@ public class BuildTester : MonoBehaviour
         // 세이브 로드 테스트
         if(Input.GetKeyDown(KeyCode.S))
         {
-            obj = farm.CaptureState();
-            Destroy(farm.gameObject);
+            var go = Object.FindFirstObjectByType<ChickenCoopController>();
+            obj = go.CaptureState();
+            Destroy(go.gameObject);
         }
 
         if(Input.GetKeyDown(KeyCode.L))
         {
             var go = Instantiate(farmPrefab);
-            var newfarm = go.GetComponent<FarmController>();
+            var newfarm = go.GetComponent<ChickenCoopController>();
             newfarm.RestoreState(obj);
         }
     }

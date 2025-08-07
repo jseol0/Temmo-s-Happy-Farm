@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85a8a69d3bd6c5d4b8bc18a5c62698c3, type: 3}
+  m_Name: Milk
+  m_EditorClassIdentifier: 
+  DataType: 4
+  index: 1
+  NameString: "\uC6B0\uC720"
+  DescriptionString: "\uC6B0\uC720"
+  Cost: 10
+  SellPrice: 10
+  Icon: {fileID: 6701704476675762469, guid: 29028d62fe60bcd4e80452dedead10e9, type: 3}
+  MaxStackSize: 0
+  Type: 2
+  ItemSprite: {fileID: 6701704476675762469, guid: 29028d62fe60bcd4e80452dedead10e9, type: 3}
+  Prefab: {fileID: 1587676880496466085, guid: d082db8547fb7954c9097a7435e0721a, type: 3}
