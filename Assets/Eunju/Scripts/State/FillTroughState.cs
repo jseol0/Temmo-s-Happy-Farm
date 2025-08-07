@@ -1,37 +1,44 @@
-using System.Linq;
 using UnityEngine;
 
-/// 동물 트레이에 물을 채우는 작업 상태
+
 public class FillTroughState : IState
 {
     CharacterController character;
-    Vector3 targetPosition;
-    WaterTrough trough;
-
     bool animationDone = false;
+    WaterTrough trough;
 
     public FillTroughState(CharacterController character, Vector3 targetPosition)
     {
         this.character = character;
-        this.targetPosition = targetPosition;
     }
 
     public void Enter()
     {
         character.anim.SetTrigger("Water");
-        trough = FindClosestTrough();  // 위치 기준으로 가장 가까운 트레이 찾기
 
-        // 타겟 오브젝트 방향을 바라보게 정렬
-        Vector2 dir = (character.currentTask.targetObject.transform.position - character.transform.position).normalized;
-        Vector2 simpleDir = character.SimplifyDirection(dir);
+        // 트레이 확인
+        if (character.currentTask.targetObject != null &&
+            character.currentTask.targetObject.TryGetComponent(out WaterTrough foundTrough))
+        {
+            trough = foundTrough;
+        }
 
-        character.anim.SetFloat("MoveX", simpleDir.x);
-        character.anim.SetFloat("MoveY", simpleDir.y);
-        character.lastMoveDir = simpleDir;
+        /// 정면 애니메이션 방향 설정
+        if (character.currentTask.targetObject != null)
+        {
+            Vector2 dir = ((Vector2)character.currentTask.targetObject.transform.position - (Vector2)character.transform.position).normalized;
+            Vector2 simpleDir = character.SimplifyDirection(dir);
+
+            character.anim.SetFloat("MoveX", simpleDir.x);
+            character.anim.SetFloat("MoveY", simpleDir.y);
+            character.lastMoveDir = simpleDir;
+        }
     }
 
     public void Update()
     {
+        if (!animationDone) return;
+
         if (trough != null)
         {
             trough.Refill();
@@ -41,14 +48,6 @@ public class FillTroughState : IState
     }
 
     public void Exit() { }
-
-    /// 위치 기준으로 가장 가까운 트레이 탐색
-    WaterTrough FindClosestTrough()
-    {
-        return Object.FindObjectsByType<WaterTrough>(FindObjectsSortMode.None)
-            .OrderBy(t => Vector3.Distance(t.transform.position, targetPosition))
-            .FirstOrDefault();
-    }
 
     public void OnAnimationComplete()
     {

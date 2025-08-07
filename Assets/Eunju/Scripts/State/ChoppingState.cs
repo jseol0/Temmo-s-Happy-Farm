@@ -1,13 +1,13 @@
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using System.Collections;
 
-/// 도끼질(Chop) 작업 처리 상태
-/// 도착 후 애니메이션이 끝나면 해당 위치의 나무 열매를 수확
 public class ChoppingState : IState
 {
     CharacterController character;
     bool animationDone = false;
     Vector3 targetPosition;
+    bool isWaiting = false;
 
     public ChoppingState(CharacterController character, Vector3 targetPosition)
     {
@@ -30,27 +30,33 @@ public class ChoppingState : IState
 
     public void Update()
     {
-        if (!animationDone) return;
+        if (!animationDone || isWaiting) return;
 
-        // 도착 위치에 있는 Tree를 탐색하여 열매 수확
+        isWaiting = true;
+        character.StartCoroutine(WaitAndProceed());
+    }
+
+    IEnumerator WaitAndProceed()
+    {
+        // 수확 처리
         if (character.currentTask.targetObject.TryGetComponent(out FruitTreeController fruitTree))
         {
             fruitTree.Shake();
-            fruitTree.CompleteHarvest();  // 과일 나무 수확 처리
+            fruitTree.CompleteHarvest();
         }
 
-        // Storage Task 큐에 추가만
+        yield return new WaitForSeconds(0.5f);  // 잠깐 대기
+
+        // Storage Task 큐에 추가
         Vector2 storagePos = character.storagePoint.position;
         Vector3Int cell = Pathfinding.Instance.tilemap.WorldToCell(storagePos);
         Vector3 center = Pathfinding.Instance.tilemap.GetCellCenterWorld(cell);
 
-        Task storageTask = new Task(TaskType.Storage, center);
+        Task storageTask = new Task(TaskType.Storage, center, character.storagePoint.gameObject);
         character.EnqueueTask(storageTask);
 
         Debug.Log($"[ChoppingState] Storage Task 캐릭터에게 직접 큐잉됨!");
 
-
-        // 작업 종료 처리
         character.CompleteCurrentTaskAndIdle();
     }
 

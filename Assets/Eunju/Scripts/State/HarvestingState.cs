@@ -36,7 +36,7 @@ public class HarvestingState : IState
         Vector3Int cell = Pathfinding.Instance.tilemap.WorldToCell(storagePos);
         Vector3 center = Pathfinding.Instance.tilemap.GetCellCenterWorld(cell);
 
-        Task storageTask = new Task(TaskType.Storage, center);
+        Task storageTask = new Task(TaskType.Storage, center, character.storagePoint.gameObject);
         character.EnqueueTask(storageTask);
 
         Debug.Log($"[HarvestingState] Storage Task Ä³¸¯ÅÍ¿¡°Ô Á÷Á¢ Å¥À×µÊ!");
