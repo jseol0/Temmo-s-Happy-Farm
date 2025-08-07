@@ -387,6 +387,16 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
+  - first: {x: 5, y: 7, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 30
+      m_TileSpriteIndex: 30
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
   m_AnimatedTiles: {}
   m_TileAssetArray:
   - m_RefCount: 1
@@ -449,6 +459,8 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: ee867216757665346af6dfdc8aaa940c, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 7ad64e232763d974ca1e2a81dcea921d, type: 2}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: dbc63eb6a3dddd244b035c9ce2eb0270, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 1
     m_Data: {fileID: -8383326178229461986, guid: 1de4d90b5eb17124b8ae810531f9c74e, type: 3}
@@ -510,8 +522,10 @@ Tilemap:
     m_Data: {fileID: 575851502, guid: c9e3d89d9fae7e140a1c94d0cc65e075, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 1985802610, guid: c9e3d89d9fae7e140a1c94d0cc65e075, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: -9163426285224168042, guid: bbe6585041a98d04cb8b5087713a9016, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 30
+  - m_RefCount: 31
     m_Data:
       e00: 1
       e01: 0
@@ -530,13 +544,13 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 30
+  - m_RefCount: 31
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Origin: {x: 1, y: 3, z: 0}
-  m_Size: {x: 13, y: 3, z: 1}
+  m_Size: {x: 13, y: 5, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
   m_TileOrientation: 0
   m_TileOrientationMatrix:
@@ -608,7 +622,7 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
---- !u!114 &5108803709906961564
+--- !u!114 &400367513990570442
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
