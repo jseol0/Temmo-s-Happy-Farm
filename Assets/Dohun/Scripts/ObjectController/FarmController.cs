@@ -50,8 +50,6 @@ public class FarmController : BuildingEntity
         else
             NextCropData = DataManager.Instance.GetCropData(type);
 
-
-
         Debug.Log($"{gameObject.name}: 다음 심을 작물 설정 됨 : {type}");
     }
 
@@ -143,7 +141,7 @@ public class FarmController : BuildingEntity
         if (Input.GetKeyDown(KeyCode.A))
         {
             Debug.Log("A");
-            SetNextCrop(CropType.carrot);
+            SetNextCrop(CropType.pumpkin);
         }
         if (Input.GetKeyDown(KeyCode.B))
         {

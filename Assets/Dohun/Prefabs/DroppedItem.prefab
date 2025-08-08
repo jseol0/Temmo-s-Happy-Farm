@@ -100,3 +100,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2832e66354f5d7e42ae3ba462425679c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  shakeTime: 0.5
+  shakeAmount: 0.02
+  prefabName: DroppedItem

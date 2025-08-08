@@ -272,6 +272,7 @@ MonoBehaviour:
   alpha: 0.6
   buildingSprite: {fileID: 4244620997721698278}
   barObject: {fileID: 6663464916080859450}
+  prefabName: ConstructionField
 --- !u!61 &-8735051444233417014
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -20,41 +20,37 @@ public class BuildTester : MonoBehaviour
         // 닭장 테스트
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            BuildManager.Instance.Build(BuildingType.ChickenCoop);
+            BuildManager.Instance.Build();
         }
-
-        if (Input.GetKeyDown(KeyCode.Alpha1))
-        {
-            BuildManager.Instance.SetPreview(BuildingType.ChickenCoop);
-        }
-
-        // 소 테스트
-        //if (Input.GetKeyDown(KeyCode.Space))
-        //{
-        //    BuildManager.Instance.Build(BuildingType.CowWaterTrough);
-        //}
 
         //if (Input.GetKeyDown(KeyCode.Alpha1))
         //{
-        //    BuildManager.Instance.SetPreview(BuildingType.CowWaterTrough);
+        //    BuildManager.Instance.SetPreview(BuildingType.ChickenCoop);
         //}
+
+
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+        {
+            BuildManager.Instance.SetPreview(BuildingType.CowWaterTrough);
+        }
 
 
 
         if (Input.GetKeyDown(KeyCode.Alpha3))
         {
-            BuildManager.Instance.SetPreview(BuildingType.AppleTree);
+            //BuildManager.Instance.SetPreview(BuildingType.Farm);
+            BuildManager.Instance.SetPreview(FruitType.Apple);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha4))
         {
-            BuildManager.Instance.Build(BuildingType.AppleTree);
+            BuildManager.Instance.Build();
         }
 
         // 세이브 로드 테스트
         if(Input.GetKeyDown(KeyCode.S))
         {
-            var go = Object.FindFirstObjectByType<ChickenCoopController>();
+            var go = Object.FindFirstObjectByType<CowWaterTroughController>();
             obj = go.CaptureState();
             Destroy(go.gameObject);
         }
@@ -62,7 +58,7 @@ public class BuildTester : MonoBehaviour
         if(Input.GetKeyDown(KeyCode.L))
         {
             var go = Instantiate(farmPrefab);
-            var newfarm = go.GetComponent<ChickenCoopController>();
+            var newfarm = go.GetComponent<CowWaterTroughController>();
             newfarm.RestoreState(obj);
         }
     }

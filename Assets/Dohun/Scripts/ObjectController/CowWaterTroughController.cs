@@ -69,6 +69,8 @@ public class CowWaterTroughController : BuildingEntity
     {
         remainingWater = 10;
         ChangeSpriteByRemainingWater();
+        // 물 채워짐 이벤트 트리거
+        EventManager.Trigger(new WateredTrough(this.gameObject));
     }
 
     private void ChangeSpriteByRemainingWater()
@@ -87,6 +89,37 @@ public class CowWaterTroughController : BuildingEntity
         if (Input.GetKeyDown(KeyCode.M))
         {
             TryAddCow();
+        }
+        if (Input.GetKeyDown(KeyCode.N))
+        {
+            Water();
+        }
+    }
+
+    public override object CaptureState()
+    {
+        CowWaterTroughSaveData data = new()
+        {
+            RemainingWater = this.remainingWater,
+        };
+        data.CowSaveDataList = new();
+        foreach(var cow in cows)
+        {
+            data.CowSaveDataList.Add((CowSaveData)cow.CaptureState());
+        }
+        return data;
+    }
+
+    public override void RestoreState(object state)
+    {
+        Initialize();
+        CowWaterTroughSaveData data = (CowWaterTroughSaveData)state;
+        remainingWater = data.RemainingWater;
+
+        for (int i = 0; i < data.CowSaveDataList.Count; i++)
+        {
+            TryAddCow();
+            cows[i].RestoreState(data.CowSaveDataList[i],gameObject);
         }
     }
 }
