@@ -121,6 +121,8 @@ public class FruitTreeController : BuildingEntity
     {
         anim.SetTrigger("Fall");
         Invoke(nameof(SetGrow), 1f);
+
+        //과일 아이템 드랍
     }
 
     private void SetGrow()
