@@ -16,6 +16,11 @@ public class CropFieldController : MonoBehaviour
 
     private SpriteRenderer tileSR;
     private SpriteRenderer plantPlaceSR;
+
+    public bool isPlanted = false;
+    public bool isWatered = false;
+    public bool isHarvested = false;
+
     private void Awake()
     {
         tileSR = tile.GetComponent<SpriteRenderer>();
@@ -63,6 +68,11 @@ public class CropFieldController : MonoBehaviour
         plantPlaceSR.sprite = seedPlantPlace;
     }
 
+    public bool IsReadyToHarvest()
+    {
+        return isPlanted && !isHarvested;
+    }
+
     /// <summary>
     /// 성장 단계에 맞춰 스프라이트 설정 (1 ~ MaxGrowhStage)
     /// </summary>
@@ -87,4 +97,29 @@ public class CropFieldController : MonoBehaviour
     {
         tileSR.sprite = wetTile;
     }
+
+    public void NotifyPlantedToFarm()
+    {
+        isPlanted = true;
+        isHarvested = false;
+        plantPlaceSR.sprite = seedPlantPlace;
+        GetComponentInParent<FarmController>().NotifyTilePlanted();
+    }
+
+    public void NotifyWateredToFarm()
+    {
+        isWatered = true;
+        tileSR.sprite = wetTile;
+        GetComponentInParent<FarmController>().NotifyTileWatered();
+    }
+
+    public void NotifyHarvestedToFarm()
+    {
+        isHarvested = true;
+        isPlanted = false;
+        isWatered = false;
+        plantPlaceSR.sprite = emptyPlantPlace;
+        GetComponentInParent<FarmController>().NotifyTileHarvested();
+    }
+
 }

@@ -99,6 +99,7 @@ public class FruitTreeController : BuildingEntity
     {
         SetReadyToHarvestAnim();
         // 수확 작업 발생 이벤트 트리거
+        TaskManager.Instance.AddTask(new Task(TaskType.Chop, transform.position, gameObject));
     }
 
     private void SetReadyToHarvestAnim()
