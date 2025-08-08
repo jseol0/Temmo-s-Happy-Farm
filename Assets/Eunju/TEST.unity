@@ -463,7 +463,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.58472764, g: 0.7159342, b: 0.82641506, a: 1}
+  m_Color: {r: 0.4627451, g: 0.4627451, b: 0.4627451, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3922,7 +3922,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &915413599
 Transform:
   m_ObjectHideFlags: 0
@@ -7319,6 +7319,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8844328591588652511, guid: 5c9461c93179f55498f0b8173557a489, type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7852,7 +7856,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2126278302}
   - component: {fileID: 2126278306}
-  - component: {fileID: 2126278301}
   - component: {fileID: 2126278305}
   - component: {fileID: 2126278307}
   - component: {fileID: 2126278308}
@@ -7863,22 +7866,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2126278301
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2126278300}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c498a9d847426f644a650209846b2062, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  tilemap: {fileID: 1529925983}
-  wetTile: {fileID: 11400000, guid: 0c1a69912ef6b3d44bc8e625cb259203, type: 2}
-  dryTile: {fileID: 11400000, guid: f5286ff3a5544194e98e0db71d6dd6a5, type: 2}
-  treesWithFruit: []
 --- !u!4 &2126278302
 Transform:
   m_ObjectHideFlags: 0

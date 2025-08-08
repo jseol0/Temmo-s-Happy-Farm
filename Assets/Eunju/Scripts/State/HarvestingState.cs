@@ -39,7 +39,7 @@ public class HarvestingState : IState
         Task storageTask = new Task(TaskType.Storage, center, character.storagePoint.gameObject);
         character.EnqueueTask(storageTask);
 
-        Debug.Log($"[HarvestingState] Storage Task 캐릭터에게 직접 큐잉됨!");
+        //Debug.Log($"[HarvestingState] Storage Task 캐릭터에게 직접 큐잉됨!");
 
         character.CompleteCurrentTaskAndIdle();
 

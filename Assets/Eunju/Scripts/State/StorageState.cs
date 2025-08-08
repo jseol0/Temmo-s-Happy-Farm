@@ -13,7 +13,7 @@ public class StorageState : IState
 
     public void Enter()
     {
-        Debug.Log("[StorageState] Enter - 창고 도착");
+        //Debug.Log("[StorageState] Enter - 창고 도착");
         character.anim.SetBool("IsMoving", false);
 
         // 타겟 오브젝트 방향을 바라보게 정렬
@@ -37,7 +37,7 @@ public class StorageState : IState
     IEnumerator StoreRoutine()
     {
         yield return new WaitForSeconds(1.2f);  // 저장 시간 대기
-        Debug.Log("[StorageState] 저장 완료!");
+        //Debug.Log("[StorageState] 저장 완료!");
         character.CompleteCurrentTaskAndIdle();
     }
 
