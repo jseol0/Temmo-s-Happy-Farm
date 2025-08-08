@@ -12,6 +12,8 @@ public class PreviewController : MonoBehaviour
     [SerializeField] private float cellSize = 1f;
     [SerializeField] private Vector2 size;
 
+    public BuildingType buildingType { get; private set; }
+
     private SpriteRenderer sr;
     void Start()
     {
@@ -35,6 +37,8 @@ public class PreviewController : MonoBehaviour
         sr.sprite = sourceSR.sprite;
         sr.color = new Color(1, 1, 1, 0.4f); // 반투명
 
+
+        buildingType = data.type;
         // 기존 콜라이더 제거
         if (col != null)
             Destroy(col);

@@ -20,7 +20,7 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     [SerializeField] protected Material outlineMat;
     protected Material baseMat;
 
-    protected string UniqueID = "11";
+    protected string UniqueID = "";
     
 
 
@@ -34,6 +34,7 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         if (string.IsNullOrEmpty(GetUniqueID()))
         {
             SetUniqueID(Guid.NewGuid().ToString());
+            Debug.Log($"{name} 오브젝트의 Unique ID는 {UniqueID}입니다");
         }
     }
 

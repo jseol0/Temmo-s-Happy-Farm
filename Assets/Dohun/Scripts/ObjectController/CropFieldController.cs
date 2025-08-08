@@ -120,6 +120,8 @@ public class CropFieldController : MonoBehaviour
         isWatered = false;
         plantPlaceSR.sprite = emptyPlantPlace;
         GetComponentInParent<FarmController>().NotifyTileHarvested();
+
+        // 작물의 드랍아이템 생성
     }
 
 }

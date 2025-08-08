@@ -1,6 +1,8 @@
-﻿using UnityEngine;
+﻿using System.Xml;
+using UnityEditor;
+using UnityEngine;
 
-public class ConstructionFieldController : MonoBehaviour
+public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawned
 {
     [SerializeField] private float alpha = 0.6f;
     [SerializeField] private SpriteRenderer buildingSprite;
@@ -9,6 +11,10 @@ public class ConstructionFieldController : MonoBehaviour
     private float buildTime;
     private float buildPercent;
     private GameObject buildingPrefab;
+    BuildingType buildingType;
+    
+    private string UniqueId;
+    [SerializeField] private string prefabName;
     
     private BoxCollider2D col;
     private bool isBuilding;
@@ -41,6 +47,17 @@ public class ConstructionFieldController : MonoBehaviour
         }
     }
 
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        if (!Application.isPlaying && PrefabUtility.IsPartOfPrefabAsset(this))
+        {
+            prefabName = name; // 현재 프리팹 이름 저장
+            EditorUtility.SetDirty(this); // 저장 반영
+        }
+    }
+#endif
+
     private void Build()
     {
         GameObject building = Instantiate(buildingPrefab, transform.position, Quaternion.identity);
@@ -54,9 +71,11 @@ public class ConstructionFieldController : MonoBehaviour
         barObject.gameObject.SetActive(false);
     }
 
-    public void SetConstruction(BuildingType type, Vector3 pos)
+    public void SetConstruction(BuildingType type, Vector3? pos)
     {
-        transform.position = pos;
+        if(pos.HasValue)
+            transform.position = pos.Value;
+        buildingType = type;
 
 
         var data = DataManager.Instance.GetBuildingData(type);
@@ -88,5 +107,42 @@ public class ConstructionFieldController : MonoBehaviour
         Debug.Log("건설 시작");
         isBuilding = true;
         barObject.gameObject.SetActive(true);
+    }
+
+    public string GetPrefabName()
+    {
+        return prefabName;
+    }
+
+    public void SetUniqueID(string id)
+    {
+        UniqueId = id;
+    }
+
+    public string GetUniqueID()
+    {
+        return UniqueId;
+    }
+
+    public object CaptureState()
+    {
+        var data = new ConstructionFieldSave()
+        {
+            type = buildingType,
+            buildTimer = this.buildTimer,
+        };
+
+        return data;
+    }
+
+    public void RestoreState(object state)
+    {
+        ConstructionFieldSave data = (ConstructionFieldSave)state;
+
+        buildingType = data.type;
+
+        SetConstruction(data.type, null);
+
+        buildTimer = data.buildTimer;
     }
 }
