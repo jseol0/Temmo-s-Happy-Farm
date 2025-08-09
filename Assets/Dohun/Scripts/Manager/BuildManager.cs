@@ -50,12 +50,35 @@ public class BuildManager : MonoBehaviour
         preview.SetPreview(data);
     }
 
+    public void SetPreview(FruitType type)
+    {
+        BuildingType buildtype = type switch
+        {
+            FruitType.Apple => BuildingType.AppleTree,
+            _ => BuildingType.None
+        };
+
+        if (buildtype == BuildingType.None)
+        {
+            Debug.Log($"과일 타입애 매치되는 건물이 없음 (아직 사과나무만 만들어져있습니다)");
+            return;
+        }
+
+        var data = Get(buildtype);
+        preview.SetPreview(data);
+    }
+
     public void CancelPreview()
     {
         preview.TurnOff();
     }
 
-    public void Build(BuildingType type)
+    public void abcd(BuildingType type)
+    {
+
+    }
+
+    public void Build()
     {
         //
         if(!preview.gameObject.activeSelf)
@@ -63,6 +86,7 @@ public class BuildManager : MonoBehaviour
             Debug.LogWarning("건설 미리보기가 없는 상태에서 건설명령 호출");
             return;
         }
+        BuildingType type = preview.buildingType;
 
         //type로 건섫
         var field = PoolManager.Instance.Get(constructionField);

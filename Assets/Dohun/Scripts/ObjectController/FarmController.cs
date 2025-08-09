@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 /// <summary>
@@ -49,8 +50,6 @@ public class FarmController : BuildingEntity
         else
             NextCropData = DataManager.Instance.GetCropData(type);
 
-
-
         Debug.Log($"{gameObject.name}: 다음 심을 작물 설정 됨 : {type}");
     }
 
@@ -75,6 +74,15 @@ public class FarmController : BuildingEntity
         state = FarmState.Growing;
 
         Debug.Log($"{gameObject.name}: 씨앗 심기 완료");
+
+        // 초기 물주기 Task 등록
+        foreach (var crop in crops)
+        {
+            if (crop.isPlanted && !crop.isWatered)
+            {
+                TaskManager.Instance.AddTask(new Task(TaskType.WaterGround, crop.transform.position, crop.gameObject));
+            }
+        }
     }
 
     private void SetCropData()
@@ -133,7 +141,7 @@ public class FarmController : BuildingEntity
         if (Input.GetKeyDown(KeyCode.A))
         {
             Debug.Log("A");
-            SetNextCrop(CropType.carrot);
+            SetNextCrop(CropType.pumpkin);
         }
         if (Input.GetKeyDown(KeyCode.B))
         {
@@ -205,9 +213,17 @@ public class FarmController : BuildingEntity
     private void StartHarvestState()
     {
         Debug.Log($"{gameObject.name}: 성장 완료");
-        // 작물 수확 Task 발생 이벤트 트리거
-        SetFieldsDry();
         state = FarmState.ReadyToHarvest;
+        SetFieldsDry();
+
+        // 작물 수확 Task 발생 이벤트 트리거
+        foreach (var crop in crops)
+        {
+            if (crop.IsReadyToHarvest())
+            {
+                TaskManager.Instance.AddTask(new Task(TaskType.Harvest, crop.transform.position, crop.gameObject));
+            }
+        }
     }
 
     /// <summary>
@@ -229,6 +245,13 @@ public class FarmController : BuildingEntity
         state = FarmState.CropSelected;
         // 작물 심기 Task 발생 이벤트 트리거
 
+        foreach (var crop in crops)
+        {
+            if (!crop.isPlanted)
+            {
+                TaskManager.Instance.AddTask(new Task(TaskType.Plant, crop.transform.position, crop.gameObject));
+            }
+        }
     }
 
     public void CompleteWatering()
@@ -254,9 +277,19 @@ public class FarmController : BuildingEntity
         foreach (var crop in crops)
         {
             crop.SetTileDry();
+            crop.isWatered = false; // 물이 마를 때 타일 상태도 마른 상태로 초기화
         }
         Debug.Log($"{gameObject.name}: 타일에 물 마름");
         // 물주기 Task 이벤트 발생
+
+        foreach (var crop in crops)
+        {
+            if (crop.isPlanted && !crop.isWatered && state != FarmState.ReadyToHarvest && CurrentCropData != null)
+            {
+                TaskManager.Instance.AddTask(new Task(TaskType.WaterGround, crop.transform.position, crop.gameObject));
+                // Debug.Log($"[FarmController] 물 마름 → 물주기 Task 추가: {crop.transform.position}");
+            }
+        }
     }
 
     /// <summary>
@@ -362,4 +395,34 @@ public class FarmController : BuildingEntity
         float growthPercentage = growTimer / growTime;
         barObject.SetBarScale(growthPercentage);
     }
+
+    public List<CropFieldController> GetCrops()
+    {
+        return crops;
+    }
+
+    public void NotifyTilePlanted()
+    {
+        if (crops.All(crop => crop.isPlanted))
+        {
+            CompletePlantSeed();
+        }
+    }
+
+    public void NotifyTileWatered()
+    {
+        if (crops.All(crop => crop.isWatered))
+        {
+            CompleteWatering();
+        }
+    }
+
+    public void NotifyTileHarvested()
+    {
+        if (crops.All(crop => crop.isHarvested))
+        {
+            CompleteHarvest();
+        }
+    }
+
 }
