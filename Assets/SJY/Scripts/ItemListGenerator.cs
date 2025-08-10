@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ItemListGenerator : MonoBehaviour
 {
@@ -7,6 +8,8 @@ public class ItemListGenerator : MonoBehaviour
     public GameObject itemButtonPrefab;
     public GameObject buildingObectPrefab;
     public List<BaseData> itemDataList;
+
+    public Image mouseFollowImage;
 
     private bool isPopulated = false;
 
@@ -24,7 +27,10 @@ public class ItemListGenerator : MonoBehaviour
         foreach (var itemData in itemDataList)
         {
             GameObject go = Instantiate(itemButtonPrefab, contentParent);
-            go.GetComponent<ItemButton>().SetData(itemData);
+
+            ItemButton btn = go.GetComponent<ItemButton>();
+            btn.followImage = mouseFollowImage;
+            btn.SetData(itemData);
         }
 
         /*

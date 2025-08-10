@@ -406,8 +406,10 @@ MonoBehaviour:
   cost: {fileID: 6797731723487742668}
   itemName: {fileID: 6372620840861798458}
   toolTip: {fileID: 0}
-  isSelected: 0
   isLocked: 0
+  isFollowing: 0
+  followOffset: {x: 50, y: -50}
+  followImage: {fileID: 0}
   currentCount: {fileID: 7749469672113400641}
   point: {fileID: 2309111327431159554}
   watering: {fileID: 2213572852101835528}

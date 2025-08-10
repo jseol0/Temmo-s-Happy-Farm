@@ -9,6 +9,8 @@ public class GameManager : MonoBehaviour
 
     public PlayerInfo playerInfoUI;
 
+    public bool isCropMode = false;
+
     private void Awake()
     {
         if (Instance == null)
@@ -21,18 +23,6 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
-
-    //private void Start()
-    //{
-    //    UpdateInfo();
-    //}
-
-    //public void UpdateInfo()
-    //{
-    //    cropPoint.text = SaveManager.Instance.nowPlayer.cropPoint.ToString();
-    //    treePoint.text = SaveManager.Instance.nowPlayer.treePoint.ToString();
-    //    gold.text = SaveManager.Instance.nowPlayer.gold.ToString();
-    //}
 
     public void Save()
     {
