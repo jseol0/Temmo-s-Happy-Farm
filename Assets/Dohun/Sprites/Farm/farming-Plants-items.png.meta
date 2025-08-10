@@ -469,7 +469,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_11
+      name: AquaPlumSeed
       rect:
         serializedVersion: 2
         x: 0
@@ -491,7 +491,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_12
+      name: AquaPlum
       rect:
         serializedVersion: 2
         x: 16
@@ -689,7 +689,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_21
+      name: LumiroseSeed
       rect:
         serializedVersion: 2
         x: 0
@@ -711,7 +711,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_22
+      name: Lumirose
       rect:
         serializedVersion: 2
         x: 16
@@ -733,7 +733,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_23
+      name: PurplingSeed
       rect:
         serializedVersion: 2
         x: 0
@@ -755,7 +755,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_24
+      name: Purpling
       rect:
         serializedVersion: 2
         x: 16
@@ -777,7 +777,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_25
+      name: NebulaSeed
       rect:
         serializedVersion: 2
         x: 0
@@ -799,7 +799,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: farming-Plants-items_26
+      name: Nebula
       rect:
         serializedVersion: 2
         x: 16
@@ -878,6 +878,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      AquaPlum: -4292873818880085496
+      AquaPlumSeed: -9115433689785856990
       Cabbage: 1520462160614537146
       CabbageSeed: -2245968639394081413
       Carrot: -1407192652626693244
@@ -889,24 +891,22 @@ TextureImporter:
       EggPlant: 9158497917273618566
       EggPlantSeed: -3873690624852436281
       EmptySeed: 8360184974953933675
+      Lumirose: -6803644669709754648
+      LumiroseSeed: 8952335624232391845
       NapaCabbage: 6895149698704476563
       NapaCabbageSeed: 8734304156336022443
+      Nebula: -25512357
+      NebulaSeed: 1337806114678918342
       Pumpkin: 8927835903354673726
       PumpkinSeed: -7299006765846471599
+      Purpling: 1484927363220884529
+      PurplingSeed: 1703367809675064884
       Radish: -7351753687751529859
       RadishSeed: -5171272838537600577
       Rice: 7206217728049200231
       RiceSeed: 4183160700423988859
       Tomato: -3202463750465312422
       TomatoSeed: 9121260504622065833
-      farming-Plants-items_11: -9115433689785856990
-      farming-Plants-items_12: -4292873818880085496
-      farming-Plants-items_21: 8952335624232391845
-      farming-Plants-items_22: -6803644669709754648
-      farming-Plants-items_23: 1703367809675064884
-      farming-Plants-items_24: 1484927363220884529
-      farming-Plants-items_25: 1337806114678918342
-      farming-Plants-items_26: -25512357
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

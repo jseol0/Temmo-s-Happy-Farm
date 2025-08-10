@@ -51,7 +51,7 @@ public class CameraMover : MonoBehaviour
             tabEvent.SetTabPosX(isFarmCamera);
 
             // 1프레임 뒤에 카메라 뷰 조정
-            StartCoroutine(DelayedCameraUpdate(6f));
+            StartCoroutine(DelayedCameraUpdate(8f));
 
             isFarmCamera = false;
         }

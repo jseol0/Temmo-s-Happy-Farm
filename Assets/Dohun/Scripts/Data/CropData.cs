@@ -7,10 +7,14 @@ public enum CropType
     cabbage,
     tomato,
     eggplant,
+    aquaplum,
     napacabbage,
     rice,
     pumpkin,
     radish,
+    lumirose,
+    purpling,
+    Nebula,
     cucumber,
     nothing
 }
