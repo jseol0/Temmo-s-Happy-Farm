@@ -270,9 +270,9 @@ GameObject:
   - component: {fileID: 5773711082048847904}
   - component: {fileID: 7395627757622824817}
   - component: {fileID: 6516528999298827508}
-  - component: {fileID: 8026917058613675756}
+  - component: {fileID: 1979578227932846724}
   m_Layer: 5
-  m_Name: CropFruitButton
+  m_Name: CropButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -388,7 +388,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &8026917058613675756
+--- !u!114 &1979578227932846724
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -397,7 +397,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2244166494818973433}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fa0512764792d944b0a6f7ba2d9cb1c, type: 3}
+  m_Script: {fileID: 11500000, guid: 728e42203d9927c4098283959db5773c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   itemImage: {fileID: 995960273003463193}
@@ -405,14 +405,15 @@ MonoBehaviour:
   lockImage: {fileID: 1523325595050725831}
   cost: {fileID: 6797731723487742668}
   itemName: {fileID: 6372620840861798458}
+  toolTip: {fileID: 0}
+  isLocked: 0
+  isFollowing: 0
+  followOffset: {x: 50, y: -50}
+  followImage: {fileID: 0}
   currentCount: {fileID: 7749469672113400641}
   point: {fileID: 2309111327431159554}
   watering: {fileID: 2213572852101835528}
   growTime: {fileID: 5366354550095303201}
-  ingredient: []
-  toolTip: {fileID: 0}
-  isSelected: 0
-  isLocked: 0
 --- !u!1 &2646089286698951190
 GameObject:
   m_ObjectHideFlags: 0

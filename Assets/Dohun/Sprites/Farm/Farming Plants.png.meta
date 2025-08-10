@@ -773,7 +773,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Farming Plants_23
+      name: Aqua_0
       rect:
         serializedVersion: 2
         x: 0
@@ -795,7 +795,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Farming Plants_24
+      name: Aqua_1
       rect:
         serializedVersion: 2
         x: 16
@@ -817,7 +817,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Farming Plants_25
+      name: Aqua_2
       rect:
         serializedVersion: 2
         x: 32
@@ -839,7 +839,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Farming Plants_26
+      name: Aqua_3
       rect:
         serializedVersion: 2
         x: 48
@@ -1213,7 +1213,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Farming Plants_43
+      name: LumiRose_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1235,7 +1235,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Farming Plants_44
+      name: LumiRose_1
       rect:
         serializedVersion: 2
         x: 16
@@ -1257,7 +1257,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Farming Plants_45
+      name: LumiRose_2
       rect:
         serializedVersion: 2
         x: 32
@@ -1279,7 +1279,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Farming Plants_46
+      name: LumiRose_3
       rect:
         serializedVersion: 2
         x: 48
@@ -1301,7 +1301,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Farming Plants_47
+      name: Purpling_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1323,7 +1323,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Farming Plants_48
+      name: Purpling_1
       rect:
         serializedVersion: 2
         x: 16
@@ -1345,7 +1345,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Farming Plants_49
+      name: Purpling_2
       rect:
         serializedVersion: 2
         x: 32
@@ -1367,7 +1367,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Farming Plants_50
+      name: Purpling_3
       rect:
         serializedVersion: 2
         x: 48
@@ -1389,7 +1389,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Farming Plants_51
+      name: Nebula_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1411,7 +1411,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Farming Plants_52
+      name: Nebula_1
       rect:
         serializedVersion: 2
         x: 16
@@ -1433,7 +1433,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Farming Plants_53
+      name: Nebula_2
       rect:
         serializedVersion: 2
         x: 32
@@ -1455,7 +1455,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Farming Plants_54
+      name: Nebula_3
       rect:
         serializedVersion: 2
         x: 48
@@ -1578,6 +1578,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      Aqua_0: 1818892797483825402
+      Aqua_1: 6499908242938464321
+      Aqua_2: 2072862404122990272
+      Aqua_3: -1102263230651182495
       Crop_ EggPlant_0: -8813222334067813782
       Crop_ EggPlant_1: 3220655293762564766
       Crop_ EggPlant_2: 8170261900100007297
@@ -1620,24 +1624,20 @@ TextureImporter:
       Crop_Tomato_1: -666210954468627096
       Crop_Tomato_2: 1774109583823818138
       Crop_Tomato_3: -3183003883038844764
-      Farming Plants_23: 1818892797483825402
-      Farming Plants_24: 6499908242938464321
-      Farming Plants_25: 2072862404122990272
-      Farming Plants_26: -1102263230651182495
-      Farming Plants_43: 1135652761176964885
-      Farming Plants_44: 8764029024336308573
-      Farming Plants_45: 148012229996709633
-      Farming Plants_46: -7574556534369598227
-      Farming Plants_47: 6165657481621290884
-      Farming Plants_48: 826091489802236462
-      Farming Plants_49: 4992162155970904034
       Farming Plants_5: -5784410927573482350
-      Farming Plants_50: 2340613614041932094
-      Farming Plants_51: -2227832012819510273
-      Farming Plants_52: -7827499416449815192
-      Farming Plants_53: 4513640947493604732
-      Farming Plants_54: 582689268
       Farming Plants_6: 7448935753994061408
+      LumiRose_0: 1135652761176964885
+      LumiRose_1: 8764029024336308573
+      LumiRose_2: 148012229996709633
+      LumiRose_3: -7574556534369598227
+      Nebula_0: -2227832012819510273
+      Nebula_1: -7827499416449815192
+      Nebula_2: 4513640947493604732
+      Nebula_3: 582689268
+      Purpling_0: 6165657481621290884
+      Purpling_1: 826091489802236462
+      Purpling_2: 4992162155970904034
+      Purpling_3: 2340613614041932094
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
