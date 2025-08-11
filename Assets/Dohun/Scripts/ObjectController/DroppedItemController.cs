@@ -2,12 +2,11 @@
 using UnityEditor;
 using UnityEngine;
 
-public class DroppedItemController : PoolableObject
-    //, ISaveable, IDynamicSpawned
+public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
 {
 
     private SpriteRenderer sr;
-    private DroppedItemData data;
+    private ItemData data;
     private float shakeTimer;
     [SerializeField] private float shakeTime;
     [SerializeField] private float shakeAmount;
@@ -44,19 +43,19 @@ public class DroppedItemController : PoolableObject
     //    SetUp(data, Vector3.zero);
     //}
 
-    public void SetUp(DroppedItemData data, Vector3 pos)
+    public void SetUp(ItemData data, Vector3 pos)
     {
         this.data = data;
 
         transform.position = pos;
 
-        sr.sprite = data.ItemSprite;
+        sr.sprite = data.droppedSprite;
         sr.enabled = true;
 
         // 드랍된 아이템 줍기 task 등록 
     }
 
-    public DroppedItemData PickUp()
+    public ItemData PickUp()
     {
         Release();
         return data;
@@ -105,11 +104,21 @@ public class DroppedItemController : PoolableObject
 
     public object CaptureState()
     {
-        throw new System.NotImplementedException();
+        DroppedItemSaveData data = new()
+        {
+            data = this.data,
+            shakeTimer= this.shakeTimer,
+            shakeDir= this.shakeDir,
+        };
+
+        return data;
     }
 
     public void RestoreState(object state)
     {
-        throw new System.NotImplementedException();
+        var data = state as DroppedItemSaveData;
+        this.data = data.data;
+        this.shakeTimer = data.shakeTimer;
+        this.shakeDir = data.shakeDir;
     }
 }
