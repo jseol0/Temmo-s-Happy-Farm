@@ -3,10 +3,10 @@ using System.Collections.Generic;
 
 public class ObjectManager : MonoBehaviour
 {
-    public static ObjectManager Instance; 
+    public static ObjectManager Instance;
 
     [Header("Prefabs")]
-    public List<GameObject> objectPrefabs; 
+    public List<GameObject> objectPrefabs;
     public PlacementUI placementUI;
     public GridRenderer gridRenderer;
     public float gridSize = 1f;
@@ -20,7 +20,7 @@ public class ObjectManager : MonoBehaviour
 
     void Awake()
     {
-        
+
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
     }

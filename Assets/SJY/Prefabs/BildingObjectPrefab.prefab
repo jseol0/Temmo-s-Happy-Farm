@@ -216,9 +216,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingObject: {fileID: 0}
-  itemName: {fileID: 0}
-  itemPoint: {fileID: 0}
-  itemImage: {fileID: 0}
+  itemName: {fileID: 6372620840861798458}
+  itemPoint: {fileID: 4859653655892938545}
+  itemImage: {fileID: 995960273003463193}
+  mouseOnImage: {fileID: 1470996554587344893}
+  lockImage: {fileID: 1523325595050725831}
 --- !u!114 &1641692460774631567
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -262,7 +264,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 7395627757622824817}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5481464318396431495}
+        m_TargetAssemblyTypeName: BuildingObject, Assembly-CSharp
+        m_MethodName: OnPointerClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &4014834959828806418
 GameObject:
   m_ObjectHideFlags: 0
