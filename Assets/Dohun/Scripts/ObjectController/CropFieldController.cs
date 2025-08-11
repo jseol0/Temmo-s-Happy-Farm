@@ -122,6 +122,10 @@ public class CropFieldController : MonoBehaviour
         GetComponentInParent<FarmController>().NotifyTileHarvested();
 
         // 작물의 드랍아이템 생성
+        var go = PoolManager.Instance.Get(data.Prefab);
+        var obj = go.GetComponent<DroppedItemController>();
+        obj.SetUp(data, transform.position);
+
     }
 
 }
