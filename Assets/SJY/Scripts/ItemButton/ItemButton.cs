@@ -25,8 +25,8 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     void Update()
     {
-        //if (GameManager.Instance.isCropMode == false)
-        //    StopFollowing();
+        if (GameManager.Instance.isCropMode == false)
+            StopFollowing();
 
         //테스트용
         if (Input.GetKeyDown(KeyCode.B))
@@ -106,8 +106,9 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         }
     }
 
-    void StopFollowing()
+    public void StopFollowing()
     {
+        Debug.Log("StopFollowing called");
         isFollowing = false;
         followImage.gameObject.SetActive(false);
     }
