@@ -7,11 +7,6 @@ public class PlayerInfo : MonoBehaviour
     public TextMeshProUGUI treePoint;
     public TextMeshProUGUI gold;
 
-    void Start()
-    {
-        UpdateInfo();
-    }
-
     public void UpdateInfo()
     {
         cropPoint.text = SaveManager.Instance.nowPlayer.cropPoint.ToString();
