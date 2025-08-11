@@ -31,7 +31,7 @@ public class BuildTester : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            BuildManager.Instance.SetPreview(BuildingType.CowWaterTrough);
+            BuildManager.Instance.SetPreview(BuildingType.Farm);
         }
 
 
