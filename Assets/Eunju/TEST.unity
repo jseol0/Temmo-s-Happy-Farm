@@ -5768,11 +5768,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6858737324721852341, guid: bed4b33e39520874f868e0bd071621b7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.07
+      value: 3.69
       objectReference: {fileID: 0}
     - target: {fileID: 6858737324721852341, guid: bed4b33e39520874f868e0bd071621b7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.42
+      value: 1.72
       objectReference: {fileID: 0}
     - target: {fileID: 6858737324721852341, guid: bed4b33e39520874f868e0bd071621b7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7776,7 +7776,7 @@ Animator:
   m_GameObject: {fileID: 1948423437}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: f29756135897e6141ac89853a5ea2ccd, type: 2}
+  m_Controller: {fileID: 9100000, guid: c40c2b4db6880b343aeb93fcbe79d469, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -7833,7 +7833,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_Sprite: {fileID: 2537848567546242354, guid: f6a362ed92091604082ad70f3ee1173b, type: 3}
-  m_Color: {r: 1, g: 0.8132075, b: 0.9503867, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
