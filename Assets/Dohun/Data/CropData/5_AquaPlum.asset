@@ -18,15 +18,17 @@ MonoBehaviour:
   DescriptionString: 
   Cost: 0
   SellPrice: 11
-  Icon: {fileID: -4292873818880085496, guid: 0ddbdd3fc0ef4244686f2455d51a4244, type: 3}
+  Icon: {fileID: -4292873818880085496, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxStackSize: 0
-  type: 10
-  SeedIcon: {fileID: -9115433689785856990, guid: 0ddbdd3fc0ef4244686f2455d51a4244, type: 3}
+  droppedSprite: {fileID: 0}
+  Prefab: {fileID: 0}
+  type: 5
+  SeedIcon: {fileID: -9115433689785856990, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxGrowthStage: 4
   TimeToGrow: 270
   WateringCount: 2
   Sprites:
-  - {fileID: 3220655293762564766, guid: aaa86e5aabc961e4cbfd528187d2d9bf, type: 3}
-  - {fileID: 8170261900100007297, guid: aaa86e5aabc961e4cbfd528187d2d9bf, type: 3}
-  - {fileID: -3231000803385817452, guid: aaa86e5aabc961e4cbfd528187d2d9bf, type: 3}
-  - {fileID: 1818892797483825402, guid: aaa86e5aabc961e4cbfd528187d2d9bf, type: 3}
+  - {fileID: 1818892797483825402, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  - {fileID: 6499908242938464321, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  - {fileID: 2072862404122990272, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  - {fileID: -1102263230651182495, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}

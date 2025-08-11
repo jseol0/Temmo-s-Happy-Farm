@@ -33,15 +33,15 @@ public class ItemListGenerator : MonoBehaviour
             btn.SetData(itemData);
         }
 
-        /*
-        if (buildingObectPrefab != null && ObjectManager.Instance.prefablist 가 있으면)
+
+        if (buildingObectPrefab != null && ObjectManager.Instance.objectPrefabs != null)
         {
-            for (int i = 0; i < ObjectManager.prefablist.Count; i++)
+            for (int i = 0; i < ObjectManager.Instance.objectPrefabs.Count; i++)
             {
                 GameObject go = Instantiate(buildingObectPrefab, contentParent);
                 go.GetComponent<BuildingObject>().SetData(i);
             }
         }
-        */
+
     }
 }
