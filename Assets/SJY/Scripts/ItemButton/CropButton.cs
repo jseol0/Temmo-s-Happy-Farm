@@ -1,9 +1,9 @@
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 
 public class CropButton : ItemButton
 {
-    [Header("�۹�")]
+    [Header("작물")]
     public TextMeshProUGUI currentCount;
     public TextMeshProUGUI point;
     public TextMeshProUGUI watering;

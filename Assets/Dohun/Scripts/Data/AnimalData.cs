@@ -11,7 +11,7 @@ public class AnimalData : BaseData, IDataWithKey<AnimalType>
     public float MoveRange;
     public float MoveSpeed;
     public float MovePeriod;
-    public DroppedItemData DroppedItemData; // 생산하는 아이템 데이터
+    public AnimalItemData DroppedItemData; // 생산하는 아이템 데이터
     public GameObject Prefab;
 
 

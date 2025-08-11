@@ -313,14 +313,12 @@ MonoBehaviour:
   animalDataList:
   - {fileID: 11400000, guid: 813213f1b91c729449395523ae5ed47e, type: 2}
   - {fileID: 11400000, guid: f38a29337a35fae4c99af3db79c6de23, type: 2}
-  droppedItemDataList:
-  - {fileID: 11400000, guid: e17ebb12798d4684e8709de275b44672, type: 2}
-  - {fileID: 11400000, guid: a239afe7790d3fc4dbb7e14595e6139c, type: 2}
+  animalItemDataList: []
   buildingPath: Assets/Dohun/Data/BuildingData
   cropPath: Assets/Dohun/Data/CropData
   fruitPath: Assets/Dohun/Data/FruitData
   animalPath: Assets/Dohun/Data/AnimalData
-  droppedItemPath: Assets/Dohun/Data/DroppedItemData
+  animalItemPath: Assets/Dohun/Data/AnimalItemData
 --- !u!4 &19575202
 Transform:
   m_ObjectHideFlags: 0
@@ -4927,6 +4925,7 @@ GameObject:
   - component: {fileID: 515382958}
   - component: {fileID: 515382960}
   - component: {fileID: 515382959}
+  - component: {fileID: 515382962}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -5026,6 +5025,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &515382962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 515382957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56666c5a40171f54783dd416a44f42bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EventMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_MaxRayIntersections: 0
 --- !u!1 &540570512
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,6 +10,25 @@ public class GameManager : MonoBehaviour
     public PlayerInfo playerInfoUI;
 
     public bool isCropMode = false;
+    public CropData CurrentCropData { get; private set; }
+
+    public void SetCropMode(CropData data)
+    {
+        if(data == null)
+        {
+            Debug.LogWarning("작물 선택 모드 진입시 작물종류 설정 문제");
+        }
+        isCropMode = true;
+        CurrentCropData = data;
+    }
+
+    public void EndCropMode()
+    {
+        CurrentCropData = null;
+        isCropMode = false;
+        // 크롭모드 종료 트리거 
+        EventManager.Trigger(new EndCropModeEvent());
+    }
 
     private void Awake()
     {
@@ -21,6 +40,21 @@ public class GameManager : MonoBehaviour
         else
         {
             Destroy(gameObject);
+        }
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Mouse0))
+        {
+            BuildManager.Instance.Build();
+        }
+
+        if (Input.GetKeyDown(KeyCode.Mouse1))
+        {
+            if (isCropMode)
+                EndCropMode();
+            Debug.Log(isCropMode);
         }
     }
 

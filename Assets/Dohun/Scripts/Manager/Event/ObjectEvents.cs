@@ -14,3 +14,8 @@ public struct WateredTrough
         this.Trough = Trough;
     }
 }
+
+public struct EndCropModeEvent
+{
+
+}
