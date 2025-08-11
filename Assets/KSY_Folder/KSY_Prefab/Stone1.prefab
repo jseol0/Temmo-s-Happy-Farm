@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7200920844272490251}
   - component: {fileID: 6593637496383186580}
   - component: {fileID: -7621621365158766368}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Stone1
   m_TagString: Placeable
   m_Icon: {fileID: 0}
@@ -78,7 +78,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 4
   m_Sprite: {fileID: -5285907213357799089, guid: 23c7ce2467098e44f8522f2069c1ad36, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

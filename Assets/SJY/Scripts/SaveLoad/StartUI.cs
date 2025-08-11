@@ -34,7 +34,7 @@ public class StartUI : MonoBehaviour
 
             startButton.SetActive(true);
         }
-        GameManager.Instance.UpdateInfo();
+        GameManager.Instance.playerInfoUI.UpdateInfo();
     }
 
     public void OnStartButtonClick()
