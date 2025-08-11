@@ -313,7 +313,9 @@ MonoBehaviour:
   animalDataList:
   - {fileID: 11400000, guid: 813213f1b91c729449395523ae5ed47e, type: 2}
   - {fileID: 11400000, guid: f38a29337a35fae4c99af3db79c6de23, type: 2}
-  animalItemDataList: []
+  animalItemDataList:
+  - {fileID: 11400000, guid: 4f10c3e9f86812741bca01c54a66e042, type: 2}
+  - {fileID: 11400000, guid: 2653d7f4f13fb304cbaf2c00fd197519, type: 2}
   buildingPath: Assets/Dohun/Data/BuildingData
   cropPath: Assets/Dohun/Data/CropData
   fruitPath: Assets/Dohun/Data/FruitData

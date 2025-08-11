@@ -126,6 +126,7 @@ public class FruitTreeController : BuildingEntity
         var go = PoolManager.Instance.Get(fruit.Prefab);
         var obj = go.GetComponent<DroppedItemController>();
         obj.SetUp(fruit, transform.position);
+        obj.PopUp();
     }
 
     private void SetGrow()
