@@ -121,6 +121,14 @@ public class FarmController : BuildingEntity
     protected override void OnPointerClickEvent()
     {
         base.OnPointerClickEvent();
+
+        Debug.Log($"{name} 클릭됨  ");
+
+        if (GameManager.Instance.isCropMode)
+        {
+            SetNextCrop(GameManager.Instance.CurrentCropData.type);
+            GameManager.Instance.EndCropMode();
+        }
     }
 
     protected override void OnPointerEnterEvent()

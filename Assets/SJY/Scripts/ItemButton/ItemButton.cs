@@ -25,14 +25,14 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     void Update()
     {
-        if (GameManager.Instance.isCropMode == false)
-            StopFollowing();
+        //if (GameManager.Instance.isCropMode == false)
+        //    StopFollowing();
 
         //테스트용
         if (Input.GetKeyDown(KeyCode.B))
         {
             GameManager.Instance.isCropMode = false;
-            StopFollowing();
+            //StopFollowing();
         }
 
 
@@ -96,7 +96,12 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             case DataType.CropData:
                 if (GameManager.Instance.isCropMode == false)
                 {
-                    GameManager.Instance.isCropMode = true;
+                    //추가
+                    //GameManager.Instance.isCropMode = true;
+                    
+                    GameManager.Instance.SetCropMode(baseData as CropData);
+                    EventManager.AddListener<EndCropModeEvent>(StopFollowing);
+                    //추가끝
                     isFollowing = true;
 
                     followImage.sprite = baseData.Icon;
@@ -106,10 +111,14 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         }
     }
 
-    public void StopFollowing()
+    public void StopFollowing(EndCropModeEvent _)
     {
+        //추가
+        if (followImage == null) return;
+        //추가끝
         Debug.Log("StopFollowing called");
         isFollowing = false;
         followImage.gameObject.SetActive(false);
+        EventManager.RemoveListener<EndCropModeEvent>(StopFollowing);
     }
 }
