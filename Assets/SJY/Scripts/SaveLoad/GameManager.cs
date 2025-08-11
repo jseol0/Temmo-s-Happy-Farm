@@ -24,6 +24,21 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Mouse0))
+        {
+            BuildManager.Instance.Build();
+        }
+
+        if (Input.GetKeyDown(KeyCode.Mouse1))
+        {
+            if (isCropMode)
+                isCropMode = false;
+            Debug.Log(isCropMode);
+        }
+    }
+
     public void Save()
     {
         SaveManager.Instance.SaveData1();
