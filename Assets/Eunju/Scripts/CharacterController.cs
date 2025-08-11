@@ -135,44 +135,14 @@ public class CharacterController : MonoBehaviour
     }
 
     public Vector2 SimplifyDirection(Vector2 dir)
-{
-    if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y))
     {
-        return new Vector2(Mathf.Sign(dir.x), 0);  // 좌/우 우선
-    }
-    else
-    {
-        return new Vector2(0, Mathf.Sign(dir.y));  // 상/하 우선
-    }
-}
-
-
-    /*
-void OnTriggerEnter2D(Collider2D other)
-{
-    if (currentTask == null || currentTask.targetObject == null) return;
-
-    if (other.gameObject == currentTask.targetObject)
-    {
-        Debug.Log($"[도착 감지] {other.name}에 도착!");
-
-        switch (currentTask.type)
+        if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y))
         {
-            case TaskType.FillTrough:
-                ChangeState(new FillTroughState(this, currentTask.targetPosition));
-                break;
-            case TaskType.Chop:
-                ChangeState(new ChoppingState(this, currentTask.targetPosition));
-                break;
-            case TaskType.Plant:
-                ChangeState(new PlantingState(this, currentTask.targetPosition));
-                break;
-            case TaskType.WaterGround:
-                ChangeState(new WateringState(this, currentTask.targetPosition));
-                break;
+            return new Vector2(Mathf.Sign(dir.x), 0);  // 좌/우 우선
+        }
+        else
+        {
+            return new Vector2(0, Mathf.Sign(dir.y));  // 상/하 우선
         }
     }
-}
-*/
-
 }

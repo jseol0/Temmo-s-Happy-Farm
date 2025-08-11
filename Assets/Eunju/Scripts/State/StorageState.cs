@@ -6,7 +6,7 @@ public class StorageState : IState
     CharacterController character;
     bool isStoring = false;
 
-    public StorageState(CharacterController character, Vector3 storagePosition)
+    public StorageState(CharacterController character)
     {
         this.character = character;
     }

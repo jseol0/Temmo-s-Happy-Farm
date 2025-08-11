@@ -46,7 +46,7 @@ public class ChoppingState : IState
         }
 
         yield return new WaitForSeconds(0.5f);  // 잠깐 대기
-
+/*
         // Storage Task 큐에 추가
         Vector2 storagePos = character.storagePoint.position;
         Vector3Int cell = Pathfinding.Instance.tilemap.WorldToCell(storagePos);
@@ -56,7 +56,7 @@ public class ChoppingState : IState
         character.EnqueueTask(storageTask);
 
         //Debug.Log($"[ChoppingState] Storage Task 캐릭터에게 직접 큐잉됨!");
-
+*/
         character.CompleteCurrentTaskAndIdle();
     }
 

@@ -93,11 +93,12 @@ public class FollowPathState : IState
             case TaskType.Chop:
                 character.ChangeState(new ChoppingState(character, task.targetPosition));
                 break;
-            case TaskType.Potion:
-                character.ChangeState(new PotionState(character));
+            case TaskType.Pickup:
+                character.ChangeState(new PickupState(character));
                 break;
+
             case TaskType.Storage:
-                character.ChangeState(new StorageState(character, task.targetPosition));
+                character.ChangeState(new StorageState(character));
                 break;
         }
 
