@@ -7,7 +7,7 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
 {
 
     private SpriteRenderer sr;
-    private ItemData data;
+    public ItemData Data { get; private set; }
     private float shakeTimer;
     [SerializeField] private float shakeTime;
     [SerializeField] private float shakeAmount;
@@ -29,7 +29,7 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
     private void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
-
+        
         if (string.IsNullOrEmpty(GetUniqueID()))
         {
             SetUniqueID(Guid.NewGuid().ToString());
@@ -59,7 +59,7 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
 
     public void SetUp(ItemData data, Vector3 pos)
     {
-        this.data = data;
+        this.Data = data;
 
         transform.position = pos;
 
@@ -87,7 +87,7 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
     public ItemData PickUp()
     {
         Release();
-        return data;
+        return Data;
     }
 
     public override void OnReuse()
@@ -95,7 +95,7 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
         base.OnReuse();
 
         sr.enabled = false;
-        data = null;
+        Data = null;
         shakeTimer = shakeTime;
         shakeDir = 1;
     }
@@ -135,7 +135,7 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
     {
         DroppedItemSaveData data = new()
         {
-            data = this.data,
+            data = this.Data,
             shakeTimer= this.shakeTimer,
             shakeDir= this.shakeDir,
         };
@@ -146,7 +146,7 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
     public void RestoreState(object state)
     {
         var data = state as DroppedItemSaveData;
-        this.data = data.data;
+        this.Data = data.data;
         this.shakeTimer = data.shakeTimer;
         this.shakeDir = data.shakeDir;
     }

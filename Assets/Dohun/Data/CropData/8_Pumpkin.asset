@@ -20,13 +20,13 @@ MonoBehaviour:
   SellPrice: 19
   Icon: {fileID: 8927835903354673726, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxStackSize: 0
-  droppedSprite: {fileID: 0}
-  Prefab: {fileID: 0}
+  droppedSprite: {fileID: 8927835903354673726, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
+  Prefab: {fileID: 1587676880496466085, guid: d082db8547fb7954c9097a7435e0721a, type: 3}
   type: 8
   SeedIcon: {fileID: -7299006765846471599, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxGrowthStage: 4
-  TimeToGrow: 360
-  WateringCount: 3
+  TimeToGrow: 9
+  WateringCount: 2
   Sprites:
   - {fileID: 9113586584930331469, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
   - {fileID: -972495551902887074, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
