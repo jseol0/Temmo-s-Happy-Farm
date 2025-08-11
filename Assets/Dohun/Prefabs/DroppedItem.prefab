@@ -76,7 +76,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 9
   m_Sprite: {fileID: -290849068421539609, guid: 80820618c91ee0645ac34c46f61e1e82, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -103,3 +103,9 @@ MonoBehaviour:
   shakeTime: 0.5
   shakeAmount: 0.02
   prefabName: DroppedItem
+  appearDuration: 0.45
+  overshoot: 1.6
+  jumpHeight: 0.8
+  jumpDuration: 0.4
+  jumpCount: 1
+  punchScale: {x: 0.15, y: 0.15, z: 0}

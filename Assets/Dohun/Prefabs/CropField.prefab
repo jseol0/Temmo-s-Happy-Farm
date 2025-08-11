@@ -52,6 +52,9 @@ MonoBehaviour:
   wetTile: {fileID: -3267802524963709696, guid: be95335d47120b94f8ad74c7db710fc2, type: 3}
   emptyPlantPlace: {fileID: -2013040852, guid: be95335d47120b94f8ad74c7db710fc2, type: 3}
   seedPlantPlace: {fileID: -2140890134, guid: be95335d47120b94f8ad74c7db710fc2, type: 3}
+  isPlanted: 0
+  isWatered: 0
+  isHarvested: 0
 --- !u!1 &5016303996041408226
 GameObject:
   m_ObjectHideFlags: 0
@@ -127,7 +130,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 7
   m_Sprite: {fileID: 689057910, guid: be95335d47120b94f8ad74c7db710fc2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -214,7 +217,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingOrder: 8
   m_Sprite: {fileID: -2013040852, guid: be95335d47120b94f8ad74c7db710fc2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DG.Tweening;
+using System;
 using UnityEditor;
 using UnityEngine;
 
@@ -14,6 +15,17 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
     private int shakeDir = 1;
     string UniqueID;
 
+    [Header("Pop Settings")]
+    public float appearDuration = 0.28f;        // 스케일 커지는 시간
+    public float overshoot = 1.6f;              // OutBack 튕김 강도
+    public float jumpHeight = 0.3f;             // 점프 높이
+    public float jumpDuration = 0.22f;          // 점프 시간
+    public int jumpCount = 1;                   // 점프 횟수
+    public Vector3 punchScale = new(0.15f, 0.15f, 0f); // 착지 후 흔들림
+
+    private Vector3 initScale;
+    private Vector3 initPos;
+
     private void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
@@ -23,6 +35,8 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
             SetUniqueID(Guid.NewGuid().ToString());
             Debug.Log($"{name} 오브젝트의 Unique ID는 {UniqueID}입니다");
         }
+
+        initScale = transform.localScale;
     }
 
 #if UNITY_EDITOR
@@ -53,6 +67,21 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
         sr.enabled = true;
 
         // 드랍된 아이템 줍기 task 등록 
+    }
+
+    public void PopUp()
+    {
+        transform.DOKill(); // DOTween 애니메이션 초기화
+        transform.localScale = Vector3.zero;
+        initPos = transform.position;
+
+        Sequence seq = DOTween.Sequence().SetLink(gameObject);
+
+        // 스케일 "OutBack"으로 튀어나오기 + 점프
+        seq.Append(transform.DOScale(initScale, appearDuration)
+                    .SetEase(Ease.OutBack, overshoot))
+           .Join(transform.DOJump(initPos, jumpHeight, jumpCount, jumpDuration)) // 월드 좌표 점프
+           .Append(transform.DOPunchScale(punchScale, 0.12f, 10, 0.9f)); // 가벼운 흔들림
     }
 
     public ItemData PickUp()
