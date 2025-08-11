@@ -125,6 +125,7 @@ public class CropFieldController : MonoBehaviour
         var go = PoolManager.Instance.Get(data.Prefab);
         var obj = go.GetComponent<DroppedItemController>();
         obj.SetUp(data, transform.position);
+        obj.PopUp();
 
     }
 

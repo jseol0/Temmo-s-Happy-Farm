@@ -149,7 +149,7 @@ public class FarmController : BuildingEntity
         if (Input.GetKeyDown(KeyCode.A))
         {
             Debug.Log("A");
-            SetNextCrop(CropType.corn);
+            SetNextCrop(CropType.pumpkin);
         }
         if (Input.GetKeyDown(KeyCode.B))
         {
