@@ -36,16 +36,18 @@ public class StorageState : IState
 
     IEnumerator StoreRoutine()
     {
-        yield return new WaitForSeconds(1.2f);  // 저장 시간 대기
-                                                //Debug.Log("[StorageState] 저장 완료!");
-
         // 캐릭터가 들고 있던 아이템 정보를 처리
         if (character.carriedItem != null)
         {
             // 인벤토리 등 저장소에 아이템을 추가하는 로직을 여기에 구현
             Debug.Log($"[StorageState] {character.carriedItem.name} 저장 완료!");
             character.carriedItem = null; // 아이템을 내려놓음
+
+            character.ItemBubble.HideItemIcon();
         }
+
+        yield return new WaitForSeconds(1.2f);  // 저장 시간 대기
+                                                //Debug.Log("[StorageState] 저장 완료!");
 
         character.CompleteCurrentTaskAndIdle();
     }

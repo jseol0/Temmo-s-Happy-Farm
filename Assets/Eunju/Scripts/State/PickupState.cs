@@ -33,9 +33,6 @@ public class PickupState : IState
 
     private IEnumerator PickupRoutine()
     {
-        // 줍는 애니메이션 시간으로 가정
-        yield return new WaitForSeconds(0.2f);
-
         DroppedItemController item = character.currentTask.targetObject.GetComponent<DroppedItemController>();
 
         if (item != null)
@@ -54,11 +51,15 @@ public class PickupState : IState
             // 캐릭터에 아이템 데이터 저장 (옵션)
             character.carriedItem = item.Data;
 
+            // 아이템 스프라이트를 가져와서 UI에 표시
+            character.ItemBubble.ShowItemIcon(item.GetSprite());
+
             // 아이템을 주워서 비활성화 (오브젝트 풀 반환) 처리
             item.PickUp();
 
+            // 줍는 애니메이션 시간으로 가정
+            yield return new WaitForSeconds(1f);
 
-            // 아이템을 캐릭터 상단에 표시
 
             // 저장소로 이동하는 Storage 태스크를 큐에 추가
             //Debug.Log("[PickupState] 아이템 줍기 완료. Storage Task를 큐에 추가합니다.");

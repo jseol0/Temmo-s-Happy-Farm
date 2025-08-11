@@ -51,6 +51,9 @@ public class CharacterController : MonoBehaviour
 
     public ItemData carriedItem; // 픽업한 아이템 정보를 임시로 저장할 변수
 
+    [SerializeField] private ItemBubbleController itembubble;
+    public ItemBubbleController ItemBubble => itembubble;
+
     // 외부에서 읽기만 가능한 public 속성으로 유지
     public int WaterCount => waterCount;
     public int HarvestCount => harvestCount;
