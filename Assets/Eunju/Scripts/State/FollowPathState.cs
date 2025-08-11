@@ -67,6 +67,17 @@ public class FollowPathState : IState
     /// </summary>
     void CompletePath()
     {
+        character.anim.SetBool("IsMoving", false);
+
+        // 1. 랜덤 이동인 경우
+        if (character.currentTask == null)
+        {
+            Debug.Log("랜덤 이동 완료, IdleState로 전환");
+            character.ChangeState(new IdleState(character));
+            return;
+        }
+
+        // 2. 일반 작업인 경우
         Vector3 toTarget = (task.targetObject != null)
             ? task.targetObject.transform.position - character.transform.position
             : (Vector3)(task.originalTargetPosition - (Vector2)character.transform.position);
@@ -96,9 +107,12 @@ public class FollowPathState : IState
             case TaskType.Pickup:
                 character.ChangeState(new PickupState(character));
                 break;
-
             case TaskType.Storage:
                 character.ChangeState(new StorageState(character));
+                break;
+            // 만약 정의되지 않은 TaskType이 들어오면 Idle로 돌아감
+            default:
+                character.ChangeState(new IdleState(character));
                 break;
         }
 

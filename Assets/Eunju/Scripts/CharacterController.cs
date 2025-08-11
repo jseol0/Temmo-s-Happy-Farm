@@ -44,6 +44,11 @@ public class CharacterController : MonoBehaviour
     [SerializeField] private int plantCount;
     [SerializeField] private int chopCount;
 
+    // idle 상태 설정
+    [Header("idle 상태 설정")]
+    [Range(0, 5)] public float maxIdleTime = 3f;     // 랜덤 이동 전 대기 시간
+    public float randomMoveRadius = 5f;              // 랜덤 이동 범위
+
     // 외부에서 읽기만 가능한 public 속성으로 유지
     public int WaterCount => waterCount;
     public int HarvestCount => harvestCount;
