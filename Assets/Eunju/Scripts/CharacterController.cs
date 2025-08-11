@@ -49,6 +49,8 @@ public class CharacterController : MonoBehaviour
     [Range(0, 5)] public float maxIdleTime = 3f;     // 랜덤 이동 전 대기 시간
     public float randomMoveRadius = 5f;              // 랜덤 이동 범위
 
+    public ItemData carriedItem; // 픽업한 아이템 정보를 임시로 저장할 변수
+
     // 외부에서 읽기만 가능한 public 속성으로 유지
     public int WaterCount => waterCount;
     public int HarvestCount => harvestCount;
@@ -103,10 +105,27 @@ public class CharacterController : MonoBehaviour
 
         if (role == CharacterRole.Worker && allowedTaskTypes.Count > 0)
         {
-            // Worker는 첫 번째 TaskType만 처리
-            TaskType type = allowedTaskTypes[0];
-            return TaskManager.Instance.allTasks
-                .FirstOrDefault(t => !t.IsReservedOrAssigned() && t.type == type);
+            // Worker는 allowedTaskTypes 리스트 순서대로 태스크를 찾습니다.
+            // 이것이 우선순위가 됩니다.
+            foreach (TaskType allowedType in allowedTaskTypes)
+            {
+                Task task = TaskManager.Instance.allTasks
+                    .FirstOrDefault(t => !t.IsReservedOrAssigned() && t.type == allowedType);
+
+                if (task != null)
+                {
+                    // 유효한 태스크를 찾으면 바로 반환
+                    // 물 관련 작업이지만 물이 없을 경우를 대비하여 여기서도 체크 가능
+                    // (이전 코드에서 IdleState 내부에 이미 이 로직이 있으므로, 여기서도 구현 가능)
+                    if ((task.type == TaskType.WaterGround || task.type == TaskType.FillTrough) && currentWater <= 0)
+                    {
+                        // 물이 없으므로 다음 태스크 타입으로 넘어감
+                        continue;
+                    }
+
+                    return task;
+                }
+            }
         }
 
         return null;

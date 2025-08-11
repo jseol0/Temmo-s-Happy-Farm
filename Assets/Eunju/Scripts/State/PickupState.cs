@@ -36,19 +36,41 @@ public class PickupState : IState
         // 줍는 애니메이션 시간으로 가정
         yield return new WaitForSeconds(0.2f);
 
-        // DroppedItemController item = character.currentTask.targetObject.GetComponent<DroppedItemController>();
-        // character.inventory.AddItem(item.PickUp());
-        // 아이템을 캐릭터 상단에 표시
-        // 드롭된 아이템 오브젝트를 비활성화 (오브젝트 풀 반환)
+        DroppedItemController item = character.currentTask.targetObject.GetComponent<DroppedItemController>();
 
-        Debug.Log("[PickupState] 아이템 줍기 완료. Storage Task를 큐에 추가합니다.");
+        if (item != null)
+        {
+            // 만약 아이템이 나무에서 드롭된 것이라면, 나무에 알림을 보냅니다.
+            if (item.ownerFruitTree != null)
+            {
+                item.ownerFruitTree.NotifyItemPickedUp(item); // 나무에게 픽업 완료 알림
+            }
+            // 만약 아이템이 밭에서 드롭된 것이라면, 기존 로직대로 FarmController에 알림을 보냅니다.
+            else if (item.ownerFarm != null)
+            {
+                item.ownerFarm.NotifyPickupTaskComplete();
+            }
 
-        Vector2 storagePos = character.storagePoint.position;
-        Vector3Int cell = Pathfinding.Instance.tilemap.WorldToCell(storagePos);
-        Vector3 center = Pathfinding.Instance.tilemap.GetCellCenterWorld(cell);
+            // 캐릭터에 아이템 데이터 저장 (옵션)
+            character.carriedItem = item.Data;
 
-        Task storageTask = new Task(TaskType.Storage, center, character.storagePoint.gameObject);
-        character.EnqueueTask(storageTask);
+            // 아이템을 주워서 비활성화 (오브젝트 풀 반환) 처리
+            item.PickUp();
+
+
+            // 아이템을 캐릭터 상단에 표시
+
+            // 저장소로 이동하는 Storage 태스크를 큐에 추가
+            //Debug.Log("[PickupState] 아이템 줍기 완료. Storage Task를 큐에 추가합니다.");
+
+            Vector2 storagePos = character.storagePoint.position;
+            Vector3Int cell = Pathfinding.Instance.tilemap.WorldToCell(storagePos);
+            Vector3 center = Pathfinding.Instance.tilemap.GetCellCenterWorld(cell);
+
+            Task storageTask = new Task(TaskType.Storage, center, character.storagePoint.gameObject);
+            character.EnqueueTask(storageTask);
+
+        }
 
         character.CompleteCurrentTaskAndIdle();
     }
