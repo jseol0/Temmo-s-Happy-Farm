@@ -765,7 +765,7 @@ MonoBehaviour:
   anim: {fileID: 0}
   lastMoveDir: {x: 0, y: -1}
   mySelector: {fileID: 0}
-  allowedTaskTypes: 0300000006000000
+  allowedTaskTypes: 030000000600000007000000
   role: 1
   maxWater: 5
   currentWater: 5
@@ -4914,7 +4914,7 @@ MonoBehaviour:
   anim: {fileID: 0}
   lastMoveDir: {x: 0, y: -1}
   mySelector: {fileID: 0}
-  allowedTaskTypes: 0500000006000000
+  allowedTaskTypes: 050000000600000007000000
   role: 1
   maxWater: 5
   currentWater: 5
@@ -7760,7 +7760,7 @@ MonoBehaviour:
   anim: {fileID: 0}
   lastMoveDir: {x: 0, y: -1}
   mySelector: {fileID: 0}
-  allowedTaskTypes: 0400000006000000
+  allowedTaskTypes: 040000000600000007000000
   role: 1
   maxWater: 5
   currentWater: 5
@@ -8186,7 +8186,7 @@ MonoBehaviour:
   anim: {fileID: 0}
   lastMoveDir: {x: 0, y: -1}
   mySelector: {fileID: 0}
-  allowedTaskTypes: 00000000010000000200000006000000
+  allowedTaskTypes: 0000000001000000020000000600000007000000
   role: 1
   maxWater: 5
   currentWater: 5
@@ -8383,7 +8383,7 @@ MonoBehaviour:
   anim: {fileID: 0}
   lastMoveDir: {x: 0, y: -1}
   mySelector: {fileID: 0}
-  allowedTaskTypes: 00000000010000000200000003000000040000000500000006000000
+  allowedTaskTypes: 0000000001000000020000000300000004000000050000000600000007000000
   role: 0
   maxWater: 5
   currentWater: 5

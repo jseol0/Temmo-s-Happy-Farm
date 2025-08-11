@@ -43,6 +43,9 @@ public class ChoppingState : IState
         {
             fruitTree.Shake();
             fruitTree.CompleteHarvest();
+
+            // ¹ú¸ñ È½¼ö Áõ°¡
+            character.IncrementChopCount();
         }
 
         yield return new WaitForSeconds(0.5f);  // Àá±ñ ´ë±â

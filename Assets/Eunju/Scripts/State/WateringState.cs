@@ -25,6 +25,9 @@ public class WateringState : IState
         if (character.currentTask.targetObject.TryGetComponent(out CropFieldController cropTile))
         {
             cropTile.NotifyWateredToFarm();  // 타일 상태 변경 & FarmController에게 알림
+
+            // 물 주기 횟수 증가
+            character.IncrementWaterCount();
         }
 
         character.currentWater--;
