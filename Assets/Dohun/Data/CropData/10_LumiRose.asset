@@ -14,12 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   DataType: 1
   index: 10
-  NameString: 
+  NameString: "\uB8E8\uBBF8\uB85C\uC988"
   DescriptionString: 
   Cost: 0
   SellPrice: 29
   Icon: {fileID: -6803644669709754648, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxStackSize: 0
+  droppedSprite: {fileID: 0}
+  Prefab: {fileID: 0}
   type: 10
   SeedIcon: {fileID: 8952335624232391845, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxGrowthStage: 4

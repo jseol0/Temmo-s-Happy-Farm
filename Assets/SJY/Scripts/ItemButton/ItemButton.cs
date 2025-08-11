@@ -25,8 +25,8 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     void Update()
     {
-        if (GameManager.Instance.isCropMode == false)
-            StopFollowing();
+        //if (GameManager.Instance.isCropMode == false)
+        //    StopFollowing();
 
         //테스트용
         if (Input.GetKeyDown(KeyCode.B))
