@@ -6,8 +6,7 @@ public enum DataType
     CropData,
     FruitData,
     AnimalData,
-    DroppedItemData,
-
+    AnimalItemData,
 }
 public class BaseData : ScriptableObject
 {

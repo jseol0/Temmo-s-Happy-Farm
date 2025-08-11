@@ -18,7 +18,7 @@ public class CowController : AnimalController
     private bool isWatered = false;
 
     private AnimalData data;
-    public DroppedItemData milkData;
+    public AnimalItemData milkData;
 
 
     public override void SetUp(GameObject go)
