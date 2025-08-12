@@ -3,34 +3,38 @@ using System.Collections.Generic;
 using DG.Tweening.Core.Easing;
 
 #region Achievement Data
-// // 업적 정의용 ScriptableObject (생성용)
-// [CreateAssetMenu(fileName = "AchievementDefinition", menuName = "Achievement/AchievementDefinition")]
-// public class AchievementDefinition : ScriptableObject
-// {
-//     public string achievementName;
-//     public string achievementDescription;
-//     public int requiredCount;
-// }
 
 // 플레이어 진행 데이터 (저장용)
 [System.Serializable]
 public class AchievementProgress
 {
-    public string achievementName;
-    public string achievementDescription;
-    public int actionCount;
-    public int requiredCount;
-    public bool isAchieved;
-    public bool isRewardClaimed;
+    public string     achievementName       ;
+    public string     achievementDescription;
+    public int        actionCount           ;
+    public int        requiredCount         ;
+    public bool       isAchieved            ; // 업적 달성 여부
+    public bool       isRewardClaimed       ; // 보상 수령 여부
+    public RewardType rewardType            ; // 업적 완료 시 보상 타입
+    public string     rewardValue           ; // 업적 완료 시 보상 값
+}
+
+public enum RewardType
+{
+    Default ,
+    Gold    ,
+    Crop    ,
+    Tree
 }
 #endregion
 
 public class AchievementManager : MonoBehaviour
 {
     public static AchievementManager Instance { get; private set; }
+    
+    public Sprite[] rewardSprites;
 
     public List<AchievementDefinition> achievementDefinitions = new List<AchievementDefinition>(); // 업적 정의 리스트
-    public List<AchievementProgress> achievementProgresses = new List<AchievementProgress>(); // 플레이어 진행 데이터 리스트
+    public List<AchievementProgress>   achievementProgresses  = new List<AchievementProgress>()  ; // 플레이어 진행 데이터 리스트
     public event System.Action<string> OnAchievementChanged; // 업적 변경 이벤트
 
     private void Awake()
@@ -40,12 +44,12 @@ public class AchievementManager : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            //LoadAchievements();
         }
         else
         {
             Destroy(gameObject);
         }
+        rewardSprites = Resources.LoadAll<Sprite>("Icons");
     }
 
     // 업적 정의를 기반으로 진행 데이터 초기화
@@ -65,12 +69,15 @@ public class AchievementManager : MonoBehaviour
                 // 저장 데이터에 없으면 새로 생성
                 AchievementManager.Instance.achievementProgresses.Add(new AchievementProgress
                 {
-                    achievementName = def.achievementName,
-                    achievementDescription = def.achievementDescription,
-                    actionCount = 0,
-                    requiredCount = def.requiredCount,
-                    isAchieved = false,
-                    isRewardClaimed = false
+                    achievementName        = def.achievementName        ,
+                    achievementDescription = def.achievementDescription ,
+                    actionCount            = 0                          ,
+                    requiredCount          = def.requiredCount          ,
+                    isAchieved             = false                      ,
+                    isRewardClaimed        = false                      ,
+                    rewardType             = def.rewardType             ,
+                    rewardValue            = def.rewardValue
+
                 });
             }
         }
@@ -85,11 +92,7 @@ public class AchievementManager : MonoBehaviour
         if (progress != null && def != null && !progress.isAchieved)
         {
             progress.actionCount += 1;
-            if (progress.actionCount >= def.requiredCount)
-            {
-                progress.isAchieved = true;
-                // 업적 달성 시 추가 처리 가능
-            }
+            if (progress.actionCount >= def.requiredCount) progress.isAchieved = true;
         }
         else if (progress != null && progress.isAchieved) // 이미 달성된 업적
             Debug.LogWarning($"Achievement '{achievementName}' already achieved.");
@@ -101,14 +104,32 @@ public class AchievementManager : MonoBehaviour
     }
 
     // 보상 수령 처리
-    public void ClaimReward(string achievementName)
+    public void ClaimReward(string achievementName, RewardType rewardType = RewardType.Default)
     {
         var progress = achievementProgresses.Find(a => a.achievementName == achievementName);
 
         if (progress != null && progress.isAchieved && !progress.isRewardClaimed)
         {
             progress.isRewardClaimed = true;
-            // 보상 지급 처리 가능
+            switch (rewardType)
+            {
+                case RewardType.Gold:
+                    // 골드 지급
+                    GameManager.Instance.AddGold     (int.Parse(progress.rewardValue));
+                    break;
+                case RewardType.Crop:
+                    // 새싹 지급
+                    GameManager.Instance.AddCropPoint(int.Parse(progress.rewardValue));
+                    break;
+                case RewardType.Tree:
+                    // 나무 지급
+                    GameManager.Instance.AddTreePoint(int.Parse(progress.rewardValue));
+                    break;
+                default:
+                    // 기타 (캐릭터 등)
+                    // isRewardClaimed를 체크해서 캐릭터 활성화
+                    break;
+            }
         }
         else if (progress != null && !progress.isAchieved) // 업적이 아직 달성되지 않은 경우
             Debug.LogWarning($"Achievement '{achievementName}' not achieved yet.");
@@ -117,5 +138,16 @@ public class AchievementManager : MonoBehaviour
         else // 업적 정의가 없는 경우
             Debug.LogWarning($"Achievement '{achievementName}' not found.");
         OnAchievementChanged?.Invoke(achievementName); // 업적 변경 이벤트 호출
+    }
+    
+    public bool isClaimed(string achievementName)
+    {
+        var progress = achievementProgresses.Find(a => a.achievementName == achievementName);
+        if (progress != null)
+        {
+            return progress.isRewardClaimed;
+        }
+        Debug.LogWarning($"Achievement '{achievementName}' not found.");
+        return false;
     }
 }
