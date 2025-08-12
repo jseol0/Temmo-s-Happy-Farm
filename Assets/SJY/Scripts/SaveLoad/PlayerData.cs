@@ -19,4 +19,5 @@ public class PlayerData
     public List<int> CropCount = new List<int>();
     public List<int> FruitCount = new List<int>();
 
+    public List<Task> allTasks = new();
 }
