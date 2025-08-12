@@ -1792,13 +1792,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b2aeab7de683b84db4fb4779d97e582, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  achievementDefinitions:
-  - {fileID: 11400000, guid: 27efbeaed8501614a833c561e3bb7fbc, type: 2}
-  - {fileID: 11400000, guid: f07367b339b0a5b499b816b697cbf4f3, type: 2}
-  - {fileID: 11400000, guid: 8f2d9b1d142186946844ff3ade6299dd, type: 2}
-  - {fileID: 11400000, guid: 8f66717b5869b384ba519eafa3f48d6b, type: 2}
-  - {fileID: 11400000, guid: ef4f00cb593227249aa51f6f45b23e3b, type: 2}
-  - {fileID: 11400000, guid: f66d18670d1d58c4483285182c4d7999, type: 2}
+  achievementDefinitions: []
   achievementProgresses: []
 --- !u!4 &202567161
 Transform:
@@ -8564,7 +8558,43 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: "\uD14C\uC2A4\uD2B8123"
+          m_StringArgument: "\uC0C8\uC2F9 \uD14C\uC2A4\uD2B8"
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 202567160}
+        m_TargetAssemblyTypeName: AchievementManager, Assembly-CSharp
+        m_MethodName: AddAction
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: "\uB098\uBB34 \uD14C\uC2A4\uD2B8"
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 202567160}
+        m_TargetAssemblyTypeName: AchievementManager, Assembly-CSharp
+        m_MethodName: AddAction
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: "\uACE8\uB4DC \uD14C\uC2A4\uD2B8"
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 202567160}
+        m_TargetAssemblyTypeName: AchievementManager, Assembly-CSharp
+        m_MethodName: AddAction
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: "\uCE90\uB9AD\uD130 \uD14C\uC2A4\uD2B8"
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &948991705
@@ -20664,7 +20694,6 @@ MonoBehaviour:
     cropPoint: 0
     treePoint: 0
     achievementProgresses: []
-    isSaved: 0
   path: 
 --- !u!4 &1571309353
 Transform:
@@ -23336,16 +23365,16 @@ RectTransform:
   m_GameObject: {fileID: 1857044392}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.35, y: 1.35, z: 1.35}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 35404950}
   m_Father: {fileID: 470678046}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.05, y: 0.060000002}
-  m_AnchorMax: {x: 0.95, y: 0.86100006}
-  m_AnchoredPosition: {x: 0, y: -86.08148}
-  m_SizeDelta: {x: -252, y: 0}
+  m_AnchorMax: {x: 0.95, y: 0.85}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1857044394
 MonoBehaviour:
