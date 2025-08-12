@@ -58,6 +58,8 @@ public class CowWaterTroughController : BuildingEntity
         if (remainingWater <= 0)
         {
             // 물 마신 후 물이 떨어졌으면 물채우기 task 생성
+            Task fillTroughTask = new Task(TaskType.FillTrough, transform.position, gameObject);
+            TaskManager.Instance.AddTask(fillTroughTask);
         }
         return true;
     }
@@ -88,6 +90,7 @@ public class CowWaterTroughController : BuildingEntity
         base.Update();
         if (Input.GetKeyDown(KeyCode.M))
         {
+            Initialize();
             TryAddCow();
         }
         if (Input.GetKeyDown(KeyCode.N))

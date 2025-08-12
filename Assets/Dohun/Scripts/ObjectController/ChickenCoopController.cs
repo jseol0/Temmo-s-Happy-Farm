@@ -62,7 +62,6 @@ public class ChickenCoopController : BuildingEntity
     protected override void Awake()
     {
         base.Awake();
-
     }
 
     protected override void Initialize()
@@ -82,6 +81,7 @@ public class ChickenCoopController : BuildingEntity
 
         if(Input.GetKeyDown(KeyCode.M))
         {
+            Initialize();
             TryAddChicken();
         }
     }
