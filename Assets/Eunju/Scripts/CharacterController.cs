@@ -37,6 +37,12 @@ public class CharacterController : MonoBehaviour
     public Transform wellTarget;    // 우물 위치
     public Transform storagePoint;  // 창고 위치
 
+    // 아이템 운반
+    [Header("아이템 운반")]
+    public ItemData carriedItem; // 픽업한 아이템 정보를 임시로 저장할 변수
+    [SerializeField] private ItemBubbleController itembubble;
+    public ItemBubbleController ItemBubble => itembubble;
+
     // 행동 횟수 기록 변수들
     [Header("행동 횟수 기록")]
     [SerializeField] private int waterCount;
@@ -49,10 +55,6 @@ public class CharacterController : MonoBehaviour
     [Range(0, 5)] public float maxIdleTime = 3f;     // 랜덤 이동 전 대기 시간
     public float randomMoveRadius = 5f;              // 랜덤 이동 범위
 
-    public ItemData carriedItem; // 픽업한 아이템 정보를 임시로 저장할 변수
-
-    [SerializeField] private ItemBubbleController itembubble;
-    public ItemBubbleController ItemBubble => itembubble;
 
     // 외부에서 읽기만 가능한 public 속성으로 유지
     public int WaterCount => waterCount;
@@ -156,7 +158,6 @@ public class CharacterController : MonoBehaviour
         else if (currentState is ChoppingState cs) cs.OnAnimationComplete();
         else if (currentState is HarvestingState hs) hs.OnAnimationComplete();
         else if (currentState is FillWaterState fw) fw.OnAnimationComplete();
-        else if (currentState is FillTroughState ft) ft.OnAnimationComplete();
     }
 
     /// 현재 작업 완료 후 Idle로 복귀
