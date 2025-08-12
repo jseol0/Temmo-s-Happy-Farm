@@ -9,7 +9,7 @@ public enum TaskType
     Plant,         // 씨앗 심기 (→ PlantingState)
     Harvest,       // 작물 수확 (→ HarvestingState)
     Chop,          // 나무 열매 수확 (→ ChoppingState)
-    Potion ,       // 포션 제작 (→ PotionState)
+    Pickup,
     Storage        // 창고로 운반
 }
 
@@ -20,7 +20,7 @@ public enum TaskGroup
     Plant,    // 씨앗심기
     Chop,
     Harvest,
-    Potion
+    Storage
 }
 
 /// 실제로 처리되는 작업 정보 클래스

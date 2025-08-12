@@ -11,7 +11,7 @@ public class PriorityPanelController : MonoBehaviour
         foreach (var item in items)
         {
             item.Init(this);
-            Debug.Log($"[Init] {item.taskGroup} ø¨∞·µ ");  // ¿Ã∞≈ √ﬂ∞°!
+            //Debug.Log($"[Init] {item.taskGroup} ø¨∞·µ ");
         }
 
         UpdateUIOrder();

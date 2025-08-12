@@ -29,6 +29,9 @@ public class PlantingState : IState
         if (character.currentTask.targetObject.TryGetComponent(out CropFieldController cropTile))
         {
             cropTile.NotifyPlantedToFarm();  // 타일 상태 변경 & FarmController에게 알림
+
+            // 씨앗 심기 횟수 증가
+            character.IncrementPlantCount();
         }
 
         character.CompleteCurrentTaskAndIdle();

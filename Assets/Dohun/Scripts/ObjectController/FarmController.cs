@@ -42,6 +42,10 @@ public class FarmController : BuildingEntity
     private int currentGrowhStage;
     float timePerStage;
 
+    // 드롭된 아이템을 추적하기 위한 리스트 추가
+    private List<DroppedItemController> droppedItems = new();
+    private int activePickupTasksCount = 0;
+
     public void SetNextCrop(CropType type)
     {
         if (type == CropType.nothing)
@@ -95,7 +99,9 @@ public class FarmController : BuildingEntity
             crop.SetCropData(CurrentCropData);
         }
 
-        growTime = CurrentCropData.TimeToGrow;
+        // growTime = CurrentCropData.TimeToGrow;
+
+        growTime = 10f;
         maxGrowthStage = CurrentCropData.MaxGrowthStage;
         wetTileDuration = (growTime / (CurrentCropData.WateringCount))+ 0.2f; // 오차때문에 0.1초남고 물 더주는거 방지
 
@@ -430,8 +436,44 @@ public class FarmController : BuildingEntity
     {
         if (crops.All(crop => crop.isHarvested))
         {
-            CompleteHarvest();
+            // 모든 수확이 완료된 시점에 드롭된 아이템들을 한 번에 처리
+            CreatePickupTasksForDroppedItems();
         }
     }
 
+    /// <summary>
+    /// 드롭된 모든 아이템에 대해 Pickup Task를 생성
+    /// </summary>
+    private void CreatePickupTasksForDroppedItems()
+    {
+        activePickupTasksCount = droppedItems.Count; // 태스크 수 초기화
+
+        foreach (var item in droppedItems)
+        {
+            // 드롭된 아이템마다 Pickup Task를 생성하여 TaskManager에 추가
+            Task pickupTask = new Task(TaskType.Pickup, item.transform.position, item.gameObject);
+            TaskManager.Instance.AddTask(pickupTask);
+        }
+        droppedItems.Clear(); // 태스크 생성 후 리스트 비우기
+    }
+
+    /// <summary>
+    /// 아이템이 드롭될 때 호출되어 리스트에 추가
+    /// </summary>
+    public void AddDroppedItem(DroppedItemController item)
+    {
+        droppedItems.Add(item);
+    }
+
+    // PickupState에서 태스크가 완료될 때마다 호출됩니다.
+    public void NotifyPickupTaskComplete()
+    {
+        activePickupTasksCount--;
+
+        if (activePickupTasksCount <= 0)
+        {
+            // 모든 픽업 태스크가 완료되면 수확을 최종 완료 처리
+            CompleteHarvest();
+        }
+    }
 }
