@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4fa16d7bb0c74341beac6a5afc68131, type: 3}
+  m_Name: 11_Purpling
+  m_EditorClassIdentifier: 
+  DataType: 1
+  index: 11
+  NameString: "\uD37C\uD50C\uB9C1"
+  DescriptionString: 
+  Cost: 0
+  SellPrice: 31
+  Icon: {fileID: 1484927363220884529, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
+  MaxStackSize: 0
+  droppedSprite: {fileID: 1484927363220884529, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
+  Prefab: {fileID: 1587676880496466085, guid: d082db8547fb7954c9097a7435e0721a, type: 3}
+  type: 11
+  SeedIcon: {fileID: 1703367809675064884, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
+  MaxGrowthStage: 4
+  TimeToGrow: 450
+  WateringCount: 4
+  Sprites:
+  - {fileID: 6165657481621290884, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  - {fileID: 826091489802236462, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  - {fileID: 4992162155970904034, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  - {fileID: 2340613614041932094, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}

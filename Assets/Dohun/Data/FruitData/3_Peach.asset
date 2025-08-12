@@ -20,5 +20,7 @@ MonoBehaviour:
   SellPrice: 400
   Icon: {fileID: -7374044093685262207, guid: 1e2b91c50f3c4bd46b6fd4be23c37051, type: 3}
   MaxStackSize: 0
+  droppedSprite: {fileID: 21300000, guid: 1977c2fa093a49b4cb0182df434050df, type: 3}
+  Prefab: {fileID: 1587676880496466085, guid: d082db8547fb7954c9097a7435e0721a, type: 3}
   type: 2
-  TimeToGrow: 10
+  TimeToGrow: 6000

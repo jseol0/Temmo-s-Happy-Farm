@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System.Collections.Generic;
 
 public enum FruitTreeState
 {
@@ -28,6 +29,9 @@ public class FruitTreeController : BuildingEntity
     private float timeToGrow;
     private float growthPercent;
     private bool isSet;
+
+    // 드롭된 아이템을 추적하고, 픽업되면 나무가 다시 자라게 하는 리스트
+    private List<DroppedItemController> droppedItems = new List<DroppedItemController>();
 
     public override void SetUp(Vector2 offset)
     {
@@ -67,7 +71,6 @@ public class FruitTreeController : BuildingEntity
                 SetReadyAToHarvest();
             }
             growthPercent = growTimer / timeToGrow;
-            Debug.Log(growthPercent);
             barObject.SetBarScale(growthPercent);
         }
 
@@ -100,6 +103,7 @@ public class FruitTreeController : BuildingEntity
     {
         SetReadyToHarvestAnim();
         // 수확 작업 발생 이벤트 트리거
+        TaskManager.Instance.AddTask(new Task(TaskType.Chop, transform.position, gameObject));
     }
 
     private void SetReadyToHarvestAnim()
@@ -120,7 +124,23 @@ public class FruitTreeController : BuildingEntity
     public void CompleteHarvest()
     {
         anim.SetTrigger("Fall");
-        Invoke(nameof(SetGrow), 1f);
+        
+        // Invoke(nameof(SetGrow), 1f);
+
+        //과일 아이템 드랍
+        var go = PoolManager.Instance.Get(fruit.Prefab);
+        var obj = go.GetComponent<DroppedItemController>();
+        obj.SetUp(fruit, transform.position);
+        obj.PopUp();
+
+        // 아이템에 상위 FruitTreeController를 참조하도록 설정
+        obj.ownerFruitTree = this;
+
+        // 아이템이 드롭될 때, droppedItems 리스트에 추가
+        droppedItems.Add(obj);
+
+        // 드롭된 아이템에 대한 픽업 태스크를 생성하여 큐에 추가합니다.
+        TaskManager.Instance.AddTask(new Task(TaskType.Pickup, obj.transform.position, obj.gameObject));
     }
 
     private void SetGrow()
@@ -166,5 +186,17 @@ public class FruitTreeController : BuildingEntity
 
         this.state = data.state;
         isSet = true;
+    }
+
+    public void NotifyItemPickedUp(DroppedItemController item)
+    {
+        droppedItems.Remove(item);
+
+        // 모든 드롭 아이템이 운반 완료되었는지 확인
+        if (droppedItems.Count == 0)
+        {
+            // 모든 아이템이 운반 완료되면 성장 시작
+            SetGrow();
+        }
     }
 }

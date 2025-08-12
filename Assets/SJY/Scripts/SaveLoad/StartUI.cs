@@ -15,7 +15,6 @@ public class StartUI : MonoBehaviour
     void Start()
     {
         UpdateUI();
-        SaveManager.Instance.DataClear();
     }
 
     void UpdateUI()
@@ -34,7 +33,7 @@ public class StartUI : MonoBehaviour
 
             startButton.SetActive(true);
         }
-        GameManager.Instance.UpdateInfo();
+        GameManager.Instance.playerInfoUI.UpdateInfo();
     }
 
     public void OnStartButtonClick()

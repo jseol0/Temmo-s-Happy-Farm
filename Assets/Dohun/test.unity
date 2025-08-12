@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   farm: {fileID: 0}
-  farmPrefab: {fileID: 3199045259100764333, guid: bed4b33e39520874f868e0bd071621b7, type: 3}
+  farmPrefab: {fileID: 8936123644683583085, guid: 3427d02a43fa3b84e8c14bff8cbe813c, type: 3}
 --- !u!4 &278362155
 Transform:
   m_ObjectHideFlags: 0
@@ -445,13 +445,39 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a7d036b7457ccd0479fbdc97f7353e58, type: 2}
   - {fileID: 11400000, guid: 08208d3c9a5e08541a466ad782caf73c, type: 2}
   - {fileID: 11400000, guid: ebe653f24db18974f8c03f6ab5d5d54a, type: 2}
+  - {fileID: 11400000, guid: 65736a5fdf057a74e88e27db4078957f, type: 2}
+  - {fileID: 11400000, guid: 8d33ff08450cd3243bd0e791086db999, type: 2}
   cropDataList:
+  - {fileID: 11400000, guid: 5cc8bc8b7ca495e4d95fd2c5b1ed306b, type: 2}
   - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
+  - {fileID: 11400000, guid: 79c4104a9f691214b924fb4d8436529a, type: 2}
+  - {fileID: 11400000, guid: a4f74fbf00b206346870d4fcb0814e4d, type: 2}
+  - {fileID: 11400000, guid: 000b5f86b68b95242a31672a34a88864, type: 2}
+  - {fileID: 11400000, guid: fd39d2b3807f09f4aa6de5b56c73cebd, type: 2}
+  - {fileID: 11400000, guid: 7cf42eea1846baa43bc326c2bc89ec6e, type: 2}
+  - {fileID: 11400000, guid: 53537374d3d574a4a908afb370373baf, type: 2}
+  - {fileID: 11400000, guid: cf6525027eaed3749a42a6cb953530f4, type: 2}
+  - {fileID: 11400000, guid: f243d5c6750e4964ba554b6316f4b87f, type: 2}
+  - {fileID: 11400000, guid: 6f112e7b505fcab4685efc2f6ec21037, type: 2}
+  - {fileID: 11400000, guid: bb1f4d74a59f24b47942c5cf51ffbed5, type: 2}
+  - {fileID: 11400000, guid: 1ad871bb07cfc9749b8cec2aef73c079, type: 2}
+  - {fileID: 11400000, guid: 1c4be15d3e22a3b48880b3e2cb92ea21, type: 2}
   fruitDataList:
   - {fileID: 11400000, guid: 7b31fc9698191e3408e6fd2cf8868a47, type: 2}
+  - {fileID: 11400000, guid: b4c0fd8c522a0504cb8aa979c104cc3f, type: 2}
+  - {fileID: 11400000, guid: edcd869cc5be7bd41bcb0ed061221f51, type: 2}
+  - {fileID: 11400000, guid: b8275e0bfbfb91d4596ea976f856927f, type: 2}
+  animalDataList:
+  - {fileID: 11400000, guid: 813213f1b91c729449395523ae5ed47e, type: 2}
+  - {fileID: 11400000, guid: f38a29337a35fae4c99af3db79c6de23, type: 2}
+  animalItemDataList:
+  - {fileID: 11400000, guid: 4f10c3e9f86812741bca01c54a66e042, type: 2}
+  - {fileID: 11400000, guid: 2653d7f4f13fb304cbaf2c00fd197519, type: 2}
   buildingPath: Assets/Dohun/Data/BuildingData
   cropPath: Assets/Dohun/Data/CropData
   fruitPath: Assets/Dohun/Data/FruitData
+  animalPath: Assets/Dohun/Data/AnimalData
+  animalItemPath: Assets/Dohun/Data/AnimalItemData
 --- !u!4 &1195729644
 Transform:
   m_ObjectHideFlags: 0

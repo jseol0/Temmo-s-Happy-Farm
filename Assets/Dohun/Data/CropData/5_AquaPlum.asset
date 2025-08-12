@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4fa16d7bb0c74341beac6a5afc68131, type: 3}
+  m_Name: 5_AquaPlum
+  m_EditorClassIdentifier: 
+  DataType: 1
+  index: 5
+  NameString: 
+  DescriptionString: 
+  Cost: 0
+  SellPrice: 11
+  Icon: {fileID: -4292873818880085496, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
+  MaxStackSize: 0
+  droppedSprite: {fileID: -4292873818880085496, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
+  Prefab: {fileID: 1587676880496466085, guid: d082db8547fb7954c9097a7435e0721a, type: 3}
+  type: 5
+  SeedIcon: {fileID: -9115433689785856990, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
+  MaxGrowthStage: 4
+  TimeToGrow: 270
+  WateringCount: 2
+  Sprites:
+  - {fileID: 1818892797483825402, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  - {fileID: 6499908242938464321, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  - {fileID: 2072862404122990272, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  - {fileID: -1102263230651182495, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}

@@ -18,6 +18,7 @@ using UnityEditor;
 /// 6. BaseData.cs에 DataType enum에 추가 
 /// 7. GetData 메서드 추가하기
 /// </summary>
+/// 
 public class DataManager : MonoBehaviour
 {
 
@@ -27,15 +28,21 @@ public class DataManager : MonoBehaviour
     [SerializeField] private List<BuildingData> buildingDataList;
     [SerializeField] private List<CropData> cropDataList;
     [SerializeField] private List<FruitData> fruitDataList;
+    [SerializeField] private List<AnimalData> animalDataList;
+    [SerializeField] private List<AnimalItemData> animalItemDataList;
 
     private readonly DataTable<BuildingType, BuildingData> buildingDataTable = new();
     private readonly DataTable<CropType, CropData> cropDataTable = new();
     private readonly DataTable<FruitType, FruitData> fruitDataTable = new();
+    private readonly DataTable<AnimalType, AnimalData> animalDataTable = new();
+    private readonly DataTable<AnimalItemType, AnimalItemData> animalItemDataTable = new();
 
 #if UNITY_EDITOR
     [SerializeField] private string buildingPath = "Assets/Dohun/Data/BuildingData";
     [SerializeField] private string cropPath = "Assets/Dohun/Data/CropData";
     [SerializeField] private string fruitPath = "Assets/Dohun/Data/FruitData";
+    [SerializeField] private string animalPath = "Assets/Dohun/Data/AnimalData";
+    [SerializeField] private string animalItemPath = "Assets/Dohun/Data/AnimalItemData";
 #endif
 
     private void Awake()
@@ -56,6 +63,8 @@ public class DataManager : MonoBehaviour
         buildingDataTable.Initialize(buildingDataList);
         cropDataTable.Initialize(cropDataList);
         fruitDataTable.Initialize(fruitDataList);
+        animalDataTable.Initialize(animalDataList);
+        animalItemDataTable.Initialize(animalItemDataList);
     }
 
 #if UNITY_EDITOR
@@ -67,6 +76,10 @@ public class DataManager : MonoBehaviour
         cropDataList = CustomLoadAssetFromPath<CropData>(cropPath);
         // 과일 데이터
         fruitDataList = CustomLoadAssetFromPath<FruitData>(fruitPath);
+        // 동물 데이터
+        animalDataList = CustomLoadAssetFromPath<AnimalData>(animalPath);
+        // 드랍된 아이템 데이터
+        animalItemDataList = CustomLoadAssetFromPath<AnimalItemData>(animalItemPath);
     }
 
     private List<T> CustomLoadAssetFromPath<T>(string path) where T : UnityEngine.Object
@@ -114,5 +127,28 @@ public class DataManager : MonoBehaviour
         return null;
     }
     public List<FruitData> GetFruitDataList() => fruitDataList;
+
+    public AnimalData GetAnimalData(AnimalType type)
+    {
+        AnimalData data;
+        if (animalDataTable.TryGetData(type, out data))
+            return data;
+
+        Debug.LogWarning($"{type} : 형태의 동물이 없습니다.");
+        return null;
+    }
+    public List<AnimalData> GetAnimalDataList() => animalDataList;
+
+
+    public AnimalItemData GetAnimalItemData(AnimalItemType type)
+    {
+        AnimalItemData data;
+        if (animalItemDataTable.TryGetData(type, out data))
+            return data;
+
+        Debug.LogWarning($"{type} : 형태의 드랍된 아이템이 없습니다.");
+        return null;
+    }
+    public List<AnimalItemData> GetAnimalItemDataList() => animalItemDataList;
 
 }

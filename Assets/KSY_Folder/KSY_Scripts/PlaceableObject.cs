@@ -1,10 +1,20 @@
+using System.Xml;
 using UnityEngine;
 
-public class PlaceableObject : MonoBehaviour
+public class PlaceableObjectSaveData
+{
+
+}
+
+public class PlaceableObject : MonoBehaviour, ISaveable, IDynamicSpawned
 {
     private bool isDragging = false;
     private Vector3 offset;
     private float zDepth = 5f;
+
+    private string UniqueID = "";
+    [SerializeField]
+    private string prefabName;
 
     public void EnableDragging()
     {
@@ -39,5 +49,30 @@ public class PlaceableObject : MonoBehaviour
         Vector3 screenPos = Input.mousePosition;
         screenPos.z = zDepth;
         return Camera.main.ScreenToWorldPoint(screenPos);
+    }
+
+    public string GetUniqueID()
+    {
+        return UniqueID;
+    }
+
+    public object CaptureState()
+    {
+        PlaceableObjectSaveData tmp = new PlaceableObjectSaveData();
+        return tmp;
+    }
+
+    public void RestoreState(object state)
+    {
+    }
+
+    public string GetPrefabName()
+    {
+        return prefabName;
+    }
+
+    public void SetUniqueID(string id)
+    {
+        UniqueID = id;
     }
 }

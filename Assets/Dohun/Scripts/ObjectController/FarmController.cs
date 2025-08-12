@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 /// <summary>
@@ -26,8 +27,7 @@ public class FarmController : BuildingEntity
     [SerializeField] private ProgressBarController barObject;
     [SerializeField] private List<CropFieldController> crops;  // 밭 안에서 작물이 심어지는 타일 숫자만큼, 왼쪽위에서 오른쪽 순서로
 
-    [Header("성장 관련 속성")]
-    [SerializeField] private float wetTileDuration; // 물 준 타일이 마르는 시간
+    private float wetTileDuration; // 물 준 타일이 마르는 시간
 
     public CropData CurrentCropData { private set; get; } // 지금 자라고 있는 작물
     public CropData NextCropData { private set; get; } // 다음에 심을 작물
@@ -42,14 +42,16 @@ public class FarmController : BuildingEntity
     private int currentGrowhStage;
     float timePerStage;
 
+    // 드롭된 아이템을 추적하기 위한 리스트 추가
+    private List<DroppedItemController> droppedItems = new();
+    private int activePickupTasksCount = 0;
+
     public void SetNextCrop(CropType type)
     {
         if (type == CropType.nothing)
             NextCropData = null;
         else
             NextCropData = DataManager.Instance.GetCropData(type);
-
-
 
         Debug.Log($"{gameObject.name}: 다음 심을 작물 설정 됨 : {type}");
     }
@@ -75,6 +77,15 @@ public class FarmController : BuildingEntity
         state = FarmState.Growing;
 
         Debug.Log($"{gameObject.name}: 씨앗 심기 완료");
+
+        // 초기 물주기 Task 등록
+        foreach (var crop in crops)
+        {
+            if (crop.isPlanted && !crop.isWatered)
+            {
+                TaskManager.Instance.AddTask(new Task(TaskType.WaterGround, crop.transform.position, crop.gameObject));
+            }
+        }
     }
 
     private void SetCropData()
@@ -88,8 +99,11 @@ public class FarmController : BuildingEntity
             crop.SetCropData(CurrentCropData);
         }
 
-        growTime = CurrentCropData.TimeToGrow;
+        // growTime = CurrentCropData.TimeToGrow;
+
+        growTime = 10f;
         maxGrowthStage = CurrentCropData.MaxGrowthStage;
+        wetTileDuration = (growTime / (CurrentCropData.WateringCount))+ 0.2f; // 오차때문에 0.1초남고 물 더주는거 방지
 
         timePerStage = growTime / maxGrowthStage;
     }
@@ -113,6 +127,15 @@ public class FarmController : BuildingEntity
     protected override void OnPointerClickEvent()
     {
         base.OnPointerClickEvent();
+
+        Debug.Log($"{name} 클릭됨  ");
+
+        // 게임매니저로 이동 
+        //if (GameManager.Instance.isCropMode)
+        //{
+        //    SetNextCrop(GameManager.Instance.CurrentCropData.type);
+        //    GameManager.Instance.EndCropMode();
+        //}
     }
 
     protected override void OnPointerEnterEvent()
@@ -133,7 +156,7 @@ public class FarmController : BuildingEntity
         if (Input.GetKeyDown(KeyCode.A))
         {
             Debug.Log("A");
-            SetNextCrop(CropType.carrot);
+            SetNextCrop(CropType.pumpkin);
         }
         if (Input.GetKeyDown(KeyCode.B))
         {
@@ -205,9 +228,17 @@ public class FarmController : BuildingEntity
     private void StartHarvestState()
     {
         Debug.Log($"{gameObject.name}: 성장 완료");
-        // 작물 수확 Task 발생 이벤트 트리거
-        SetFieldsDry();
         state = FarmState.ReadyToHarvest;
+        SetFieldsDry();
+
+        // 작물 수확 Task 발생 이벤트 트리거
+        foreach (var crop in crops)
+        {
+            if (crop.IsReadyToHarvest())
+            {
+                TaskManager.Instance.AddTask(new Task(TaskType.Harvest, crop.transform.position, crop.gameObject));
+            }
+        }
     }
 
     /// <summary>
@@ -229,6 +260,13 @@ public class FarmController : BuildingEntity
         state = FarmState.CropSelected;
         // 작물 심기 Task 발생 이벤트 트리거
 
+        foreach (var crop in crops)
+        {
+            if (!crop.isPlanted)
+            {
+                TaskManager.Instance.AddTask(new Task(TaskType.Plant, crop.transform.position, crop.gameObject));
+            }
+        }
     }
 
     public void CompleteWatering()
@@ -254,9 +292,19 @@ public class FarmController : BuildingEntity
         foreach (var crop in crops)
         {
             crop.SetTileDry();
+            crop.isWatered = false; // 물이 마를 때 타일 상태도 마른 상태로 초기화
         }
         Debug.Log($"{gameObject.name}: 타일에 물 마름");
         // 물주기 Task 이벤트 발생
+
+        foreach (var crop in crops)
+        {
+            if (crop.isPlanted && !crop.isWatered && state != FarmState.ReadyToHarvest && CurrentCropData != null)
+            {
+                TaskManager.Instance.AddTask(new Task(TaskType.WaterGround, crop.transform.position, crop.gameObject));
+                // Debug.Log($"[FarmController] 물 마름 → 물주기 Task 추가: {crop.transform.position}");
+            }
+        }
     }
 
     /// <summary>
@@ -361,5 +409,71 @@ public class FarmController : BuildingEntity
         barObject.SetBar(true);
         float growthPercentage = growTimer / growTime;
         barObject.SetBarScale(growthPercentage);
+    }
+
+    public List<CropFieldController> GetCrops()
+    {
+        return crops;
+    }
+
+    public void NotifyTilePlanted()
+    {
+        if (crops.All(crop => crop.isPlanted))
+        {
+            CompletePlantSeed();
+        }
+    }
+
+    public void NotifyTileWatered()
+    {
+        if (crops.All(crop => crop.isWatered))
+        {
+            CompleteWatering();
+        }
+    }
+
+    public void NotifyTileHarvested()
+    {
+        if (crops.All(crop => crop.isHarvested))
+        {
+            // 모든 수확이 완료된 시점에 드롭된 아이템들을 한 번에 처리
+            CreatePickupTasksForDroppedItems();
+        }
+    }
+
+    /// <summary>
+    /// 드롭된 모든 아이템에 대해 Pickup Task를 생성
+    /// </summary>
+    private void CreatePickupTasksForDroppedItems()
+    {
+        activePickupTasksCount = droppedItems.Count; // 태스크 수 초기화
+
+        foreach (var item in droppedItems)
+        {
+            // 드롭된 아이템마다 Pickup Task를 생성하여 TaskManager에 추가
+            Task pickupTask = new Task(TaskType.Pickup, item.transform.position, item.gameObject);
+            TaskManager.Instance.AddTask(pickupTask);
+        }
+        droppedItems.Clear(); // 태스크 생성 후 리스트 비우기
+    }
+
+    /// <summary>
+    /// 아이템이 드롭될 때 호출되어 리스트에 추가
+    /// </summary>
+    public void AddDroppedItem(DroppedItemController item)
+    {
+        droppedItems.Add(item);
+    }
+
+    // PickupState에서 태스크가 완료될 때마다 호출됩니다.
+    public void NotifyPickupTaskComplete()
+    {
+        activePickupTasksCount--;
+
+        if (activePickupTasksCount <= 0)
+        {
+            // 모든 픽업 태스크가 완료되면 수확을 최종 완료 처리
+            CompleteHarvest();
+        }
     }
 }

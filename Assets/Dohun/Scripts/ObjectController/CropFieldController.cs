@@ -16,6 +16,11 @@ public class CropFieldController : MonoBehaviour
 
     private SpriteRenderer tileSR;
     private SpriteRenderer plantPlaceSR;
+
+    public bool isPlanted = false;
+    public bool isWatered = false;
+    public bool isHarvested = false;
+
     private void Awake()
     {
         tileSR = tile.GetComponent<SpriteRenderer>();
@@ -63,6 +68,11 @@ public class CropFieldController : MonoBehaviour
         plantPlaceSR.sprite = seedPlantPlace;
     }
 
+    public bool IsReadyToHarvest()
+    {
+        return isPlanted && !isHarvested;
+    }
+
     /// <summary>
     /// 성장 단계에 맞춰 스프라이트 설정 (1 ~ MaxGrowhStage)
     /// </summary>
@@ -87,4 +97,43 @@ public class CropFieldController : MonoBehaviour
     {
         tileSR.sprite = wetTile;
     }
+
+    public void NotifyPlantedToFarm()
+    {
+        isPlanted = true;
+        isHarvested = false;
+        plantPlaceSR.sprite = seedPlantPlace;
+        GetComponentInParent<FarmController>().NotifyTilePlanted();
+    }
+
+    public void NotifyWateredToFarm()
+    {
+        isWatered = true;
+        tileSR.sprite = wetTile;
+        GetComponentInParent<FarmController>().NotifyTileWatered();
+    }
+
+    public void NotifyHarvestedToFarm()
+    {   
+        isPlanted = false;
+        isWatered = false;
+        plantPlaceSR.sprite = emptyPlantPlace;
+
+        // 작물의 드랍아이템 생성
+        var go = PoolManager.Instance.Get(data.Prefab);
+        var obj = go.GetComponent<DroppedItemController>();
+        obj.SetUp(data, transform.position);
+        obj.PopUp();
+
+        // 아이템에 상위 FarmController 정보를 저장합니다.
+        obj.ownerFarm = GetComponentInParent<FarmController>();
+
+        // 아이템이 드롭될 때, FarmController에게 해당 아이템을 알려줍니다.
+        GetComponentInParent<FarmController>().AddDroppedItem(obj);
+
+        isHarvested = true;
+
+        GetComponentInParent<FarmController>().NotifyTileHarvested();
+    }
+
 }
