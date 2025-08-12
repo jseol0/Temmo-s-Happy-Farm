@@ -102,6 +102,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b76f3530357513144a60aef03aee0f07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  prefabName: Stone1
 --- !u!61 &6593637496383186580
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -112,7 +112,6 @@ public class SaveManager : MonoBehaviour
         {
             Destroy(((MonoBehaviour)obj).gameObject);
         }
-
         AchievementManager.Instance.achievementProgresses.Clear();
         DataClear();
     }
