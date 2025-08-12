@@ -107,6 +107,12 @@ public class SaveManager : MonoBehaviour
         {
             File.Delete(filePath);
         }
+
+        foreach (var obj in FindObjectsOfType<MonoBehaviour>().OfType<IDynamicSpawned>())
+        {
+            Destroy(((MonoBehaviour)obj).gameObject);
+        }
+
         AchievementManager.Instance.achievementProgresses.Clear();
         DataClear();
     }
