@@ -25,5 +25,5 @@ MonoBehaviour:
   MoveRange: 2
   MoveSpeed: 3
   MovePeriod: 3
-  DroppedItemData: {fileID: 11400000, guid: e17ebb12798d4684e8709de275b44672, type: 2}
+  DroppedItemData: {fileID: 11400000, guid: 4f10c3e9f86812741bca01c54a66e042, type: 2}
   Prefab: {fileID: 6424787985396093027, guid: 51f6b10ccf7f8cd42aa6f5e033f6e0fd, type: 3}

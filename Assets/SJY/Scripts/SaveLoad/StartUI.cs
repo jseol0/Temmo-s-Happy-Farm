@@ -15,7 +15,6 @@ public class StartUI : MonoBehaviour
     void Start()
     {
         UpdateUI();
-        SaveManager.Instance.DataClear();
     }
 
     void UpdateUI()

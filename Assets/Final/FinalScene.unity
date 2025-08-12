@@ -313,14 +313,14 @@ MonoBehaviour:
   animalDataList:
   - {fileID: 11400000, guid: 813213f1b91c729449395523ae5ed47e, type: 2}
   - {fileID: 11400000, guid: f38a29337a35fae4c99af3db79c6de23, type: 2}
-  droppedItemDataList:
-  - {fileID: 11400000, guid: e17ebb12798d4684e8709de275b44672, type: 2}
-  - {fileID: 11400000, guid: a239afe7790d3fc4dbb7e14595e6139c, type: 2}
+  animalItemDataList:
+  - {fileID: 11400000, guid: 4f10c3e9f86812741bca01c54a66e042, type: 2}
+  - {fileID: 11400000, guid: 2653d7f4f13fb304cbaf2c00fd197519, type: 2}
   buildingPath: Assets/Dohun/Data/BuildingData
   cropPath: Assets/Dohun/Data/CropData
   fruitPath: Assets/Dohun/Data/FruitData
   animalPath: Assets/Dohun/Data/AnimalData
-  droppedItemPath: Assets/Dohun/Data/DroppedItemData
+  animalItemPath: Assets/Dohun/Data/AnimalItemData
 --- !u!4 &19575202
 Transform:
   m_ObjectHideFlags: 0
@@ -4927,6 +4927,7 @@ GameObject:
   - component: {fileID: 515382958}
   - component: {fileID: 515382960}
   - component: {fileID: 515382959}
+  - component: {fileID: 515382962}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -5026,6 +5027,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &515382962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 515382957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56666c5a40171f54783dd416a44f42bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EventMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_MaxRayIntersections: 0
 --- !u!1 &540570512
 GameObject:
   m_ObjectHideFlags: 0
@@ -18105,7 +18122,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   contentParent: {fileID: 725920817}
   itemButtonPrefab: {fileID: 2244166494818973433, guid: 9586527d8d782fe4ebb11f13dd5b3ee3, type: 3}
-  buildingObectPrefab: {fileID: 0}
+  buildingObectPrefab: {fileID: 2244166494818973433, guid: b3587032f9888134ca2d9c4df9d9ee5c, type: 3}
   itemDataList:
   - {fileID: 11400000, guid: a7d036b7457ccd0479fbdc97f7353e58, type: 2}
   - {fileID: 11400000, guid: 08208d3c9a5e08541a466ad782caf73c, type: 2}

@@ -27,8 +27,7 @@ public class FarmController : BuildingEntity
     [SerializeField] private ProgressBarController barObject;
     [SerializeField] private List<CropFieldController> crops;  // 밭 안에서 작물이 심어지는 타일 숫자만큼, 왼쪽위에서 오른쪽 순서로
 
-    [Header("성장 관련 속성")]
-    [SerializeField] private float wetTileDuration; // 물 준 타일이 마르는 시간
+    private float wetTileDuration; // 물 준 타일이 마르는 시간
 
     public CropData CurrentCropData { private set; get; } // 지금 자라고 있는 작물
     public CropData NextCropData { private set; get; } // 다음에 심을 작물
@@ -98,6 +97,7 @@ public class FarmController : BuildingEntity
 
         growTime = CurrentCropData.TimeToGrow;
         maxGrowthStage = CurrentCropData.MaxGrowthStage;
+        wetTileDuration = (growTime / (CurrentCropData.WateringCount))+ 0.2f; // 오차때문에 0.1초남고 물 더주는거 방지
 
         timePerStage = growTime / maxGrowthStage;
     }
@@ -121,6 +121,15 @@ public class FarmController : BuildingEntity
     protected override void OnPointerClickEvent()
     {
         base.OnPointerClickEvent();
+
+        Debug.Log($"{name} 클릭됨  ");
+
+        // 게임매니저로 이동 
+        //if (GameManager.Instance.isCropMode)
+        //{
+        //    SetNextCrop(GameManager.Instance.CurrentCropData.type);
+        //    GameManager.Instance.EndCropMode();
+        //}
     }
 
     protected override void OnPointerEnterEvent()

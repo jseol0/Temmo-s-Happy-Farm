@@ -20,7 +20,9 @@ MonoBehaviour:
   SellPrice: 17
   Icon: {fileID: 7206217728049200231, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxStackSize: 0
-  type: 6
+  droppedSprite: {fileID: 7206217728049200231, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
+  Prefab: {fileID: 1587676880496466085, guid: d082db8547fb7954c9097a7435e0721a, type: 3}
+  type: 7
   SeedIcon: {fileID: 4183160700423988859, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxGrowthStage: 4
   TimeToGrow: 330

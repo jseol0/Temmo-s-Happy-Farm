@@ -10,6 +10,26 @@ public class GameManager : MonoBehaviour
     public PlayerInfo playerInfoUI;
 
     public bool isCropMode = false;
+    public CropData CurrentCropData { get; private set; }
+    private Camera mainCamera;
+
+    public void SetCropMode(CropData data)
+    {
+        if (data == null)
+        {
+            Debug.LogWarning("작물 선택 모드 진입시 작물종류 설정 문제");
+        }
+        isCropMode = true;
+        CurrentCropData = data;
+    }
+
+    public void EndCropMode()
+    {
+        CurrentCropData = null;
+        isCropMode = false;
+        // 크롭모드 종료 트리거 
+        EventManager.Trigger(new EndCropModeEvent());
+    }
 
     private void Awake()
     {
@@ -21,6 +41,39 @@ public class GameManager : MonoBehaviour
         else
         {
             Destroy(gameObject);
+        }
+
+        mainCamera = Camera.main;
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Mouse0))
+        {
+            if (isCropMode)
+            {
+                Vector2 mousePos = Input.mousePosition;
+                Vector2 mousePosWorld = mainCamera.ScreenToWorldPoint(mousePos);
+                var hits = Physics2D.OverlapCircleAll(mousePosWorld, 0.05f);
+                foreach (var hit in hits)
+                {
+                    if (hit.gameObject.TryGetComponent<FarmController>(out var farm))
+                    {
+
+                        farm.SetNextCrop(GameManager.Instance.CurrentCropData.type);
+                        GameManager.Instance.EndCropMode();
+                    }
+                }
+            }
+            else
+                BuildManager.Instance.Build();
+        }
+
+        if (Input.GetKeyDown(KeyCode.Mouse1) && isCropMode)
+        {
+            if (isCropMode)
+                EndCropMode();
+            Debug.Log(isCropMode);
         }
     }
 

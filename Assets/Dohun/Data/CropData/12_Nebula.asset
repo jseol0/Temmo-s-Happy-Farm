@@ -13,16 +13,22 @@ MonoBehaviour:
   m_Name: 12_Nebula
   m_EditorClassIdentifier: 
   DataType: 1
-  index: 0
-  NameString: 
+  index: 12
+  NameString: "\uB124\uBE14\uB77C"
   DescriptionString: 
   Cost: 0
   SellPrice: 0
-  Icon: {fileID: 0}
+  Icon: {fileID: -25512357, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxStackSize: 0
-  type: 0
-  SeedIcon: {fileID: 0}
-  MaxGrowthStage: 0
+  droppedSprite: {fileID: -25512357, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
+  Prefab: {fileID: 1587676880496466085, guid: d082db8547fb7954c9097a7435e0721a, type: 3}
+  type: 12
+  SeedIcon: {fileID: 1337806114678918342, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
+  MaxGrowthStage: 4
   TimeToGrow: 480
-  WateringCount: 0
-  Sprites: []
+  WateringCount: 4
+  Sprites:
+  - {fileID: -2227832012819510273, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  - {fileID: -7827499416449815192, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  - {fileID: 4513640947493604732, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  - {fileID: 582689268, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
