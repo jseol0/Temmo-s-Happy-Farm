@@ -67,7 +67,6 @@ public class FruitTreeController : BuildingEntity
                 SetReadyAToHarvest();
             }
             growthPercent = growTimer / timeToGrow;
-            Debug.Log(growthPercent);
             barObject.SetBarScale(growthPercent);
         }
 
@@ -100,6 +99,7 @@ public class FruitTreeController : BuildingEntity
     {
         SetReadyToHarvestAnim();
         // 수확 작업 발생 이벤트 트리거
+        TaskManager.Instance.AddTask(new Task(TaskType.Chop, transform.position, gameObject));
     }
 
     private void SetReadyToHarvestAnim()
@@ -121,6 +121,8 @@ public class FruitTreeController : BuildingEntity
     {
         anim.SetTrigger("Fall");
         Invoke(nameof(SetGrow), 1f);
+
+        //과일 아이템 드랍
     }
 
     private void SetGrow()

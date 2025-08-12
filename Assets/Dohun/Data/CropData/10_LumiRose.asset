@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4fa16d7bb0c74341beac6a5afc68131, type: 3}
+  m_Name: 10_LumiRose
+  m_EditorClassIdentifier: 
+  DataType: 1
+  index: 10
+  NameString: 
+  DescriptionString: 
+  Cost: 0
+  SellPrice: 29
+  Icon: {fileID: -6803644669709754648, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
+  MaxStackSize: 0
+  type: 10
+  SeedIcon: {fileID: 8952335624232391845, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
+  MaxGrowthStage: 4
+  TimeToGrow: 420
+  WateringCount: 4
+  Sprites:
+  - {fileID: 1135652761176964885, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  - {fileID: 8764029024336308573, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  - {fileID: 148012229996709633, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
+  - {fileID: -7574556534369598227, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
