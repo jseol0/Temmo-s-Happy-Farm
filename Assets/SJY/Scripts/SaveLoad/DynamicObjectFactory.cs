@@ -12,14 +12,10 @@ public class DynamicObjectFactory : MonoBehaviour
 
     public GameObject Create(string prefabName, Vector3 position)
     {
-        Debug.Log("1");
         var prefab = Resources.Load<GameObject>($"Prefabs/Buildings/{prefabName}");
 
-        Debug.Log("2");
         var obj = Instantiate(prefab, position, Quaternion.identity);
 
-
-        Debug.Log("3");
         var dyn = obj.GetComponent<IDynamicSpawned>();
         if (dyn != null)
         {
