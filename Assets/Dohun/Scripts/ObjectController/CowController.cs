@@ -118,6 +118,10 @@ public class CowController : AnimalController
         var go = PoolManager.Instance.Get(milkData.Prefab);
         var milk = go.GetComponent<DroppedItemController>();
         milk.SetUp(milkData, transform.position);
+
+        // 아이템 픽업 태스크 생성
+        Task pickupTask = new Task(TaskType.Pickup, go.transform.position, go);
+        TaskManager.Instance.AddTask(pickupTask);
     }
 
 

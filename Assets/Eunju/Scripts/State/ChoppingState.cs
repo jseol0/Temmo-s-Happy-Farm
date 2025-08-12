@@ -43,19 +43,12 @@ public class ChoppingState : IState
         {
             fruitTree.Shake();
             fruitTree.CompleteHarvest();
+
+            // ¹ú¸ñ È½¼ö Áõ°¡
+            character.IncrementChopCount();
         }
 
-        yield return new WaitForSeconds(0.5f);  // Àá±ñ ´ë±â
-
-        // Storage Task Å¥¿¡ Ãß°¡
-        Vector2 storagePos = character.storagePoint.position;
-        Vector3Int cell = Pathfinding.Instance.tilemap.WorldToCell(storagePos);
-        Vector3 center = Pathfinding.Instance.tilemap.GetCellCenterWorld(cell);
-
-        Task storageTask = new Task(TaskType.Storage, center, character.storagePoint.gameObject);
-        character.EnqueueTask(storageTask);
-
-        Debug.Log($"[ChoppingState] Storage Task Ä³¸¯ÅÍ¿¡°Ô Á÷Á¢ Å¥À×µÊ!");
+        yield return new WaitForSeconds(1f);  // Àá±ñ ´ë±â
 
         character.CompleteCurrentTaskAndIdle();
     }

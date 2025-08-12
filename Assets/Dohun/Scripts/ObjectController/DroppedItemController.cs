@@ -26,6 +26,10 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
     private Vector3 initScale;
     private Vector3 initPos;
 
+    // 이 아이템을 드롭한 농장(밭) 또는 과일나무 컨트롤러
+    [HideInInspector] public FarmController ownerFarm;
+    [HideInInspector] public FruitTreeController ownerFruitTree;
+
     private void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
@@ -67,6 +71,9 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
         sr.enabled = true;
 
         // 드랍된 아이템 줍기 task 등록 
+
+ /*       Task pickupTask = new Task(TaskType.Pickup, this.transform.position, this.gameObject);
+        TaskManager.Instance.AddTask(pickupTask);*/
     }
 
     public void PopUp()
@@ -149,5 +156,11 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
         this.Data = data.data;
         this.shakeTimer = data.shakeTimer;
         this.shakeDir = data.shakeDir;
+    }
+
+    /// 아이템의 스프라이트 정보를 반환
+    public Sprite GetSprite()
+    {
+        return sr.sprite;
     }
 }

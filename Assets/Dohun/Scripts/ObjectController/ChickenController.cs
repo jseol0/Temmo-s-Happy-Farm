@@ -90,6 +90,10 @@ public class ChickenController : AnimalController
         var go = PoolManager.Instance.Get(EggData.Prefab);
         var egg = go.GetComponent<DroppedItemController>();
         egg.SetUp(EggData, transform.position);
+
+        // 아이템 픽업 태스크 생성
+        Task pickupTask = new Task(TaskType.Pickup, go.transform.position, go);
+        TaskManager.Instance.AddTask(pickupTask);
     }
 
     public override void SetUp(GameObject go)

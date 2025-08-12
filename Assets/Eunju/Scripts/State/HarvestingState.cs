@@ -29,17 +29,10 @@ public class HarvestingState : IState
         if (character.currentTask.targetObject.TryGetComponent(out CropFieldController cropTile))
         {
             cropTile.NotifyHarvestedToFarm();  // 타일 상태 변경 & FarmController에게 알림
+
+            // 수확 횟수 증가
+            character.IncrementHarvestCount();
         }
-
-        // Storage Task 큐에 추가만
-        Vector2 storagePos = character.storagePoint.position;
-        Vector3Int cell = Pathfinding.Instance.tilemap.WorldToCell(storagePos);
-        Vector3 center = Pathfinding.Instance.tilemap.GetCellCenterWorld(cell);
-
-        Task storageTask = new Task(TaskType.Storage, center, character.storagePoint.gameObject);
-        character.EnqueueTask(storageTask);
-
-        Debug.Log($"[HarvestingState] Storage Task 캐릭터에게 직접 큐잉됨!");
 
         character.CompleteCurrentTaskAndIdle();
 

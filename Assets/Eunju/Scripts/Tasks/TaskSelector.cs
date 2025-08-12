@@ -27,7 +27,7 @@ public class TaskSelector : MonoBehaviour
             { TaskGroup.Water,   2 },
             { TaskGroup.Harvest, 3 },
             { TaskGroup.Chop,    4 },
-            { TaskGroup.Potion,  5 }
+            { TaskGroup.Storage,  5 }
         };
 
         // TaskType ¡æ TaskGroup ¸ÅÇÎ
@@ -39,7 +39,8 @@ public class TaskSelector : MonoBehaviour
             { TaskType.Plant,       TaskGroup.Plant },
             { TaskType.Harvest,     TaskGroup.Harvest },
             { TaskType.Chop,        TaskGroup.Chop },
-            { TaskType.Potion,      TaskGroup.Potion }
+            { TaskType.Pickup,      TaskGroup.Storage },
+            { TaskType.Storage,      TaskGroup.Storage }
         };
     }
 
