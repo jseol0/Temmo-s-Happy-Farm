@@ -33,12 +33,8 @@ public class ObjectManager : MonoBehaviour
 
     void Update()
     {
-        // 조건이 맞지 않으면 고스트 비활성화
-        if (!gridRenderer || !gridRenderer.IsGridVisible() || selectedPrefab == null)
-        {
-            if (currentGhost != null) currentGhost.SetActive(false);
+        if (selectedPrefab == null)
             return;
-        }
 
         // 마우스 위치 → 월드 그리드 스냅
         Vector3 mouseWorld = Camera.main.ScreenToWorldPoint(Input.mousePosition);
@@ -116,6 +112,7 @@ public class ObjectManager : MonoBehaviour
         }
 
         currentGhost.SetActive(true);
+        currentGhost.layer = 0;
     }
 
     void ResetGhost()
