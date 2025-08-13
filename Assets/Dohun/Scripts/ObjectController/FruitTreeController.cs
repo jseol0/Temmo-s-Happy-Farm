@@ -94,6 +94,7 @@ public class FruitTreeController : BuildingEntity
     {
         fruit = DataManager.Instance.GetFruitData(type);
         timeToGrow = fruit.TimeToGrow;
+        Debug.Log($"{name} 과일 설정 됨 {fruit.NameString}");
     }
 
     /// <summary>

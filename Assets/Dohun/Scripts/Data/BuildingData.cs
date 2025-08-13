@@ -3,10 +3,17 @@
 public enum BuildingType
 { 
     Well,
-    Farm,
-    AppleTree,
+    Farm_1,
+    Farm_2,
+    Farm_3,
+    Farm_4,
+    Storage,
     ChickenCoop,
     CowWaterTrough,
+    AppleTree,
+    OrangeTree,
+    PearTree,
+    PeachTree,
     None,
 }
 

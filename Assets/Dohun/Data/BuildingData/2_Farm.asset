@@ -20,6 +20,6 @@ MonoBehaviour:
   SellPrice: 5
   Icon: {fileID: 689057910, guid: be95335d47120b94f8ad74c7db710fc2, type: 3}
   IsTrigger_Collider: 0
-  type: 1
+  type: 4
   BuildTime: 5
   Prefab: {fileID: 3199045259100764333, guid: 5efbea48bd6965f4eb50e01beefd0881, type: 3}
