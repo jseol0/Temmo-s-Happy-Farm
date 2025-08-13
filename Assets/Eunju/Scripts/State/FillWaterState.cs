@@ -13,8 +13,6 @@ public class FillWaterState : IState
 
     public void Enter()
     {
-        Debug.Log("[FillWaterState] Enter 호출됨");
-
         character.anim.SetTrigger("Water");
     }
 
@@ -23,7 +21,7 @@ public class FillWaterState : IState
         if (!animationDone) return;
 
         character.currentWater = character.maxWater;
-        Debug.Log("[FillWaterState] 물 채움 완료 → Idle");
+        // Debug.Log("[FillWaterState] 물 채움 완료 → Idle");
 
         character.CompleteCurrentTaskAndIdle();
     }
