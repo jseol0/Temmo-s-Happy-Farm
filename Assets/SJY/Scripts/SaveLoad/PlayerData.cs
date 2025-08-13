@@ -19,6 +19,10 @@ public class PlayerData
     public List<int> CropCount = new List<int>();
     public List<int> FruitCount = new List<int>();
 
+    //해금 상태
+    public List<bool> UnlockedCrops = new List<bool>();
+    public List<bool> UnlockedFruits = new List<bool>();
+
     public event Action<int> OnCropCountChanged;
     public event Action<int> OnFruitCountChanged;
 
@@ -27,11 +31,16 @@ public class PlayerData
         for (int i = 0; i < 14; i++)
         {
             CropCount.Add(0);
+            if (i == 0)
+                UnlockedCrops.Add(true);
+            else
+                UnlockedCrops.Add(false);
         }
 
         for (int i = 0; i < 4; i++)
         {
             FruitCount.Add(0);
+            UnlockedFruits.Add(false);
         }
     }
 

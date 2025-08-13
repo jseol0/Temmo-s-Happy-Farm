@@ -58,16 +58,20 @@ public class CropButton : ItemButton
             Debug.LogError("CropButton can only handle CropData.");
         }
 
-        if (baseData.index == 0)
-        {
-            isLocked = false;
-            lockImage.SetActive(false);
-        }
-        else
-        {
-            isLocked = true;
-            lockImage.SetActive(true);
-        }
+        //if (baseData.index == 0)
+        //{
+        //    isLocked = false;
+        //    lockImage.SetActive(false);
+        //}
+        //else
+        //{
+        //    isLocked = true;
+        //    lockImage.SetActive(true);
+        //}
+
+        bool unlocked = SaveManager.Instance.nowPlayer.UnlockedCrops[baseData.index];
+        isLocked = !unlocked;
+        lockImage.SetActive(!unlocked);
 
         if (toolTip == null)
         {
@@ -84,6 +88,10 @@ public class CropButton : ItemButton
 
         // 최신 값 갱신
         currentCount.text = playerData.CropCount[baseData.index].ToString();
+
+        bool unlocked = playerData.UnlockedCrops[baseData.index];
+        isLocked = !unlocked;
+        lockImage.SetActive(!unlocked);
     }
 
     // CropCount 값이 변경될 때 호출
@@ -93,5 +101,31 @@ public class CropButton : ItemButton
         {
             currentCount.text = SaveManager.Instance.nowPlayer.CropCount[baseData.index].ToString();
         }
+
+        if (!SaveManager.Instance.nowPlayer.UnlockedCrops[baseData.index] && CanUnlock(baseData.index))
+        {
+            Unlock();
+            SaveManager.Instance.nowPlayer.UnlockedCrops[baseData.index] = true;
+        }
+    }
+
+    private bool CanUnlock(int cropIndex)
+    {
+        var cond = CropUnlockData.Conditions.Find(c => c.cropIndex == cropIndex);
+        if (cond == null) return false;
+
+        var counts = SaveManager.Instance.nowPlayer.CropCount;
+        foreach (var req in cond.requirements)
+        {
+            if (req.targetCropIndex >= counts.Count) return false;
+            if (counts[req.targetCropIndex] < req.requiredCount) return false;
+        }
+        return true;
+    }
+
+    private void Unlock()
+    {
+        isLocked = false;
+        lockImage.SetActive(false);
     }
 }

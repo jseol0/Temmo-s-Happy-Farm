@@ -83,10 +83,10 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
                 var buildingData = baseData as BuildingData;
                 BuildManager.Instance.SetPreview(buildingData.type);
                 break;
-            //case DataType.FruitData:
-            //    var fruitData = baseData as FruitData;
-            //    BuildManager.Instance.SetPreview(fruitData.type);
-            //    break;
+            case DataType.FruitData:
+                var fruitData = baseData as FruitData;
+                BuildManager.Instance.SetPreview(fruitData.type);
+                break;
             case DataType.CropData:
                 if (GameManager.Instance.isCropMode == false)
                 {
