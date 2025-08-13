@@ -1,16 +1,19 @@
 ﻿using UnityEngine;
 using System.IO;
 using System.Linq;
+using System;
 
 public class SaveManager : MonoBehaviour
 {
     public static SaveManager Instance;
 
-    // public PlayerData nowPlayer = new PlayerData();
+    //public PlayerData nowPlayer = new PlayerData();
 
     public PlayerData nowPlayer;
 
     public string path;
+
+    public event Action<PlayerData> OnPlayerDataLoaded;
 
     private void Awake()
     {
@@ -70,6 +73,9 @@ public class SaveManager : MonoBehaviour
 
             AchievementManager.Instance?.LoadAchievements();
             Debug.LogWarning("Save file not found: " + file);
+
+            OnPlayerDataLoaded?.Invoke(nowPlayer);
+
             return;
         }
 
@@ -79,6 +85,8 @@ public class SaveManager : MonoBehaviour
         nowPlayer = saveFile.playerData;
         if (nowPlayer == null)
             Debug.LogWarning("Player data is null after loading.");
+
+        Debug.Log(nowPlayer.CropCount.Count);
 
         foreach (var obj in FindObjectsOfType<MonoBehaviour>().OfType<IDynamicSpawned>())
         {
@@ -101,6 +109,8 @@ public class SaveManager : MonoBehaviour
         }
 
         AchievementManager.Instance?.LoadAchievements();
+
+        OnPlayerDataLoaded?.Invoke(nowPlayer);
     }
 
     public void DeleteSave()
@@ -124,5 +134,6 @@ public class SaveManager : MonoBehaviour
     public void DataClear()
     {
         nowPlayer = new PlayerData();
+        OnPlayerDataLoaded?.Invoke(nowPlayer);
     }
 }

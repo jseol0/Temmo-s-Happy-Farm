@@ -217,7 +217,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2599236968486841483
 RectTransform:
   m_ObjectHideFlags: 0
@@ -379,18 +379,11 @@ MonoBehaviour:
   lockImage: {fileID: 1523325595050725831}
   cost: {fileID: 0}
   itemName: {fileID: 6372620840861798458}
-  currentCount: {fileID: 0}
-  point: {fileID: 4859653655892938545}
-  watering: {fileID: 0}
-  growTime: {fileID: 4942185373641930693}
-  ingredient:
-  - {fileID: 5657056323417981417}
-  - {fileID: 9042378345514137297}
-  - {fileID: 109299898362692546}
-  - {fileID: 371484057062423078}
   toolTip: {fileID: 0}
-  isSelected: 0
-  isLocked: 0
+  isLocked: 1
+  isFollowing: 0
+  followOffset: {x: 50, y: -50}
+  followImage: {fileID: 0}
 --- !u!1 &3052646699569536372
 GameObject:
   m_ObjectHideFlags: 0

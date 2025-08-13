@@ -425,10 +425,10 @@ RectTransform:
   - {fileID: 1428701134}
   m_Father: {fileID: 1836401333}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 135.0093, y: -405.77332}
-  m_SizeDelta: {x: 270.0186, y: 81.28296}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &31994660
 MonoBehaviour:
@@ -1603,10 +1603,10 @@ RectTransform:
   - {fileID: 666684479}
   m_Father: {fileID: 1836401333}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 135.0093, y: -223.2074}
-  m_SizeDelta: {x: 270.0186, y: 81.28296}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &154983462
 MonoBehaviour:
@@ -3274,7 +3274,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   contentParent: {fileID: 1708267465}
-  itemButtonPrefab: {fileID: 2244166494818973433, guid: f8e89cef5a38e5342a2ee54f1c11a59f, type: 3}
+  itemButtonPrefab: {fileID: 2244166494818973433, guid: 2a7075f9de3cef740b93f6f997fca64c, type: 3}
   buildingObectPrefab: {fileID: 0}
   itemDataList:
   - {fileID: 11400000, guid: 7b31fc9698191e3408e6fd2cf8868a47, type: 2}
@@ -19512,10 +19512,10 @@ RectTransform:
   - {fileID: 1392904187}
   m_Father: {fileID: 1836401333}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 135.0093, y: -131.92444}
-  m_SizeDelta: {x: 270.0186, y: 81.28296}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1389727727
 MonoBehaviour:
@@ -21982,10 +21982,10 @@ RectTransform:
   - {fileID: 1791815420}
   m_Father: {fileID: 1836401333}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 135.0093, y: -40.64148}
-  m_SizeDelta: {x: 270.0186, y: 81.28296}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1739757497
 MonoBehaviour:
@@ -23153,11 +23153,11 @@ RectTransform:
   - {fileID: 31994659}
   m_Father: {fileID: 496948562}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0.5}
-  m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -38, y: 1203.8708}
-  m_SizeDelta: {x: 270.0186, y: 446.4148}
-  m_Pivot: {x: 1, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
+  m_AnchoredPosition: {x: 17.78003, y: 35.5598}
+  m_SizeDelta: {x: -111.4205, y: 410.855}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1836401334
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23176,7 +23176,7 @@ MonoBehaviour:
   - {fileID: 154983462}
   - {fileID: 2017177955}
   - {fileID: 31994660}
-  taskSelector: {fileID: 0}
+  taskSelector: {fileID: 1881216920}
 --- !u!114 &1836401335
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23753,8 +23753,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.05, y: 0.060000002}
   m_AnchorMax: {x: 0.95, y: 0.86100006}
-  m_AnchoredPosition: {x: 0, y: -86.08148}
-  m_SizeDelta: {x: -252, y: 0}
+  m_AnchoredPosition: {x: 0, y: -1.9234009}
+  m_SizeDelta: {x: -252, y: -124.6786}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1857044394
 MonoBehaviour:
@@ -31686,10 +31686,10 @@ RectTransform:
   - {fileID: 1453425283}
   m_Father: {fileID: 1836401333}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 135.0093, y: -314.49036}
-  m_SizeDelta: {x: 270.0186, y: 81.28296}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2017177955
 MonoBehaviour:
