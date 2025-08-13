@@ -34,8 +34,6 @@ public class CharacterController : MonoBehaviour
     // 물 시스템 관련
     public int maxWater = 3;
     public int currentWater = 3;
-    public Transform wellTarget;    // 우물 위치
-    public Transform storagePoint;  // 창고 위치
 
     // 아이템 운반
     [Header("아이템 운반")]

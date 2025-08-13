@@ -24,7 +24,7 @@ public class WateringState : IState
 
         if (character.currentTask.targetObject.TryGetComponent(out CropFieldController cropTile))
         {
-            cropTile.NotifyWateredToFarm();  // 타일 상태 변경 & FarmController에게 알림
+            cropTile.NotifyWateredToFarm();
 
             // 물 주기 횟수 증가
             character.IncrementWaterCount();
@@ -35,22 +35,30 @@ public class WateringState : IState
         // 물 부족 → 우물 이동 후 다시 작업
         if (character.currentWater <= 0)
         {
-            // 현재 물주기 Task는 이미 완료되었기 때문에 다시 큐잉하지 않음
+            // 현재 물주기 Task는 제거
+            TaskManager.Instance.RemoveTask(character.currentTask);
             // 대신 우물 이동 Task만 수행
 
-            Task fillWaterTask = new Task(TaskType.FillWater, character.wellTarget.position, character.wellTarget.gameObject);
-            character.currentTask = fillWaterTask;
-
-            // Debug.Log($"[WateringState] 물 부족 → FillWater Task 생성 후 경로 이동 시작");
-
-            var path = Pathfinding.Instance.FindPath(character.transform.position, fillWaterTask.targetPosition);
-            if (path != null && path.Count > 0)
+            Transform closestWell = LocationManager.Instance.GetClosestWell(character.transform.position);
+            if (closestWell != null)
             {
-                character.ChangeState(new FollowPathState(character, fillWaterTask, path));
+                Task fillWaterTask = new Task(TaskType.FillWater, closestWell.position, closestWell.gameObject);
+                character.currentTask = fillWaterTask;
+
+                var path = Pathfinding.Instance.FindPath(character.transform.position, fillWaterTask.targetPosition);
+                if (path != null && path.Count > 0)
+                {
+                    character.ChangeState(new FollowPathState(character, fillWaterTask, path));
+                }
+                else
+                {
+                    Debug.LogWarning("[WateringState] 우물로 가는 경로 없음");
+                    character.ChangeState(new IdleState(character));
+                }
             }
             else
             {
-                Debug.LogWarning("[WateringState] 우물로 가는 경로 없음!");
+                Debug.LogWarning("[WateringState] 주변에 우물이 없음");
                 character.ChangeState(new IdleState(character));
             }
 

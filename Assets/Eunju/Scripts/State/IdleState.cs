@@ -66,16 +66,23 @@ public class IdleState : IState
         }
 
         // A* 경로 탐색
-        var path = Pathfinding.Instance.FindPath(character.transform.position, nextTask.targetPosition);
+        if (Pathfinding.Instance != null)
+        {
+            var path = Pathfinding.Instance.FindPath(character.transform.position, nextTask.targetPosition);
 
-        if (path != null && path.Count > 0)
-        {
-            character.ChangeState(new FollowPathState(character, nextTask, path));
+            if (path != null && path.Count > 0)
+            {
+                character.ChangeState(new FollowPathState(character, nextTask, path));
+            }
+            else
+            {
+                Debug.Log("경로를 찾을 수 없습니다. 작업을 수행할 수 없음.");
+                character.ChangeState(new IdleState(character));
+            }
         }
-        else
+        else // Pathfinding 인스턴스가 없을 경우
         {
-            Debug.LogWarning("경로를 찾을 수 없습니다. 작업을 수행할 수 없음.");
-            character.ChangeState(new IdleState(character));
+            Debug.Log("[IdleState] Pathfinding.Instance가 null");
         }
     }
 

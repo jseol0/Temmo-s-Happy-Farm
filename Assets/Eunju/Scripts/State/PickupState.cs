@@ -55,14 +55,24 @@ public class PickupState : IState
             yield return new WaitForSeconds(1f);
 
 
-            // 저장소로 이동하는 Storage 태스크를 큐에 추가
+            // 저장고로 이동하는 Storage 태스크를 큐에 추가
+            Transform closestStorage = LocationManager.Instance.GetClosestStorage(character.transform.position);
+            if (closestStorage != null)
+            {
+                Vector2 storagePos = closestStorage.position;
+                Vector3Int cell = Pathfinding.Instance.tilemap.WorldToCell(storagePos);
+                Vector3 center = Pathfinding.Instance.tilemap.GetCellCenterWorld(cell);
 
-            Vector2 storagePos = character.storagePoint.position;
-            Vector3Int cell = Pathfinding.Instance.tilemap.WorldToCell(storagePos);
-            Vector3 center = Pathfinding.Instance.tilemap.GetCellCenterWorld(cell);
-
-            Task storageTask = new Task(TaskType.Storage, center, character.storagePoint.gameObject);
-            character.EnqueueTask(storageTask);
+                Task storageTask = new Task(TaskType.Storage, center, closestStorage.gameObject);
+                character.EnqueueTask(storageTask);
+            }
+            else
+            {
+                Debug.LogWarning("[PickupState] 주변에 저장고가 없음! 아이템을 버리고 Idle로 돌아감");
+                character.carriedItem = null; // 아이템 버리기
+                character.ItemBubble.HideItemIcon();
+                // 이후 자동으로 Idle 상태로 복귀
+            }
 
         }
 

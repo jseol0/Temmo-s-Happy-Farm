@@ -7,6 +7,7 @@ public enum BuildingType
     AppleTree,
     ChickenCoop,
     CowWaterTrough,
+    Storage,
     None,
 }
 
