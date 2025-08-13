@@ -13,7 +13,7 @@ public class StorageState : IState
 
     public void Enter()
     {
-        //Debug.Log("[StorageState] Enter - 창고 도착");
+        Debug.Log("[StorageState] Enter - 창고 도착");
         character.anim.SetBool("IsMoving", false);
 
         // 타겟 오브젝트 방향을 바라보게 정렬
@@ -23,31 +23,36 @@ public class StorageState : IState
         character.anim.SetFloat("MoveX", simpleDir.x);
         character.anim.SetFloat("MoveY", simpleDir.y);
         character.lastMoveDir = simpleDir;
+
+        // Enter에서 저장소에 도착했으므로, 바로 저장 코루틴을 시작
+        character.StartCoroutine(StoreRoutine());
     }
 
     public void Update()
     {
-        if (!isStoring)
-        {
-            isStoring = true;
-            character.StartCoroutine(StoreRoutine());
-        }
+
     }
 
     IEnumerator StoreRoutine()
     {
-        // 캐릭터가 들고 있던 아이템 정보를 처리
+        Debug.Log("[StorageState] StoreRoutine 시작 - 아이템 저장 처리.");
+
         if (character.carriedItem != null)
         {
-            // 인벤토리 등 저장소에 아이템을 추가하는 로직을 여기에 구현
-            Debug.Log($"[StorageState] {character.carriedItem.name} 저장 완료!");
-            character.carriedItem = null; // 아이템을 내려놓음
+            // 아이템 추가
+            if (character.carriedItem.DataType == DataType.CropData)
+                SaveManager.Instance.nowPlayer.CropCount[character.carriedItem.index]++;
+            else if (character.carriedItem.DataType == DataType.FruitData)
+                SaveManager.Instance.nowPlayer.FruitCount[character.carriedItem.index]++;
+
+
+            character.carriedItem = null; // 아이템 내려놓음
 
             character.ItemBubble.HideItemIcon();
         }
 
-        yield return new WaitForSeconds(1.2f);  // 저장 시간 대기
-                                                //Debug.Log("[StorageState] 저장 완료!");
+        yield return new WaitForSeconds(1.2f); // 저장 시간
+                                                Debug.Log("[StorageState] 저장 완료!");
 
         character.CompleteCurrentTaskAndIdle();
     }
