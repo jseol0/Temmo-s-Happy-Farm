@@ -12,7 +12,6 @@ public class DynamicObjectFactory : MonoBehaviour
 
     public GameObject Create(string prefabName, Vector3 position)
     {
-        Debug.Log("1");
         var prefab = Resources.Load<GameObject>($"Prefabs/Buildings/{prefabName}");
 
         Debug.Log("2");

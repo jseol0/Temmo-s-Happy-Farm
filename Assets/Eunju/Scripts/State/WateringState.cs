@@ -41,7 +41,7 @@ public class WateringState : IState
             Task fillWaterTask = new Task(TaskType.FillWater, character.wellTarget.position, character.wellTarget.gameObject);
             character.currentTask = fillWaterTask;
 
-            Debug.Log($"[WateringState] 물 부족 → FillWater Task 생성 후 경로 이동 시작");
+            // Debug.Log($"[WateringState] 물 부족 → FillWater Task 생성 후 경로 이동 시작");
 
             var path = Pathfinding.Instance.FindPath(character.transform.position, fillWaterTask.targetPosition);
             if (path != null && path.Count > 0)

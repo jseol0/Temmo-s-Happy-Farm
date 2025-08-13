@@ -73,7 +73,6 @@ public class GameManager : MonoBehaviour
         {
             if (isCropMode)
                 EndCropMode();
-            Debug.Log(isCropMode);
         }
     }
 

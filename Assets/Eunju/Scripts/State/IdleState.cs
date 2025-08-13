@@ -101,7 +101,7 @@ public class IdleState : IState
             }
         }
 
-        Debug.LogWarning($"랜덤 위치 탐색 실패. 최대 {maxAttempts}회 시도 후 경로를 찾을 수 없어 다시 유휴 상태로 돌아갑니다.");
+        Debug.LogWarning($"랜덤 위치 탐색 실패. 최대 {maxAttempts}회 시도 후 경로를 찾을 수 없어 다시 idle상태로 전환");
         character.ChangeState(new IdleState(character));
     }
 

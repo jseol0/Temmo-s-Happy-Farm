@@ -37,18 +37,12 @@ public class PickupState : IState
 
         if (item != null)
         {
-            // 만약 아이템이 나무에서 드롭된 것이라면, 나무에 알림을 보냅니다.
             if (item.ownerFruitTree != null)
-            {
-                item.ownerFruitTree.NotifyItemPickedUp(item); // 나무에게 픽업 완료 알림
-            }
-            // 만약 아이템이 밭에서 드롭된 것이라면, 기존 로직대로 FarmController에 알림을 보냅니다.
+                item.ownerFruitTree.NotifyItemPickedUp(item);
             else if (item.ownerFarm != null)
-            {
                 item.ownerFarm.NotifyPickupTaskComplete();
-            }
-
-            // 캐릭터에 아이템 데이터 저장 (옵션)
+            
+            // 캐릭터에 아이템 데이터 저장
             character.carriedItem = item.Data;
 
             // 아이템 스프라이트를 가져와서 UI에 표시
@@ -62,7 +56,6 @@ public class PickupState : IState
 
 
             // 저장소로 이동하는 Storage 태스크를 큐에 추가
-            //Debug.Log("[PickupState] 아이템 줍기 완료. Storage Task를 큐에 추가합니다.");
 
             Vector2 storagePos = character.storagePoint.position;
             Vector3Int cell = Pathfinding.Instance.tilemap.WorldToCell(storagePos);
