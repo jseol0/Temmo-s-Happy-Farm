@@ -218,7 +218,8 @@ public class Pathfinding : MonoBehaviour
         return path;
     }
 
-    /// 해당 셀이 실제로 이동 가능한지 판단 (타일이 있고, 콜라이더가 없음)
+    // 해당 셀이 실제로 이동 가능한지 판단 
+    // (타일이 있고, 콜라이더가 있으나 isTrigger가 켜져있음)
     private bool IsWalkable(Vector3Int cellPos)
     {
         if (!tilemap.HasTile(cellPos)) return false;
@@ -226,7 +227,8 @@ public class Pathfinding : MonoBehaviour
         Vector3 world = tilemap.GetCellCenterWorld(cellPos);
         Collider2D hit = Physics2D.OverlapCircle(world, 0.15f);
 
-        return hit == null || hit.CompareTag("Player"); // 콜라이더가 없거나, Player는 무시
+        // 콜라이더가 없거나, isTrigger가 켜져있거나, Player 태그인 경우 이동 가능
+        return hit == null || hit.isTrigger || hit.CompareTag("Player");
     }
 
     
@@ -274,7 +276,8 @@ public class Pathfinding : MonoBehaviour
         Vector3 world = tilemap.GetCellCenterWorld(cellPos);
         Collider2D hit = Physics2D.OverlapCircle(world, 0.15f);
 
-        return hit != null && !hit.CompareTag("Player");
+        // ?콜라이더가 있고, isTrigger가 꺼져있으며, Player 태그가 아닌 경우 장애물 ?
+        return hit != null && !hit.isTrigger && !hit.CompareTag("Player");
     }
 
 }
