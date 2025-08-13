@@ -40,17 +40,23 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         itemImage.sprite = baseData.Icon;
         cost.text = baseData.Cost.ToString();
         itemName.text = baseData.NameString;
+
+        if (baseData.index == 0)
+        {
+            isLocked = false;
+            lockImage.SetActive(false);
+        }
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (mouseOnImage != null || !lockImage.activeSelf)
+        if (mouseOnImage != null && !lockImage.activeSelf)
             mouseOnImage.SetActive(true);
 
-        if (toolTip != null)
-        {
-            toolTip.GetComponent<ToolTip>().ShowToolTip();
-        }
+        //if (toolTip != null)
+        //{
+        //    toolTip.GetComponent<ToolTip>().ShowToolTip();
+        //}
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -58,19 +64,21 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         if (mouseOnImage != null)
             mouseOnImage.SetActive(false);
 
-        if (toolTip != null)
-        {
-            toolTip.GetComponent<ToolTip>().HideToolTip();
-        }
+        //if (toolTip != null)
+        //{
+        //    toolTip.GetComponent<ToolTip>().HideToolTip();
+        //}
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        //if (isLocked == true || lockImage.activeSelf)
-        //{
-        //    isLocked = false;
-        //    lockImage.SetActive(false);
-        //}
+        if (isLocked == true || lockImage.activeSelf)
+        {
+            isLocked = false;
+            lockImage.SetActive(false);
+
+            return;
+        }
 
         switch (baseData.DataType)
         {

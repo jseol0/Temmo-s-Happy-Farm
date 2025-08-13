@@ -19,6 +19,8 @@ public class CropButton : ItemButton
             point.text = data.SellPrice.ToString();
             watering.text = cropData.WateringCount.ToString();
             growTime.text = cropData.TimeToGrow.ToString();
+
+            Debug.Log(point.text + ", " + watering.text + ", " + growTime.text);
         }
         else
         {

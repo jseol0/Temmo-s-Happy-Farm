@@ -18,6 +18,4 @@ public class PlayerData
     //작물수확
     public List<int> CropCount = new List<int>();
     public List<int> FruitCount = new List<int>();
-
-    public List<Task> allTasks = new();
 }
