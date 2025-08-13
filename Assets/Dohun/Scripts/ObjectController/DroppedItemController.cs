@@ -70,10 +70,13 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
         sr.sprite = data.droppedSprite;
         sr.enabled = true;
 
+        ownerFarm = null;
+        ownerFruitTree = null;
+
         // 드랍된 아이템 줍기 task 등록 
 
- /*       Task pickupTask = new Task(TaskType.Pickup, this.transform.position, this.gameObject);
-        TaskManager.Instance.AddTask(pickupTask);*/
+        /*       Task pickupTask = new Task(TaskType.Pickup, this.transform.position, this.gameObject);
+               TaskManager.Instance.AddTask(pickupTask);*/
     }
 
     public void PopUp()
@@ -156,6 +159,13 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
         this.Data = data.data;
         this.shakeTimer = data.shakeTimer;
         this.shakeDir = data.shakeDir;
+
+        if(this.Data is AnimalItemData)
+        {
+            // 달걀 우유 등 동물드랍아이템은 로드시 PickUp Task 생성
+            Task pickupTask = new Task(TaskType.Pickup, this.transform.position, this.gameObject);
+            TaskManager.Instance.AddTask(pickupTask);
+        }
     }
 
     /// 아이템의 스프라이트 정보를 반환

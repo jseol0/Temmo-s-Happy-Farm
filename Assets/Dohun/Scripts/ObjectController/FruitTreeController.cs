@@ -5,6 +5,7 @@ public enum FruitTreeState
 {
     Grow,
     ReadyToHarvest,
+    WaitingPickUp,
 }
 /// <summary>
 /// 과일 나무, 프리펩별로 과일타입은 지정돼있음
@@ -142,6 +143,7 @@ public class FruitTreeController : BuildingEntity
 
         // 드롭된 아이템에 대한 픽업 태스크를 생성하여 큐에 추가합니다.
         TaskManager.Instance.AddTask(new Task(TaskType.Pickup, obj.transform.position, obj.gameObject));
+        state = FruitTreeState.WaitingPickUp;
     }
 
     private void SetGrow()
@@ -184,8 +186,12 @@ public class FruitTreeController : BuildingEntity
         {
             SetReadyToHarvestAnim();
         }
+        else if (data.state == FruitTreeState.WaitingPickUp)
+        {
+            //수확 후 아이템 픽업을 기다리는 상태였다면 
+        }
 
-        this.state = data.state;
+            this.state = data.state;
         isSet = true;
     }
 

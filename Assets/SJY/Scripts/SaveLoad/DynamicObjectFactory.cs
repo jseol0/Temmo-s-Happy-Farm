@@ -16,8 +16,18 @@ public class DynamicObjectFactory : MonoBehaviour
         var prefab = Resources.Load<GameObject>($"Prefabs/Buildings/{prefabName}");
 
         Debug.Log("2");
-        var obj = Instantiate(prefab, position, Quaternion.identity);
 
+        GameObject obj;
+        if (prefab.GetComponent<IPoolable>() != null)
+        {
+            // 풀매니저에서 Get
+            obj = PoolManager.Instance.Get(prefab);
+            obj.transform.position = position;
+        }
+        else
+        {
+            obj = Instantiate(prefab, position, Quaternion.identity);
+        }
 
         Debug.Log("3");
         var dyn = obj.GetComponent<IDynamicSpawned>();

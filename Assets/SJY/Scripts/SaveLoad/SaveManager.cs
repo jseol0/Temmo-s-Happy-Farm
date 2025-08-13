@@ -80,6 +80,9 @@ public class SaveManager : MonoBehaviour
             Destroy(((MonoBehaviour)obj).gameObject);
         }
 
+        // 여기서 풀매니저의 비활성 오브젝트 정리하기
+
+
         // 오브젝트 생성 및 복원
         foreach (var data in saveFile.dynamicObjects)
         {
