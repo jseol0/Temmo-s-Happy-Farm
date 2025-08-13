@@ -17,7 +17,6 @@ public class Pathfinding : MonoBehaviour
     /// 시작 위치부터 목표 위치까지의 경로를 찾는다
     public List<Vector3> FindPath(Vector3 startWorldPos, Vector3 goalWorldPos)
     {
-        // Z축 제거 (2D 평면)
         Vector3Int start = tilemap.WorldToCell(new Vector3(startWorldPos.x, startWorldPos.y, 0));
         Vector3Int goal = tilemap.WorldToCell(new Vector3(goalWorldPos.x, goalWorldPos.y, 0));
 
@@ -33,10 +32,10 @@ public class Pathfinding : MonoBehaviour
         // 자동 분기 처리
         if (IsObstacle(goal))
         {
-            // Step 1: 목표 오브젝트가 포함된 장애물 셀 그룹 탐색
+            // 1: 목표 오브젝트가 포함된 장애물 셀 그룹 탐색
             HashSet<Vector3Int> obstacleGroup = GetObstacleGroup(goal);
 
-            // Step 2: 외곽 후보 타일 찾기
+            // 2: 외곽 후보 타일 찾기
             List<Vector3Int> outerCells = GetOuterAdjacentCells(obstacleGroup);
 
             if (outerCells.Count == 0)
@@ -45,8 +44,8 @@ public class Pathfinding : MonoBehaviour
                 return null;
             }
 
-            // Step 3: 캐릭터 기준 가장 가까운 외곽 셀 Goal로 설정
-            goal = GetNearestGoalCell(outerCells, startWorldPos);
+            // 3: 캐릭터 기준 가장 가까운 외곽 셀 Goal로 설정
+            goal = GetNearestGoalCell(outerCells, goalWorldPos, startWorldPos);
         }
 
         // A* 탐색 초기화
@@ -115,7 +114,7 @@ public class Pathfinding : MonoBehaviour
             Vector3 worldPos = tilemap.GetCellCenterWorld(current);
             Collider2D hit = Physics2D.OverlapCircle(worldPos, 0.15f);
 
-            if (hit != null && !hit.CompareTag("Player"))
+            if (hit != null && !hit.isTrigger && !hit.CompareTag("Player"))
             {
                 obstacleGroup.Add(current);
 
@@ -168,17 +167,30 @@ public class Pathfinding : MonoBehaviour
     }
 
     /// 장애물일 경우: 주변에 있는 가장 가까운 이동 가능한 셀 반환
-    private Vector3Int GetNearestGoalCell(List<Vector3Int> candidates, Vector3 characterWorldPos)
+    private Vector3Int GetNearestGoalCell(List<Vector3Int> candidates, Vector3 goalWorldPos, Vector3 characterWorldPos)
     {
         Vector3Int bestCell = candidates[0];
-        float bestDist = float.MaxValue;
+        float bestScore = float.MaxValue;
+
+        float goalWeight = 0.7f;
+        float characterWeight = 0.3f;
 
         foreach (var cell in candidates)
         {
-            float dist = Vector3.Distance(tilemap.GetCellCenterWorld(cell), characterWorldPos);
-            if (dist < bestDist)
+            Vector3 cellCenter = tilemap.GetCellCenterWorld(cell);
+
+            // 1. 목표 오브젝트와의 거리를 계산
+            float distToGoal = Vector3.Distance(cellCenter, goalWorldPos);
+
+            // 2. 캐릭터와의 거리를 계산
+            float distToCharacter = Vector3.Distance(cellCenter, characterWorldPos);
+
+            // 3. 두 거리에 가중치를 곱해 최종 점수를 계산
+            float score = (distToGoal * goalWeight) + (distToCharacter * characterWeight);
+
+            if (score < bestScore)
             {
-                bestDist = dist;
+                bestScore = score;
                 bestCell = cell;
             }
         }
@@ -225,13 +237,44 @@ public class Pathfinding : MonoBehaviour
         if (!tilemap.HasTile(cellPos)) return false;
 
         Vector3 world = tilemap.GetCellCenterWorld(cellPos);
-        Collider2D hit = Physics2D.OverlapCircle(world, 0.15f);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(world, 0.15f);
 
-        // 콜라이더가 없거나, isTrigger가 켜져있거나, Player 태그인 경우 이동 가능
-        return hit == null || hit.isTrigger || hit.CompareTag("Player");
+        // 콜라이더가 없는 경우 이동 가능
+        if (hits.Length == 0) return true;
+
+        // 모든 콜라이더를 검사하여 하나라도 isTrigger가 false인 콜라이더가 있으면 이동 불가능
+        foreach (var hit in hits)
+        {
+            // Player 태그는 항상 통과 가능
+            if (hit.CompareTag("Player")) continue;
+
+            if (!hit.isTrigger) return false;
+        }
+
+        // 모든 콜라이더가 isTrigger이거나 Player 태그일 경우 이동 가능
+        return true;
     }
 
-    
+    private bool IsObstacle(Vector3Int cellPos)
+    {
+        if (!tilemap.HasTile(cellPos)) return false;
+
+        Vector3 world = tilemap.GetCellCenterWorld(cellPos);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(world, 0.15f);
+
+        // hits가 없으면 장애물 아님
+        if (hits.Length == 0) return false;
+
+        // 모든 콜라이더를 검사하여 하나라도 isTrigger가 false인 장애물 콜라이더가 있는지 확인
+        foreach (var hit in hits)
+        {
+            if (!hit.isTrigger && !hit.CompareTag("Player")) return true;
+        }
+
+        // 하나도 없으면 장애물 아님
+        return false;
+    }
+
 
 
 #if UNITY_EDITOR
@@ -268,16 +311,4 @@ public class Pathfinding : MonoBehaviour
             return cost.CompareTo(other.cost);
         }
     }
-
-    private bool IsObstacle(Vector3Int cellPos)
-    {
-        if (!tilemap.HasTile(cellPos)) return false;
-
-        Vector3 world = tilemap.GetCellCenterWorld(cellPos);
-        Collider2D hit = Physics2D.OverlapCircle(world, 0.15f);
-
-        // ?콜라이더가 있고, isTrigger가 꺼져있으며, Player 태그가 아닌 경우 장애물 ?
-        return hit != null && !hit.isTrigger && !hit.CompareTag("Player");
-    }
-
 }
