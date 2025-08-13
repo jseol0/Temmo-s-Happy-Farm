@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   DataType: 0
   index: 0
-  NameString: 
+  NameString: "\uC6B0\uBB3C"
   DescriptionString: 
   Cost: 5
   SellPrice: 0
