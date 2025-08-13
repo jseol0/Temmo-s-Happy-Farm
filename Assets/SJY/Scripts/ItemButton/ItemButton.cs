@@ -40,12 +40,6 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         itemImage.sprite = baseData.Icon;
         cost.text = baseData.Cost.ToString();
         itemName.text = baseData.NameString;
-
-        if (baseData.index == 0)
-        {
-            isLocked = false;
-            lockImage.SetActive(false);
-        }
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -72,9 +66,11 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (isLocked == true || lockImage.activeSelf)
+        if (isLocked && lockImage.activeSelf)
+            return;
+
+        if (!isLocked && lockImage.activeSelf)
         {
-            isLocked = false;
             lockImage.SetActive(false);
 
             return;
@@ -83,6 +79,7 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         switch (baseData.DataType)
         {
             case DataType.BuildingData:
+                Debug.Log("BuildingData selected: " + baseData.NameString);
                 var buildingData = baseData as BuildingData;
                 BuildManager.Instance.SetPreview(buildingData.type);
                 break;
