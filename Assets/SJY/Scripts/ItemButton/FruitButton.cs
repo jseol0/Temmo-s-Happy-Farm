@@ -46,7 +46,7 @@ public class FruitButton : ItemButton
             FruitData fruitData = (FruitData)data;
             currentCount.text = SaveManager.Instance.nowPlayer.FruitCount[data.index].ToString();
             point.text = data.SellPrice.ToString();
-            growTime.text = fruitData.TimeToGrow.ToString();
+            growTime.text = (fruitData.TimeToGrow / 60f).ToString() + "M " + (fruitData.TimeToGrow % 60f).ToString() + "S";
         }
         else
         {

@@ -105,7 +105,7 @@ public class GameManager : MonoBehaviour
 
     public void AddTreePoint(int value)
     {
-        SaveManager.Instance.nowPlayer.cropPoint += value;
+        SaveManager.Instance.nowPlayer.treePoint += value;
         playerInfoUI.UpdateInfo();
     }
 
@@ -123,7 +123,7 @@ public class GameManager : MonoBehaviour
 
     public void SpendTreePoint(int value)
     {
-        SaveManager.Instance.nowPlayer.cropPoint -= value;
+        SaveManager.Instance.nowPlayer.treePoint -= value;
         playerInfoUI.UpdateInfo();
     }
 }
