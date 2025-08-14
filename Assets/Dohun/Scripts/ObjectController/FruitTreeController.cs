@@ -37,6 +37,9 @@ public class FruitTreeController : BuildingEntity
     public override void SetUp(Vector2 offset)
     {
         base.SetUp(offset);
+        SetFruitData();
+        SetGrow();
+        isSet = true;
     }
 
     protected override void Awake()
@@ -49,9 +52,18 @@ public class FruitTreeController : BuildingEntity
     protected override void Start()
     {
         base.Start();
-        SetFruitData();
-        SetGrow();
-        isSet = true;
+        //SetFruitData();
+        //SetGrow();
+        //isSet = true;
+        Debug.Log("start 끝");
+    }
+
+    protected void ResetAll()
+    {
+        growTimer = 0f;
+        isSet = false;
+        barObject.SetBar(false);
+        Debug.Log("resetall 끝");
     }
 
     protected override void OnPointerClickEvent()
@@ -81,14 +93,14 @@ public class FruitTreeController : BuildingEntity
 
 
         //테스트용
-        if (Input.GetKeyDown(KeyCode.J))
-        {
-            Shake();
-        }
-        if (Input.GetKeyDown(KeyCode.H))
-        {
-            CompleteHarvest();
-        }
+        //if (Input.GetKeyDown(KeyCode.J))
+        //{
+        //    Shake();
+        //}
+        //if (Input.GetKeyDown(KeyCode.H))
+        //{
+        //    CompleteHarvest();
+        //}
     }
 
     private void SetFruitData()
@@ -176,8 +188,8 @@ public class FruitTreeController : BuildingEntity
 
     public override void RestoreState(object state)
     {
+        ResetAll();
         FruitTreeSaveData data = (FruitTreeSaveData)state;
-        this.growTimer = data.growTimer;
 
         SetFruitData();
         timeToGrow = fruit.TimeToGrow;
@@ -185,11 +197,12 @@ public class FruitTreeController : BuildingEntity
         if (data.state == FruitTreeState.Grow)
         {
             TreeAnimationObj.SetActive(false);
+            this.growTimer = data.growTimer;
             SetGrowAnim();
         }
         else if (data.state == FruitTreeState.ReadyToHarvest)
         {
-            SetReadyToHarvestAnim();
+            SetReadyAToHarvest();
         }
         else if (data.state == FruitTreeState.WaitingPickUp)
         {

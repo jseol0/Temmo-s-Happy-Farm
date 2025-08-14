@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 02c0f5072ba61894da57aebf19661050, type: 3}
-  m_Name: 2_Farm
+  m_Name: 4_Farm_4x4
   m_EditorClassIdentifier: 
   DataType: 0
-  index: 2
+  index: 4
   NameString: Farm
   DescriptionString: fARM
   Cost: 5

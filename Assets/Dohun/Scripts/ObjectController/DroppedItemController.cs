@@ -100,7 +100,7 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
     public ItemData PickUp()
     {
         //Release();
-        gameObject.SetActive(false);
+        sr.enabled = false;
         return Data;
     }
 

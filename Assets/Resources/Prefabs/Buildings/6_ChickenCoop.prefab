@@ -105,7 +105,7 @@ MonoBehaviour:
   anim: {fileID: 0}
   buildingData: {fileID: 11400000, guid: 65736a5fdf057a74e88e27db4078957f, type: 2}
   size: {x: 2, y: 2}
-  PrefabName: 3_ChickenCoop
+  PrefabName: 6_ChickenCoop
   interactable: 0
   outlineMat: {fileID: 2100000, guid: be9afe1e6bb0c9c47bf4c97a19eec0a3, type: 2}
   maxChickens: 3

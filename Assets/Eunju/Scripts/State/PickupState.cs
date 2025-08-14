@@ -51,7 +51,7 @@ public class PickupState : IState
             yield return new WaitForSeconds(1f);
 
 
-            // �������� �̵��ϴ� Storage �½�ũ�� ť�� �߰�
+            // 저장고로 이동하는 Storage 태스크를 큐에 추가
             Transform closestStorage = LocationManager.Instance.GetClosestStorage(character.transform.position);
             if (closestStorage != null)
             {
@@ -64,10 +64,10 @@ public class PickupState : IState
             }
             else
             {
-                Debug.LogWarning("[PickupState] �ֺ��� �������� ����! �������� ������ Idle�� ���ư�");
-                character.carriedItem = null; // ������ ������
+                Debug.LogWarning("[PickupState] 주변에 저장고가 없음! 아이템을 버리고 Idle로 돌아감");
+                character.carriedItem = null; // 아이템 버리기
                 character.ItemBubble.HideItemIcon();
-                // ���� �ڵ����� Idle ���·� ����
+                // 이후 자동으로 Idle 상태로 복귀
             }
 
         }

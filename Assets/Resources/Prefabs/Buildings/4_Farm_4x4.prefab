@@ -50,9 +50,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sr: {fileID: 6891381055131568424}
   anim: {fileID: 0}
-  buildingData: {fileID: 11400000, guid: ebe653f24db18974f8c03f6ab5d5d54a, type: 2}
+  buildingData: {fileID: 11400000, guid: 64595568ba7c8a3449d2ed63f062d08a, type: 2}
   size: {x: 5, y: 5}
-  PrefabName: 2_Farm
+  PrefabName: 4_Farm_4x4
   interactable: 0
   outlineMat: {fileID: 2100000, guid: be9afe1e6bb0c9c47bf4c97a19eec0a3, type: 2}
   barObject: {fileID: 7274775745072797338}
@@ -172,7 +172,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 4.5, y: 4.5}
   m_EdgeRadius: 0
 --- !u!1 &7187583610538068220
 GameObject:

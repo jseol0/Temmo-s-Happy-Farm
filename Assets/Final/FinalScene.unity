@@ -286,11 +286,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   buildingDataList:
   - {fileID: 11400000, guid: a7d036b7457ccd0479fbdc97f7353e58, type: 2}
-  - {fileID: 11400000, guid: 08208d3c9a5e08541a466ad782caf73c, type: 2}
   - {fileID: 11400000, guid: ebe653f24db18974f8c03f6ab5d5d54a, type: 2}
+  - {fileID: 11400000, guid: a24ad0c2fbf159b449367477b243f0e5, type: 2}
+  - {fileID: 11400000, guid: cb2bf3319b1cbc64fb7bc2df58dbb641, type: 2}
+  - {fileID: 11400000, guid: 64595568ba7c8a3449d2ed63f062d08a, type: 2}
+  - {fileID: 11400000, guid: 52d5f2aae73269b40989e413d6de0dbc, type: 2}
   - {fileID: 11400000, guid: 65736a5fdf057a74e88e27db4078957f, type: 2}
   - {fileID: 11400000, guid: 8d33ff08450cd3243bd0e791086db999, type: 2}
-  - {fileID: 11400000, guid: 52d5f2aae73269b40989e413d6de0dbc, type: 2}
+  - {fileID: 11400000, guid: 08208d3c9a5e08541a466ad782caf73c, type: 2}
+  - {fileID: 11400000, guid: 236f091198f9709449bcafa7eb278222, type: 2}
+  - {fileID: 11400000, guid: dad5ff2cb4ff7bd47ae79253f41a1147, type: 2}
+  - {fileID: 11400000, guid: df3ec4118553bc6448ab3bac28d32551, type: 2}
   cropDataList:
   - {fileID: 11400000, guid: 5cc8bc8b7ca495e4d95fd2c5b1ed306b, type: 2}
   - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
@@ -7146,7 +7152,10 @@ MonoBehaviour:
   allowedTaskTypes: 050000000600000007000000
   maxWater: 5
   currentWater: 5
+  wellTarget: {fileID: 0}
+  storagePoint: {fileID: 0}
   carriedItem: {fileID: 0}
+  droppedItem: {fileID: 0}
   itembubble: {fileID: 362586403}
   waterCount: 0
   harvestCount: 0
@@ -9277,7 +9286,10 @@ MonoBehaviour:
   allowedTaskTypes: 040000000600000007000000
   maxWater: 5
   currentWater: 5
+  wellTarget: {fileID: 0}
+  storagePoint: {fileID: 0}
   carriedItem: {fileID: 0}
+  droppedItem: {fileID: 0}
   itembubble: {fileID: 1021113255}
   waterCount: 0
   harvestCount: 0
@@ -18514,7 +18526,7 @@ MonoBehaviour:
   itemDataList:
   - {fileID: 11400000, guid: a7d036b7457ccd0479fbdc97f7353e58, type: 2}
   - {fileID: 11400000, guid: 08208d3c9a5e08541a466ad782caf73c, type: 2}
-  - {fileID: 11400000, guid: ebe653f24db18974f8c03f6ab5d5d54a, type: 2}
+  - {fileID: 11400000, guid: a24ad0c2fbf159b449367477b243f0e5, type: 2}
   - {fileID: 11400000, guid: 52d5f2aae73269b40989e413d6de0dbc, type: 2}
   mouseFollowImage: {fileID: 0}
 --- !u!114 &1285711744
@@ -19276,7 +19288,10 @@ MonoBehaviour:
   allowedTaskTypes: 030000000600000007000000
   maxWater: 5
   currentWater: 5
+  wellTarget: {fileID: 0}
+  storagePoint: {fileID: 0}
   carriedItem: {fileID: 0}
+  droppedItem: {fileID: 0}
   itembubble: {fileID: 781407542}
   waterCount: 0
   harvestCount: 0
@@ -23523,7 +23538,10 @@ MonoBehaviour:
   allowedTaskTypes: 0000000001000000020000000600000007000000
   maxWater: 5
   currentWater: 5
+  wellTarget: {fileID: 0}
+  storagePoint: {fileID: 0}
   carriedItem: {fileID: 0}
+  droppedItem: {fileID: 0}
   itembubble: {fileID: 200147523}
   waterCount: 0
   harvestCount: 0
@@ -24326,7 +24344,10 @@ MonoBehaviour:
   allowedTaskTypes: 0000000001000000020000000300000004000000050000000600000007000000
   maxWater: 5
   currentWater: 5
+  wellTarget: {fileID: 0}
+  storagePoint: {fileID: 0}
   carriedItem: {fileID: 0}
+  droppedItem: {fileID: 0}
   itembubble: {fileID: 75753479}
   waterCount: 0
   harvestCount: 0

@@ -145,6 +145,7 @@ GameObject:
   - component: {fileID: 1487096726968628989}
   - component: {fileID: 4234826689606507076}
   - component: {fileID: 7650573206892962794}
+  - component: {fileID: 8726805642953020162}
   m_Layer: 0
   m_Name: 1_Farm_1x1
   m_TagString: Untagged
@@ -238,14 +239,60 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sr: {fileID: 4234826689606507076}
   anim: {fileID: 0}
-  buildingData: {fileID: 0}
+  buildingData: {fileID: 11400000, guid: ebe653f24db18974f8c03f6ab5d5d54a, type: 2}
   size: {x: 2, y: 2}
-  PrefabName: 
+  PrefabName: 1_Farm_1x1
   interactable: 0
   outlineMat: {fileID: 2100000, guid: be9afe1e6bb0c9c47bf4c97a19eec0a3, type: 2}
   barObject: {fileID: 7102443028208953596}
   crops:
   - {fileID: 1709101406693785041}
+--- !u!61 &8726805642953020162
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3468611237327446864}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 3, y: 3}
+    newSize: {x: 3, y: 3}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1.5, y: 1.5}
+  m_EdgeRadius: 0
 --- !u!1 &4882568701528177071
 GameObject:
   m_ObjectHideFlags: 0

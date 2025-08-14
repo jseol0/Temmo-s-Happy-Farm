@@ -348,10 +348,10 @@ public class FarmController : BuildingEntity
         isWaitingList = new List<bool>(crops.Count);
         for (int i = 0; i < crops.Count; i++)
         {
-            isPlantedList[i] = crops[i].isPlanted;
-            isWateredList[i] = crops[i].isWatered;
-            isHarvestedList[i] = crops[i].isHarvested;
-            isWaitingList[i] = crops[i].isWaitingPickup;
+            isPlantedList.Add(crops[i].isPlanted);
+            isWateredList.Add(crops[i].isWatered);
+            isHarvestedList.Add(crops[i].isHarvested);
+            isWaitingList.Add(crops[i].isWaitingPickup);
         }
 
         data.IsPlantedList = isPlantedList;
@@ -383,8 +383,10 @@ public class FarmController : BuildingEntity
         {
             crops[i].isPlanted = isPlantedList[i];
             crops[i].isWatered = isWateredList[i];
-            crops[i].isPlanted = isPlantedList[i];
+            crops[i].isHarvested = isHarvestedList[i];
             crops[i].isWaitingPickup = isWaitingList[i];
+
+            Debug.Log($"index{i} : isPlanted {isPlantedList[i]}, isWatered {isWateredList[i]}, isHarvested {isHarvestedList[i]}, isWaitingPickUp{isWateredList[i]}");
         }
 
         SetCropData();
