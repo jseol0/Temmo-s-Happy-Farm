@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -13,7 +13,7 @@ public class PickupState : IState
 
     public void Enter()
     {
-        // TaskÀÇ Å¸°Ù ¿ÀºêÁ§Æ® ¹æÇâÀ» ¹Ù¶óº¸°Ô ¾Ö´Ï¸ŞÀÌ¼Ç ¼³Á¤
+        // Taskì˜ íƒ€ê²Ÿ ì˜¤ë¸Œì íŠ¸ ë°©í–¥ì„ ë°”ë¼ë³´ê²Œ ì• ë‹ˆë©”ì´ì…˜ ì„¤ì •
         if (character.currentTask.targetObject != null)
         {
             Vector2 dir = (character.currentTask.targetObject.transform.position - character.transform.position).normalized;
@@ -22,7 +22,7 @@ public class PickupState : IState
             character.anim.SetFloat("MoveY", simpleDir.y);
         }
 
-        // ¾ÆÀÌÅÛ Áİ´Â ÄÚ·çÆ¾ ½ÃÀÛ
+        // ì•„ì´í…œ ì¤ëŠ” ì½”ë£¨í‹´ ì‹œì‘
         character.StartCoroutine(PickupRoutine());
     }
 
@@ -37,25 +37,21 @@ public class PickupState : IState
 
         if (item != null)
         {
-            if (item.ownerFruitTree != null)
-                item.ownerFruitTree.NotifyItemPickedUp(item);
-            else if (item.ownerFarm != null)
-                item.ownerFarm.NotifyPickupTaskComplete();
-            
-            // Ä³¸¯ÅÍ¿¡ ¾ÆÀÌÅÛ µ¥ÀÌÅÍ ÀúÀå
+            // ìºë¦­í„°ì— ì•„ì´í…œ ë°ì´í„° ì €ì¥
             character.carriedItem = item.Data;
+            character.droppedItem = item;
 
-            // ¾ÆÀÌÅÛ ½ºÇÁ¶óÀÌÆ®¸¦ °¡Á®¿Í¼­ UI¿¡ Ç¥½Ã
+            // ì•„ì´í…œ ìŠ¤í”„ë¼ì´íŠ¸ë¥¼ ê°€ì ¸ì™€ì„œ UIì— í‘œì‹œ
             character.ItemBubble.ShowItemIcon(item.GetSprite());
 
-            // ¾ÆÀÌÅÛÀ» ÁÖ¿ö¼­ ºñÈ°¼ºÈ­ (¿ÀºêÁ§Æ® Ç® ¹İÈ¯) Ã³¸®
+            // ì•„ì´í…œì„ ì£¼ì›Œì„œ ë³´ì´ì§€ ì•Šê²Œ ì²˜ë¦¬
             item.PickUp();
 
-            // Áİ´Â ¾Ö´Ï¸ŞÀÌ¼Ç ½Ã°£À¸·Î °¡Á¤
+            // ì¤ëŠ” ì• ë‹ˆë©”ì´ì…˜ ì‹œê°„ìœ¼ë¡œ ê°€ì •
             yield return new WaitForSeconds(1f);
 
 
-            // ÀúÀå°í·Î ÀÌµ¿ÇÏ´Â Storage ÅÂ½ºÅ©¸¦ Å¥¿¡ Ãß°¡
+            // ì €ì¥ê³ ë¡œ ì´ë™í•˜ëŠ” Storage íƒœìŠ¤í¬ë¥¼ íì— ì¶”ê°€
             Transform closestStorage = LocationManager.Instance.GetClosestStorage(character.transform.position);
             if (closestStorage != null)
             {
@@ -68,10 +64,10 @@ public class PickupState : IState
             }
             else
             {
-                Debug.LogWarning("[PickupState] ÁÖº¯¿¡ ÀúÀå°í°¡ ¾øÀ½! ¾ÆÀÌÅÛÀ» ¹ö¸®°í Idle·Î µ¹¾Æ°¨");
-                character.carriedItem = null; // ¾ÆÀÌÅÛ ¹ö¸®±â
+                Debug.LogWarning("[PickupState] ì£¼ë³€ì— ì €ì¥ê³ ê°€ ì—†ìŒ! ì•„ì´í…œì„ ë²„ë¦¬ê³  Idleë¡œ ëŒì•„ê°");
+                character.carriedItem = null; // ì•„ì´í…œ ë²„ë¦¬ê¸°
                 character.ItemBubble.HideItemIcon();
-                // ÀÌÈÄ ÀÚµ¿À¸·Î Idle »óÅÂ·Î º¹±Í
+                // ì´í›„ ìë™ìœ¼ë¡œ Idle ìƒíƒœë¡œ ë³µê·€
             }
 
         }
