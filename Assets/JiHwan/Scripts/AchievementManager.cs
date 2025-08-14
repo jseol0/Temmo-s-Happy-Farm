@@ -23,7 +23,8 @@ public enum RewardType
     Default ,
     Gold    ,
     Crop    ,
-    Tree
+    Tree    ,
+    Character
 }
 #endregion
 
@@ -103,6 +104,19 @@ public class AchievementManager : MonoBehaviour
         SaveManager.Instance.nowPlayer.achievementProgresses = AchievementManager.Instance.achievementProgresses;
     }
 
+    // 해당 이름의 도전과제가 이미 달성되었는지 확인
+    public bool IsAchievementCompleted(string achievementName)
+    {
+        var progress = achievementProgresses.Find(a => a.achievementName == achievementName);
+        if (progress != null)
+        {
+            return progress.isAchieved; // isAchieved 상태를 직접 반환
+        }
+        // 해당 이름의 도전과제가 없으면 경고를 남기고 false 반환
+        Debug.LogWarning($"확인하려는 도전과제 '{achievementName}'을(를) 찾을 수 없습니다.");
+        return false;
+    }
+
     // 보상 수령 처리
     public void ClaimReward(string achievementName, RewardType rewardType = RewardType.Default)
     {
@@ -124,6 +138,10 @@ public class AchievementManager : MonoBehaviour
                 case RewardType.Tree:
                     // 나무 지급
                     GameManager.Instance.AddTreePoint(int.Parse(progress.rewardValue));
+                    break;
+                case RewardType.Character:
+                    // UnlockManager에게 캐릭터 활성화를 요청
+                    UnlockManager.Instance.ActivateCharacter(progress.rewardValue);
                     break;
                 default:
                     // 기타 (캐릭터 등)
