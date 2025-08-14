@@ -16,7 +16,10 @@ MonoBehaviour:
   index: 4
   NameString: Farm
   DescriptionString: fARM
-  Cost: 5
+  Cost:
+  - 0
+  - 0
+  - 0
   SellPrice: 5
   Icon: {fileID: 689057910, guid: be95335d47120b94f8ad74c7db710fc2, type: 3}
   IsTrigger_Collider: 0

@@ -16,7 +16,10 @@ MonoBehaviour:
   index: 6
   NameString: "\uB2ED\uC7A5"
   DescriptionString: "\uB2ED\uC7A5"
-  Cost: 0
+  Cost:
+  - 0
+  - 0
+  - 0
   SellPrice: 0
   Icon: {fileID: 4185578170567565313, guid: 1a1ef7b2177bb584fb6ee17bc16641bc, type: 3}
   IsTrigger_Collider: 0

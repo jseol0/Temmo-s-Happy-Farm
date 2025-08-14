@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   DataType: 3
   index: 0
-  NameString: chicken
+  NameString: "\uB2ED"
   DescriptionString: 
-  Cost: 10
+  Cost: []
   SellPrice: 10
   Icon: {fileID: -6174349503739923551, guid: 67b76339c5130294d873b5ce72b31b32, type: 3}
   Type: 0

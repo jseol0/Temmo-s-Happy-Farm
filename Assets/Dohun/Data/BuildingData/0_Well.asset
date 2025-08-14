@@ -16,7 +16,10 @@ MonoBehaviour:
   index: 0
   NameString: "\uC6B0\uBB3C"
   DescriptionString: 
-  Cost: 5
+  Cost:
+  - 0
+  - 0
+  - 0
   SellPrice: 0
   Icon: {fileID: 0}
   IsTrigger_Collider: 0
