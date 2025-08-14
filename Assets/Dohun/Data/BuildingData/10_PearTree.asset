@@ -10,16 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 02c0f5072ba61894da57aebf19661050, type: 3}
-  m_Name: 3_ChickenCoop
+  m_Name: 10_PearTree
   m_EditorClassIdentifier: 
   DataType: 0
-  index: 0
-  NameString: 
-  DescriptionString: 
-  Cost: 0
-  SellPrice: 0
-  Icon: {fileID: 0}
+  index: 10
+  NameString: "\uBC30\uB098\uBB34"
+  DescriptionString: "\uB0B4\uC77C \uC9C0\uAD6C\uAC00 \uB9DD\uD574\uB3C4 \uD55C \uADF8\uB8E8\uC758
+    \uC5B4\uCA4C\uAD6C"
+  Cost: 10
+  SellPrice: 10
+  Icon: {fileID: 6393717078046357689, guid: 41abd3b23eeb98d449a20e33f525783f, type: 3}
   IsTrigger_Collider: 0
-  type: 3
+  type: 10
   BuildTime: 5
-  Prefab: {fileID: 6078239902555643936, guid: d8c04572c9689bc4aac82b6c5b66aa76, type: 3}
+  Prefab: {fileID: 4111388529894772149, guid: df3ea40b42622944e9f584d3b8da84b9, type: 3}

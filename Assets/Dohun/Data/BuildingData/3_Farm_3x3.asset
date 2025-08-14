@@ -10,16 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 02c0f5072ba61894da57aebf19661050, type: 3}
-  m_Name: 4_CowWaterTrough
+  m_Name: 3_Farm_3x3
   m_EditorClassIdentifier: 
   DataType: 0
   index: 4
-  NameString: "\uBB3C\uD1B5"
-  DescriptionString: "\uBB3C"
-  Cost: 10
-  SellPrice: 10
-  Icon: {fileID: 0}
+  NameString: Farm
+  DescriptionString: fARM
+  Cost: 5
+  SellPrice: 5
+  Icon: {fileID: 689057910, guid: be95335d47120b94f8ad74c7db710fc2, type: 3}
   IsTrigger_Collider: 0
-  type: 4
+  type: 3
   BuildTime: 5
-  Prefab: {fileID: 8936123644683583085, guid: 3427d02a43fa3b84e8c14bff8cbe813c, type: 3}
+  Prefab: {fileID: 7107260310114038912, guid: 3ce1c3a4cd1906d48aa0fe6c1040a95a, type: 3}

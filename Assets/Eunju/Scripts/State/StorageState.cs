@@ -1,5 +1,7 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
+using UnityEngine.TextCore.Text;
+using static UnityEditor.Progress;
 
 public class StorageState : IState
 {
@@ -14,7 +16,7 @@ public class StorageState : IState
     {
         character.anim.SetBool("IsMoving", false);
 
-        // Å¸°Ù ¿ÀºêÁ§Æ® ¹æÇâÀ» ¹Ù¶óº¸°Ô Á¤·Ä
+        // íƒ€ê²Ÿ ì˜¤ë¸Œì íŠ¸ ë°©í–¥ì„ ë°”ë¼ë³´ê²Œ ì •ë ¬
         Vector2 dir = (character.currentTask.targetObject.transform.position - character.transform.position).normalized;
         Vector2 simpleDir = character.SimplifyDirection(dir);
 
@@ -34,8 +36,8 @@ public class StorageState : IState
     {
         if (character.carriedItem != null)
         {
-            // ¾ÆÀÌÅÛ Ãß°¡
-            // ¾ÆÀÌÅÛ Ãß°¡
+
+            // ì•„ì´í…œ ì¶”ê°€
             if (character.carriedItem.DataType == DataType.CropData)
             {
                 SaveManager.Instance.nowPlayer.AddCrop(character.carriedItem.index);
@@ -47,13 +49,25 @@ public class StorageState : IState
                 GameManager.Instance.AddTreePoint((int)character.carriedItem.SellPrice);
             }
 
-            character.carriedItem = null; // ¾ÆÀÌÅÛ ³»·Á³õÀ½
+            // ì‘ì—… ì™„ë£Œ ì²˜ë¦¬
+            if (character.droppedItem.ownerFruitTree != null)
+                character.droppedItem.ownerFruitTree.NotifyItemPickedUp(character.droppedItem);
+            else if (character.droppedItem.ownerFarm != null)
+            {
+                Debug.Log($"{character.droppedItem.ownerFarm.name}");
+                Debug.Log($"{character.droppedItem.ownerCropField.name}");
+                character.droppedItem.ownerFarm.NotifyPickupTaskComplete();
+                character.droppedItem.ownerCropField.NotifyPickupTaskComplete();
+            }
+            character.carriedItem = null; // ì•„ì´í…œ ë‚´ë ¤ë†“ìŒ
+            character.droppedItem.Release(); // ë“œëëœ ì•„ì´í…œ í’€ë¡œ ë¦¬í„´
+            character.droppedItem = null; 
 
             character.ItemBubble.HideItemIcon();
         }
 
-        yield return new WaitForSeconds(1.2f); // ÀúÀå ½Ã°£
-                                               // Debug.Log("[StorageState] ÀúÀå ¿Ï·á!");
+        yield return new WaitForSeconds(1.2f); // ì €ì¥ ì‹œê°„
+                                                //Debug.Log("[StorageState] ì €ì¥ ì™„ë£Œ!");
 
         character.CompleteCurrentTaskAndIdle();
     }

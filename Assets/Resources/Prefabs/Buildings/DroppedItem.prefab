@@ -110,4 +110,5 @@ MonoBehaviour:
   jumpCount: 1
   punchScale: {x: 0.15, y: 0.15, z: 0}
   ownerFarm: {fileID: 0}
+  ownerCropField: {fileID: 0}
   ownerFruitTree: {fileID: 0}

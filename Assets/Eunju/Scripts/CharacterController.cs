@@ -1,60 +1,61 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-/// Ä³¸¯ÅÍ ¿ªÇÒ ±¸ºĞ
+/// ìºë¦­í„° ì—­í•  êµ¬ë¶„
 public enum CharacterRole
 {
-    Main,    // ¿©·¯ ÀÛ¾÷ ¼öÇà, ¿ì¼±¼øÀ§ ±â¹İ
-    Worker   // ´ÜÀÏ ÀÛ¾÷¸¸ ¼öÇà
+    Main,    // ì—¬ëŸ¬ ì‘ì—… ìˆ˜í–‰, ìš°ì„ ìˆœìœ„ ê¸°ë°˜
+    Worker   // ë‹¨ì¼ ì‘ì—…ë§Œ ìˆ˜í–‰
 }
 
-/// Ä³¸¯ÅÍ ÀÚµ¿ Çàµ¿À» Á¦¾îÇÏ´Â FSM ÄÁÆ®·Ñ·¯
-/// ÇöÀç »óÅÂ¿¡ µû¶ó ¿òÁ÷ÀÌ¸ç, ¿ì¼±¼øÀ§¿¡ µû¶ó ÀÛ¾÷À» ¼±ÅÃÇØ ¼öÇà
+/// ìºë¦­í„° ìë™ í–‰ë™ì„ ì œì–´í•˜ëŠ” FSM ì»¨íŠ¸ë¡¤ëŸ¬
+/// í˜„ì¬ ìƒíƒœì— ë”°ë¼ ì›€ì§ì´ë©°, ìš°ì„ ìˆœìœ„ì— ë”°ë¼ ì‘ì—…ì„ ì„ íƒí•´ ìˆ˜í–‰
 public class CharacterController : MonoBehaviour
 {
-    // Ä³¸¯ÅÍ ±âº» ¼³Á¤
-    [Header("Ä³¸¯ÅÍ ±âº» ¼³Á¤")]
-    public float moveSpeed = 1.6f;                   // Ä³¸¯ÅÍ ÀÌµ¿ ¼Óµµ
-    public float stopDistance = 0.1f;                // ¸ñÇ¥ µµÂø ÆÇÁ¤ °Å¸®
-    public Color debugColor = Color.white;           // Ä³¸¯ÅÍ¸¶´Ù ÇÒ´çÇÒ µğ¹ö±× »ö»ó
+    // ìºë¦­í„° ê¸°ë³¸ ì„¤ì •
+    [Header("ìºë¦­í„° ê¸°ë³¸ ì„¤ì •")]
+    public float moveSpeed = 1.6f;                   // ìºë¦­í„° ì´ë™ ì†ë„
+    public float stopDistance = 0.1f;                // ëª©í‘œ ë„ì°© íŒì • ê±°ë¦¬
+    public Color debugColor = Color.white;           // ìºë¦­í„°ë§ˆë‹¤ í• ë‹¹í•  ë””ë²„ê·¸ ìƒ‰ìƒ
     [HideInInspector] public Animator anim;
     [HideInInspector] public Vector2 lastMoveDir = Vector2.down;
 
-    // ÀÛ¾÷ ¼³Á¤
-    [Header("ÀÛ¾÷ ¼³Á¤")]
-    public CharacterRole role = CharacterRole.Main;  // Ä³¸¯ÅÍ ¿ªÇÒ (±âº»°ªÀº Main)
+    // ì‘ì—… ì„¤ì •
+    [Header("ì‘ì—… ì„¤ì •")]
+    public CharacterRole role = CharacterRole.Main;  // ìºë¦­í„° ì—­í•  (ê¸°ë³¸ê°’ì€ Main)
     public TaskSelector mySelector;
-    public List<TaskType> allowedTaskTypes = new();  // ¾î¶² ÀÛ¾÷À» ¼öÇàÇÒ ¼ö ÀÖ´ÂÁö ¸í½Ã
-    public Queue<Task> taskQueue = new();            // Ä³¸¯ÅÍ ÀÛ¾÷ Å¥
-    public Task currentTask;                         // ÇöÀç ¼öÇà ÁßÀÎ ÀÛ¾÷
+    public List<TaskType> allowedTaskTypes = new();  // ì–´ë–¤ ì‘ì—…ì„ ìˆ˜í–‰í•  ìˆ˜ ìˆëŠ”ì§€ ëª…ì‹œ
+    public Queue<Task> taskQueue = new();            // ìºë¦­í„° ì‘ì—… í
+    public Task currentTask;                         // í˜„ì¬ ìˆ˜í–‰ ì¤‘ì¸ ì‘ì—…
 
-    // ÀÚ¿ø ¹× À§Ä¡
-    [Header("ÀÚ¿ø ¹× À§Ä¡")]
-    // ¹° ½Ã½ºÅÛ °ü·Ã
+    // ìì› ë° ìœ„ì¹˜
+    [Header("ìì› ë° ìœ„ì¹˜")]
+    // ë¬¼ ì‹œìŠ¤í…œ ê´€ë ¨
     public int maxWater = 3;
     public int currentWater = 3;
 
-    // ¾ÆÀÌÅÛ ¿î¹İ
-    [Header("¾ÆÀÌÅÛ ¿î¹İ")]
-    public ItemData carriedItem; // ÇÈ¾÷ÇÑ ¾ÆÀÌÅÛ Á¤º¸¸¦ ÀÓ½Ã·Î ÀúÀåÇÒ º¯¼ö
+    // ì•„ì´í…œ ìš´ë°˜
+    [Header("ì•„ì´í…œ ìš´ë°˜")]
+    public ItemData carriedItem; // í”½ì—…í•œ ì•„ì´í…œ ì •ë³´ë¥¼ ì„ì‹œë¡œ ì €ì¥í•  ë³€ìˆ˜
+    public DroppedItemController droppedItem; // í”½ì—…í•œ ì•„ì´í…œ ìŠ¤í¬ë¦½íŠ¸
     [SerializeField] private ItemBubbleController itembubble;
     public ItemBubbleController ItemBubble => itembubble;
 
-    // Çàµ¿ È½¼ö ±â·Ï º¯¼öµé
-    [Header("Çàµ¿ È½¼ö ±â·Ï")]
+    // í–‰ë™ íšŸìˆ˜ ê¸°ë¡ ë³€ìˆ˜ë“¤
+    [Header("í–‰ë™ íšŸìˆ˜ ê¸°ë¡")]
     [SerializeField] private int waterCount;
     [SerializeField] private int harvestCount;
     [SerializeField] private int plantCount;
     [SerializeField] private int chopCount;
 
-    // idle »óÅÂ ¼³Á¤
-    [Header("idle »óÅÂ ¼³Á¤")]
-    [Range(0, 5)] public float maxIdleTime = 3f;     // ·£´ı ÀÌµ¿ Àü ´ë±â ½Ã°£
-    public float randomMoveRadius = 5f;              // ·£´ı ÀÌµ¿ ¹üÀ§
+    // idle ìƒíƒœ ì„¤ì •
+    [Header("idle ìƒíƒœ ì„¤ì •")]
+    [Range(0, 5)] public float maxIdleTime = 3f;     // ëœë¤ ì´ë™ ì „ ëŒ€ê¸° ì‹œê°„
+    public float randomMoveRadius = 5f;              // ëœë¤ ì´ë™ ë²”ìœ„
 
 
-    // ¿ÜºÎ¿¡¼­ ÀĞ±â¸¸ °¡´ÉÇÑ public ¼Ó¼ºÀ¸·Î À¯Áö
+    // ì™¸ë¶€ì—ì„œ ì½ê¸°ë§Œ ê°€ëŠ¥í•œ public ì†ì„±ìœ¼ë¡œ ìœ ì§€
     public int WaterCount => waterCount;
     public int HarvestCount => harvestCount;
     public int PlantCount => plantCount;
@@ -73,12 +74,12 @@ public class CharacterController : MonoBehaviour
     {
         currentState?.Update();
 
-        // Idle »óÅÂÀÌ°í ÀÛ¾÷ÀÌ ¾øÀ» ¶§ ¡æ ÀÛ¾÷ ¼±ÅÃ
+        // Idle ìƒíƒœì´ê³  ì‘ì—…ì´ ì—†ì„ ë•Œ â†’ ì‘ì—… ì„ íƒ
         if (currentState is IdleState && taskQueue.Count == 0)
         {
             Task task = SelectNextTask();
-
-            // ÀÛ¾÷ ¿¹¾à
+            
+            // ì‘ì—… ì˜ˆì•½
             if (task != null)
             {
                 task.reservedBy = this;
@@ -88,19 +89,19 @@ public class CharacterController : MonoBehaviour
         }
     }
 
-    /// Ä³¸¯ÅÍ ¿ªÇÒ¿¡ µû¶ó ÀûÀıÇÑ ÀÛ¾÷À» ¼±ÅÃ
+    /// ìºë¦­í„° ì—­í• ì— ë”°ë¼ ì ì ˆí•œ ì‘ì—…ì„ ì„ íƒ
     private Task SelectNextTask()
     {
         if (role == CharacterRole.Main && mySelector != null)
         {
-            // ¿ì¼±¼øÀ§ + °Å¸® ±â¹İ
+            // ìš°ì„ ìˆœìœ„ + ê±°ë¦¬ ê¸°ë°˜
             return mySelector.GetBestTask(this);
         }
 
         if (role == CharacterRole.Worker && allowedTaskTypes.Count > 0)
         {
-            // Worker´Â allowedTaskTypes ¸®½ºÆ® ¼ø¼­´ë·Î ÅÂ½ºÅ©¸¦ Ã£½À´Ï´Ù.
-            // ÀÌ°ÍÀÌ ¿ì¼±¼øÀ§°¡ µË´Ï´Ù.
+            // WorkerëŠ” allowedTaskTypes ë¦¬ìŠ¤íŠ¸ ìˆœì„œëŒ€ë¡œ íƒœìŠ¤í¬ë¥¼ ì°¾ìŠµë‹ˆë‹¤.
+            // ì´ê²ƒì´ ìš°ì„ ìˆœìœ„ê°€ ë©ë‹ˆë‹¤.
             foreach (TaskType allowedType in allowedTaskTypes)
             {
                 Task task = TaskManager.Instance.allTasks
@@ -108,12 +109,12 @@ public class CharacterController : MonoBehaviour
 
                 if (task != null)
                 {
-                    // À¯È¿ÇÑ ÅÂ½ºÅ©¸¦ Ã£À¸¸é ¹Ù·Î ¹İÈ¯
-                    // ¹° °ü·Ã ÀÛ¾÷ÀÌÁö¸¸ ¹°ÀÌ ¾øÀ» °æ¿ì¸¦ ´ëºñÇÏ¿© ¿©±â¼­µµ Ã¼Å© °¡´É
-                    // (ÀÌÀü ÄÚµå¿¡¼­ IdleState ³»ºÎ¿¡ ÀÌ¹Ì ÀÌ ·ÎÁ÷ÀÌ ÀÖÀ¸¹Ç·Î, ¿©±â¼­µµ ±¸Çö °¡´É)
+                    // ìœ íš¨í•œ íƒœìŠ¤í¬ë¥¼ ì°¾ìœ¼ë©´ ë°”ë¡œ ë°˜í™˜
+                    // ë¬¼ ê´€ë ¨ ì‘ì—…ì´ì§€ë§Œ ë¬¼ì´ ì—†ì„ ê²½ìš°ë¥¼ ëŒ€ë¹„í•˜ì—¬ ì—¬ê¸°ì„œë„ ì²´í¬ ê°€ëŠ¥
+                    // (ì´ì „ ì½”ë“œì—ì„œ IdleState ë‚´ë¶€ì— ì´ë¯¸ ì´ ë¡œì§ì´ ìˆìœ¼ë¯€ë¡œ, ì—¬ê¸°ì„œë„ êµ¬í˜„ ê°€ëŠ¥)
                     if ((task.type == TaskType.WaterGround || task.type == TaskType.FillTrough) && currentWater <= 0)
                     {
-                        // ¹°ÀÌ ¾øÀ¸¹Ç·Î ´ÙÀ½ ÅÂ½ºÅ© Å¸ÀÔÀ¸·Î ³Ñ¾î°¨
+                        // ë¬¼ì´ ì—†ìœ¼ë¯€ë¡œ ë‹¤ìŒ íƒœìŠ¤í¬ íƒ€ì…ìœ¼ë¡œ ë„˜ì–´ê°
                         continue;
                     }
 
@@ -125,7 +126,7 @@ public class CharacterController : MonoBehaviour
         return null;
     }
 
-    /// FSM »óÅÂ ÀüÈ¯
+    /// FSM ìƒíƒœ ì „í™˜
     public void ChangeState(IState newState)
     {
         currentState?.Exit();
@@ -133,13 +134,13 @@ public class CharacterController : MonoBehaviour
         currentState.Enter();
     }
 
-    /// ÀÛ¾÷ Å¥¿¡ ÀÛ¾÷ Ãß°¡
+    /// ì‘ì—… íì— ì‘ì—… ì¶”ê°€
     public void EnqueueTask(Task task)
     {
         taskQueue.Enqueue(task);
     }
 
-    /// ¾Ö´Ï¸ŞÀÌ¼Ç ¿Ï·á Äİ¹é Ã³¸®
+    /// ì• ë‹ˆë©”ì´ì…˜ ì™„ë£Œ ì½œë°± ì²˜ë¦¬
     public void OnWorkAnimationComplete()
     {
         if (currentState is WateringState ws) ws.OnAnimationComplete();
@@ -149,7 +150,7 @@ public class CharacterController : MonoBehaviour
         else if (currentState is FillWaterState fw) fw.OnAnimationComplete();
     }
 
-    /// ÇöÀç ÀÛ¾÷ ¿Ï·á ÈÄ Idle·Î º¹±Í
+    /// í˜„ì¬ ì‘ì—… ì™„ë£Œ í›„ Idleë¡œ ë³µê·€
     public void CompleteCurrentTaskAndIdle()
     {
         if (currentTask != null)
@@ -165,15 +166,15 @@ public class CharacterController : MonoBehaviour
     {
         if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y))
         {
-            return new Vector2(Mathf.Sign(dir.x), 0);  // ÁÂ/¿ì ¿ì¼±
+            return new Vector2(Mathf.Sign(dir.x), 0);  // ì¢Œ/ìš° ìš°ì„ 
         }
         else
         {
-            return new Vector2(0, Mathf.Sign(dir.y));  // »ó/ÇÏ ¿ì¼±
+            return new Vector2(0, Mathf.Sign(dir.y));  // ìƒ/í•˜ ìš°ì„ 
         }
     }
 
-    // Çàµ¿ È½¼ö¸¦ Áõ°¡½ÃÅ°´Â ¸Ş¼­µå
+    // í–‰ë™ íšŸìˆ˜ë¥¼ ì¦ê°€ì‹œí‚¤ëŠ” ë©”ì„œë“œ
     public void IncrementWaterCount() { waterCount++; }
     public void IncrementHarvestCount() { harvestCount++; }
     public void IncrementPlantCount() { plantCount++; }

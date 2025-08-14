@@ -10,16 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 02c0f5072ba61894da57aebf19661050, type: 3}
-  m_Name: 2_Farm
+  m_Name: 8_AppleTree
   m_EditorClassIdentifier: 
   DataType: 0
-  index: 2
-  NameString: Farm
-  DescriptionString: fARM
-  Cost: 5
-  SellPrice: 5
-  Icon: {fileID: 689057910, guid: be95335d47120b94f8ad74c7db710fc2, type: 3}
+  index: 8
+  NameString: "\uC0AC\uACFC\uB098\uBB34"
+  DescriptionString: "\uB0B4\uC77C \uC9C0\uAD6C\uAC00 \uB9DD\uD574\uB3C4 \uD55C \uADF8\uB8E8\uC758
+    \uC5B4\uCA4C\uAD6C"
+  Cost: 10
+  SellPrice: 10
+  Icon: {fileID: 155226232213925447, guid: 42cc6331bf2dd37438046a6602e2e312, type: 3}
   IsTrigger_Collider: 0
-  type: 1
+  type: 8
   BuildTime: 5
-  Prefab: {fileID: 3199045259100764333, guid: 5efbea48bd6965f4eb50e01beefd0881, type: 3}
+  Prefab: {fileID: 7723214692073606717, guid: 722f2127503f4d74e8195fd22316c4ef, type: 3}
