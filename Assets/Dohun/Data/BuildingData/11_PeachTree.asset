@@ -17,7 +17,7 @@ MonoBehaviour:
   NameString: "\uBCF5\uC22D\uC544\uB098\uBB34"
   DescriptionString: "\uB0B4\uC77C \uC9C0\uAD6C\uAC00 \uB9DD\uD574\uB3C4 \uD55C \uADF8\uB8E8\uC758
     \uC5B4\uCA4C\uAD6C"
-  Cost: 10
+  Cost: []
   SellPrice: 10
   Icon: {fileID: -7374044093685262207, guid: 1e2b91c50f3c4bd46b6fd4be23c37051, type: 3}
   IsTrigger_Collider: 0
