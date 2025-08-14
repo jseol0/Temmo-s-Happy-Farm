@@ -20,12 +20,20 @@ public enum FarmState
     CropSelected, // 작물 종류를 선택해서 심어지길 기다리는 상태
     Growing, // 작물이 성장중인 상태
     ReadyToHarvest, // 성장이 끝나서 수확을 기다리는 상태
+    WaitingPickUp, // 드랍된 작물이 픽업되길 기다리는 상태 
 }
 public class FarmController : BuildingEntity
 {
     [Header("밭 속성")]
     [SerializeField] private ProgressBarController barObject;
     [SerializeField] private List<CropFieldController> crops;  // 밭 안에서 작물이 심어지는 타일 숫자만큼, 왼쪽위에서 오른쪽 순서로
+
+
+
+    private List<bool> isPlantedList = new();
+    private List<bool> isWateredList = new();
+    private List<bool> isHarvestedList = new();
+    private List<bool> isWaitingList = new(); // 세이브로드시 작물을 드랍해야할 타일 저장용 
 
     private float wetTileDuration; // 물 준 타일이 마르는 시간
 
@@ -103,7 +111,7 @@ public class FarmController : BuildingEntity
 
         growTime = 10f;
         maxGrowthStage = CurrentCropData.MaxGrowthStage;
-        wetTileDuration = (growTime / (CurrentCropData.WateringCount))+ 0.2f; // 오차때문에 0.1초남고 물 더주는거 방지
+        wetTileDuration = (growTime / (CurrentCropData.WateringCount)) + 0.2f; // 오차때문에 0.1초남고 물 더주는거 방지
 
         timePerStage = growTime / maxGrowthStage;
     }
@@ -267,6 +275,7 @@ public class FarmController : BuildingEntity
                 TaskManager.Instance.AddTask(new Task(TaskType.Plant, crop.transform.position, crop.gameObject));
             }
         }
+        barObject.SetBar(true);
     }
 
     public void CompleteWatering()
@@ -313,7 +322,7 @@ public class FarmController : BuildingEntity
     public void ResetFarm()
     {
         state = FarmState.None;
-
+        barObject.SetBar(false);
         foreach (var crop in crops)
         {
             crop.ResetCropField();
@@ -333,6 +342,22 @@ public class FarmController : BuildingEntity
         data.GrowTimer = growTimer;
         data.WetTimer = wetTimer;
 
+        isPlantedList = new List<bool>(crops.Count);
+        isWateredList = new List<bool>(crops.Count);
+        isHarvestedList = new List<bool>(crops.Count);
+        isWaitingList = new List<bool>(crops.Count);
+        for (int i = 0; i < crops.Count; i++)
+        {
+            isPlantedList[i] = crops[i].isPlanted;
+            isWateredList[i] = crops[i].isWatered;
+            isHarvestedList[i] = crops[i].isHarvested;
+            isWaitingList[i] = crops[i].isWaitingPickup;
+        }
+
+        data.IsPlantedList = isPlantedList;
+        data.IsWateredList = isWateredList;
+        data.IsHarvestedList = isHarvestedList;
+        data.IsWatingList = isWaitingList;
 
         return data;
     }
@@ -348,6 +373,20 @@ public class FarmController : BuildingEntity
         isTileWet = data.IsTileWet;
         growTimer = data.GrowTimer;
 
+
+        isPlantedList = data.IsPlantedList;
+        isWateredList = data.IsWateredList;
+        isHarvestedList = data.IsHarvestedList;
+        isWaitingList = data.IsWatingList;
+
+        for (int i = 0; i < crops.Count; i++)
+        {
+            crops[i].isPlanted = isPlantedList[i];
+            crops[i].isWatered = isWateredList[i];
+            crops[i].isPlanted = isPlantedList[i];
+            crops[i].isWaitingPickup = isWaitingList[i];
+        }
+
         SetCropData();
 
         switch (data.State)
@@ -357,6 +396,13 @@ public class FarmController : BuildingEntity
                 break;
             case FarmState.CropSelected:
                 Debug.Log("Farm 데이터 로드 : CropSelected");
+                foreach (var crop in crops)
+                {
+                    if (!crop.isPlanted)
+                    {
+                        TaskManager.Instance.AddTask(new Task(TaskType.Plant, crop.transform.position, crop.gameObject));
+                    }
+                }
                 break;
             case FarmState.Growing:
                 Debug.Log("Farm 데이터 로드 : Growing");
@@ -364,10 +410,28 @@ public class FarmController : BuildingEntity
                 break;
             case FarmState.ReadyToHarvest:
                 Debug.Log("Farm 데이터 로드 : ReadyToHarvest");
+                // 작물 수확 Task 발생 이벤트 트리거
                 foreach (var crop in crops)
                 {
-                    crop.SetSpriteByGrowthStage(maxGrowthStage);
+                    if (crop.IsReadyToHarvest())
+                    {
+                        crop.SetSpriteByGrowthStage(maxGrowthStage);
+                        TaskManager.Instance.AddTask(new Task(TaskType.Harvest, crop.transform.position, crop.gameObject));
+                    }
+                    else if (crop.isWaitingPickup)
+                    {
+                        crop.DropCrop();
+                    }
                 }
+                break;
+            case FarmState.WaitingPickUp:
+                Debug.Log("Farm 데이터 로드 : WaitingPickUp");
+                for (int i = 0; i < crops.Count; i++)
+                {
+                    if (isWaitingList[i])
+                        crops[i].DropCrop();
+                }
+                CreatePickupTasksForDroppedItems();
                 break;
         }
 
@@ -378,14 +442,16 @@ public class FarmController : BuildingEntity
 
     private void RestoreGrowingData()
     {
-        // 타일 젖은상태 로드
-        if (isTileWet)
+
+        foreach (var crop in crops)
         {
-            SetFieldsWet();
-        }
-        else
-        {
-            SetFieldsDry();
+            if (crop.isWatered)
+                crop.SetTileWet();
+            else
+            {
+                crop.SetTileDry();
+                TaskManager.Instance.AddTask(new Task(TaskType.WaterGround, crop.transform.position, crop.gameObject));
+            }
         }
 
         // 작물 성장상태 로드
@@ -438,7 +504,9 @@ public class FarmController : BuildingEntity
         {
             // 모든 수확이 완료된 시점에 드롭된 아이템들을 한 번에 처리
             CreatePickupTasksForDroppedItems();
+            state = FarmState.WaitingPickUp;
         }
+
     }
 
     /// <summary>

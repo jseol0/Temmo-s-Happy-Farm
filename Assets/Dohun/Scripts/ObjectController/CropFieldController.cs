@@ -20,6 +20,7 @@ public class CropFieldController : MonoBehaviour
     public bool isPlanted = false;
     public bool isWatered = false;
     public bool isHarvested = false;
+    public bool isWaitingPickup = false;
 
     private void Awake()
     {
@@ -114,11 +115,20 @@ public class CropFieldController : MonoBehaviour
     }
 
     public void NotifyHarvestedToFarm()
-    {   
+    {
         isPlanted = false;
         isWatered = false;
         plantPlaceSR.sprite = emptyPlantPlace;
 
+        DropCrop();
+
+        isHarvested = true;
+
+        GetComponentInParent<FarmController>().NotifyTileHarvested();
+    }
+
+    public void DropCrop()
+    {
         // 작물의 드랍아이템 생성
         var go = PoolManager.Instance.Get(data.Prefab);
         var obj = go.GetComponent<DroppedItemController>();
@@ -130,10 +140,11 @@ public class CropFieldController : MonoBehaviour
 
         // 아이템이 드롭될 때, FarmController에게 해당 아이템을 알려줍니다.
         GetComponentInParent<FarmController>().AddDroppedItem(obj);
-
-        isHarvested = true;
-
-        GetComponentInParent<FarmController>().NotifyTileHarvested();
+        isWaitingPickup = true;
     }
 
+    public void NotifyPickupTaskComplete()
+    {
+        isWaitingPickup = false;
+    }
 }

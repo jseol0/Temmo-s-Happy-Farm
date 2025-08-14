@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -13,7 +13,7 @@ public class PickupState : IState
 
     public void Enter()
     {
-        // TaskÀÇ Å¸°Ù ¿ÀºêÁ§Æ® ¹æÇâÀ» ¹Ù¶óº¸°Ô ¾Ö´Ï¸ŞÀÌ¼Ç ¼³Á¤
+        // Taskì˜ íƒ€ê²Ÿ ì˜¤ë¸Œì íŠ¸ ë°©í–¥ì„ ë°”ë¼ë³´ê²Œ ì• ë‹ˆë©”ì´ì…˜ ì„¤ì •
         if (character.currentTask.targetObject != null)
         {
             Vector2 dir = (character.currentTask.targetObject.transform.position - character.transform.position).normalized;
@@ -22,7 +22,7 @@ public class PickupState : IState
             character.anim.SetFloat("MoveY", simpleDir.y);
         }
 
-        // ¾ÆÀÌÅÛ Áİ´Â ÄÚ·çÆ¾ ½ÃÀÛ
+        // ì•„ì´í…œ ì¤ëŠ” ì½”ë£¨í‹´ ì‹œì‘
         character.StartCoroutine(PickupRoutine());
     }
 
@@ -37,25 +37,21 @@ public class PickupState : IState
 
         if (item != null)
         {
-            if (item.ownerFruitTree != null)
-                item.ownerFruitTree.NotifyItemPickedUp(item);
-            else if (item.ownerFarm != null)
-                item.ownerFarm.NotifyPickupTaskComplete();
-            
-            // Ä³¸¯ÅÍ¿¡ ¾ÆÀÌÅÛ µ¥ÀÌÅÍ ÀúÀå
+            // ìºë¦­í„°ì— ì•„ì´í…œ ë°ì´í„° ì €ì¥
             character.carriedItem = item.Data;
+            character.droppedItem = item;
 
-            // ¾ÆÀÌÅÛ ½ºÇÁ¶óÀÌÆ®¸¦ °¡Á®¿Í¼­ UI¿¡ Ç¥½Ã
+            // ì•„ì´í…œ ìŠ¤í”„ë¼ì´íŠ¸ë¥¼ ê°€ì ¸ì™€ì„œ UIì— í‘œì‹œ
             character.ItemBubble.ShowItemIcon(item.GetSprite());
 
-            // ¾ÆÀÌÅÛÀ» ÁÖ¿ö¼­ ºñÈ°¼ºÈ­ (¿ÀºêÁ§Æ® Ç® ¹İÈ¯) Ã³¸®
+            // ì•„ì´í…œì„ ì£¼ì›Œì„œ ë³´ì´ì§€ ì•Šê²Œ ì²˜ë¦¬
             item.PickUp();
 
-            // Áİ´Â ¾Ö´Ï¸ŞÀÌ¼Ç ½Ã°£À¸·Î °¡Á¤
+            // ì¤ëŠ” ì• ë‹ˆë©”ì´ì…˜ ì‹œê°„ìœ¼ë¡œ ê°€ì •
             yield return new WaitForSeconds(1f);
 
 
-            // ÀúÀå¼Ò·Î ÀÌµ¿ÇÏ´Â Storage ÅÂ½ºÅ©¸¦ Å¥¿¡ Ãß°¡
+            // ì €ì¥ì†Œë¡œ ì´ë™í•˜ëŠ” Storage íƒœìŠ¤í¬ë¥¼ íì— ì¶”ê°€
 
             Vector2 storagePos = character.storagePoint.position;
             Vector3Int cell = Pathfinding.Instance.tilemap.WorldToCell(storagePos);

@@ -28,7 +28,9 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
 
     // 이 아이템을 드롭한 농장(밭) 또는 과일나무 컨트롤러
     [HideInInspector] public FarmController ownerFarm;
+    [HideInInspector] public CropFieldController ownerCropField;
     [HideInInspector] public FruitTreeController ownerFruitTree;
+
 
     private void Awake()
     {
@@ -71,6 +73,7 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
         sr.enabled = true;
 
         ownerFarm = null;
+        ownerCropField = null;
         ownerFruitTree = null;
 
         // 드랍된 아이템 줍기 task 등록 
@@ -96,7 +99,8 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
 
     public ItemData PickUp()
     {
-        Release();
+        //Release();
+        gameObject.SetActive(false);
         return Data;
     }
 
@@ -165,6 +169,11 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
             // 달걀 우유 등 동물드랍아이템은 로드시 PickUp Task 생성
             Task pickupTask = new Task(TaskType.Pickup, this.transform.position, this.gameObject);
             TaskManager.Instance.AddTask(pickupTask);
+        }
+        else
+        {
+            // 과일, 작물 등의 아이템은 로드시 파괴하고 각 소유주가 다시 드랍함
+            this.Release();
         }
     }
 

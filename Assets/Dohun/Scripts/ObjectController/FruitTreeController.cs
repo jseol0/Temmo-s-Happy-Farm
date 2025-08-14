@@ -85,7 +85,7 @@ public class FruitTreeController : BuildingEntity
         {
             Shake();
         }
-            if (Input.GetKeyDown(KeyCode.H))
+        if (Input.GetKeyDown(KeyCode.H))
         {
             CompleteHarvest();
         }
@@ -126,9 +126,15 @@ public class FruitTreeController : BuildingEntity
     public void CompleteHarvest()
     {
         anim.SetTrigger("Fall");
-        
+
         // Invoke(nameof(SetGrow), 1f);
 
+        DropFruit();
+        state = FruitTreeState.WaitingPickUp;
+    }
+
+    private void DropFruit()
+    {
         //과일 아이템 드랍
         var go = PoolManager.Instance.Get(fruit.Prefab);
         var obj = go.GetComponent<DroppedItemController>();
@@ -143,7 +149,6 @@ public class FruitTreeController : BuildingEntity
 
         // 드롭된 아이템에 대한 픽업 태스크를 생성하여 큐에 추가합니다.
         TaskManager.Instance.AddTask(new Task(TaskType.Pickup, obj.transform.position, obj.gameObject));
-        state = FruitTreeState.WaitingPickUp;
     }
 
     private void SetGrow()
@@ -189,9 +194,10 @@ public class FruitTreeController : BuildingEntity
         else if (data.state == FruitTreeState.WaitingPickUp)
         {
             //수확 후 아이템 픽업을 기다리는 상태였다면 
+            DropFruit();
         }
 
-            this.state = data.state;
+        this.state = data.state;
         isSet = true;
     }
 
