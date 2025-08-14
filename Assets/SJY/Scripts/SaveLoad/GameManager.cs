@@ -110,4 +110,22 @@ public class GameManager : MonoBehaviour
         SaveManager.Instance.nowPlayer.cropPoint += value;
         playerInfoUI.UpdateInfo();
     }
+
+    public void MinusGold(int value)
+    {
+        SaveManager.Instance.nowPlayer.gold -= value;
+        playerInfoUI.UpdateInfo();
+    }
+
+    public void MinusCropPoint(int value)
+    {
+        SaveManager.Instance.nowPlayer.cropPoint -= value;
+        playerInfoUI.UpdateInfo();
+    }
+
+    public void MinusTreePoint(int value)
+    {
+        SaveManager.Instance.nowPlayer.cropPoint -= value;
+        playerInfoUI.UpdateInfo();
+    }
 }
