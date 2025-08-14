@@ -174,12 +174,12 @@ public class CharacterController : MonoBehaviour
         }
     }
 
-    // �ൿ Ƚ���� ������Ű�� �޼���
+    // 행동 횟수 증가
     public void IncrementPlantCount()
     {
         plantCount++;
 
-        string achievementName = "������ 50�� �ɱ�";
+        string achievementName = "씨앗을 50번 심기";
         if (!AchievementManager.Instance.IsAchievementCompleted(achievementName))
         {
             plantCount++;
@@ -190,7 +190,7 @@ public class CharacterController : MonoBehaviour
     { 
         waterCount++;
 
-        string achievementName = "�翡 �� 50�� �ֱ�";
+        string achievementName = "밭에 물 50번 주기";
         if (!AchievementManager.Instance.IsAchievementCompleted(achievementName))
         {
             waterCount++;
@@ -201,7 +201,7 @@ public class CharacterController : MonoBehaviour
     {
         harvestCount++;
 
-        string achievementName = "��Ȯ�� 50�� �ϱ�";
+        string achievementName = "수확을 50번 하기";
         if (!AchievementManager.Instance.IsAchievementCompleted(achievementName))
         {
             harvestCount++;
@@ -212,7 +212,7 @@ public class CharacterController : MonoBehaviour
     {
         chopCount++;
 
-        string achievementName = "������ 50�� �ϱ�";
+        string achievementName = "벌목을 50번 하기";
         if (!AchievementManager.Instance.IsAchievementCompleted(achievementName))
         {
             chopCount++;
