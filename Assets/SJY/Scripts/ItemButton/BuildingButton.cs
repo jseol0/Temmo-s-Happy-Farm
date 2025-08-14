@@ -4,7 +4,8 @@ using UnityEngine;
 public class BuildingButton : ItemButton
 {
     [Header("°Ç¹°")]
-    public TextMeshProUGUI buildTime;
+    public TextMeshProUGUI buildTimeM;
+    public TextMeshProUGUI buildTimeS;
 
     public override void SetData(BaseData data)
     {
@@ -14,7 +15,8 @@ public class BuildingButton : ItemButton
         {
             BuildingData buildingData = (BuildingData)data;
             //currentCount.text = buildingData.CurrentCount.ToString();
-            buildTime.text = buildingData.BuildTime.ToString();
+            buildTimeM.text = (buildingData.BuildTime / 60f).ToString();
+            buildTimeM.text = (buildingData.BuildTime % 60f).ToString();
         }
         else
         {
