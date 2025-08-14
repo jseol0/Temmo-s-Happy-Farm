@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// Å¸ÀÏ¿¡ ¹°À» ÁÖ´Â »óÅÂ. ¾Ö´Ï¸ÞÀÌ¼ÇÀÌ ³¡³ª¸é ¹°À» ÁÖ°í ¹°·® Â÷°¨.
+/// Å¸ï¿½Ï¿ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½. ï¿½Ö´Ï¸ï¿½ï¿½Ì¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ö°ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½.
 public class WateringState : IState
 {
     CharacterController character;
@@ -25,26 +25,26 @@ public class WateringState : IState
         if (character.currentTask.targetObject.TryGetComponent(out CropFieldController cropTile))
         {
             cropTile.NotifyWateredToFarm();
-
-            // ¹° ÁÖ±â È½¼ö Áõ°¡
             character.IncrementWaterCount();
         }
 
         character.currentWater--;
 
-        // ¹° ºÎÁ· ¡æ ¿ì¹° ÀÌµ¿ ÈÄ ´Ù½Ã ÀÛ¾÷
+
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï¸ï¿½ ï¿½Ù·ï¿½ ï¿½ì¹°ï¿½ï¿½ ï¿½Ìµï¿½ï¿½Ï´ï¿½ ï¿½ï¿½ï¿½ï¿½
         if (character.currentWater <= 0)
         {
-            // ÇöÀç ¹°ÁÖ±â Task´Â Á¦°Å
+            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ö±ï¿½ Taskï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
             TaskManager.Instance.RemoveTask(character.currentTask);
-            // ´ë½Å ¿ì¹° ÀÌµ¿ Task¸¸ ¼öÇà
 
+            // ï¿½ì¹° ï¿½ï¿½Ä¡ï¿½ï¿½ Ã£ï¿½ï¿½, ï¿½ï¿½ Ã¤ï¿½ï¿½ï¿½ ï¿½Û¾ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
             Transform closestWell = LocationManager.Instance.GetClosestWell(character.transform.position);
             if (closestWell != null)
             {
                 Task fillWaterTask = new Task(TaskType.FillWater, closestWell.position, closestWell.gameObject);
                 character.currentTask = fillWaterTask;
 
+                // ï¿½ì¹°ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Î¸ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È¯
                 var path = Pathfinding.Instance.FindPath(character.transform.position, fillWaterTask.targetPosition);
                 if (path != null && path.Count > 0)
                 {
@@ -52,19 +52,18 @@ public class WateringState : IState
                 }
                 else
                 {
-                    Debug.LogWarning("[WateringState] ¿ì¹°·Î °¡´Â °æ·Î ¾øÀ½");
+                    Debug.LogWarning("[WateringState] ï¿½ì¹°ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½");
                     character.ChangeState(new IdleState(character));
                 }
             }
             else
             {
-                Debug.LogWarning("[WateringState] ÁÖº¯¿¡ ¿ì¹°ÀÌ ¾øÀ½");
+                Debug.LogWarning("[WateringState] ï¿½Öºï¿½ï¿½ï¿½ ï¿½ì¹°ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½");
                 character.ChangeState(new IdleState(character));
             }
 
             return;
         }
-
 
         character.CompleteCurrentTaskAndIdle();
     }

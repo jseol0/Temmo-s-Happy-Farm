@@ -34,8 +34,6 @@ public class CharacterController : MonoBehaviour
     // 물 시스템 관련
     public int maxWater = 3;
     public int currentWater = 3;
-    public Transform wellTarget;    // 우물 위치
-    public Transform storagePoint;  // 창고 위치
 
     // 아이템 운반
     [Header("아이템 운반")]
@@ -80,16 +78,7 @@ public class CharacterController : MonoBehaviour
         if (currentState is IdleState && taskQueue.Count == 0)
         {
             Task task = SelectNextTask();
-
-            // 물 관련 작업인데 물이 없으면 스킵
-            if (task != null &&
-                (task.type == TaskType.WaterGround || task.type == TaskType.FillTrough) &&
-                currentWater <= 0)
-            {
-                Debug.Log($"물이 없어서 {task.type} 스킵");
-                return;
-            }
-
+            
             // 작업 예약
             if (task != null)
             {

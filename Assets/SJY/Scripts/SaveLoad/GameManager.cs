@@ -91,8 +91,6 @@ public class GameManager : MonoBehaviour
 #endif
     }
 
-
-
     public void AddGold(int value)
     {
         SaveManager.Instance.nowPlayer.gold += value;
@@ -107,7 +105,25 @@ public class GameManager : MonoBehaviour
 
     public void AddTreePoint(int value)
     {
-        SaveManager.Instance.nowPlayer.cropPoint += value;
+        SaveManager.Instance.nowPlayer.treePoint += value;
+        playerInfoUI.UpdateInfo();
+    }
+
+    public void SpendGold(int value)
+    {
+        SaveManager.Instance.nowPlayer.gold -= value;
+        playerInfoUI.UpdateInfo();
+    }
+
+    public void SpendCropPoint(int value)
+    {
+        SaveManager.Instance.nowPlayer.cropPoint -= value;
+        playerInfoUI.UpdateInfo();
+    }
+
+    public void SpendTreePoint(int value)
+    {
+        SaveManager.Instance.nowPlayer.treePoint -= value;
         playerInfoUI.UpdateInfo();
     }
 }

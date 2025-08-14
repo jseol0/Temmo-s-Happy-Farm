@@ -51,23 +51,12 @@ public class CropButton : ItemButton
             currentCount.text = SaveManager.Instance.nowPlayer.CropCount[data.index].ToString();
             point.text = data.SellPrice.ToString();
             watering.text = cropData.WateringCount.ToString();
-            growTime.text = cropData.TimeToGrow.ToString();
+            growTime.text = (cropData.TimeToGrow / 60f).ToString() + "M " + (cropData.TimeToGrow % 60f).ToString() + "S";
         }
         else
         {
             Debug.LogError("CropButton can only handle CropData.");
         }
-
-        //if (baseData.index == 0)
-        //{
-        //    isLocked = false;
-        //    lockImage.SetActive(false);
-        //}
-        //else
-        //{
-        //    isLocked = true;
-        //    lockImage.SetActive(true);
-        //}
 
         bool unlocked = SaveManager.Instance.nowPlayer.UnlockedCrops[baseData.index];
         isLocked = !unlocked;

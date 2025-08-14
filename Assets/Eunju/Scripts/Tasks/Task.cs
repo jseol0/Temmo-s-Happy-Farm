@@ -24,6 +24,7 @@ public enum TaskGroup
 }
 
 /// 실제로 처리되는 작업 정보 클래스
+[System.Serializable]
 public class Task
 {
     public TaskType type;

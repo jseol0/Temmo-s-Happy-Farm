@@ -86,8 +86,6 @@ public class SaveManager : MonoBehaviour
         if (nowPlayer == null)
             Debug.LogWarning("Player data is null after loading.");
 
-        Debug.Log(nowPlayer.CropCount.Count);
-
         foreach (var obj in FindObjectsOfType<MonoBehaviour>().OfType<IDynamicSpawned>())
         {
             Destroy(((MonoBehaviour)obj).gameObject);

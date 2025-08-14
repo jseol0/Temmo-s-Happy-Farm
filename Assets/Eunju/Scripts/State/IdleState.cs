@@ -1,8 +1,8 @@
 using UnityEngine;
 
 /// <summary>
-/// Ä³¸¯ÅÍ°¡ ¾Æ¹« ÀÛ¾÷µµ ¾øÀ» ¶§ ´ë±âÇÏ´Â »óÅÂ
-/// ÀÛ¾÷ Å¥°¡ Á¸ÀçÇÏ¸é A* °æ·Î Å½»öÀ» ½ÃµµÇÏ°í FollowPathState·Î ÀüÈ¯
+/// ìºë¦­í„°ê°€ ì•„ë¬´ ì‘ì—…ë„ ì—†ì„ ë•Œ ëŒ€ê¸°í•˜ëŠ” ìƒíƒœ
+/// ì‘ì—… íê°€ ì¡´ì¬í•˜ë©´ A* ê²½ë¡œ íƒìƒ‰ì„ ì‹œë„í•˜ê³  FollowPathStateë¡œ ì „í™˜
 /// </summary>
 public class IdleState : IState
 {
@@ -13,7 +13,7 @@ public class IdleState : IState
     {
         this.character = character;
 
-        // IdleState ÁøÀÔ ½Ã Å¸ÀÌ¸Ó ÃÊ±âÈ­
+        // IdleState ì§„ì… ì‹œ íƒ€ì´ë¨¸ ì´ˆê¸°í™”
         idleTimer = character.maxIdleTime;
     }
 
@@ -24,22 +24,22 @@ public class IdleState : IState
 
     public void Update()
     {
-        // 1. ÀÛ¾÷ Å¥¿¡ »õ·Î¿î ÀÛ¾÷ÀÌ ÀÖ´ÂÁö È®ÀÎ
+        // 1. ì‘ì—… íì— ìƒˆë¡œìš´ ì‘ì—…ì´ ìˆëŠ”ì§€ í™•ì¸
         if (character.taskQueue.Count > 0)
         {
             ProcessTaskQueue();
             return;
         }
 
-        // 2. ÀÛ¾÷ÀÌ ¾øÀ¸¸é Å¸ÀÌ¸Ó °¨¼Ò
+        // 2. ì‘ì—…ì´ ì—†ìœ¼ë©´ íƒ€ì´ë¨¸ ê°ì†Œ
         idleTimer -= Time.deltaTime;
 
-        // 3. Å¸ÀÌ¸Ó°¡ 0 ÀÌÇÏ°¡ µÇ¸é ·£´ı ÀÌµ¿ ½ÃÀÛ
+        // 3. íƒ€ì´ë¨¸ê°€ 0 ì´í•˜ê°€ ë˜ë©´ ëœë¤ ì´ë™ ì‹œì‘
         if (idleTimer <= 0)
         {
-            // ·£´ı À§Ä¡ Å½»ö ¹× ÀÌµ¿
+            // ëœë¤ ìœ„ì¹˜ íƒìƒ‰ ë° ì´ë™
             MoveToRandomPosition();
-            idleTimer = character.maxIdleTime; // Å¸ÀÌ¸Ó Àç¼³Á¤
+            idleTimer = character.maxIdleTime; // íƒ€ì´ë¨¸ ì¬ì„¤ì •
         }
     }
 
@@ -47,28 +47,30 @@ public class IdleState : IState
     {
         var nextTask = character.taskQueue.Dequeue();
 
-        // Ãß°¡: TaskÀÇ targetObject°¡ nullÀÎÁö °Ë»çÇÏ¿© ¿¹¿Ü ¹æÁö
+
+        // ì¶”ê°€: Taskì˜ targetObjectê°€ nullì¸ì§€ ê²€ì‚¬í•˜ì—¬ ì˜ˆì™¸ ë°©ì§€
         if (nextTask.targetObject == null)
         {
-            Debug.LogWarning($"[IdleState] À¯È¿ÇÏÁö ¾ÊÀº ÀÛ¾÷(TaskType: {nextTask.type})ÀÌ ¹ß°ßµÇ¾î ½ºÅµÇÕ´Ï´Ù.");
-            return; // ´ÙÀ½ ÀÛ¾÷À» ½ÃµµÇÏ±â À§ÇØ ÇÔ¼ö Á¾·á
+            Debug.LogWarning($"[IdleState] ìœ íš¨í•˜ì§€ ì•Šì€ ì‘ì—…(TaskType: {nextTask.type})ì´ ë°œê²¬ë˜ì–´ ìŠ¤í‚µí•©ë‹ˆë‹¤.");
+            return;
         }
 
         character.currentTask = nextTask;
 
-        // ¹° ºÎÁ· ½Ã, ¿ì¹°·Î ¸ÕÀú ÀÌµ¿
+        // ë¬¼ ê´€ë ¨ ì‘ì—…ì´ì§€ë§Œ ë¬¼ì´ ë¶€ì¡±í•œ ê²½ìš°, ìš°ì„ ì ìœ¼ë¡œ ìš°ë¬¼ë¡œ ì´ë™
         if ((nextTask.type == TaskType.WaterGround || nextTask.type == TaskType.FillTrough)
-            && character.currentWater <= 0)
+        && character.currentWater <= 0)
         {
-            character.taskQueue.Enqueue(nextTask); // ´ÙÀ½ ÀÛ¾÷ ´Ù½Ã Å¥¿¡ »ğÀÔ
+            // ê¸°ì¡´ ì‘ì—…ì„ ë‹¤ì‹œ íì— ë„£ê³ , ë¬¼ ì±„ìš°ê¸° ìƒíƒœë¡œ ì „í™˜
+            character.taskQueue.Enqueue(nextTask);
             character.ChangeState(new FillWaterState(character));
             return;
         }
 
-        // A* °æ·Î Å½»ö
+        // ë¬¼ì´ ì¶©ë¶„í•˜ë©´, ì •ìƒì ìœ¼ë¡œ ê²½ë¡œë¥¼ íƒìƒ‰í•˜ì—¬ ì´ë™
         if (Pathfinding.Instance != null)
         {
-            var path = Pathfinding.Instance.FindPath(character.transform.position, nextTask.targetPosition);
+            var path = Pathfinding.Instance.FindPath(character.transform.position, nextTask.targetPosition, character);
 
             if (path != null && path.Count > 0)
             {
@@ -76,39 +78,39 @@ public class IdleState : IState
             }
             else
             {
-                Debug.Log("°æ·Î¸¦ Ã£À» ¼ö ¾ø½À´Ï´Ù. ÀÛ¾÷À» ¼öÇàÇÒ ¼ö ¾øÀ½.");
+                Debug.LogWarning($"[IdleState] ìºë¦­í„° '{character.gameObject.name}'ì˜ ê²½ë¡œë¥¼ ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤. ì‘ì—…ì„ ìˆ˜í–‰í•  ìˆ˜ ì—†ìŒ. ëª©í‘œ: {nextTask.targetPosition}");
                 character.ChangeState(new IdleState(character));
             }
         }
-        else // Pathfinding ÀÎ½ºÅÏ½º°¡ ¾øÀ» °æ¿ì
+        else // Pathfinding ì¸ìŠ¤í„´ìŠ¤ê°€ ì—†ì„ ê²½ìš°
         {
-            Debug.Log("[IdleState] Pathfinding.Instance°¡ null");
+            Debug.Log("[IdleState] Pathfinding.Instanceê°€ null");
         }
     }
 
     private void MoveToRandomPosition()
     {
         Vector3 randomPos = Vector3.zero;
-        int maxAttempts = 20; // ½Ãµµ È½¼ö¸¦ ´Ã·Á ´õ ¾ÈÁ¤ÀûÀ¸·Î °æ·Î¸¦ Ã£µµ·Ï ÇÔ
+        int maxAttempts = 20; // ì‹œë„ íšŸìˆ˜ë¥¼ ëŠ˜ë ¤ ë” ì•ˆì •ì ìœ¼ë¡œ ê²½ë¡œë¥¼ ì°¾ë„ë¡ í•¨
 
         for (int i = 0; i < maxAttempts; i++)
         {
             Vector2 randomDir = Random.insideUnitCircle * character.randomMoveRadius;
             Vector3 testPos = character.transform.position + new Vector3(randomDir.x, randomDir.y, 0);
 
-            // A*¸¦ ÅëÇØ À¯È¿ÇÑ °æ·Î°¡ ÀÖ´ÂÁö Á÷Á¢ °Ë»ç
+            // A*ë¥¼ í†µí•´ ìœ íš¨í•œ ê²½ë¡œê°€ ìˆëŠ”ì§€ ì§ì ‘ ê²€ì‚¬
             var path = Pathfinding.Instance.FindPath(character.transform.position, testPos);
 
             if (path != null && path.Count > 0)
             {
-                // À¯È¿ÇÑ °æ·Î¸¦ Ã£À¸¸é ÀÌµ¿ ½ÃÀÛ
-                character.currentTask = null; // Áß¿ä: ÇöÀç ÀÛ¾÷À» null·Î ¼³Á¤ÇÏ¿© ·£´ı ÀÌµ¿ÀÓÀ» Ç¥½Ã
+                // ìœ íš¨í•œ ê²½ë¡œë¥¼ ì°¾ìœ¼ë©´ ì´ë™ ì‹œì‘
+                character.currentTask = null; // ì¤‘ìš”: í˜„ì¬ ì‘ì—…ì„ nullë¡œ ì„¤ì •í•˜ì—¬ ëœë¤ ì´ë™ì„ì„ í‘œì‹œ
                 character.ChangeState(new FollowPathState(character, null, path));
                 return;
             }
         }
 
-        Debug.LogWarning($"·£´ı À§Ä¡ Å½»ö ½ÇÆĞ. ÃÖ´ë {maxAttempts}È¸ ½Ãµµ ÈÄ °æ·Î¸¦ Ã£À» ¼ö ¾ø¾î ´Ù½Ã idle»óÅÂ·Î ÀüÈ¯");
+        // Debug.LogWarning($"ëœë¤ ìœ„ì¹˜ íƒìƒ‰ ì‹¤íŒ¨. ìµœëŒ€ {maxAttempts}íšŒ ì‹œë„ í›„ ê²½ë¡œë¥¼ ì°¾ì„ ìˆ˜ ì—†ì–´ ë‹¤ì‹œ idleìƒíƒœë¡œ ì „í™˜");
         character.ChangeState(new IdleState(character));
     }
 

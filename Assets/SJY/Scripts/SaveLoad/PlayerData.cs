@@ -40,7 +40,10 @@ public class PlayerData
         for (int i = 0; i < 4; i++)
         {
             FruitCount.Add(0);
-            UnlockedFruits.Add(false);
+            if (i == 0)
+                UnlockedFruits.Add(true);
+            else
+                UnlockedFruits.Add(false);
         }
     }
 
