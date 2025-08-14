@@ -9,8 +9,10 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     public Image itemImage;
     public GameObject mouseOnImage;
     public GameObject lockImage;
-    public TextMeshProUGUI cost;
+    //public TextMeshProUGUI cost;
     public TextMeshProUGUI itemName;
+
+
     protected BaseData baseData;
 
     public GameObject toolTip;
@@ -38,7 +40,7 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         baseData = data;
 
         itemImage.sprite = baseData.Icon;
-        cost.text = baseData.Cost.ToString();
+        //cost.text = baseData.Cost.ToString();
         itemName.text = baseData.NameString;
     }
 
@@ -79,13 +81,20 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         switch (baseData.DataType)
         {
             case DataType.BuildingData:
-                Debug.Log("BuildingData selected: " + baseData.NameString);
-                var buildingData = baseData as BuildingData;
-                BuildManager.Instance.SetPreview(buildingData.type);
+                if (CanPurchase(baseData))
+                {
+                    Purchase();
+                    var buildingData = baseData as BuildingData;
+                    BuildManager.Instance.SetPreview(buildingData.type);
+                }
                 break;
             case DataType.FruitData:
-                var fruitData = baseData as FruitData;
-                BuildManager.Instance.SetPreview(fruitData.type);
+                if (CanPurchase(baseData))
+                {
+                    Purchase();
+                    var fruitData = baseData as FruitData;
+                    BuildManager.Instance.SetPreview(fruitData.type);
+                }
                 break;
             case DataType.CropData:
                 if (GameManager.Instance.isCropMode == false)
@@ -110,5 +119,36 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         isFollowing = false;
         followImage.gameObject.SetActive(false);
         EventManager.RemoveListener<EndCropModeEvent>(StopFollowing);
+    }
+
+    private bool CanPurchase(BaseData data)
+    {
+        var player = SaveManager.Instance.nowPlayer;
+
+        if (data.Cost[0] > 0 && player.gold < data.Cost[0])
+            return false;
+        if (data.Cost[1] > 0 && player.cropPoint < data.Cost[1])
+            return false;
+        if (data.Cost[2] > 0 && player.treePoint < data.Cost[2])
+            return false;
+
+        return true;
+    }
+
+    private void Purchase()
+    {
+        for (int i = 0; i < baseData.Cost.Length; i++)
+        {
+            int costValue = (int)baseData.Cost[i];
+            if (costValue > 0)
+            {
+                if (i == 0) // 골드
+                    GameManager.Instance.SpendGold(costValue);
+                else if (i == 1) // 작물 포인트
+                    GameManager.Instance.SpendCropPoint(costValue);
+                else if (i == 2) // 나무 포인트
+                    GameManager.Instance.SpendTreePoint(costValue);
+            }
+        }
     }
 }

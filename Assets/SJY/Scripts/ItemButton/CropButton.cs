@@ -51,7 +51,7 @@ public class CropButton : ItemButton
             currentCount.text = SaveManager.Instance.nowPlayer.CropCount[data.index].ToString();
             point.text = data.SellPrice.ToString();
             watering.text = cropData.WateringCount.ToString();
-            growTime.text = (cropData.TimeToGrow / 60f).ToString() + "M " + (cropData.TimeToGrow % 60f).ToString() + "S";
+            growTime.text = ((int)cropData.TimeToGrow / 60).ToString() + "M " + ((int)cropData.TimeToGrow % 60).ToString() + "S";
         }
         else
         {
