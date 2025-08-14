@@ -58,17 +58,6 @@ public class CropButton : ItemButton
             Debug.LogError("CropButton can only handle CropData.");
         }
 
-        //if (baseData.index == 0)
-        //{
-        //    isLocked = false;
-        //    lockImage.SetActive(false);
-        //}
-        //else
-        //{
-        //    isLocked = true;
-        //    lockImage.SetActive(true);
-        //}
-
         bool unlocked = SaveManager.Instance.nowPlayer.UnlockedCrops[baseData.index];
         isLocked = !unlocked;
         lockImage.SetActive(!unlocked);

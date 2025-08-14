@@ -31,6 +31,12 @@ public class FruitButton : ItemButton
         }
     }
 
+    private void OnDisable()
+    {
+        if (SaveManager.Instance?.nowPlayer != null)
+            SaveManager.Instance.nowPlayer.OnFruitCountChanged -= HandleFruitCountChanged;
+    }
+
     public override void SetData(BaseData data)
     {
         base.SetData(data);
@@ -47,16 +53,9 @@ public class FruitButton : ItemButton
             Debug.LogError("FruitButton can only handle FruitData.");
         }
 
-        if (baseData.index == 0)
-        {
-            isLocked = false;
-            lockImage.SetActive(false);
-        }
-        else
-        {
-            isLocked = true;
-            lockImage.SetActive(true);
-        }
+        bool unlocked = SaveManager.Instance.nowPlayer.UnlockedFruits[baseData.index];
+        isLocked = !unlocked;
+        lockImage.SetActive(!unlocked);
 
         if (toolTip == null)
         {
@@ -70,6 +69,9 @@ public class FruitButton : ItemButton
         playerData.OnFruitCountChanged += HandleFruitCountChanged;
 
         currentCount.text = playerData.FruitCount[baseData.index].ToString();
+        bool unlocked = playerData.UnlockedFruits[baseData.index];
+        isLocked = !unlocked;
+        lockImage.SetActive(!unlocked);
     }
 
     private void HandleFruitCountChanged(int index)
@@ -78,5 +80,31 @@ public class FruitButton : ItemButton
         {
             currentCount.text = SaveManager.Instance.nowPlayer.FruitCount[baseData.index].ToString();
         }
+
+        if (!SaveManager.Instance.nowPlayer.UnlockedFruits[baseData.index] && CanUnlock(baseData.index))
+        {
+            Unlock();
+            SaveManager.Instance.nowPlayer.UnlockedFruits[baseData.index] = true;
+        }
+    }
+
+    private bool CanUnlock(int fruitIndex)
+    {
+        var cond = FruitUnlockData.Conditions.Find(c => c.fruitIndex == fruitIndex);
+        if (cond == null) return false;
+
+        var counts = SaveManager.Instance.nowPlayer.FruitCount;
+        foreach (var req in cond.requirements)
+        {
+            if (req.targetFruitIndex >= counts.Count) return false;
+            if (counts[req.targetFruitIndex] < req.requiredCount) return false;
+        }
+        return true;
+    }
+
+    private void Unlock()
+    {
+        isLocked = false;
+        lockImage.SetActive(false);
     }
 }
