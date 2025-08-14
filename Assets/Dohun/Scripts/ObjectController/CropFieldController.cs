@@ -137,6 +137,7 @@ public class CropFieldController : MonoBehaviour
 
         // 아이템에 상위 FarmController 정보를 저장합니다.
         obj.ownerFarm = GetComponentInParent<FarmController>();
+        obj.ownerCropField = this;
 
         // 아이템이 드롭될 때, FarmController에게 해당 아이템을 알려줍니다.
         GetComponentInParent<FarmController>().AddDroppedItem(obj);

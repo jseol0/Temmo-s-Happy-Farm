@@ -36,6 +36,7 @@ public class StorageState : IState
     {
         if (character.carriedItem != null)
         {
+
             // 아이템 추가
             if (character.carriedItem.DataType == DataType.CropData)
             {
@@ -48,16 +49,16 @@ public class StorageState : IState
                 GameManager.Instance.AddTreePoint((int)character.carriedItem.SellPrice);
             }
 
-
             // 작업 완료 처리
             if (character.droppedItem.ownerFruitTree != null)
                 character.droppedItem.ownerFruitTree.NotifyItemPickedUp(character.droppedItem);
             else if (character.droppedItem.ownerFarm != null)
             {
+                Debug.Log($"{character.droppedItem.ownerFarm.name}");
+                Debug.Log($"{character.droppedItem.ownerCropField.name}");
                 character.droppedItem.ownerFarm.NotifyPickupTaskComplete();
                 character.droppedItem.ownerCropField.NotifyPickupTaskComplete();
             }
-
             character.carriedItem = null; // 아이템 내려놓음
             character.droppedItem.Release(); // 드랍된 아이템 풀로 리턴
             character.droppedItem = null; 
@@ -66,7 +67,7 @@ public class StorageState : IState
         }
 
         yield return new WaitForSeconds(1.2f); // 저장 시간
-                                               // Debug.Log("[StorageState] 저장 완료!");
+                                                //Debug.Log("[StorageState] 저장 완료!");
 
         character.CompleteCurrentTaskAndIdle();
     }

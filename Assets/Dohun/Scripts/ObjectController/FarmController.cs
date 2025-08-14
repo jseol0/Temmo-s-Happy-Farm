@@ -404,6 +404,8 @@ public class FarmController : BuildingEntity
                     {
                         TaskManager.Instance.AddTask(new Task(TaskType.Plant, crop.transform.position, crop.gameObject));
                     }
+                    else
+                        crop.Plant();
                 }
                 break;
             case FarmState.Growing:
