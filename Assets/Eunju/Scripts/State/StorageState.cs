@@ -35,10 +35,17 @@ public class StorageState : IState
         if (character.carriedItem != null)
         {
             // 아이템 추가
+            // 아이템 추가
             if (character.carriedItem.DataType == DataType.CropData)
+            {
                 SaveManager.Instance.nowPlayer.AddCrop(character.carriedItem.index);
+                GameManager.Instance.AddCropPoint((int)character.carriedItem.SellPrice);
+            }
             else if (character.carriedItem.DataType == DataType.FruitData)
+            {
                 SaveManager.Instance.nowPlayer.AddFruit(character.carriedItem.index);
+                GameManager.Instance.AddTreePoint((int)character.carriedItem.SellPrice);
+            }
 
             character.carriedItem = null; // 아이템 내려놓음
 

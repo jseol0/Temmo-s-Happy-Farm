@@ -78,15 +78,6 @@ public class CharacterController : MonoBehaviour
         {
             Task task = SelectNextTask();
 
-            // 물 관련 작업인데 물이 없으면 스킵
-            if (task != null &&
-                (task.type == TaskType.WaterGround || task.type == TaskType.FillTrough) &&
-                currentWater <= 0)
-            {
-                Debug.Log($"물이 없어서 {task.type} 스킵");
-                return;
-            }
-
             // 작업 예약
             if (task != null)
             {

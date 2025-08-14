@@ -70,8 +70,9 @@ public class FollowPathState : IState
         character.anim.SetBool("IsMoving", false);
 
         // 1. 랜덤 이동인 경우
-        if (character.currentTask == null)
+        if (this.task == null)
         {
+            Debug.Log("[FollowPathState] 작업 없음. Idle 상태로 전환.");
             character.ChangeState(new IdleState(character));
             return;
         }

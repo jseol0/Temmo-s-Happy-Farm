@@ -7144,6 +7144,13 @@ MonoBehaviour:
   role: 1
   mySelector: {fileID: 0}
   allowedTaskTypes: 050000000600000007000000
+  currentTask:
+    type: 0
+    targetPosition: {x: 0, y: 0}
+    originalTargetPosition: {x: 0, y: 0}
+    targetObject: {fileID: 0}
+    isAssigned: 0
+    reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
   carriedItem: {fileID: 0}
@@ -7649,6 +7656,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 184414a4aaacfff4294e6a29babb4e03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  allTasks: []
   autoScanInterval: 2
 --- !u!114 &695931743
 MonoBehaviour:
@@ -9275,6 +9283,13 @@ MonoBehaviour:
   role: 1
   mySelector: {fileID: 0}
   allowedTaskTypes: 040000000600000007000000
+  currentTask:
+    type: 0
+    targetPosition: {x: 0, y: 0}
+    originalTargetPosition: {x: 0, y: 0}
+    targetObject: {fileID: 0}
+    isAssigned: 0
+    reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
   carriedItem: {fileID: 0}
@@ -19274,6 +19289,13 @@ MonoBehaviour:
   role: 1
   mySelector: {fileID: 0}
   allowedTaskTypes: 030000000600000007000000
+  currentTask:
+    type: 0
+    targetPosition: {x: 0, y: 0}
+    originalTargetPosition: {x: 0, y: 0}
+    targetObject: {fileID: 0}
+    isAssigned: 0
+    reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
   carriedItem: {fileID: 0}
@@ -23521,6 +23543,13 @@ MonoBehaviour:
   role: 1
   mySelector: {fileID: 0}
   allowedTaskTypes: 0000000001000000020000000600000007000000
+  currentTask:
+    type: 0
+    targetPosition: {x: 0, y: 0}
+    originalTargetPosition: {x: 0, y: 0}
+    targetObject: {fileID: 0}
+    isAssigned: 0
+    reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
   carriedItem: {fileID: 0}
@@ -24324,6 +24353,13 @@ MonoBehaviour:
   role: 0
   mySelector: {fileID: 0}
   allowedTaskTypes: 0000000001000000020000000300000004000000050000000600000007000000
+  currentTask:
+    type: 0
+    targetPosition: {x: 0, y: 0}
+    originalTargetPosition: {x: 0, y: 0}
+    targetObject: {fileID: 0}
+    isAssigned: 0
+    reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
   carriedItem: {fileID: 0}
@@ -33185,7 +33221,7 @@ Transform:
   m_GameObject: {fileID: 6447913248673141485}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.2, y: 11.92, z: 0}
+  m_LocalPosition: {x: 5.084, y: 11.92, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -33200,7 +33236,7 @@ Transform:
   m_GameObject: {fileID: 9074128825782442179}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8.78, y: 11.56, z: 0.0024043112}
+  m_LocalPosition: {x: 8.78, y: 11.84, z: 0.0024043112}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -33250,7 +33286,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 10
-  m_Sprite: {fileID: 7876219675878430416, guid: 9f921602734d9b146848d00f37c22cc7, type: 3}
+  m_Sprite: {fileID: -6433847079836243096, guid: b11abf0d89af1ff468343324e55fecd5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -33341,17 +33377,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.2718625}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2, y: 1.375}
+    oldSize: {x: 1.9375, y: 1.75}
     newSize: {x: 0.32, y: 0.22}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 1.375}
+  m_Size: {x: 2, y: 1.2017221}
   m_EdgeRadius: 0
 --- !u!1 &6447913248673141485
 GameObject:

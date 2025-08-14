@@ -47,28 +47,30 @@ public class IdleState : IState
     {
         var nextTask = character.taskQueue.Dequeue();
 
+
         // 추가: Task의 targetObject가 null인지 검사하여 예외 방지
         if (nextTask.targetObject == null)
         {
             Debug.LogWarning($"[IdleState] 유효하지 않은 작업(TaskType: {nextTask.type})이 발견되어 스킵합니다.");
-            return; // 다음 작업을 시도하기 위해 함수 종료
+            return;
         }
 
         character.currentTask = nextTask;
 
-        // 물 부족 시, 우물로 먼저 이동
+        // 물 관련 작업이지만 물이 부족한 경우, 우선적으로 우물로 이동
         if ((nextTask.type == TaskType.WaterGround || nextTask.type == TaskType.FillTrough)
-            && character.currentWater <= 0)
+        && character.currentWater <= 0)
         {
-            character.taskQueue.Enqueue(nextTask); // 다음 작업 다시 큐에 삽입
+            // 기존 작업을 다시 큐에 넣고, 물 채우기 상태로 전환
+            character.taskQueue.Enqueue(nextTask);
             character.ChangeState(new FillWaterState(character));
             return;
         }
 
-        // A* 경로 탐색
+        // 물이 충분하면, 정상적으로 경로를 탐색하여 이동
         if (Pathfinding.Instance != null)
         {
-            var path = Pathfinding.Instance.FindPath(character.transform.position, nextTask.targetPosition);
+            var path = Pathfinding.Instance.FindPath(character.transform.position, nextTask.targetPosition, character);
 
             if (path != null && path.Count > 0)
             {
@@ -76,11 +78,11 @@ public class IdleState : IState
             }
             else
             {
-                Debug.Log("경로를 찾을 수 없습니다. 작업을 수행할 수 없음.");
+                Debug.LogWarning($"[IdleState] 캐릭터 '{character.gameObject.name}'의 경로를 찾을 수 없습니다. 작업을 수행할 수 없음. 목표: {nextTask.targetPosition}");
                 character.ChangeState(new IdleState(character));
             }
         }
-        else // Pathfinding 인스턴스가 없을 경우
+        else
         {
             Debug.Log("[IdleState] Pathfinding.Instance가 null");
         }
@@ -108,7 +110,7 @@ public class IdleState : IState
             }
         }
 
-        Debug.LogWarning($"랜덤 위치 탐색 실패. 최대 {maxAttempts}회 시도 후 경로를 찾을 수 없어 다시 idle상태로 전환");
+        // Debug.LogWarning($"랜덤 위치 탐색 실패. 최대 {maxAttempts}회 시도 후 경로를 찾을 수 없어 다시 idle상태로 전환");
         character.ChangeState(new IdleState(character));
     }
 
