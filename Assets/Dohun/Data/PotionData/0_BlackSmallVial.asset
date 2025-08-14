@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4622c44ce2be6a24bacdd5cd48b49ef6, type: 3}
   m_Name: 0_BlackSmallVial
   m_EditorClassIdentifier: 
-  DataType: 0
+  DataType: 5
   index: 0
-  NameString: 
+  NameString: "\uAC80\uC740 \uBB3C\uC57D"
   DescriptionString: 
   Cost:
   - 0
@@ -26,4 +26,5 @@ MonoBehaviour:
   droppedSprite: {fileID: 0}
   Prefab: {fileID: 0}
   type: 0
-  TimeToMake: 0
+  TimeToMakeForSeconds: 30
+  PriceGold: 10

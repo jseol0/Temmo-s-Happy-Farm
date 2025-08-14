@@ -286,11 +286,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   buildingDataList:
   - {fileID: 11400000, guid: a7d036b7457ccd0479fbdc97f7353e58, type: 2}
-  - {fileID: 11400000, guid: 08208d3c9a5e08541a466ad782caf73c, type: 2}
   - {fileID: 11400000, guid: ebe653f24db18974f8c03f6ab5d5d54a, type: 2}
+  - {fileID: 11400000, guid: a24ad0c2fbf159b449367477b243f0e5, type: 2}
+  - {fileID: 11400000, guid: cb2bf3319b1cbc64fb7bc2df58dbb641, type: 2}
+  - {fileID: 11400000, guid: 64595568ba7c8a3449d2ed63f062d08a, type: 2}
+  - {fileID: 11400000, guid: 52d5f2aae73269b40989e413d6de0dbc, type: 2}
   - {fileID: 11400000, guid: 65736a5fdf057a74e88e27db4078957f, type: 2}
   - {fileID: 11400000, guid: 8d33ff08450cd3243bd0e791086db999, type: 2}
-  - {fileID: 11400000, guid: 52d5f2aae73269b40989e413d6de0dbc, type: 2}
+  - {fileID: 11400000, guid: 08208d3c9a5e08541a466ad782caf73c, type: 2}
+  - {fileID: 11400000, guid: 236f091198f9709449bcafa7eb278222, type: 2}
+  - {fileID: 11400000, guid: dad5ff2cb4ff7bd47ae79253f41a1147, type: 2}
+  - {fileID: 11400000, guid: df3ec4118553bc6448ab3bac28d32551, type: 2}
   cropDataList:
   - {fileID: 11400000, guid: 5cc8bc8b7ca495e4d95fd2c5b1ed306b, type: 2}
   - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
@@ -317,11 +323,35 @@ MonoBehaviour:
   animalItemDataList:
   - {fileID: 11400000, guid: 4f10c3e9f86812741bca01c54a66e042, type: 2}
   - {fileID: 11400000, guid: 2653d7f4f13fb304cbaf2c00fd197519, type: 2}
+  potionDataList:
+  - {fileID: 11400000, guid: bb1c6e265a8f5794497c94c9e4e68a27, type: 2}
+  - {fileID: 11400000, guid: d202b3d7efb443b49a8871c3784243f7, type: 2}
+  - {fileID: 11400000, guid: 3876178e49906394dbdc408af0b52a87, type: 2}
+  - {fileID: 11400000, guid: cfef7eecf657b4e48b1a2cea328dc570, type: 2}
+  - {fileID: 11400000, guid: c08a6b66a73b1594d9ea862ce6646cf0, type: 2}
+  - {fileID: 11400000, guid: 6b5bc99da1b53dd4a90cf8dfe2372060, type: 2}
+  - {fileID: 11400000, guid: fe0c3f7d4c8b7c1478b1d99727905790, type: 2}
+  - {fileID: 11400000, guid: da050019e368f154e8631b89ac2db15a, type: 2}
+  - {fileID: 11400000, guid: 6258ec9757c8dbc48945811d01f2ce80, type: 2}
+  - {fileID: 11400000, guid: 9810c3de9951a2049ac4f7d5184c563f, type: 2}
+  - {fileID: 11400000, guid: 9f30318de30c9e44a9387b506c162ce5, type: 2}
+  - {fileID: 11400000, guid: 05a0eec9098aaf34d92ed62ca80917f3, type: 2}
+  - {fileID: 11400000, guid: bcbf533de9227e6468bd86bc8c5a830c, type: 2}
+  - {fileID: 11400000, guid: 2807e8e5ea9a04b47af55e8418e29e55, type: 2}
+  - {fileID: 11400000, guid: cfd6ab23022d1eb4aa1489fc8cc45f57, type: 2}
+  - {fileID: 11400000, guid: d30063580929e1145b7581dd49c057b6, type: 2}
+  - {fileID: 11400000, guid: 54956dc1a80c29248b7180cf8042f0d7, type: 2}
+  - {fileID: 11400000, guid: 5325016b5007b99478a7249f225a3834, type: 2}
+  - {fileID: 11400000, guid: 5868b6a03b296c249b2309a95a9b31c9, type: 2}
+  - {fileID: 11400000, guid: ac4b26ac987c61248b5a01e51e569286, type: 2}
+  - {fileID: 11400000, guid: 42f25a4d121d56745aa4d551a8906fe6, type: 2}
+  - {fileID: 11400000, guid: 1e2db52a9b9ec98469b91a9c45a59519, type: 2}
   buildingPath: Assets/Dohun/Data/BuildingData
   cropPath: Assets/Dohun/Data/CropData
   fruitPath: Assets/Dohun/Data/FruitData
   animalPath: Assets/Dohun/Data/AnimalData
   animalItemPath: Assets/Dohun/Data/AnimalItemData
+  potionPath: Assets/Dohun/Data/PotionData
 --- !u!4 &19575202
 Transform:
   m_ObjectHideFlags: 0
@@ -1624,7 +1654,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC5B4\uC11C\uC640!! \uB108\uAC00 \uC624\uAE30\uB97C \uAE30\uB2E4\uB9AC\uACE0
+  m_text: "\uC5B4\uC11C\uC640!! \uB108\uAC00 \uC624\uAE30\uB9CC\uC744 \uAE30\uB2E4\uB9AC\uACE0
     \uC788\uC5C8\uC5B4!"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dbb9281119056004a92272bd7dfb7f68, type: 2}
@@ -7305,9 +7335,17 @@ MonoBehaviour:
   role: 1
   mySelector: {fileID: 0}
   allowedTaskTypes: 050000000600000007000000
+  currentTask:
+    type: 0
+    targetPosition: {x: 0, y: 0}
+    originalTargetPosition: {x: 0, y: 0}
+    targetObject: {fileID: 0}
+    isAssigned: 0
+    reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
   carriedItem: {fileID: 0}
+  droppedItem: {fileID: 0}
   itembubble: {fileID: 362586403}
   waterCount: 0
   harvestCount: 0
@@ -7810,6 +7848,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 184414a4aaacfff4294e6a29babb4e03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  allTasks: []
   autoScanInterval: 2
 --- !u!114 &695931743
 MonoBehaviour:
@@ -9573,9 +9612,17 @@ MonoBehaviour:
   role: 1
   mySelector: {fileID: 0}
   allowedTaskTypes: 040000000600000007000000
+  currentTask:
+    type: 0
+    targetPosition: {x: 0, y: 0}
+    originalTargetPosition: {x: 0, y: 0}
+    targetObject: {fileID: 0}
+    isAssigned: 0
+    reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
   carriedItem: {fileID: 0}
+  droppedItem: {fileID: 0}
   itembubble: {fileID: 1021113255}
   waterCount: 0
   harvestCount: 0
@@ -19563,9 +19610,17 @@ MonoBehaviour:
   role: 1
   mySelector: {fileID: 0}
   allowedTaskTypes: 030000000600000007000000
+  currentTask:
+    type: 0
+    targetPosition: {x: 0, y: 0}
+    originalTargetPosition: {x: 0, y: 0}
+    targetObject: {fileID: 0}
+    isAssigned: 0
+    reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
   carriedItem: {fileID: 0}
+  droppedItem: {fileID: 0}
   itembubble: {fileID: 781407542}
   waterCount: 0
   harvestCount: 0
@@ -23810,9 +23865,17 @@ MonoBehaviour:
   role: 1
   mySelector: {fileID: 0}
   allowedTaskTypes: 0000000001000000020000000600000007000000
+  currentTask:
+    type: 0
+    targetPosition: {x: 0, y: 0}
+    originalTargetPosition: {x: 0, y: 0}
+    targetObject: {fileID: 0}
+    isAssigned: 0
+    reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
   carriedItem: {fileID: 0}
+  droppedItem: {fileID: 0}
   itembubble: {fileID: 200147523}
   waterCount: 0
   harvestCount: 0
@@ -24613,9 +24676,17 @@ MonoBehaviour:
   role: 0
   mySelector: {fileID: 0}
   allowedTaskTypes: 0000000001000000020000000300000004000000050000000600000007000000
+  currentTask:
+    type: 0
+    targetPosition: {x: 0, y: 0}
+    originalTargetPosition: {x: 0, y: 0}
+    targetObject: {fileID: 0}
+    isAssigned: 0
+    reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
   carriedItem: {fileID: 0}
+  droppedItem: {fileID: 0}
   itembubble: {fileID: 75753479}
   waterCount: 0
   harvestCount: 0

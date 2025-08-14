@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4622c44ce2be6a24bacdd5cd48b49ef6, type: 3}
+  m_Name: 10_YellowSmallVial
+  m_EditorClassIdentifier: 
+  DataType: 5
+  index: 0
+  NameString: "\uB178\uB780 \uBB3C\uC57D"
+  DescriptionString: 
+  Cost:
+  - 0
+  - 0
+  - 0
+  SellPrice: 0
+  Icon: {fileID: 0}
+  MaxStackSize: 0
+  droppedSprite: {fileID: 0}
+  Prefab: {fileID: 0}
+  type: 10
+  TimeToMakeForSeconds: 180
+  PriceGold: 90
