@@ -9,8 +9,9 @@ public class PreviewController : MonoBehaviour
     private Vector3 mousePos;
     private BoxCollider2D col;
     private Vector3 lossyScale;
+    private LayerMask layerMask;
     [SerializeField] private float cellSize = 1f;
-    [SerializeField] private Vector2 size;
+    private Vector2 size;
 
     public BuildingType buildingType { get; private set; }
 
@@ -20,6 +21,7 @@ public class PreviewController : MonoBehaviour
         cam = Camera.main;
         sr = GetComponent<SpriteRenderer>();
         col = GetComponent<BoxCollider2D>();
+        layerMask = LayerMask.GetMask("Placeable");
 
         gameObject.SetActive(false);
     }
@@ -37,6 +39,7 @@ public class PreviewController : MonoBehaviour
         sr.sprite = sourceSR.sprite;
         sr.color = new Color(1, 1, 1, 0.4f); // 반투명
 
+        size = data.Prefab.GetComponent<BuildingEntity>().Size;
 
         buildingType = data.type;
         // 기존 콜라이더 제거
@@ -78,6 +81,12 @@ public class PreviewController : MonoBehaviour
         mousePos.x = Mathf.Floor(mousePos.x / cellSize) * cellSize + cellSize / 2f;
         mousePos.y = Mathf.Floor(mousePos.y / cellSize) * cellSize + cellSize / 2f;
 
+        float halfOffset = cellSize / 2f ; // 짝수사이즈인 건물은 0.5칸 보정
+        if (size.x % 2 == 0)
+            mousePos.x += halfOffset;
+        if(size.y % 2 == 0)
+            mousePos.y += halfOffset;
+
         transform.position = mousePos;
     }
 
@@ -93,7 +102,6 @@ public class PreviewController : MonoBehaviour
         Vector2 offset = Vector2.Scale(col.offset, lossyScale);
         Vector2 center = (Vector2)col.transform.position + offset;
 
-        int layerMask = LayerMask.GetMask("Building");
         Collider2D hit = Physics2D.OverlapBox(center, size, 0f, layerMask);
 
         return hit == null;
