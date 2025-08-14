@@ -21,7 +21,7 @@ MonoBehaviour:
   - 0
   - 0
   SellPrice: 0
-  Icon: {fileID: 0}
+  Icon: {fileID: 7847557247773060783, guid: 20844cd9323b03c4788b5ee97c7adc32, type: 3}
   MaxStackSize: 0
   droppedSprite: {fileID: 0}
   Prefab: {fileID: 0}
