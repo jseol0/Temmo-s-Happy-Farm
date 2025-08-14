@@ -15,7 +15,8 @@ public class BaseData : ScriptableObject
     public int index;
     public string NameString;
     public string DescriptionString;
-    public float Cost;
+    //{Gold, Crop, Tree}
+    public float[] Cost = new float[3];
     public float SellPrice;
     public Sprite Icon;
 }
