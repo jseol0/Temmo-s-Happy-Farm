@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum PotionType
@@ -33,6 +34,11 @@ public class PotionData : ItemData, IDataWithKey<PotionType>
     public PotionType type;
     public float TimeToMakeForSeconds;
     public int PriceGold;
+    public List<string> CropNames;
+    public List<int> UseCropCounts;
+
+
+
     public PotionType GetKey()
     {
         return type;

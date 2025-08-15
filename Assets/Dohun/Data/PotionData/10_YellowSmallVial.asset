@@ -28,3 +28,8 @@ MonoBehaviour:
   type: 10
   TimeToMakeForSeconds: 180
   PriceGold: 90
+  CropNames:
+  - "\uB124\uBE14\uB77C"
+  - "\uC624\uC774"
+  - "\uBCF5\uC22D\uC544"
+  UseCropCounts: 010000000100000001000000
