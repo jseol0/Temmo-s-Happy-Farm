@@ -1,6 +1,7 @@
 ﻿using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 using UnityEngine.UIElements;
 
 public class PreviewController : MonoBehaviour
@@ -11,6 +12,7 @@ public class PreviewController : MonoBehaviour
     private Vector3 lossyScale;
     private LayerMask layerMask;
     [SerializeField] private float cellSize = 1f;
+    [SerializeField] private Tilemap groundTilemap;
     private Vector2 size;
 
     public BuildingType buildingType { get; private set; }
@@ -82,9 +84,9 @@ public class PreviewController : MonoBehaviour
         mousePos.y = Mathf.Floor(mousePos.y / cellSize) * cellSize + cellSize / 2f;
 
         float halfOffset = cellSize / 2f ; // 짝수사이즈인 건물은 0.5칸 보정
-        if (size.x % 2 == 0)
+        if (Mathf.RoundToInt(size.x) % 2 == 0)
             mousePos.x += halfOffset;
-        if(size.y % 2 == 0)
+        if(Mathf.RoundToInt(size.y) % 2 == 0)
             mousePos.y += halfOffset;
 
         transform.position = mousePos;
@@ -97,14 +99,34 @@ public class PreviewController : MonoBehaviour
 
     private bool CanBuild()
     {
-        
-        Vector2 size = Vector2.Scale(col.size, lossyScale);
-        Vector2 offset = Vector2.Scale(col.offset, lossyScale);
-        Vector2 center = (Vector2)col.transform.position + offset;
+        Bounds bound = col.bounds;
+        bound.Expand(-1e-3f);
+
+        Vector2 center = bound.center;
+        Vector2 size = bound.size;
+        //Vector2 size = Vector2.Scale(col.size, lossyScale);
+        //Vector2 offset = Vector2.Scale(col.offset, lossyScale);
+        //Vector2 center = (Vector2)col.transform.position + offset;
 
         Collider2D hit = Physics2D.OverlapBox(center, size, 0f, layerMask);
+        if (hit != null) return false;
 
-        return hit == null;
+        
+
+        Vector3Int min = groundTilemap.WorldToCell(bound.min);
+        Vector3Int max = groundTilemap.WorldToCell(bound.max);
+
+        for(int i = min.x;  i <= max.x; i++)
+        {
+            for(int j = min.y; j <= max.y; j++)
+            {
+                var cell = new Vector3Int(i, j, 0);
+                if(!groundTilemap.HasTile(cell)) return false;
+            }
+        }
+
+        return true;
+
     }
 
 }
