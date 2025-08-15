@@ -323,11 +323,13 @@ MonoBehaviour:
   animalItemDataList:
   - {fileID: 11400000, guid: 4f10c3e9f86812741bca01c54a66e042, type: 2}
   - {fileID: 11400000, guid: 2653d7f4f13fb304cbaf2c00fd197519, type: 2}
+  potionDataList: []
   buildingPath: Assets/Dohun/Data/BuildingData
   cropPath: Assets/Dohun/Data/CropData
   fruitPath: Assets/Dohun/Data/FruitData
   animalPath: Assets/Dohun/Data/AnimalData
   animalItemPath: Assets/Dohun/Data/AnimalItemData
+  potionPath: Assets/Dohun/Data/PotionData
 --- !u!4 &19575202
 Transform:
   m_ObjectHideFlags: 0
@@ -1528,6 +1530,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BuildingPreview
       objectReference: {fileID: 0}
+    - target: {fileID: 8452294094848303495, guid: abd5ed2a0dd68744faf190642e9d9412, type: 3}
+      propertyPath: groundTilemap
+      value: 
+      objectReference: {fileID: 2007876694}
     - target: {fileID: 8549067610979784663, guid: abd5ed2a0dd68744faf190642e9d9412, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.0550352

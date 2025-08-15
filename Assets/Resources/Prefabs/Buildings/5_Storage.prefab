@@ -150,7 +150,7 @@ MonoBehaviour:
   sr: {fileID: 1719271257104002383}
   anim: {fileID: 0}
   buildingData: {fileID: 11400000, guid: 52d5f2aae73269b40989e413d6de0dbc, type: 2}
-  size: {x: 0, y: 0}
+  size: {x: 2, y: 2}
   PrefabName: 5_Storage
   interactable: 0
   outlineMat: {fileID: 2100000, guid: be9afe1e6bb0c9c47bf4c97a19eec0a3, type: 2}
