@@ -1,6 +1,6 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
-/// Å¸ÀÏ¿¡ ¹°À» ÁÖ´Â »óÅÂ. ¾Ö´Ï¸ŞÀÌ¼ÇÀÌ ³¡³ª¸é ¹°À» ÁÖ°í ¹°·® Â÷°¨.
+/// íƒ€ì¼ì— ë¬¼ì„ ì£¼ëŠ” ìƒíƒœ. ì• ë‹ˆë©”ì´ì…˜ì´ ëë‚˜ë©´ ë¬¼ì„ ì£¼ê³  ë¬¼ëŸ‰ ì°¨ê°.
 public class WateringState : IState
 {
     CharacterController character;
@@ -31,20 +31,20 @@ public class WateringState : IState
         character.currentWater--;
 
 
-        // ¹°ÀÌ ºÎÁ·ÇÏ¸é ¹Ù·Î ¿ì¹°·Î ÀÌµ¿ÇÏ´Â ·ÎÁ÷
+        // ë¬¼ì´ ë¶€ì¡±í•˜ë©´ ë°”ë¡œ ìš°ë¬¼ë¡œ ì´ë™í•˜ëŠ” ë¡œì§
         if (character.currentWater <= 0)
         {
-            // ÇöÀç ¹°ÁÖ±â Task´Â Á¦°Å
+            // í˜„ì¬ ë¬¼ì£¼ê¸° TaskëŠ” ì œê±°
             TaskManager.Instance.RemoveTask(character.currentTask);
 
-            // ¿ì¹° À§Ä¡¸¦ Ã£°í, ¹° Ã¤¿ì±â ÀÛ¾÷À» »ı¼º
+            // ìš°ë¬¼ ìœ„ì¹˜ë¥¼ ì°¾ê³ , ë¬¼ ì±„ìš°ê¸° ì‘ì—…ì„ ìƒì„±
             Transform closestWell = LocationManager.Instance.GetClosestWell(character.transform.position);
             if (closestWell != null)
             {
                 Task fillWaterTask = new Task(TaskType.FillWater, closestWell.position, closestWell.gameObject);
                 character.currentTask = fillWaterTask;
 
-                // ¿ì¹°·Î °¡´Â °æ·Î¸¦ Ã£¾Æ »óÅÂ ÀüÈ¯
+                // ìš°ë¬¼ë¡œ ê°€ëŠ” ê²½ë¡œë¥¼ ì°¾ì•„ ìƒíƒœ ì „í™˜
                 var path = Pathfinding.Instance.FindPath(character.transform.position, fillWaterTask.targetPosition);
                 if (path != null && path.Count > 0)
                 {
@@ -52,13 +52,13 @@ public class WateringState : IState
                 }
                 else
                 {
-                    Debug.LogWarning("[WateringState] ¿ì¹°·Î °¡´Â °æ·Î ¾øÀ½");
+                    Debug.LogWarning("[WateringState] ìš°ë¬¼ë¡œ ê°€ëŠ” ê²½ë¡œ ì—†ìŒ");
                     character.ChangeState(new IdleState(character));
                 }
             }
             else
             {
-                Debug.LogWarning("[WateringState] ÁÖº¯¿¡ ¿ì¹°ÀÌ ¾øÀ½");
+                Debug.LogWarning("[WateringState] ì£¼ë³€ì— ìš°ë¬¼ì´ ì—†ìŒ");
                 character.ChangeState(new IdleState(character));
             }
 

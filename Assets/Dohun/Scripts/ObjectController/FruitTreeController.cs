@@ -5,6 +5,7 @@ public enum FruitTreeState
 {
     Grow,
     ReadyToHarvest,
+    WaitingPickUp,
 }
 /// <summary>
 /// 과일 나무, 프리펩별로 과일타입은 지정돼있음
@@ -36,6 +37,9 @@ public class FruitTreeController : BuildingEntity
     public override void SetUp(Vector2 offset)
     {
         base.SetUp(offset);
+        SetFruitData();
+        SetGrow();
+        isSet = true;
     }
 
     protected override void Awake()
@@ -48,9 +52,18 @@ public class FruitTreeController : BuildingEntity
     protected override void Start()
     {
         base.Start();
-        SetFruitData();
-        SetGrow();
-        isSet = true;
+        //SetFruitData();
+        //SetGrow();
+        //isSet = true;
+        Debug.Log("start 끝");
+    }
+
+    protected void ResetAll()
+    {
+        growTimer = 0f;
+        isSet = false;
+        barObject.SetBar(false);
+        Debug.Log("resetall 끝");
     }
 
     protected override void OnPointerClickEvent()
@@ -80,20 +93,21 @@ public class FruitTreeController : BuildingEntity
 
 
         //테스트용
-        if (Input.GetKeyDown(KeyCode.J))
-        {
-            Shake();
-        }
-            if (Input.GetKeyDown(KeyCode.H))
-        {
-            CompleteHarvest();
-        }
+        //if (Input.GetKeyDown(KeyCode.J))
+        //{
+        //    Shake();
+        //}
+        //if (Input.GetKeyDown(KeyCode.H))
+        //{
+        //    CompleteHarvest();
+        //}
     }
 
     private void SetFruitData()
     {
         fruit = DataManager.Instance.GetFruitData(type);
         timeToGrow = fruit.TimeToGrow;
+        Debug.Log($"{name} 과일 설정 됨 {fruit.NameString}");
     }
 
     /// <summary>
@@ -124,9 +138,15 @@ public class FruitTreeController : BuildingEntity
     public void CompleteHarvest()
     {
         anim.SetTrigger("Fall");
-        
+
         // Invoke(nameof(SetGrow), 1f);
 
+        DropFruit();
+        state = FruitTreeState.WaitingPickUp;
+    }
+
+    private void DropFruit()
+    {
         //과일 아이템 드랍
         var go = PoolManager.Instance.Get(fruit.Prefab);
         var obj = go.GetComponent<DroppedItemController>();
@@ -168,8 +188,8 @@ public class FruitTreeController : BuildingEntity
 
     public override void RestoreState(object state)
     {
+        ResetAll();
         FruitTreeSaveData data = (FruitTreeSaveData)state;
-        this.growTimer = data.growTimer;
 
         SetFruitData();
         timeToGrow = fruit.TimeToGrow;
@@ -177,11 +197,17 @@ public class FruitTreeController : BuildingEntity
         if (data.state == FruitTreeState.Grow)
         {
             TreeAnimationObj.SetActive(false);
+            this.growTimer = data.growTimer;
             SetGrowAnim();
         }
         else if (data.state == FruitTreeState.ReadyToHarvest)
         {
-            SetReadyToHarvestAnim();
+            SetReadyAToHarvest();
+        }
+        else if (data.state == FruitTreeState.WaitingPickUp)
+        {
+            //수확 후 아이템 픽업을 기다리는 상태였다면 
+            DropFruit();
         }
 
         this.state = data.state;

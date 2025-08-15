@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b16f5dad0a16e224c833efacf04d18b4, type: 3}
+  m_Name: Character_4Chop
+  m_EditorClassIdentifier: 
+  achievementName: "\uBC8C\uBAA9\uC744 50\uBC88 \uD558\uAE30"
+  achievementDescription: "\uBC8C\uBAA9 \uCE90\uB9AD\uD130\uB97C \uD574\uAE08\uD569\uB2C8\uB2E4!"
+  requiredCount: 50
+  rewardType: 4
+  rewardValue: "\uBC8C\uBAA9"

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02c0f5072ba61894da57aebf19661050, type: 3}
+  m_Name: 7_CowWaterTrough
+  m_EditorClassIdentifier: 
+  DataType: 0
+  index: 7
+  NameString: "\uBB3C\uD1B5"
+  DescriptionString: "\uBB3C"
+  Cost:
+  - 0
+  - 0
+  - 0
+  SellPrice: 10
+  Icon: {fileID: -4081154064787909112, guid: cb38f54f1fdf20f499d54933120731ed, type: 3}
+  IsTrigger_Collider: 0
+  type: 7
+  BuildTime: 5
+  Prefab: {fileID: 8936123644683583085, guid: 3427d02a43fa3b84e8c14bff8cbe813c, type: 3}

@@ -16,11 +16,14 @@ MonoBehaviour:
   index: 2
   NameString: "\uBC30"
   DescriptionString: 
-  Cost: 0
+  Cost:
+  - 600
+  - 0
+  - 3000
   SellPrice: 300
   Icon: {fileID: 6393717078046357689, guid: 41abd3b23eeb98d449a20e33f525783f, type: 3}
   MaxStackSize: 0
   droppedSprite: {fileID: 21300000, guid: c8972f7814a3a3c48bc0c8e54d42c411, type: 3}
   Prefab: {fileID: 1587676880496466085, guid: d082db8547fb7954c9097a7435e0721a, type: 3}
   type: 3
-  TimeToGrow: 4500
+  TimeToGrow: 900
