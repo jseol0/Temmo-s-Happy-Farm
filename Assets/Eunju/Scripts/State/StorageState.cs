@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.TextCore.Text;
 using static UnityEditor.Progress;
 
@@ -48,6 +49,13 @@ public class StorageState : IState
                 SaveManager.Instance.nowPlayer.AddFruit(character.carriedItem.index);
                 GameManager.Instance.AddTreePoint((int)character.carriedItem.SellPrice);
             }
+            else if (character.carriedItem.DataType == DataType.AnimalItemData)
+            {
+                if (character.carriedItem.index == 0)
+                    SaveManager.Instance.nowPlayer.AnimalItemCount[0]++; // Egg
+                else if (character.carriedItem.index == 1)
+                    SaveManager.Instance.nowPlayer.AnimalItemCount[1]++; // Milk
+            }
 
             // 작업 완료 처리
             if (character.droppedItem.ownerFruitTree != null)
@@ -61,13 +69,13 @@ public class StorageState : IState
             }
             character.carriedItem = null; // 아이템 내려놓음
             character.droppedItem.Release(); // 드랍된 아이템 풀로 리턴
-            character.droppedItem = null; 
+            character.droppedItem = null;
 
             character.ItemBubble.HideItemIcon();
         }
 
         yield return new WaitForSeconds(1.2f); // 저장 시간
-                                                //Debug.Log("[StorageState] 저장 완료!");
+                                               //Debug.Log("[StorageState] 저장 완료!");
 
         character.CompleteCurrentTaskAndIdle();
     }
