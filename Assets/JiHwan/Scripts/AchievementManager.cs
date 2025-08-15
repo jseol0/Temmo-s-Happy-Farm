@@ -141,7 +141,7 @@ public class AchievementManager : MonoBehaviour
                     break;
                 case RewardType.Character:
                     // UnlockManager에게 캐릭터 활성화를 요청
-                    UnlockManager.Instance.ActivateCharacter(progress.rewardValue);
+                    UnlockManager.Instance.ActivateCharacter(progress.rewardValue, true);
                     break;
                 default:
                     // 기타 (캐릭터 등)

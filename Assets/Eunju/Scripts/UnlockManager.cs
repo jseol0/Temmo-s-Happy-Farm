@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
 
 
 [System.Serializable]
@@ -12,46 +13,70 @@ public class UnlockableCharacter
 public class UnlockManager : MonoBehaviour
 {
     public static UnlockManager Instance;
-
     public CameraMover mainCameraMover;
 
     [Header("카메라 연출 설정")] 
-    [Tooltip("연출이 진행될 총 시간(초)입니다.")]
     public float focusDuration = 3f;
-
-    [Tooltip("줌인했을 때의 카메라 크기입니다. (값이 작을수록 더 많이 확대됩니다)")]
-    public float zoomSize = 4f;
+    public float zoomSize = 7f;
 
     // 인스펙터에서 잠금 해제할 모든 캐릭터 목록을 설정
     public List<UnlockableCharacter> unlockableCharacters = new List<UnlockableCharacter>();
 
     private void Awake()
     {
-        if (Instance == null) Instance = this;
+        if (Instance == null)
+        {
+            Instance = this;
+        }
         else Destroy(gameObject);
     }
 
     private void Start()
     {
-        // 게임 시작 시, 이미 달성된 도전과제가 있는지 확인하여 캐릭터를 미리 활성화
-        CheckInitialUnlocks();
+        // 도전과제 데이터 로드가 끝난 후 실행되도록
+        // SaveManager의 로드 완료 이벤트 사용
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.OnPlayerDataLoaded += RestoreCharactersFromAchievements;
+        }
     }
 
-    /// <summary>
-    /// 이름을 받아와 해당하는 캐릭터를 활성화
-    /// </summary>
-    public void ActivateCharacter(string name)
+    // 도전과제 데이터를 기반으로 캐릭터 활성화 상태를 복원
+    private void RestoreCharactersFromAchievements(PlayerData data)
+    {
+        ResetAllCharacters();
+
+        if (AchievementManager.Instance == null) return;
+
+        foreach (var progress in AchievementManager.Instance.achievementProgresses)
+        {
+            if (progress.rewardType == RewardType.Character && progress.isRewardClaimed)
+            {
+                ActivateCharacter(progress.rewardValue);
+            }
+        }
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.OnPlayerDataLoaded -= RestoreCharactersFromAchievements;
+        }
+    }
+
+    // 캐릭터 활성화
+    public void ActivateCharacter(string name, bool playCameraEffect = false)
     {
         var characterToUnlock = unlockableCharacters.Find(c => c.characterName == name);
 
         if (characterToUnlock != null && characterToUnlock.characterObject != null)
         {
-            characterToUnlock.characterObject.SetActive(true);
-            Debug.Log($"캐릭터 '{name}' 잠금 해제 및 활성화!");
-
-            if (mainCameraMover != null)
+            if (!characterToUnlock.characterObject.activeSelf)
             {
-                mainCameraMover.FocusOnTarget(characterToUnlock.characterObject.transform, focusDuration, zoomSize);
+                characterToUnlock.characterObject.SetActive(true);
+                Debug.Log($"캐릭터 '{name}' 잠금 해제 및 활성화!");
+
+                if (playCameraEffect && mainCameraMover != null)
+                {
+                    mainCameraMover.FocusOnTarget(characterToUnlock.characterObject.transform, focusDuration, zoomSize);
+                }
             }
         }
         else
@@ -60,17 +85,17 @@ public class UnlockManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// 게임 시작 시, 이미 보상을 받은 캐릭터들을 활성화 상태로 복구
-    /// </summary>
-    private void CheckInitialUnlocks()
+    // 해금 캐릭터 초기화
+    public void ResetAllCharacters()
     {
-        foreach (var progress in AchievementManager.Instance.achievementProgresses)
+        Debug.Log("모든 해금 캐릭터를 초기화합니다.");
+        foreach (var character in unlockableCharacters)
         {
-            if (progress.rewardType == RewardType.Character && progress.isRewardClaimed)
+            if (character.characterObject != null)
             {
-                ActivateCharacter(progress.rewardValue);
+                character.characterObject.SetActive(false);
             }
         }
     }
+
 }

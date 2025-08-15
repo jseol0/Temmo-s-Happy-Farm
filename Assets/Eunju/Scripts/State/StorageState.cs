@@ -2,7 +2,6 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.TextCore.Text;
-using static UnityEditor.Progress;
 
 public class StorageState : IState
 {
