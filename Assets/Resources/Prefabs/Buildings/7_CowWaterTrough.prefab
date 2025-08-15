@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2076682010866903208}
   - component: {fileID: 7018109033336486833}
   - component: {fileID: 269404153853148583}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: 7_CowWaterTrough
   m_TagString: Untagged
   m_Icon: {fileID: 0}

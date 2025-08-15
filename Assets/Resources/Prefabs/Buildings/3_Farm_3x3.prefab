@@ -233,7 +233,7 @@ GameObject:
   - component: {fileID: 1445134430674055278}
   - component: {fileID: 8397901856168365276}
   - component: {fileID: 3838196880033483758}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: 3_Farm_3x3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -335,7 +335,7 @@ MonoBehaviour:
   sr: {fileID: 1445134430674055278}
   anim: {fileID: 0}
   buildingData: {fileID: 11400000, guid: cb2bf3319b1cbc64fb7bc2df58dbb641, type: 2}
-  size: {x: 4, y: 4}
+  size: {x: 5, y: 5}
   PrefabName: 3_Farm_3x3
   interactable: 0
   outlineMat: {fileID: 2100000, guid: be9afe1e6bb0c9c47bf4c97a19eec0a3, type: 2}
