@@ -1,0 +1,50 @@
+using UnityEngine;
+
+public enum PotionType
+{
+    BlackSmallVial,
+    BlueSmallVial,
+    GoldSmallVial,
+    GreenSmallVial,
+    LimeSmallVial,
+    OrangeSmallVial,
+    PinkSmallVial,
+    PurpleSmallVial,
+    RedSmallVial,
+    TurquoiseSmallVial,
+    YellowSmallVial,
+    BlackBigVial,
+    BlueBigVial,
+    GoldBigVial,
+    GreenBigVial,
+    LimeBigVial,
+    OrangeBigVial,
+    PinkBigVial,
+    PurpleBigVial,
+    RedBigVial,
+    TurquoiseBigVial,
+    YellowBigVial,
+
+}
+[CreateAssetMenu(menuName = "Data/PotionData")]
+public class PotionData : ItemData, IDataWithKey<PotionType>
+{
+    [Header("포션 데이터")]
+    public PotionType type;
+    public float TimeToMakeForSeconds;
+    public int PriceGold;
+    public PotionType GetKey()
+    {
+        return type;
+    }
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        if (DataType != DataType.PotionData)
+        {
+            DataType = DataType.PotionData;
+            UnityEditor.EditorUtility.SetDirty(this);
+        }
+    }
+#endif
+}

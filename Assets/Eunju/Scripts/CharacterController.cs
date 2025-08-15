@@ -174,10 +174,50 @@ public class CharacterController : MonoBehaviour
         }
     }
 
-    // 행동 횟수를 증가시키는 메서드
-    public void IncrementWaterCount() { waterCount++; }
-    public void IncrementHarvestCount() { harvestCount++; }
-    public void IncrementPlantCount() { plantCount++; }
-    public void IncrementChopCount() { chopCount++; }
+    // 행동 횟수 증가
+    public void IncrementPlantCount()
+    {
+        plantCount++;
+
+        string achievementName = "씨앗을 50번 심기";
+        if (!AchievementManager.Instance.IsAchievementCompleted(achievementName))
+        {
+            plantCount++;
+            AchievementManager.Instance.AddAction(achievementName);
+        }
+    }
+    public void IncrementWaterCount() 
+    { 
+        waterCount++;
+
+        string achievementName = "밭에 물 50번 주기";
+        if (!AchievementManager.Instance.IsAchievementCompleted(achievementName))
+        {
+            waterCount++;
+            AchievementManager.Instance.AddAction(achievementName);
+        }
+    }
+    public void IncrementHarvestCount()
+    {
+        harvestCount++;
+
+        string achievementName = "수확을 50번 하기";
+        if (!AchievementManager.Instance.IsAchievementCompleted(achievementName))
+        {
+            harvestCount++;
+            AchievementManager.Instance.AddAction(achievementName);
+        }
+    }
+    public void IncrementChopCount()
+    {
+        chopCount++;
+
+        string achievementName = "벌목을 50번 하기";
+        if (!AchievementManager.Instance.IsAchievementCompleted(achievementName))
+        {
+            chopCount++;
+            AchievementManager.Instance.AddAction(achievementName);
+        }
+    }
 
 }

@@ -30,12 +30,14 @@ public class DataManager : MonoBehaviour
     [SerializeField] private List<FruitData> fruitDataList;
     [SerializeField] private List<AnimalData> animalDataList;
     [SerializeField] private List<AnimalItemData> animalItemDataList;
+    [SerializeField] private List<PotionData> potionDataList;   //포션 추가
 
     private readonly DataTable<BuildingType, BuildingData> buildingDataTable = new();
     private readonly DataTable<CropType, CropData> cropDataTable = new();
     private readonly DataTable<FruitType, FruitData> fruitDataTable = new();
     private readonly DataTable<AnimalType, AnimalData> animalDataTable = new();
     private readonly DataTable<AnimalItemType, AnimalItemData> animalItemDataTable = new();
+    private readonly DataTable<PotionType, PotionData> potionDataTable = new(); // 포션 추가
 
 #if UNITY_EDITOR
     [SerializeField] private string buildingPath = "Assets/Dohun/Data/BuildingData";
@@ -43,6 +45,7 @@ public class DataManager : MonoBehaviour
     [SerializeField] private string fruitPath = "Assets/Dohun/Data/FruitData";
     [SerializeField] private string animalPath = "Assets/Dohun/Data/AnimalData";
     [SerializeField] private string animalItemPath = "Assets/Dohun/Data/AnimalItemData";
+    [SerializeField] private string potionPath = "Assets/Dohun/Data/PotionData"; // 포션 추가
 #endif
 
     private void Awake()
@@ -65,6 +68,7 @@ public class DataManager : MonoBehaviour
         fruitDataTable.Initialize(fruitDataList);
         animalDataTable.Initialize(animalDataList);
         animalItemDataTable.Initialize(animalItemDataList);
+        potionDataTable.Initialize(potionDataList); //포션 추가
     }
 
 #if UNITY_EDITOR
@@ -80,6 +84,9 @@ public class DataManager : MonoBehaviour
         animalDataList = CustomLoadAssetFromPath<AnimalData>(animalPath);
         // 드랍된 아이템 데이터
         animalItemDataList = CustomLoadAssetFromPath<AnimalItemData>(animalItemPath);
+        // 포션 데이터
+        potionDataList = CustomLoadAssetFromPath<PotionData>(potionPath);
+
     }
 
     private List<T> CustomLoadAssetFromPath<T>(string path) where T : UnityEngine.Object
@@ -150,5 +157,17 @@ public class DataManager : MonoBehaviour
         return null;
     }
     public List<AnimalItemData> GetAnimalItemDataList() => animalItemDataList;
+
+    //포션 데이터 추가
+    public PotionData GetPotionDataList(PotionType type)
+    {
+        PotionData data;
+        if (potionDataTable.TryGetData(type, out data))
+            return data;
+
+        Debug.LogWarning($"{type} : 형태의 포션이 없습니다.");
+        return null;
+    }
+    public List<PotionData> GetPotionDataList() => potionDataList;
 
 }
