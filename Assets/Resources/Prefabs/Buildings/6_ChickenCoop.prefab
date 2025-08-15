@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 5825246467582717908}
   - component: {fileID: 8716034684878443075}
   - component: {fileID: 2405877421939231859}
-  - component: {fileID: 7573976637206435697}
-  m_Layer: 10
+  - component: {fileID: 911283832140997737}
+  m_Layer: 8
   m_Name: 6_ChickenCoop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -104,12 +104,12 @@ MonoBehaviour:
   sr: {fileID: 8716034684878443075}
   anim: {fileID: 0}
   buildingData: {fileID: 11400000, guid: 65736a5fdf057a74e88e27db4078957f, type: 2}
-  size: {x: 2, y: 2}
+  size: {x: 3, y: 3}
   PrefabName: 6_ChickenCoop
   interactable: 0
   outlineMat: {fileID: 2100000, guid: be9afe1e6bb0c9c47bf4c97a19eec0a3, type: 2}
   maxChickens: 3
---- !u!61 &7573976637206435697
+--- !u!61 &911283832140997737
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -153,5 +153,5 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 2.375}
+  m_Size: {x: 2.657992, y: 2.735991}
   m_EdgeRadius: 0

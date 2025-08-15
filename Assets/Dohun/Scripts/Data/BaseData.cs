@@ -7,6 +7,7 @@ public enum DataType
     FruitData,
     AnimalData,
     AnimalItemData,
+    PotionData, //포션 데이터 추가
 }
 public class BaseData : ScriptableObject
 {

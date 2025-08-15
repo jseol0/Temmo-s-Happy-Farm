@@ -18,6 +18,7 @@ public class PlayerData
     //작물수확
     public List<int> CropCount = new List<int>();
     public List<int> FruitCount = new List<int>();
+    public List<int> AnimalItemCount = new List<int>(); // 0 Egg , 1 Milk
 
     //해금 상태
     public List<bool> UnlockedCrops = new List<bool>();
