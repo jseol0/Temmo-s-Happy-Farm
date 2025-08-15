@@ -764,9 +764,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 224
-        y: 287
+        y: 323
         width: 13
-        height: 49
+        height: 13
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -788,7 +788,7 @@ TextureImporter:
         x: 259
         y: 287
         width: 13
-        height: 49
+        height: 14
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1573,6 +1573,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Inventory_Spritesheet_57
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 287
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ada8e5df52fe16048bafaddca2664341
+      internalID: 75966717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -1640,6 +1662,7 @@ TextureImporter:
       Inventory_Spritesheet_54: -6620080284410861869
       Inventory_Spritesheet_55: -6735036652408415455
       Inventory_Spritesheet_56: -6904782052407996511
+      Inventory_Spritesheet_57: 75966717
       Inventory_Spritesheet_6: -711142477844216320
       Inventory_Spritesheet_7: 8023002372956718957
       Inventory_Spritesheet_8: -7507832856700747662
