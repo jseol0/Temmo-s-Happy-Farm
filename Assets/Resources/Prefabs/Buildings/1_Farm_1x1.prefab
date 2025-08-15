@@ -146,7 +146,7 @@ GameObject:
   - component: {fileID: 4234826689606507076}
   - component: {fileID: 7650573206892962794}
   - component: {fileID: 8726805642953020162}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: 1_Farm_1x1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -240,7 +240,7 @@ MonoBehaviour:
   sr: {fileID: 4234826689606507076}
   anim: {fileID: 0}
   buildingData: {fileID: 11400000, guid: ebe653f24db18974f8c03f6ab5d5d54a, type: 2}
-  size: {x: 2, y: 2}
+  size: {x: 3, y: 3}
   PrefabName: 1_Farm_1x1
   interactable: 0
   outlineMat: {fileID: 2100000, guid: be9afe1e6bb0c9c47bf4c97a19eec0a3, type: 2}
