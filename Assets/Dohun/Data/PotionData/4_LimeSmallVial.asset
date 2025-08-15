@@ -28,3 +28,6 @@ MonoBehaviour:
   type: 4
   TimeToMakeForSeconds: 90
   PriceGold: 35
+  CropNames:
+  - "\uBC30\uCD94"
+  UseCropCounts: 03000000

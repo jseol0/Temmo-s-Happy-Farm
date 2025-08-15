@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   DataType: 1
   index: 5
-  NameString: 
+  NameString: "\uC544\uCFE0\uC544\uD50C\uB7FC"
   DescriptionString: 
-  Cost: 0
+  Cost: []
   SellPrice: 11
   Icon: {fileID: -4292873818880085496, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxStackSize: 0
