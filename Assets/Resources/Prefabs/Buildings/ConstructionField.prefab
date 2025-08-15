@@ -233,7 +233,7 @@ GameObject:
   - component: {fileID: 1434452259526002656}
   - component: {fileID: -8735051444233417014}
   - component: {fileID: 5630454316255474340}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: ConstructionField
   m_TagString: Untagged
   m_Icon: {fileID: 0}
