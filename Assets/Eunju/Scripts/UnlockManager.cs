@@ -13,6 +13,15 @@ public class UnlockManager : MonoBehaviour
 {
     public static UnlockManager Instance;
 
+    public CameraMover mainCameraMover;
+
+    [Header("카메라 연출 설정")] 
+    [Tooltip("연출이 진행될 총 시간(초)입니다.")]
+    public float focusDuration = 3f;
+
+    [Tooltip("줌인했을 때의 카메라 크기입니다. (값이 작을수록 더 많이 확대됩니다)")]
+    public float zoomSize = 4f;
+
     // 인스펙터에서 잠금 해제할 모든 캐릭터 목록을 설정
     public List<UnlockableCharacter> unlockableCharacters = new List<UnlockableCharacter>();
 
@@ -39,6 +48,11 @@ public class UnlockManager : MonoBehaviour
         {
             characterToUnlock.characterObject.SetActive(true);
             Debug.Log($"캐릭터 '{name}' 잠금 해제 및 활성화!");
+
+            if (mainCameraMover != null)
+            {
+                mainCameraMover.FocusOnTarget(characterToUnlock.characterObject.transform, focusDuration, zoomSize);
+            }
         }
         else
         {
