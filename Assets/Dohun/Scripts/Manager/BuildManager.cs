@@ -14,7 +14,8 @@ public class BuildManager : MonoBehaviour
     [SerializeField] private GameObject constructionField;
     [SerializeField] private float cellSize;
 
-
+    private List<CowWaterTroughController> cowBuildings = new();
+    private List<ChickenCoopController> chickenBuildings = new();
 
 
 
@@ -81,7 +82,7 @@ public class BuildManager : MonoBehaviour
     public void Build()
     {
         //
-        if(!preview.gameObject.activeSelf)
+        if(!preview.gameObject.activeSelf || !preview.CanBuild())
         {
             return;
         }
@@ -107,5 +108,52 @@ public class BuildManager : MonoBehaviour
         if (data == null)
             Debug.LogWarning($"{type} 건물의 데이터를 불러올 수 없습니다!");
         return data;
+    }
+
+    public void AddAnimalBuildling(GameObject go)
+    {
+        if (go.TryGetComponent<CowWaterTroughController>(out var cow))
+        {
+            cowBuildings.Add(cow);
+        }
+        else if (go.TryGetComponent<ChickenCoopController>(out var chicken))
+        {
+            chickenBuildings.Add(chicken);
+        }
+        else
+            Debug.Log("추가하려는 건물이 AnimalBuilding이 아님");
+    }
+
+    public bool TryAddAnimal(BaseData inputData)
+    {
+        if (inputData is not AnimalData)
+        {
+            Debug.Log("동물이 아닌 데이터");
+            return false;
+        }
+
+        var animalData = inputData as AnimalData;
+        if(animalData.Type == AnimalType.Cow)
+        {
+            for (int i = 0; i < cowBuildings.Count; i++)
+            {
+                if (cowBuildings[i].TryAddCow())
+                    return true;
+            }
+            Debug.Log("소 물통에 빈 자리 없음");
+            return false;
+        }
+        else if (animalData.Type == AnimalType.Chicken)
+        {
+            for(int i = 0; i < chickenBuildings.Count; i++)
+            {
+                if (chickenBuildings[i].TryAddChicken())
+                    return true;
+            }
+            Debug.Log("닭장에 빈 자리 없음");
+            return false;
+        }
+
+        return false;
     }
 }

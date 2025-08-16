@@ -68,6 +68,7 @@ public class ChickenCoopController : BuildingEntity
     {
         // 데이터매니저에서 닭 데이터 가져오기
         chickenData = DataManager.Instance.GetAnimalData(AnimalType.Chicken);
+        BuildManager.Instance.AddAnimalBuildling(this.gameObject);
     }
 
     protected override void Start()

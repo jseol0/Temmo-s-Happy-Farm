@@ -5457,6 +5457,7 @@ MonoBehaviour:
   isFarmCamera: 1
   storePostition: {x: -20.34, y: -9.84, z: -10}
   farmPostition: {x: 0, y: -9.84, z: -10}
+  followSmoothSpeed: 0.125
 --- !u!81 &515382960
 AudioListener:
   m_ObjectHideFlags: 0
@@ -7154,6 +7155,7 @@ MonoBehaviour:
   maxWater: 5
   currentWater: 5
   carriedItem: {fileID: 0}
+  droppedItem: {fileID: 0}
   itembubble: {fileID: 362586403}
   waterCount: 0
   harvestCount: 0
@@ -7585,6 +7587,7 @@ GameObject:
   - component: {fileID: 695931742}
   - component: {fileID: 695931740}
   - component: {fileID: 695931741}
+  - component: {fileID: 695931746}
   m_Layer: 0
   m_Name: CharacterManager
   m_TagString: Untagged
@@ -7701,6 +7704,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   StartingWell: {fileID: 16869383217705016}
   StartingStorage: {fileID: 586486106246897827}
+--- !u!114 &695931746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 695931739}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 688989903df5e7a4dac039ded477777a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainCameraMover: {fileID: 515382959}
+  focusDuration: 3
+  zoomSize: 7
+  unlockableCharacters:
+  - characterName: "\uC528\uC557"
+    characterObject: {fileID: 1385845853}
+  - characterName: "\uBB3C"
+    characterObject: {fileID: 1841020301}
+  - characterName: "\uC218\uD655"
+    characterObject: {fileID: 895118652}
+  - characterName: "\uBC8C\uBAA9"
+    characterObject: {fileID: 628826570}
 --- !u!1 &725920816
 GameObject:
   m_ObjectHideFlags: 0
@@ -9293,6 +9320,7 @@ MonoBehaviour:
   maxWater: 5
   currentWater: 5
   carriedItem: {fileID: 0}
+  droppedItem: {fileID: 0}
   itembubble: {fileID: 1021113255}
   waterCount: 0
   harvestCount: 0
@@ -19299,6 +19327,7 @@ MonoBehaviour:
   maxWater: 5
   currentWater: 5
   carriedItem: {fileID: 0}
+  droppedItem: {fileID: 0}
   itembubble: {fileID: 781407542}
   waterCount: 0
   harvestCount: 0
@@ -23553,6 +23582,7 @@ MonoBehaviour:
   maxWater: 5
   currentWater: 5
   carriedItem: {fileID: 0}
+  droppedItem: {fileID: 0}
   itembubble: {fileID: 200147523}
   waterCount: 0
   harvestCount: 0
@@ -24345,7 +24375,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4796135dfa196f945a8bb8153612ae64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 2
+  moveSpeed: 10
   stopDistance: 0.1
   debugColor: {r: 1, g: 0.9411765, b: 0.29411766, a: 1}
   anim: {fileID: 0}
@@ -24360,9 +24390,10 @@ MonoBehaviour:
     targetObject: {fileID: 0}
     isAssigned: 0
     reservedBy: {fileID: 0}
-  maxWater: 5
-  currentWater: 5
+  maxWater: 50
+  currentWater: 50
   carriedItem: {fileID: 0}
+  droppedItem: {fileID: 0}
   itembubble: {fileID: 75753479}
   waterCount: 0
   harvestCount: 0

@@ -171,7 +171,8 @@ public class Pathfinding : MonoBehaviour
 
             // FarmController 또는 CropFieldController가 있다면 다른 콜라이더와 상관없이 항상 '이동 가능'으로 판단
             if (hit.gameObject.GetComponent<FarmController>() != null ||
-                hit.gameObject.GetComponent<CropFieldController>() != null)
+                hit.gameObject.GetComponent<CropFieldController>() != null ||
+                hit.gameObject.GetComponent<ConstructionFieldController>() != null)
             {
                 continue;
             }
@@ -199,7 +200,8 @@ public class Pathfinding : MonoBehaviour
         {
             // FarmController 또는 CropFieldController는 상호작용 대상이므로 '장애물 아님'으로 판단
             if (hit.gameObject.GetComponent<FarmController>() != null ||
-                hit.gameObject.GetComponent<CropFieldController>() != null)
+                hit.gameObject.GetComponent<CropFieldController>() != null ||
+                hit.gameObject.GetComponent<ConstructionFieldController>() != null)
             {
                 continue;
             }
