@@ -11,7 +11,7 @@ public class CameraMover : MonoBehaviour
     public bool isFarmCamera = true;
 
     private Vector3 lastMousePosition;
-    //offset°ªÀ» Á¶Á¤ÇØÁÖ¾î¾ß ÇÕ´Ï´Ù
+    //offsetê°’ì„ ì¡°ì •í•´ì£¼ì–´ì•¼ í•©ë‹ˆë‹¤
     [SerializeField]
     private Vector3 storePostition = new Vector3(-20.34f, -9.84f, -10f);
     [SerializeField]
@@ -26,13 +26,13 @@ public class CameraMover : MonoBehaviour
 
         float vertical = Input.GetAxisRaw("Vertical");
 
-        // ¹æÇâÅ°·Î À§Ä¡ ÀÌµ¿
+        // ë°©í–¥í‚¤ë¡œ ìœ„ì¹˜ ì´ë™
         if (vertical != 0)
         {
             transform.position += new Vector3(0f, vertical * moveSpeed * Time.deltaTime, 0f);
         }
 
-        // ¸¶¿ì½º·Î À§Ä¡ ÀÌµ¿
+        // ë§ˆìš°ìŠ¤ë¡œ ìœ„ì¹˜ ì´ë™
         if (Input.GetMouseButtonDown(1))
         {
             lastMousePosition = Input.mousePosition;
@@ -50,34 +50,38 @@ public class CameraMover : MonoBehaviour
 
     public void ChangeCameraPosition()
     {
+        //if (SaveManager.Instance.nowPlayer.UnlockedCrops[1] == true)
         if (isFocusing) return;
 
         if (isFarmCamera)
         {
-            transform.position = storePostition;
-            tabEvent.ShowStoreTab();
-            tabEvent.SetTabPosX(isFarmCamera);
+            if (isFarmCamera)
+            {
+                transform.position = storePostition;
+                tabEvent.ShowStoreTab();
+                tabEvent.SetTabPosX(isFarmCamera);
 
-            // 1ÇÁ·¹ÀÓ µÚ¿¡ Ä«¸Ş¶ó ºä Á¶Á¤
-            StartCoroutine(DelayedCameraUpdate(6f));
+                // 1í”„ë ˆì„ ë’¤ì— ì¹´ë©”ë¼ ë·° ì¡°ì •
+                StartCoroutine(DelayedCameraUpdate(6f));
 
-            isFarmCamera = false;
-        }
-        else
-        {
-            transform.position = farmPostition;
-            tabEvent.ShowFarmTab();
-            tabEvent.SetTabPosX(isFarmCamera);
+                isFarmCamera = false;
+            }
+            else
+            {
+                transform.position = farmPostition;
+                tabEvent.ShowFarmTab();
+                tabEvent.SetTabPosX(isFarmCamera);
 
-            StartCoroutine(DelayedCameraUpdate(15f));
+                StartCoroutine(DelayedCameraUpdate(15f));
 
-            isFarmCamera = true;
+                isFarmCamera = true;
+            }
         }
     }
 
     private IEnumerator DelayedCameraUpdate(float newSize)
     {
-        yield return null; // 1ÇÁ·¹ÀÓ ´ë±â
+        yield return null; // 1í”„ë ˆì„ ëŒ€ê¸°
         if (screenRatioManager != null)
         {
             screenRatioManager.baseOrthographicSize = newSize;
@@ -87,7 +91,7 @@ public class CameraMover : MonoBehaviour
 
     public void FocusOnTarget(Transform focusTarget, float duration, float zoomSize)
     {
-        // ÀÌ¹Ì ´Ù¸¥ ¿¬Ãâ ÁßÀÌ¸é ½ÇÇàÇÏÁö ¾ÊÀ½
+        // ì´ë¯¸ ë‹¤ë¥¸ ì—°ì¶œ ì¤‘ì´ë©´ ì‹¤í–‰í•˜ì§€ ì•ŠìŒ
         if (isFocusing) return;
 
         StartCoroutine(FocusRoutine(focusTarget, duration, zoomSize));
@@ -97,36 +101,36 @@ public class CameraMover : MonoBehaviour
     {
         isFocusing = true;
 
-        // ¿¬Ãâ Àü ¿ø·¡ »óÅÂ¸¦ ±â¾ï
+        // ì—°ì¶œ ì „ ì›ë˜ ìƒíƒœë¥¼ ê¸°ì–µ
         Vector3 originalPosition = transform.position;
         float originalSize = screenRatioManager.baseOrthographicSize;
 
-        // DOTweenÀ» »ç¿ëÇÏ¿© 1ÃÊ µ¿¾È ºÎµå·´°Ô ÁÜÀÎ
+        // DOTweenì„ ì‚¬ìš©í•˜ì—¬ 1ì´ˆ ë™ì•ˆ ë¶€ë“œëŸ½ê²Œ ì¤Œì¸
         DOTween.To(() => screenRatioManager.baseOrthographicSize,
                    x => screenRatioManager.baseOrthographicSize = x,
                    zoomSize, 1f)
                    .OnUpdate(() => screenRatioManager.UpdateCameraView())
                    .SetEase(Ease.OutCubic);
 
-        // ¿¬ÃâÀÌ ÁøÇàµÇ´Â ÀüÃ¼ ½Ã°£(duration)À» ±â·ÏÇÒ Å¸ÀÌ¸Ó
+        // ì—°ì¶œì´ ì§„í–‰ë˜ëŠ” ì „ì²´ ì‹œê°„(duration)ì„ ê¸°ë¡í•  íƒ€ì´ë¨¸
         float timer = 0f;
 
-        // ÁöÁ¤µÈ ½Ã°£(duration) µ¿¾È ¸Å ÇÁ·¹ÀÓ Å¸°ÙÀ» µû¶ó°¨
+        // ì§€ì •ëœ ì‹œê°„(duration) ë™ì•ˆ ë§¤ í”„ë ˆì„ íƒ€ê²Ÿì„ ë”°ë¼ê°
         while (timer < duration)
         {
-            if (focusTarget != null) // Å¸°ÙÀÌ »ç¶óÁö´Â °æ¿ì¸¦ ´ëºñ
+            if (focusTarget != null) // íƒ€ê²Ÿì´ ì‚¬ë¼ì§€ëŠ” ê²½ìš°ë¥¼ ëŒ€ë¹„
             {
-                // ¸ñÇ¥ À§Ä¡ °è»ê (Ä«¸Ş¶óÀÇ z°ªÀº À¯Áö)
+                // ëª©í‘œ ìœ„ì¹˜ ê³„ì‚° (ì¹´ë©”ë¼ì˜ zê°’ì€ ìœ ì§€)
                 Vector3 targetPos = new Vector3(focusTarget.position.x, focusTarget.position.y, transform.position.z);
-                // Lerp¸¦ »ç¿ëÇØ ºÎµå·´°Ô Å¸°ÙÀÇ À§Ä¡·Î ÀÌµ¿
+                // Lerpë¥¼ ì‚¬ìš©í•´ ë¶€ë“œëŸ½ê²Œ íƒ€ê²Ÿì˜ ìœ„ì¹˜ë¡œ ì´ë™
                 transform.position = Vector3.Lerp(transform.position, targetPos, followSmoothSpeed);
             }
 
             timer += Time.deltaTime;
-            yield return null; // ´ÙÀ½ ÇÁ·¹ÀÓ±îÁö ´ë±â
+            yield return null; // ë‹¤ìŒ í”„ë ˆì„ê¹Œì§€ ëŒ€ê¸°
         }
 
-        // ´Ù½Ã 1ÃÊ µ¿¾È ¿ø·¡ ÁÜÀ¸·Î º¹±Í
+        // ë‹¤ì‹œ 1ì´ˆ ë™ì•ˆ ì›ë˜ ì¤Œìœ¼ë¡œ ë³µê·€
         transform.DOMove(originalPosition, 1f).SetEase(Ease.OutCubic);
         DOTween.To(() => screenRatioManager.baseOrthographicSize,
                    x => screenRatioManager.baseOrthographicSize = x,
@@ -134,7 +138,7 @@ public class CameraMover : MonoBehaviour
                    .OnUpdate(() => screenRatioManager.UpdateCameraView())
                    .SetEase(Ease.OutCubic);
 
-        // ÁÜ¾Æ¿ô ¾Ö´Ï¸ŞÀÌ¼ÇÀÌ ³¡³¯ ¶§±îÁö 1ÃÊ ´ë±â
+        // ì¤Œì•„ì›ƒ ì• ë‹ˆë©”ì´ì…˜ì´ ëë‚  ë•Œê¹Œì§€ 1ì´ˆ ëŒ€ê¸°
         yield return new WaitForSeconds(1f);
 
         isFocusing = false;
