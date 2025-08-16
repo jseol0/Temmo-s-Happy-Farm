@@ -32,6 +32,19 @@ public class KettleController : MonoBehaviour, ISaveable
         public int PotionIndex;
     }
 
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
+    }
+
     private void Update()
     {
         if (isMaking)

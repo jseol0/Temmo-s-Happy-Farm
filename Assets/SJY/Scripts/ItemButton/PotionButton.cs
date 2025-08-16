@@ -32,6 +32,10 @@ public class PotionButton : ItemButton
             {
                 KettleController.Instance.StartMakePotion(potionData);
             }
+            else
+            {
+                Debug.LogWarning("포션 제작에 필요한 재료가 부족합니다.");
+            }
         }
     }
 
@@ -48,8 +52,16 @@ public class PotionButton : ItemButton
         // 현재 PlayerData에 구독 + 최신 값 동기화
         if (SaveManager.Instance != null && SaveManager.Instance.nowPlayer != null)
         {
-            SaveManager.Instance.nowPlayer.OnPotionCountChanged += HandleCropCountChanged;
+            SaveManager.Instance.nowPlayer.OnPotionCountChanged += HandlePotionCountChanged;
             currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[baseData.index].ToString();
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (SaveManager.Instance != null && SaveManager.Instance.nowPlayer != null)
+        {
+            SaveManager.Instance.nowPlayer.OnPotionCountChanged -= HandlePotionCountChanged;
         }
     }
 
@@ -82,12 +94,12 @@ public class PotionButton : ItemButton
 
     private void HandlePlayerDataLoaded(PlayerData playerData)
     {
-        playerData.OnPotionCountChanged += HandleCropCountChanged;
+        playerData.OnPotionCountChanged += HandlePotionCountChanged;
 
         currentCount.text = playerData.PotionCount[baseData.index].ToString();
     }
 
-    private void HandleCropCountChanged(int index)
+    private void HandlePotionCountChanged(int index)
     {
         if (baseData.index == index)
         {
