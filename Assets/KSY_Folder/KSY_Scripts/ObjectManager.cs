@@ -130,7 +130,7 @@ public class ObjectManager : MonoBehaviour
         selectedObject = obj;
         placementUI.gameObject.SetActive(true);
         placementUI.FollowTarget(obj.transform);
-        placementUI.SetupButtons(obj, MoveObject, ConfirmPlacement, DeleteObject);
+        placementUI.SetupButtons(obj,  ConfirmPlacement, DeleteObject);
     }
 
     void MoveObject(GameObject obj)
