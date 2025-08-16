@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PotionButton : ItemButton
+public class PotionButton1 : ItemButton
 {
     [Header("포션")]
     public TextMeshProUGUI currentCount;
