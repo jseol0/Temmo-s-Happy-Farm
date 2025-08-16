@@ -29,10 +29,10 @@ MonoBehaviour:
   TimeToMakeForSeconds: 600
   PriceGold: 345
   CropNames:
-  - "\uAC00\uC9C0"
-  - "\uC0AC\uACFC"
-  - "\uB2EC\uAC40"
-  - "\uC6B0\uC720"
+  - EggPlant
+  - Apple
+  - Egg
+  - Milk
   UseCropCounts: 1e000000030000000100000001000000
   RequiredCrops:
   - {fileID: 11400000, guid: 000b5f86b68b95242a31672a34a88864, type: 2}

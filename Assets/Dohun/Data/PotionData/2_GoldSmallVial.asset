@@ -29,8 +29,8 @@ MonoBehaviour:
   TimeToMakeForSeconds: 60
   PriceGold: 23
   CropNames:
-  - "\uAC00\uC9C0"
-  - "\uC0AC\uACFC"
+  - EggPlant
+  - Apple
   UseCropCounts: 0300000001000000
   RequiredCrops:
   - {fileID: 11400000, guid: 000b5f86b68b95242a31672a34a88864, type: 2}

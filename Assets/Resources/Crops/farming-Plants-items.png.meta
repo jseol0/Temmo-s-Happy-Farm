@@ -711,7 +711,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Lumirose
+      name: LumiRose
       rect:
         serializedVersion: 2
         x: 16
@@ -891,7 +891,7 @@ TextureImporter:
       EggPlant: 9158497917273618566
       EggPlantSeed: -3873690624852436281
       EmptySeed: 8360184974953933675
-      Lumirose: -6803644669709754648
+      LumiRose: -6803644669709754648
       LumiroseSeed: 8952335624232391845
       NapaCabbage: 6895149698704476563
       NapaCabbageSeed: 8734304156336022443

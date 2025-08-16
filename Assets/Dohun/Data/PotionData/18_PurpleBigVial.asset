@@ -29,9 +29,9 @@ MonoBehaviour:
   TimeToMakeForSeconds: 1350
   PriceGold: 918
   CropNames:
-  - "\uBB34"
-  - "\uB2EC\uAC40"
-  - "\uC6B0\uC720"
+  - Radish
+  - Egg
+  - Milk
   UseCropCounts: 1e0000000100000001000000
   RequiredCrops:
   - {fileID: 11400000, guid: f243d5c6750e4964ba554b6316f4b87f, type: 2}

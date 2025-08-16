@@ -29,8 +29,8 @@ MonoBehaviour:
   TimeToMakeForSeconds: 165
   PriceGold: 65
   CropNames:
-  - "\uD37C\uD50C\uB9C1"
-  - "\uBC30"
+  - Purpling
+  - Pear
   UseCropCounts: 0200000001000000
   RequiredCrops:
   - {fileID: 11400000, guid: bb1f4d74a59f24b47942c5cf51ffbed5, type: 2}
