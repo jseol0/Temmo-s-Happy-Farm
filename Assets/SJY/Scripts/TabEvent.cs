@@ -67,7 +67,7 @@ public class TabEvent : MonoBehaviour
         Tab selected = tabController.GetSelectedTab();
         if (selected != null)
         {
-            selected = tabController.GetTab(7);         //StorePage
+            selected = tabController.GetTab(8);         //StorePage
             selected.Select();
             selected.NotifyPage();
         }
