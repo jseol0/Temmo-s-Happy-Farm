@@ -1526,6 +1526,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1634862142}
     m_Modifications:
+    - target: {fileID: 2413055650822524739, guid: abd5ed2a0dd68744faf190642e9d9412, type: 3}
+      propertyPath: m_SortingOrder
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 5451576658981959290, guid: abd5ed2a0dd68744faf190642e9d9412, type: 3}
       propertyPath: m_Name
       value: BuildingPreview
