@@ -82,7 +82,7 @@ public class BuildManager : MonoBehaviour
     public void Build()
     {
         //
-        if(!preview.gameObject.activeSelf)
+        if(!preview.gameObject.activeSelf || !preview.CanBuild())
         {
             return;
         }
