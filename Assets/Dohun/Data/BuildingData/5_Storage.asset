@@ -21,7 +21,7 @@ MonoBehaviour:
   - 0
   - 0
   SellPrice: 0
-  Icon: {fileID: 8781539329537036533, guid: 650c7af04dfea474694fe4911ad8beb2, type: 3}
+  Icon: {fileID: -6433847079836243096, guid: b11abf0d89af1ff468343324e55fecd5, type: 3}
   IsTrigger_Collider: 0
   type: 5
   BuildTime: 5

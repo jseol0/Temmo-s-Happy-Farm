@@ -1,6 +1,5 @@
 ﻿using System;
 using System.IO;
-using TMPro;
 using UnityEngine;
 
 public class StartUI : MonoBehaviour

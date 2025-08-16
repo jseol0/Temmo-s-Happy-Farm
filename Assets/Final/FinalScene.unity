@@ -6483,7 +6483,7 @@ GameObject:
   - component: {fileID: 564326209}
   - component: {fileID: 564326207}
   - component: {fileID: 564326206}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: House
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9825,7 +9825,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   startingPoint: {fileID: 711570124}
-  moveSpeed: 10
+  moveSpeed: 2
   stopDistance: 0.1
   debugColor: {r: 1, g: 0.9411765, b: 0.29411766, a: 1}
   anim: {fileID: 0}
@@ -9840,8 +9840,8 @@ MonoBehaviour:
     targetObject: {fileID: 0}
     isAssigned: 0
     reservedBy: {fileID: 0}
-  maxWater: 50
-  currentWater: 50
+  maxWater: 5
+  currentWater: 5
   carriedItem: {fileID: 0}
   droppedItem: {fileID: 0}
   itembubble: {fileID: 37410576}
@@ -33677,7 +33677,7 @@ GameObject:
   - component: {fileID: 16869383217705016}
   - component: {fileID: 8844328591132587510}
   - component: {fileID: 4143946302772252159}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: 0_Well
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33750,7 +33750,7 @@ GameObject:
   - component: {fileID: 586486106246897827}
   - component: {fileID: 2158398273290429456}
   - component: {fileID: 4416662824962632356}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Storage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
