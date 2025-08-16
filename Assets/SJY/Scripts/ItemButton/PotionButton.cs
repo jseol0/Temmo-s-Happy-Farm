@@ -51,7 +51,7 @@ public class PotionButton : ItemButton
         if (data.DataType == DataType.PotionData)
         {
             PotionData potionData = (PotionData)data;
-            currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[data.index].ToString(); ;
+            //currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[data.index].ToString(); ;
             point.text = potionData.PriceGold.ToString();
             growTime.text = ((int)potionData.TimeToMakeForSeconds / 60).ToString() + "M " + ((int)potionData.TimeToMakeForSeconds % 60).ToString() + "S";
 
@@ -67,6 +67,8 @@ public class PotionButton : ItemButton
             //        ingredient[i].gameObject.SetActive(false);
             //    }
             //}
+
+            SetIngredient(potionData);
         }
         else
         {
@@ -83,9 +85,6 @@ public class PotionButton : ItemButton
         //}
     }
 
-
-
-
     private void HandlePlayerDataLoaded(PlayerData playerData)
     {
         playerData.OnPotionCountChanged += HandleCropCountChanged;
@@ -99,5 +98,22 @@ public class PotionButton : ItemButton
         {
             currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[baseData.index].ToString();
         }
+    }
+
+    private void SetIngredient(PotionData potionData)
+    {
+        if (potionData.RequiredCrops != null && potionData.RequiredCrops.Count > 0)
+        {
+            for (int i = 0; i < ingredient.Count; i++)
+            {
+                if (i < potionData.RequiredCrops.Count)
+                    ingredient[i].sprite = potionData.RequiredCrops[i].Icon;
+                else
+                {
+                    ingredient[i].gameObject.SetActive(false);
+                }
+            }
+        }
+
     }
 }
