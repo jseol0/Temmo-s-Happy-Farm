@@ -330,7 +330,7 @@ GameObject:
   - component: {fileID: 818981476907408277}
   - component: {fileID: 5773711082048847904}
   - component: {fileID: 7395627757622824817}
-  - component: {fileID: 6276596468174945750}
+  - component: {fileID: 4032630667421703674}
   m_Layer: 5
   m_Name: PotionButton
   m_TagString: Untagged
@@ -403,7 +403,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 0.2
---- !u!114 &6276596468174945750
+--- !u!114 &4032630667421703674
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -412,31 +412,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 2244166494818973433}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4240cdc3f7f21048bc4506a1764eae6, type: 3}
+  m_Script: {fileID: 11500000, guid: fb55200e50411da42aa766dd708fcfd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemImage: {fileID: 995960273003463193}
-  mouseOnImage: {fileID: 1470996554587344893}
-  lockImage: {fileID: 1523325595050725831}
-  itemName: {fileID: 6372620840861798458}
+  itemImage: {fileID: 0}
+  mouseOnImage: {fileID: 0}
+  lockImage: {fileID: 0}
+  itemName: {fileID: 0}
   toolTip: {fileID: 0}
   isLocked: 0
   isFollowing: 0
   followOffset: {x: 50, y: -50}
   followImage: {fileID: 0}
-  madeTime: {fileID: 4942185373641930693}
+  madeTime: {fileID: 0}
   ingredients:
   - {fileID: 5657056323417981417}
-  - {fileID: 9042378345514137297}
-  - {fileID: 109299898362692546}
-  - {fileID: 371484057062423078}
-  ingredientCounts:
-  - {fileID: 300791392117440002}
-  - {fileID: 2002273338351977285}
-  - {fileID: 6810234062641300381}
-  - {fileID: 662281651667302369}
-  milkIcon: {fileID: 6701704476675762469, guid: 29028d62fe60bcd4e80452dedead10e9, type: 3}
-  eggIcon: {fileID: -290849068421539609, guid: 80820618c91ee0645ac34c46f61e1e82, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  ingredientCounts: []
+  milkIcon: {fileID: 0}
+  eggIcon: {fileID: 0}
 --- !u!1 &2446791912263950529
 GameObject:
   m_ObjectHideFlags: 0

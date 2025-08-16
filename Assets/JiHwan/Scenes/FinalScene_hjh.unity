@@ -310,11 +310,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b8275e0bfbfb91d4596ea976f856927f, type: 2}
   animalDataList: []
   animalItemDataList: []
+  potionDataList: []
   buildingPath: Assets/Dohun/Data/BuildingData
   cropPath: Assets/Dohun/Data/CropData
   fruitPath: Assets/Dohun/Data/FruitData
   animalPath: Assets/Dohun/Data/AnimalData
   animalItemPath: Assets/Dohun/Data/AnimalItemData
+  potionPath: Assets/Dohun/Data/PotionData
 --- !u!4 &19575202
 Transform:
   m_ObjectHideFlags: 0
@@ -4462,6 +4464,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b4c0fd8c522a0504cb8aa979c104cc3f, type: 2}
   - {fileID: 11400000, guid: edcd869cc5be7bd41bcb0ed061221f51, type: 2}
   - {fileID: 11400000, guid: b8275e0bfbfb91d4596ea976f856927f, type: 2}
+  scrollRect: {fileID: 0}
   mouseFollowImage: {fileID: 0}
 --- !u!114 &323706259
 MonoBehaviour:
@@ -6979,6 +6982,7 @@ MonoBehaviour:
   isFarmCamera: 1
   storePostition: {x: -20.34, y: -9.84, z: -10}
   farmPostition: {x: 0, y: -9.84, z: -10}
+  followSmoothSpeed: 0.125
 --- !u!81 &515382960
 AudioListener:
   m_ObjectHideFlags: 0
@@ -7406,7 +7410,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &555330366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7751,6 +7755,7 @@ MonoBehaviour:
   itemButtonPrefab: {fileID: 2244166494818973433, guid: 7e2e02e753d1ac94b9c970eeb78491e8, type: 3}
   buildingObectPrefab: {fileID: 0}
   itemDataList: []
+  scrollRect: {fileID: 0}
   mouseFollowImage: {fileID: 0}
 --- !u!114 &570565674
 MonoBehaviour:
@@ -9421,6 +9426,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: bb1f4d74a59f24b47942c5cf51ffbed5, type: 2}
   - {fileID: 11400000, guid: 1ad871bb07cfc9749b8cec2aef73c079, type: 2}
   - {fileID: 11400000, guid: 1c4be15d3e22a3b48880b3e2cb92ea21, type: 2}
+  scrollRect: {fileID: 0}
   mouseFollowImage: {fileID: 0}
 --- !u!114 &742154562
 MonoBehaviour:
@@ -11413,6 +11419,7 @@ MonoBehaviour:
   itemButtonPrefab: {fileID: 2244166494818973433, guid: a218a9a084e907f4f9a6d2ec40ef4f08, type: 3}
   buildingObectPrefab: {fileID: 0}
   itemDataList: []
+  scrollRect: {fileID: 0}
   mouseFollowImage: {fileID: 0}
 --- !u!114 &868058153
 MonoBehaviour:
@@ -23588,6 +23595,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a7d036b7457ccd0479fbdc97f7353e58, type: 2}
   - {fileID: 11400000, guid: 08208d3c9a5e08541a466ad782caf73c, type: 2}
   - {fileID: 11400000, guid: ebe653f24db18974f8c03f6ab5d5d54a, type: 2}
+  scrollRect: {fileID: 0}
   mouseFollowImage: {fileID: 0}
 --- !u!114 &1285711744
 MonoBehaviour:
@@ -26948,6 +26956,8 @@ MonoBehaviour:
     achievementProgresses: []
     CropCount: 
     FruitCount: 
+    AnimalItemCount: 0000000000000000
+    PotionCount: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
     UnlockedCrops: 0100000000000000000000000000
     UnlockedFruits: 01000000
   path: 
