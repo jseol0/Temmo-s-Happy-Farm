@@ -108,6 +108,9 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
                     followImage.gameObject.SetActive(true);
                 }
                 break;
+            case DataType.AnimalData:
+                TryBuyAnimal();
+                break;
         }
     }
 
@@ -150,5 +153,10 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
                     GameManager.Instance.SpendTreePoint(costValue);
             }
         }
+    }
+
+    private bool TryBuyAnimal()
+    {
+        return BuildManager.Instance.TryAddAnimal(baseData);
     }
 }
