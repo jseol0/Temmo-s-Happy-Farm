@@ -651,7 +651,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemImage: {fileID: 995960273003463193}
   mouseOnImage: {fileID: 0}
-  lockImage: {fileID: 0}
+  lockImage: {fileID: 1523325595050725831}
   itemName: {fileID: 6372620840861798458}
   toolTip: {fileID: 0}
   isLocked: 0
@@ -1471,7 +1471,7 @@ MonoBehaviour:
   onValueChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_IsOn: 1
+  m_IsOn: 0
 --- !u!1 &5553980036118939055
 GameObject:
   m_ObjectHideFlags: 0

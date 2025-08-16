@@ -22,7 +22,8 @@ public class PotionButton : ItemButton
         if (createToggle.isOn)
         {
             // 재료 체크
-            // 제작
+
+            //kettleController.StartMakePotion()
         }
     }
 
@@ -50,7 +51,7 @@ public class PotionButton : ItemButton
         if (data.DataType == DataType.PotionData)
         {
             PotionData potionData = (PotionData)data;
-            //currentCount.text = potionData.CurrentCount.ToString();
+            currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[data.index].ToString(); ;
             point.text = potionData.PriceGold.ToString();
             growTime.text = ((int)potionData.TimeToMakeForSeconds / 60).ToString() + "M " + ((int)potionData.TimeToMakeForSeconds % 60).ToString() + "S";
 

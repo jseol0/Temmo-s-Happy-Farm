@@ -111,18 +111,24 @@ public class GameManager : MonoBehaviour
 
     public void SpendGold(int value)
     {
+        if (SaveManager.Instance.nowPlayer.gold - value < 0)
+            return;
         SaveManager.Instance.nowPlayer.gold -= value;
         playerInfoUI.UpdateInfo();
     }
 
     public void SpendCropPoint(int value)
     {
+        if (SaveManager.Instance.nowPlayer.cropPoint - value < 0)
+            return;
         SaveManager.Instance.nowPlayer.cropPoint -= value;
         playerInfoUI.UpdateInfo();
     }
 
     public void SpendTreePoint(int value)
     {
+        if (SaveManager.Instance.nowPlayer.treePoint - value < 0)
+            return;
         SaveManager.Instance.nowPlayer.treePoint -= value;
         playerInfoUI.UpdateInfo();
     }
