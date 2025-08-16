@@ -26,6 +26,7 @@ public class PoolManager : MonoBehaviour
         }
     }
     private static PoolManager instance;
+    private bool isResetting = false;
 
     private void Awake()
     {
@@ -74,10 +75,45 @@ public class PoolManager : MonoBehaviour
         {
             pools[key].Return(obj);
         }
+        
         else
         {
             GameObject.Destroy(obj);
         }
     }
+
+    public void ResetPool()
+    {
+        if (isResetting) return;
+
+        isResetting = true;
+
+        try
+        {
+            int count = transform.childCount;
+            List<GameObject> toDestroy = new(count);
+
+            for (int i = 0; i < count; i++)
+            {
+                toDestroy.Add(transform.GetChild(i).gameObject);
+            }
+
+            foreach (var go in toDestroy)
+            {
+                if (go != null)
+                    Destroy(go);
+            }
+
+            pools.Clear();
+
+        }
+        finally
+        {
+            isResetting = false;
+        }
+
+    }
+
+    
 
 }

@@ -87,6 +87,13 @@ public class ChickenCoopController : BuildingEntity
         }
     }
 
+    private void OnDestroy()
+    {
+        foreach(var chicken in chickens)
+        {
+            Destroy(chicken.gameObject);
+        }
+    }
 
 
 }
