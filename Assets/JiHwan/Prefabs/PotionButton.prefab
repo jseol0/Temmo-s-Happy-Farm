@@ -330,7 +330,7 @@ GameObject:
   - component: {fileID: 818981476907408277}
   - component: {fileID: 5773711082048847904}
   - component: {fileID: 7395627757622824817}
-  - component: {fileID: 4032630667421703674}
+  - component: {fileID: 7231610826279255272}
   m_Layer: 5
   m_Name: PotionButton
   m_TagString: Untagged
@@ -403,7 +403,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 0.2
---- !u!114 &4032630667421703674
+--- !u!114 &7231610826279255272
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -415,10 +415,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb55200e50411da42aa766dd708fcfd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemImage: {fileID: 0}
+  itemImage: {fileID: 995960273003463193}
   mouseOnImage: {fileID: 0}
-  lockImage: {fileID: 0}
-  itemName: {fileID: 0}
+  lockImage: {fileID: 1523325595050725831}
+  itemName: {fileID: 6372620840861798458}
   toolTip: {fileID: 0}
   isLocked: 0
   isFollowing: 0
@@ -427,11 +427,16 @@ MonoBehaviour:
   madeTime: {fileID: 0}
   ingredients:
   - {fileID: 5657056323417981417}
-  - {fileID: 0}
-  - {fileID: 0}
-  ingredientCounts: []
-  milkIcon: {fileID: 0}
-  eggIcon: {fileID: 0}
+  - {fileID: 9042378345514137297}
+  - {fileID: 109299898362692546}
+  - {fileID: 371484057062423078}
+  ingredientCounts:
+  - {fileID: 300791392117440002}
+  - {fileID: 2002273338351977285}
+  - {fileID: 6810234062641300381}
+  - {fileID: 662281651667302369}
+  milkIcon: {fileID: 6701704476675762469, guid: 29028d62fe60bcd4e80452dedead10e9, type: 3}
+  eggIcon: {fileID: 3615798674218886836, guid: ffa7993068efd6642a58c27b8b44c128, type: 3}
 --- !u!1 &2446791912263950529
 GameObject:
   m_ObjectHideFlags: 0
