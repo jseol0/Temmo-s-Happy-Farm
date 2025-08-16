@@ -37,6 +37,9 @@ public class PotionData : ItemData, IDataWithKey<PotionType>
     public List<string> CropNames;
     public List<int> UseCropCounts;
 
+    // CropData를 직접 참조하는 필드 추가
+    public List<BaseData> RequiredCrops;
+
 
 
     public PotionType GetKey()

@@ -97,7 +97,7 @@ public class PreviewController : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    private bool CanBuild()
+    public bool CanBuild()
     {
         Bounds bound = col.bounds;
         bound.Expand(-1e-3f);

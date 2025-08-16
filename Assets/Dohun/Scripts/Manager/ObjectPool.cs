@@ -30,7 +30,7 @@ public class ObjectPool
     private Transform parent;
 
     // ,생성자 : 프리팹과 초기 크기를 받아 풀 초기화
-
+ 
     public ObjectPool(GameObject prefab, int initialSize, Transform parent = null)
     {
         this.prefab = prefab;
@@ -71,5 +71,6 @@ public class ObjectPool
         pool.Enqueue(obj);
         obj.SetActive(false);
     }
+
 
 }

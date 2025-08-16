@@ -16,7 +16,7 @@ public class TabEvent : MonoBehaviour
     public GameObject[] storeTabs;
 
     public int[] farmPosX = { -400, -267, -134, 0, 134, 267, 400 };
-    public int[] storePosX = { -400, -240, -80, 80, 240, 400 };
+    public int[] storePosX = { -400, -200, 0, 200, 400 };
 
     private void Start()
     {
@@ -67,7 +67,7 @@ public class TabEvent : MonoBehaviour
         Tab selected = tabController.GetSelectedTab();
         if (selected != null)
         {
-            selected = tabController.GetTab(7);         //StorePage
+            selected = tabController.GetTab(8);         //StorePage
             selected.Select();
             selected.NotifyPage();
         }

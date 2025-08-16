@@ -28,3 +28,14 @@ MonoBehaviour:
   type: 16
   TimeToMakeForSeconds: 1050
   PriceGold: 585
+  CropNames:
+  - "\uBCBC"
+  - "\uC624\uB80C\uC9C0"
+  - "\uB2EC\uAC40"
+  - "\uC6B0\uC720"
+  UseCropCounts: 1e000000030000000100000001000000
+  RequiredCrops:
+  - {fileID: 11400000, guid: 53537374d3d574a4a908afb370373baf, type: 2}
+  - {fileID: 11400000, guid: b4c0fd8c522a0504cb8aa979c104cc3f, type: 2}
+  - {fileID: 11400000, guid: 4f10c3e9f86812741bca01c54a66e042, type: 2}
+  - {fileID: 11400000, guid: 2653d7f4f13fb304cbaf2c00fd197519, type: 2}

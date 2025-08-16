@@ -15,6 +15,7 @@ public class CharacterController : MonoBehaviour
 {
     // 캐릭터 기본 설정
     [Header("캐릭터 기본 설정")]
+    public Transform startingPoint;                  // main 캐릭터 시작 위치
     public float moveSpeed = 1.6f;                   // 캐릭터 이동 속도
     public float stopDistance = 0.1f;                // 목표 도착 판정 거리
     public Color debugColor = Color.white;           // 캐릭터마다 할당할 디버그 색상
@@ -42,24 +43,10 @@ public class CharacterController : MonoBehaviour
     [SerializeField] private ItemBubbleController itembubble;
     public ItemBubbleController ItemBubble => itembubble;
 
-    // 행동 횟수 기록 변수들
-    [Header("행동 횟수 기록")]
-    [SerializeField] private int waterCount;
-    [SerializeField] private int harvestCount;
-    [SerializeField] private int plantCount;
-    [SerializeField] private int chopCount;
-
     // idle 상태 설정
     [Header("idle 상태 설정")]
     [Range(0, 5)] public float maxIdleTime = 3f;     // 랜덤 이동 전 대기 시간
     public float randomMoveRadius = 5f;              // 랜덤 이동 범위
-
-
-    // 외부에서 읽기만 가능한 public 속성으로 유지
-    public int WaterCount => waterCount;
-    public int HarvestCount => harvestCount;
-    public int PlantCount => plantCount;
-    public int ChopCount => chopCount;
 
     private IState currentState;
 
@@ -177,47 +164,56 @@ public class CharacterController : MonoBehaviour
     // 행동 횟수 증가
     public void IncrementPlantCount()
     {
-        plantCount++;
-
         string achievementName = "씨앗을 50번 심기";
         if (!AchievementManager.Instance.IsAchievementCompleted(achievementName))
         {
-            plantCount++;
             AchievementManager.Instance.AddAction(achievementName);
         }
     }
     public void IncrementWaterCount() 
-    { 
-        waterCount++;
-
+    {
         string achievementName = "밭에 물 50번 주기";
         if (!AchievementManager.Instance.IsAchievementCompleted(achievementName))
         {
-            waterCount++;
             AchievementManager.Instance.AddAction(achievementName);
         }
     }
     public void IncrementHarvestCount()
     {
-        harvestCount++;
-
         string achievementName = "수확을 50번 하기";
         if (!AchievementManager.Instance.IsAchievementCompleted(achievementName))
         {
-            harvestCount++;
             AchievementManager.Instance.AddAction(achievementName);
         }
     }
     public void IncrementChopCount()
     {
-        chopCount++;
-
         string achievementName = "벌목을 50번 하기";
         if (!AchievementManager.Instance.IsAchievementCompleted(achievementName))
         {
-            chopCount++;
             AchievementManager.Instance.AddAction(achievementName);
         }
+    }
+
+    // 캐릭터 모든 상태 리셋
+    public void ResetCharacterState()
+    {
+        taskQueue.Clear();
+        currentTask = null;
+
+        carriedItem = null;
+        if (itembubble != null)
+        {
+            itembubble.HideItemIcon();
+        }
+
+        currentWater = maxWater;
+
+        ChangeState(new IdleState(this));
+
+        transform.position = startingPoint.position;
+
+        Debug.Log(gameObject.name + " 캐릭터의 상태가 초기화되었습니다.");
     }
 
 }

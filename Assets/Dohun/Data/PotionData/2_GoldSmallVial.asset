@@ -32,3 +32,6 @@ MonoBehaviour:
   - "\uAC00\uC9C0"
   - "\uC0AC\uACFC"
   UseCropCounts: 0300000001000000
+  RequiredCrops:
+  - {fileID: 11400000, guid: 000b5f86b68b95242a31672a34a88864, type: 2}
+  - {fileID: 11400000, guid: 7b31fc9698191e3408e6fd2cf8868a47, type: 2}

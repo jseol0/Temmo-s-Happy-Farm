@@ -41,6 +41,7 @@ public class CowWaterTroughController : BuildingEntity
         cowData = DataManager.Instance.GetAnimalData(AnimalType.Cow);
         remainingWater = 10;
         //sr.sprite = sprites[0];
+        BuildManager.Instance.AddAnimalBuildling(this.gameObject);
     }
 
     /// <summary>
@@ -52,7 +53,7 @@ public class CowWaterTroughController : BuildingEntity
         Debug.Log($"물마시기 시도 : 남은 물 {remainingWater}");
         if (remainingWater <= 0) return false;
 
-        
+
         remainingWater--;
         ChangeSpriteByRemainingWater();
         if (remainingWater <= 0)
@@ -79,9 +80,9 @@ public class CowWaterTroughController : BuildingEntity
     {
         if (remainingWater >= 6)
             sr.sprite = sprites[0];
-        else if (remainingWater > 0 && remainingWater < 6 )
+        else if (remainingWater > 0 && remainingWater < 6)
             sr.sprite = sprites[1];
-        else 
+        else
             sr.sprite = sprites[2];
     }
 
@@ -106,7 +107,7 @@ public class CowWaterTroughController : BuildingEntity
             RemainingWater = this.remainingWater,
         };
         data.CowSaveDataList = new();
-        foreach(var cow in cows)
+        foreach (var cow in cows)
         {
             data.CowSaveDataList.Add((CowSaveData)cow.CaptureState());
         }
@@ -122,7 +123,15 @@ public class CowWaterTroughController : BuildingEntity
         for (int i = 0; i < data.CowSaveDataList.Count; i++)
         {
             TryAddCow();
-            cows[i].RestoreState(data.CowSaveDataList[i],gameObject);
+            cows[i].RestoreState(data.CowSaveDataList[i], gameObject);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        foreach (var cow in cows)
+        {
+            Destroy(cow.gameObject);
         }
     }
 }

@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections;
 using UnityEngine;
 
@@ -10,23 +11,28 @@ public class CameraMover : MonoBehaviour
     public bool isFarmCamera = true;
 
     private Vector3 lastMousePosition;
-    //offset���� �������־�� �մϴ�
+    //offset값을 조정해주어야 합니다
     [SerializeField]
     private Vector3 storePostition = new Vector3(-20.34f, -9.84f, -10f);
     [SerializeField]
     private Vector3 farmPostition = new Vector3(0f, -9.84f, -10f);
 
+    private bool isFocusing = false;
+    public float followSmoothSpeed = 0.125f;
+
     void Update()
     {
+        if (isFocusing) return;
+
         float vertical = Input.GetAxisRaw("Vertical");
 
-        // ����Ű�� ��ġ �̵�
+        // 방향키로 위치 이동
         if (vertical != 0)
         {
             transform.position += new Vector3(0f, vertical * moveSpeed * Time.deltaTime, 0f);
         }
 
-        // ���콺�� ��ġ �̵�
+        // 마우스로 위치 이동
         if (Input.GetMouseButtonDown(1))
         {
             lastMousePosition = Input.mousePosition;
@@ -44,13 +50,18 @@ public class CameraMover : MonoBehaviour
 
     public void ChangeCameraPosition()
     {
+        //if (SaveManager.Instance.nowPlayer.UnlockedCrops[1] == true)
+        if (isFocusing) return;
+
+        //if (isFarmCamera)
+        //{
         if (isFarmCamera)
         {
             transform.position = storePostition;
             tabEvent.ShowStoreTab();
             tabEvent.SetTabPosX(isFarmCamera);
 
-            // 1������ �ڿ� ī�޶� �� ����
+            // 1프레임 뒤에 카메라 뷰 조정
             StartCoroutine(DelayedCameraUpdate(6f));
 
             isFarmCamera = false;
@@ -65,15 +76,71 @@ public class CameraMover : MonoBehaviour
 
             isFarmCamera = true;
         }
+        //}
     }
 
     private IEnumerator DelayedCameraUpdate(float newSize)
     {
-        yield return null; // 1������ ���
+        yield return null; // 1프레임 대기
         if (screenRatioManager != null)
         {
             screenRatioManager.baseOrthographicSize = newSize;
             screenRatioManager.UpdateCameraView();
         }
+    }
+
+    public void FocusOnTarget(Transform focusTarget, float duration, float zoomSize)
+    {
+        // 이미 다른 연출 중이면 실행하지 않음
+        if (isFocusing) return;
+
+        StartCoroutine(FocusRoutine(focusTarget, duration, zoomSize));
+    }
+
+    private IEnumerator FocusRoutine(Transform focusTarget, float duration, float zoomSize)
+    {
+        isFocusing = true;
+
+        // 연출 전 원래 상태를 기억
+        Vector3 originalPosition = transform.position;
+        float originalSize = screenRatioManager.baseOrthographicSize;
+
+        // DOTween을 사용하여 1초 동안 부드럽게 줌인
+        DOTween.To(() => screenRatioManager.baseOrthographicSize,
+                   x => screenRatioManager.baseOrthographicSize = x,
+                   zoomSize, 1f)
+                   .OnUpdate(() => screenRatioManager.UpdateCameraView())
+                   .SetEase(Ease.OutCubic);
+
+        // 연출이 진행되는 전체 시간(duration)을 기록할 타이머
+        float timer = 0f;
+
+        // 지정된 시간(duration) 동안 매 프레임 타겟을 따라감
+        while (timer < duration)
+        {
+            if (focusTarget != null) // 타겟이 사라지는 경우를 대비
+            {
+                // 목표 위치 계산 (카메라의 z값은 유지)
+                Vector3 targetPos = new Vector3(focusTarget.position.x, focusTarget.position.y, transform.position.z);
+                // Lerp를 사용해 부드럽게 타겟의 위치로 이동
+                transform.position = Vector3.Lerp(transform.position, targetPos, followSmoothSpeed);
+            }
+
+            timer += Time.deltaTime;
+            yield return null; // 다음 프레임까지 대기
+        }
+
+        // 다시 1초 동안 원래 줌으로 복귀
+        transform.DOMove(originalPosition, 1f).SetEase(Ease.OutCubic);
+        DOTween.To(() => screenRatioManager.baseOrthographicSize,
+                   x => screenRatioManager.baseOrthographicSize = x,
+                   originalSize, 1f)
+                   .OnUpdate(() => screenRatioManager.UpdateCameraView())
+                   .SetEase(Ease.OutCubic);
+
+        // 줌아웃 애니메이션이 끝날 때까지 1초 대기
+        yield return new WaitForSeconds(1f);
+
+        isFocusing = false;
     }
 }

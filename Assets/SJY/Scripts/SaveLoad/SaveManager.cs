@@ -7,8 +7,6 @@ public class SaveManager : MonoBehaviour
 {
     public static SaveManager Instance;
 
-    //public PlayerData nowPlayer = new PlayerData();
-
     public PlayerData nowPlayer;
 
     public string path;
@@ -68,7 +66,6 @@ public class SaveManager : MonoBehaviour
         string file = path + "0";
         if (!File.Exists(file))
         {
-            // 세이브 파일이 없을 때 생성자 호출
             nowPlayer = new PlayerData();
 
             AchievementManager.Instance?.LoadAchievements();
@@ -128,7 +125,18 @@ public class SaveManager : MonoBehaviour
         {
             Destroy(((MonoBehaviour)obj).gameObject);
         }
+        PoolManager.Instance.ResetPool();
+
         AchievementManager.Instance.achievementProgresses.Clear();
+        UnlockManager.Instance.ResetAllCharacters();
+        TaskManager.Instance.ClearAllTasks();
+
+        CharacterController[] allCharacters = FindObjectsOfType<CharacterController>();
+        foreach (var character in allCharacters)
+        {
+            character.ResetCharacterState();
+        }
+
         DataClear();
     }
 

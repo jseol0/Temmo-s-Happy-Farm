@@ -19,13 +19,14 @@ public class PoolManager : MonoBehaviour
                 {
                     GameObject obj = new GameObject("PoolManager");
                     instance = obj.AddComponent<PoolManager>();
-                    DontDestroyOnLoad(obj);
+                    //DontDestroyOnLoad(obj);
                 }
             }
             return instance;
         }
     }
     private static PoolManager instance;
+    private bool isResetting = false;
 
     private void Awake()
     {
@@ -35,7 +36,7 @@ public class PoolManager : MonoBehaviour
             return;
         }
         instance = this;
-        DontDestroyOnLoad (gameObject);
+        //DontDestroyOnLoad(gameObject);
     }
 
     // 프리팹 이름을 키로 사용하는 풀 딕셔너리
@@ -74,10 +75,45 @@ public class PoolManager : MonoBehaviour
         {
             pools[key].Return(obj);
         }
+        
         else
         {
             GameObject.Destroy(obj);
         }
     }
+
+    public void ResetPool()
+    {
+        if (isResetting) return;
+
+        isResetting = true;
+
+        try
+        {
+            int count = transform.childCount;
+            List<GameObject> toDestroy = new(count);
+
+            for (int i = 0; i < count; i++)
+            {
+                toDestroy.Add(transform.GetChild(i).gameObject);
+            }
+
+            foreach (var go in toDestroy)
+            {
+                if (go != null)
+                    Destroy(go);
+            }
+
+            pools.Clear();
+
+        }
+        finally
+        {
+            isResetting = false;
+        }
+
+    }
+
+    
 
 }

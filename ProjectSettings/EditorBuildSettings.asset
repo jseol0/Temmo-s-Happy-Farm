@@ -17,15 +17,18 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/SJY/Scene/TestScene.unity
     guid: 54310250fca8d884e856eed3c4012371
-  - enabled: 0
+  - enabled: 1
     path: Assets/Final/FinalScene.unity
     guid: be7e4d8d8e3b65b419bb5583c3c5876d
   - enabled: 0
     path: Assets/JiHwan/Scenes/TestScene.unity
     guid: dcc861f16da021a46858bb23a0fe72de
-  - enabled: 1
-    path: Assets/JiHwan/Scenes/FinalScene_hjh_2.unity
-    guid: bacd46ae006da5648a9571f21fad1822
+  - enabled: 0
+    path: Assets/DaeHyun/TestTESTESTE.unity
+    guid: 31c54c0815e4183479134146771a2586
+  - enabled: 0
+    path: Assets/Final/New Scene.unity
+    guid: aae6e13004efff44e83b243a5b804962
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 3590b91b4603b465dbb4216d601bff33, type: 3}
   m_UseUCBPForAssetBundles: 0

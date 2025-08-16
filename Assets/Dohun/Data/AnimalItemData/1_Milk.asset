@@ -12,15 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 710370ad95c36fe4cbde0c76b3467390, type: 3}
   m_Name: 1_Milk
   m_EditorClassIdentifier: 
-  DataType: 5
+  DataType: 4
   index: 1
-  NameString: milk
+  NameString: "\uC6B0\uC720"
   DescriptionString: milk
-  Cost: 0
+  Cost: []
   SellPrice: 0
   Icon: {fileID: 6701704476675762469, guid: 29028d62fe60bcd4e80452dedead10e9, type: 3}
   MaxStackSize: 0
   droppedSprite: {fileID: 6701704476675762469, guid: 29028d62fe60bcd4e80452dedead10e9, type: 3}
   Prefab: {fileID: 1587676880496466085, guid: d082db8547fb7954c9097a7435e0721a, type: 3}
   Type: 0
-  ItemSprite: {fileID: 6701704476675762469, guid: 29028d62fe60bcd4e80452dedead10e9, type: 3}
