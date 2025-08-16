@@ -7,7 +7,7 @@ public class SlideToggle : MonoBehaviour
     public RectTransform fill;     // Fill 객체 (Image)
     public float slideDuration = 0.2f;
 
-    private bool isOn = false;
+    public bool isOn = false;
     private Vector2 handleOnPos;
     private Vector2 handleOffPos;
     private float backgroundWidth;

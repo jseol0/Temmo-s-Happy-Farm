@@ -29,11 +29,11 @@ MonoBehaviour:
   TimeToMakeForSeconds: 450
   PriceGold: 270
   CropNames:
-  - "\uB2F9\uADFC"
-  - "\uC591\uBC30\uCD94"
-  - "\uD1A0\uB9C8\uD1A0"
-  - "\uB2EC\uAC40"
-  - "\uC6B0\uC720"
+  - Carrot
+  - Cabbage
+  - Tomato
+  - Egg
+  - Milk
   UseCropCounts: 0a0000000a0000000a0000000100000001000000
   RequiredCrops:
   - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}

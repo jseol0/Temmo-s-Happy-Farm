@@ -29,7 +29,7 @@ MonoBehaviour:
   TimeToMakeForSeconds: 135
   PriceGold: 51
   CropNames:
-  - "\uBB34"
+  - Radish
   UseCropCounts: 03000000
   RequiredCrops:
   - {fileID: 11400000, guid: f243d5c6750e4964ba554b6316f4b87f, type: 2}

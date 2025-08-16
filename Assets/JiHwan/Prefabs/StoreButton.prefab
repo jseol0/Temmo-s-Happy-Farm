@@ -626,7 +626,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemImage: {fileID: 995960273003463193}
-  mouseOnImage: {fileID: 1470996554587344893}
+  mouseOnImage: {fileID: 0}
   lockImage: {fileID: 1523325595050725831}
   itemName: {fileID: 6372620840861798458}
   toolTip: {fileID: 0}
@@ -1808,6 +1808,7 @@ MonoBehaviour:
   handle: {fileID: 4495968441411927885}
   fill: {fileID: 8272368362722615793}
   slideDuration: 0.075
+  isOn: 0
 --- !u!114 &6842789215850452524
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -29,10 +29,10 @@ MonoBehaviour:
   TimeToMakeForSeconds: 1650
   PriceGold: 1170
   CropNames:
-  - "\uD37C\uD50C\uB9C1"
-  - "\uBC30"
-  - "\uB2EC\uAC40"
-  - "\uC6B0\uC720"
+  - Purpling
+  - Pear
+  - Egg
+  - Milk
   UseCropCounts: 1e000000030000000100000001000000
   RequiredCrops:
   - {fileID: 11400000, guid: bb1f4d74a59f24b47942c5cf51ffbed5, type: 2}
