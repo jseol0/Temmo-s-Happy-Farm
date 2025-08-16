@@ -29,7 +29,7 @@ MonoBehaviour:
   TimeToMakeForSeconds: 30
   PriceGold: 10
   CropNames:
-  - "\uC625\uC218\uC218"
+  - Corn
   UseCropCounts: 03000000
   RequiredCrops:
   - {fileID: 11400000, guid: 5cc8bc8b7ca495e4d95fd2c5b1ed306b, type: 2}
