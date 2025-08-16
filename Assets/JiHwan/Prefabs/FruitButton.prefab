@@ -764,7 +764,6 @@ MonoBehaviour:
   itemImage: {fileID: 995960273003463193}
   mouseOnImage: {fileID: 1470996554587344893}
   lockImage: {fileID: 1523325595050725831}
-  cost: {fileID: 6797731723487742668}
   itemName: {fileID: 6372620840861798458}
   toolTip: {fileID: 0}
   isLocked: 1
@@ -774,6 +773,13 @@ MonoBehaviour:
   currentCount: {fileID: 7749469672113400641}
   point: {fileID: 2309111327431159554}
   growTime: {fileID: 7868030368458742754}
+  cost1: {fileID: 0}
+  cost2: {fileID: 0}
+  cost1Icon: {fileID: 0}
+  cost2Icon: {fileID: 0}
+  goldIcon: {fileID: 0}
+  cropIcon: {fileID: 0}
+  treeIcon: {fileID: 0}
 --- !u!1 &2646089286698951190
 GameObject:
   m_ObjectHideFlags: 0
@@ -1231,8 +1237,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: -50, y: 0}
-  m_SizeDelta: {x: 50, y: 50}
+  m_AnchoredPosition: {x: -40, y: 0}
+  m_SizeDelta: {x: 40, y: 50}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5939096087141473306
 CanvasRenderer:

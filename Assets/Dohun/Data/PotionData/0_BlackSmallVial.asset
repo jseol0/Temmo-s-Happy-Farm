@@ -29,5 +29,8 @@ MonoBehaviour:
   TimeToMakeForSeconds: 30
   PriceGold: 10
   CropNames:
-  - "\uC625\uC218\uC218"
-  UseCropCounts: 03000000
+  - Corn
+  - Carrot
+  - Milk
+  - Egg
+  UseCropCounts: 03000000050000000c00000002000000
