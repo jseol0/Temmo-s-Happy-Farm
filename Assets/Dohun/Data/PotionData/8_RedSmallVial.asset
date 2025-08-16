@@ -31,3 +31,5 @@ MonoBehaviour:
   CropNames:
   - "\uB8E8\uBBF8\uB85C\uC988"
   UseCropCounts: 03000000
+  RequiredCrops:
+  - {fileID: 11400000, guid: 6f112e7b505fcab4685efc2f6ec21037, type: 2}
