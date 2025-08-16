@@ -66,6 +66,8 @@ public class KettleController : MonoBehaviour, ISaveable
     // 제작 시작
     public void StartMakePotion(PotionData potionData)
     {
+        Debug.Log("솥 : 포션 제작 시작 " + potionData.name);
+
         if (isMaking) return; // 이미 제작 중이면 무시
         this.potionIndex = potionData.index;
         targetTime = potionData.TimeToMakeForSeconds;
@@ -122,6 +124,6 @@ public class KettleController : MonoBehaviour, ISaveable
 
     public string GetUniqueID()
     {
-        return(UniqueID);
+        return (UniqueID);
     }
 }

@@ -84,6 +84,42 @@ public class PlayerData
         OnPotionCountChanged?.Invoke(index);
     }
 
+    public void SpendCrop(int index, int count)
+    {
+        if (index < 0 || index >= CropCount.Count || CropCount[index] < count)
+            return;
+        CropCount[index] -= count;
+        OnCropCountChanged?.Invoke(index);
+    }
+
+    public void SpendFruit(int index, int count)
+    {
+        if (index < 0 || index >= FruitCount.Count || FruitCount[index] < count)
+            return;
+        FruitCount[index] -= count;
+        OnFruitCountChanged?.Invoke(index);
+    }
+
+    public void SpendAnimalItem(int index, int count)
+    {
+        if (index < 0 || index >= AnimalItemCount.Count || AnimalItemCount[index] < count)
+            return;
+        AnimalItemCount[index] -= count;
+        // OnAnimalItemCountChanged?.Invoke(index); // 이벤트가 필요하다면 추가
+    }
+
+    public void SpendPotion(int index, int count)
+    {
+        if (index < 0 || index >= PotionCount.Count || PotionCount[index] < count)
+            return;
+        PotionCount[index] -= count;
+        OnPotionCountChanged?.Invoke(index);
+    }
+
+    //public bool CheckIngredientsCount(List<string> name, List<int> count)
+    //{
+    //    return true;
+    //}
     /*
         SpentCrop
         SpentFruit

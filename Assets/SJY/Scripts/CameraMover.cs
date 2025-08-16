@@ -53,30 +53,30 @@ public class CameraMover : MonoBehaviour
         //if (SaveManager.Instance.nowPlayer.UnlockedCrops[1] == true)
         if (isFocusing) return;
 
+        //if (isFarmCamera)
+        //{
         if (isFarmCamera)
         {
-            if (isFarmCamera)
-            {
-                transform.position = storePostition;
-                tabEvent.ShowStoreTab();
-                tabEvent.SetTabPosX(isFarmCamera);
+            transform.position = storePostition;
+            tabEvent.ShowStoreTab();
+            tabEvent.SetTabPosX(isFarmCamera);
 
-                // 1프레임 뒤에 카메라 뷰 조정
-                StartCoroutine(DelayedCameraUpdate(6f));
+            // 1프레임 뒤에 카메라 뷰 조정
+            StartCoroutine(DelayedCameraUpdate(6f));
 
-                isFarmCamera = false;
-            }
-            else
-            {
-                transform.position = farmPostition;
-                tabEvent.ShowFarmTab();
-                tabEvent.SetTabPosX(isFarmCamera);
-
-                StartCoroutine(DelayedCameraUpdate(15f));
-
-                isFarmCamera = true;
-            }
+            isFarmCamera = false;
         }
+        else
+        {
+            transform.position = farmPostition;
+            tabEvent.ShowFarmTab();
+            tabEvent.SetTabPosX(isFarmCamera);
+
+            StartCoroutine(DelayedCameraUpdate(15f));
+
+            isFarmCamera = true;
+        }
+        //}
     }
 
     private IEnumerator DelayedCameraUpdate(float newSize)
