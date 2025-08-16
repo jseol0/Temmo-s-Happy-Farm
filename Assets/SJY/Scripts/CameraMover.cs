@@ -20,6 +20,12 @@ public class CameraMover : MonoBehaviour
     private bool isFocusing = false;
     public float followSmoothSpeed = 0.125f;
 
+    /** 2025 08 17 추가 사항 **/
+    [SerializeField] private bool lockXToZero = true;
+    [SerializeField] private float minY = -50f; // 원하는 최소 Y
+    [SerializeField] private float maxY = 30f;  // Y는 30까지 허용 (31 이상 불가)
+
+
     void Update()
     {
         if (isFocusing) return;
@@ -45,6 +51,24 @@ public class CameraMover : MonoBehaviour
             transform.position -= new Vector3(0f, moveY, 0f);
 
             lastMousePosition = Input.mousePosition;
+        }
+    }
+
+    /** 2025 08 17 추가 사항 **/
+    void LateUpdate()
+    {
+        if (isFocusing) return;
+
+        if (isFarmCamera)
+        {
+            
+            float clampedY = Mathf.Clamp(transform.position.y, minY, maxY);
+            transform.position = new Vector3(0f, clampedY, transform.position.z);
+        }
+        else
+        {
+            
+            transform.position = storePostition;
         }
     }
 
