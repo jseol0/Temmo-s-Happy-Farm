@@ -25,15 +25,13 @@ public class PotionButton : ItemButton
     {
         if (createToggle.isOn)
         {
-            if (potionData = null)
+            if (potionData == null)
                 return;
 
             if (CanCraft(potionData))
             {
-                //KettleController.Instantiate.StartMakePotion(potionData);
+                KettleController.Instance.StartMakePotion(potionData);
             }
-
-            //kettleController.StartMakePotion()
         }
     }
 
