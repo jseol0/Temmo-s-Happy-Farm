@@ -19,7 +19,7 @@ public class PoolManager : MonoBehaviour
                 {
                     GameObject obj = new GameObject("PoolManager");
                     instance = obj.AddComponent<PoolManager>();
-                    DontDestroyOnLoad(obj);
+                    //DontDestroyOnLoad(obj);
                 }
             }
             return instance;
@@ -35,7 +35,7 @@ public class PoolManager : MonoBehaviour
             return;
         }
         instance = this;
-        DontDestroyOnLoad (gameObject);
+        //DontDestroyOnLoad(gameObject);
     }
 
     // 프리팹 이름을 키로 사용하는 풀 딕셔너리
