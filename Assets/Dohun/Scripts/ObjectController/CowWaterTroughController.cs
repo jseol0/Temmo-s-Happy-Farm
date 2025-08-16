@@ -126,4 +126,12 @@ public class CowWaterTroughController : BuildingEntity
             cows[i].RestoreState(data.CowSaveDataList[i], gameObject);
         }
     }
+
+    private void OnDestroy()
+    {
+        foreach (var cow in cows)
+        {
+            Destroy(cow.gameObject);
+        }
+    }
 }
