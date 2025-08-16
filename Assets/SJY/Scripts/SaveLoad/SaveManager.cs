@@ -125,6 +125,7 @@ public class SaveManager : MonoBehaviour
         {
             Destroy(((MonoBehaviour)obj).gameObject);
         }
+        PoolManager.Instance.ResetPool();
 
         AchievementManager.Instance.achievementProgresses.Clear();
         UnlockManager.Instance.ResetAllCharacters();
