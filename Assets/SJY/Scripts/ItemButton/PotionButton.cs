@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -10,7 +11,10 @@ public class PotionButton : ItemButton
     public TextMeshProUGUI point;
     public TextMeshProUGUI growTime;
     public List<Image> ingredient;
+    public List<TextMeshProUGUI> ingredientCount;
     public Toggle createToggle;
+
+    private PotionData potionData;
 
     private void Awake()
     {
@@ -21,7 +25,13 @@ public class PotionButton : ItemButton
     {
         if (createToggle.isOn)
         {
-            // 재료 체크
+            if (potionData = null)
+                return;
+
+            if (CanCraft(potionData))
+            {
+                //KettleController.Instantiate.StartMakePotion(potionData);
+            }
 
             //kettleController.StartMakePotion()
         }
@@ -50,23 +60,10 @@ public class PotionButton : ItemButton
         base.SetData(data);
         if (data.DataType == DataType.PotionData)
         {
-            PotionData potionData = (PotionData)data;
-            //currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[data.index].ToString(); ;
+            potionData = (PotionData)data;
+            currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[data.index].ToString();
             point.text = potionData.PriceGold.ToString();
             growTime.text = ((int)potionData.TimeToMakeForSeconds / 60).ToString() + "M " + ((int)potionData.TimeToMakeForSeconds % 60).ToString() + "S";
-
-            //for (int i = 0; i < ingredient.Count; i++)
-            //{
-            //    if (i < potionData.Ingredients.Count)
-            //    {
-            //        ingredient[i].sprite = potionData.Ingredients[i];
-            //        ingredient[i].gameObject.SetActive(true);
-            //    }
-            //    else
-            //    {
-            //        ingredient[i].gameObject.SetActive(false);
-            //    }
-            //}
 
             SetIngredient(potionData);
         }
@@ -107,13 +104,40 @@ public class PotionButton : ItemButton
             for (int i = 0; i < ingredient.Count; i++)
             {
                 if (i < potionData.RequiredCrops.Count)
+                {
                     ingredient[i].sprite = potionData.RequiredCrops[i].Icon;
+                    if (potionData.UseCropCounts[i] != 1)
+                        ingredientCount[i].text = "x" + potionData.UseCropCounts[i].ToString();
+                }
                 else
                 {
                     ingredient[i].gameObject.SetActive(false);
                 }
             }
         }
+    }
 
+    private bool CanCraft(PotionData potionData)
+    {
+        for (int i = 0; i < potionData.RequiredCrops.Count; i++)
+        {
+            if (potionData.RequiredCrops[i].DataType == DataType.CropData)
+            {
+                if (SaveManager.Instance.nowPlayer.CropCount[potionData.RequiredCrops[i].index] < potionData.UseCropCounts[i])
+                    return false;
+            }
+            else if (potionData.RequiredCrops[i].DataType == DataType.FruitData)
+            {
+                if (SaveManager.Instance.nowPlayer.FruitCount[potionData.RequiredCrops[i].index] < potionData.UseCropCounts[i])
+                    return false;
+            }
+            else if (potionData.RequiredCrops[i].DataType == DataType.AnimalItemData)
+            {
+                if (SaveManager.Instance.nowPlayer.AnimalItemCount[potionData.RequiredCrops[i].index] < potionData.UseCropCounts[i])
+                    return false;
+            }
+        }
+
+        return true;
     }
 }
