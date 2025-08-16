@@ -33,3 +33,7 @@ MonoBehaviour:
   - "\uC591\uBC30\uCD94"
   - "\uD1A0\uB9C8\uD1A0"
   UseCropCounts: 010000000100000001000000
+  RequiredCrops:
+  - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}
+  - {fileID: 11400000, guid: 79c4104a9f691214b924fb4d8436529a, type: 2}
+  - {fileID: 11400000, guid: a4f74fbf00b206346870d4fcb0814e4d, type: 2}

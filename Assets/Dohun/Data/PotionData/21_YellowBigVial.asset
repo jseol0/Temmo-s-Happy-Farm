@@ -34,4 +34,10 @@ MonoBehaviour:
   - "\uBCF5\uC22D\uC544"
   - "\uB2EC\uAC40"
   - "\uC6B0\uC720"
-  UseCropCounts: 0100000001000000010000000100000001000000
+  UseCropCounts: 0f0000000f000000030000000100000001000000
+  RequiredCrops:
+  - {fileID: 11400000, guid: 1ad871bb07cfc9749b8cec2aef73c079, type: 2}
+  - {fileID: 11400000, guid: 1c4be15d3e22a3b48880b3e2cb92ea21, type: 2}
+  - {fileID: 11400000, guid: b8275e0bfbfb91d4596ea976f856927f, type: 2}
+  - {fileID: 11400000, guid: 4f10c3e9f86812741bca01c54a66e042, type: 2}
+  - {fileID: 11400000, guid: 2653d7f4f13fb304cbaf2c00fd197519, type: 2}

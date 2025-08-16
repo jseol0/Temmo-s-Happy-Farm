@@ -33,4 +33,9 @@ MonoBehaviour:
   - "\uC0AC\uACFC"
   - "\uB2EC\uAC40"
   - "\uC6B0\uC720"
-  UseCropCounts: 03000000010000000100000001000000
+  UseCropCounts: 1e000000030000000100000001000000
+  RequiredCrops:
+  - {fileID: 11400000, guid: 000b5f86b68b95242a31672a34a88864, type: 2}
+  - {fileID: 11400000, guid: 7b31fc9698191e3408e6fd2cf8868a47, type: 2}
+  - {fileID: 11400000, guid: 4f10c3e9f86812741bca01c54a66e042, type: 2}
+  - {fileID: 11400000, guid: 2653d7f4f13fb304cbaf2c00fd197519, type: 2}
