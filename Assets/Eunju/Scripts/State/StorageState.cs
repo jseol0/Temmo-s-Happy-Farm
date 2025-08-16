@@ -51,9 +51,9 @@ public class StorageState : IState
             else if (character.carriedItem.DataType == DataType.AnimalItemData)
             {
                 if (character.carriedItem.index == 0)
-                    SaveManager.Instance.nowPlayer.AnimalItemCount[0]++; // Egg
+                    SaveManager.Instance.nowPlayer.AddAnimalItem(0); // Egg
                 else if (character.carriedItem.index == 1)
-                    SaveManager.Instance.nowPlayer.AnimalItemCount[1]++; // Milk
+                    SaveManager.Instance.nowPlayer.AddAnimalItem(1); // Milk
             }
 
             // 작업 완료 처리

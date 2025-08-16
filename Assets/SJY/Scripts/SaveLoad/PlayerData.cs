@@ -83,4 +83,13 @@ public class PlayerData
         PotionCount[index]++;
         OnPotionCountChanged?.Invoke(index);
     }
+
+    /*
+        SpentCrop
+        SpentFruit
+        SpentAnimalItem
+
+        CheckingredientsCount
+     */
+
 }
