@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class PotionButton : ItemButton
 {
-    [Header("Æ÷¼Ç")]
+    [Header("í¬ì…˜")]
     public TextMeshProUGUI currentCount;
     public TextMeshProUGUI point;
     public TextMeshProUGUI growTime;
@@ -34,7 +34,7 @@ public class PotionButton : ItemButton
             }
             else
             {
-                Debug.LogWarning("Æ÷¼Ç Á¦ÀÛ¿¡ ÇÊ¿äÇÑ Àç·á°¡ ºÎÁ·ÇÕ´Ï´Ù.");
+                Debug.LogWarning("í¬ì…˜ ì œì‘ì— í•„ìš”í•œ ì¬ë£Œê°€ ë¶€ì¡±í•©ë‹ˆë‹¤.");
             }
         }
     }
@@ -49,7 +49,7 @@ public class PotionButton : ItemButton
     {
         if (baseData == null) return;
 
-        // ÇöÀç PlayerData¿¡ ±¸µ¶ + ÃÖ½Å °ª µ¿±âÈ­
+        // í˜„ì¬ PlayerDataì— êµ¬ë… + ìµœì‹  ê°’ ë™ê¸°í™”
         if (SaveManager.Instance != null && SaveManager.Instance.nowPlayer != null)
         {
             SaveManager.Instance.nowPlayer.OnPotionCountChanged += HandlePotionCountChanged;
@@ -82,14 +82,14 @@ public class PotionButton : ItemButton
             Debug.LogError("PotionButton can only handle PotionData.");
         }
 
-        //if (isLocked)
-        //    lockImage.SetActive(true);
+        if (isLocked)
+            lockImage.SetActive(true);
 
-        //if (toolTip == null)
-        //{
+        // if (toolTip == null)
+        // {
         //    toolTip = GameObject.Find("ToolTip");
         //    toolTip.GetComponent<ToolTip>().UpdateToolTip(baseData);
-        //}
+        // }
     }
 
     private void HandlePlayerDataLoaded(PlayerData playerData)

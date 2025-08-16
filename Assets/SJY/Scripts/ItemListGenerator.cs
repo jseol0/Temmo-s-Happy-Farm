@@ -8,6 +8,7 @@ public class ItemListGenerator : MonoBehaviour
     public GameObject itemButtonPrefab;
     public GameObject buildingObectPrefab;
     public List<BaseData> itemDataList;
+    public ScrollRect scrollRect;
 
     public Image mouseFollowImage;
 
@@ -42,6 +43,10 @@ public class ItemListGenerator : MonoBehaviour
                 go.GetComponent<BuildingObject>().SetData(i);
             }
         }
-
+        
+        // 스크롤을 맨 위로 이동
+        Canvas.ForceUpdateCanvases();
+        if (scrollRect != null)
+            scrollRect.verticalNormalizedPosition = 1f;
     }
 }
