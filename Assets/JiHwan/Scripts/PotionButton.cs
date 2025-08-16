@@ -81,8 +81,8 @@ public class PotionButton : ItemButton
             potionData = (PotionData)data;
             //currentCount.text = potionData.CurrentCount.ToString();
             //point.text = data.SellPrice.ToString();
-            madeTime.text = ((int)potionData.TimeToMakeForSeconds / 60).ToString() + "m " +
-                ((int)potionData.TimeToMakeForSeconds % 60).ToString() + "s";
+            madeTime.text = ((int)potionData.TimeToMakeForSeconds / 60).ToString() + "M " +
+                ((int)potionData.TimeToMakeForSeconds % 60).ToString() + "S";
             ingredientSprites = CropNamesToSprites(potionData.CropNames);
 
             for (int i = 0; i < ingredients.Count; i++) // Set up ingredients

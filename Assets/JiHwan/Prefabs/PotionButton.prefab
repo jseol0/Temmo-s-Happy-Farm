@@ -424,7 +424,7 @@ MonoBehaviour:
   isFollowing: 0
   followOffset: {x: 50, y: -50}
   followImage: {fileID: 0}
-  madeTime: {fileID: 0}
+  madeTime: {fileID: 4942185373641930693}
   ingredients:
   - {fileID: 5657056323417981417}
   - {fileID: 9042378345514137297}
