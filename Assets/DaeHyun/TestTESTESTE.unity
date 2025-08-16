@@ -5726,6 +5726,7 @@ MonoBehaviour:
   isFarmCamera: 1
   storePostition: {x: -20.34, y: -9.84, z: -10}
   farmPostition: {x: 0, y: -9.84, z: -10}
+  followSmoothSpeed: 0.125
 --- !u!81 &515382960
 AudioListener:
   m_ObjectHideFlags: 0
@@ -7327,6 +7328,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4796135dfa196f945a8bb8153612ae64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startingPoint: {fileID: 0}
   moveSpeed: 2
   stopDistance: 0.1
   debugColor: {r: 1, g: 0.59520936, b: 0, a: 1}
@@ -7347,10 +7349,6 @@ MonoBehaviour:
   carriedItem: {fileID: 0}
   droppedItem: {fileID: 0}
   itembubble: {fileID: 362586403}
-  waterCount: 0
-  harvestCount: 0
-  plantCount: 0
-  chopCount: 0
   maxIdleTime: 2
   randomMoveRadius: 3
 --- !u!95 &628826575
@@ -9604,6 +9602,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4796135dfa196f945a8bb8153612ae64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startingPoint: {fileID: 0}
   moveSpeed: 2
   stopDistance: 0.1
   debugColor: {r: 1, g: 0.6396227, b: 0.89010304, a: 1}
@@ -9624,10 +9623,6 @@ MonoBehaviour:
   carriedItem: {fileID: 0}
   droppedItem: {fileID: 0}
   itembubble: {fileID: 1021113255}
-  waterCount: 0
-  harvestCount: 0
-  plantCount: 0
-  chopCount: 0
   maxIdleTime: 2
   randomMoveRadius: 3
 --- !u!95 &895118657
@@ -19602,6 +19597,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4796135dfa196f945a8bb8153612ae64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startingPoint: {fileID: 0}
   moveSpeed: 2
   stopDistance: 0.1
   debugColor: {r: 0.88089293, g: 0.84339625, b: 1, a: 1}
@@ -19622,10 +19618,6 @@ MonoBehaviour:
   carriedItem: {fileID: 0}
   droppedItem: {fileID: 0}
   itembubble: {fileID: 781407542}
-  waterCount: 0
-  harvestCount: 0
-  plantCount: 0
-  chopCount: 0
   maxIdleTime: 2
   randomMoveRadius: 3
 --- !u!95 &1385845858
@@ -21400,6 +21392,8 @@ MonoBehaviour:
     achievementProgresses: []
     CropCount: 
     FruitCount: 
+    AnimalItemCount: 0000000000000000
+    PotionCount: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
     UnlockedCrops: 0100000000000000000000000000
     UnlockedFruits: 00000000
   path: 
@@ -23857,6 +23851,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4796135dfa196f945a8bb8153612ae64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startingPoint: {fileID: 0}
   moveSpeed: 2
   stopDistance: 0.1
   debugColor: {r: 0.13207549, g: 0.13207549, b: 0.13207549, a: 1}
@@ -23877,10 +23872,6 @@ MonoBehaviour:
   carriedItem: {fileID: 0}
   droppedItem: {fileID: 0}
   itembubble: {fileID: 200147523}
-  waterCount: 0
-  harvestCount: 0
-  plantCount: 0
-  chopCount: 0
   maxIdleTime: 2
   randomMoveRadius: 3
 --- !u!95 &1841020306
@@ -24668,6 +24659,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4796135dfa196f945a8bb8153612ae64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startingPoint: {fileID: 0}
   moveSpeed: 2
   stopDistance: 0.1
   debugColor: {r: 1, g: 0.9411765, b: 0.29411766, a: 1}
@@ -24688,10 +24680,6 @@ MonoBehaviour:
   carriedItem: {fileID: 0}
   droppedItem: {fileID: 0}
   itembubble: {fileID: 75753479}
-  waterCount: 0
-  harvestCount: 0
-  plantCount: 0
-  chopCount: 0
   maxIdleTime: 2
   randomMoveRadius: 3
 --- !u!95 &1881216922
@@ -33476,6 +33464,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1265444501}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1391358968697555194
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3325546698200377468, guid: e091997633e39bb4f96a92c165ee66bf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -19.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3325546698200377468, guid: e091997633e39bb4f96a92c165ee66bf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3325546698200377468, guid: e091997633e39bb4f96a92c165ee66bf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3325546698200377468, guid: e091997633e39bb4f96a92c165ee66bf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3325546698200377468, guid: e091997633e39bb4f96a92c165ee66bf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3325546698200377468, guid: e091997633e39bb4f96a92c165ee66bf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3325546698200377468, guid: e091997633e39bb4f96a92c165ee66bf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3325546698200377468, guid: e091997633e39bb4f96a92c165ee66bf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3325546698200377468, guid: e091997633e39bb4f96a92c165ee66bf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3325546698200377468, guid: e091997633e39bb4f96a92c165ee66bf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6285956727184479702, guid: e091997633e39bb4f96a92c165ee66bf, type: 3}
+      propertyPath: m_Name
+      value: Kettle
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e091997633e39bb4f96a92c165ee66bf, type: 3}
 --- !u!212 &2158398273290429456
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -33738,3 +33783,4 @@ SceneRoots:
   - {fileID: 1386838138}
   - {fileID: 695931744}
   - {fileID: 1891575301}
+  - {fileID: 1391358968697555194}

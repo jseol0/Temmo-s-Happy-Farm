@@ -4,10 +4,22 @@ using System.Collections;
 
 public class KettleController : MonoBehaviour, ISaveable
 {
+
+    public static KettleController Instance { get; private set; }
+
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private Sprite[] makingSprites; // 반복할 4개 스프라이트
+    [SerializeField] private Sprite idleSprite;      // 기본 스프라이트
+
     public bool isMaking = false;
     private float currentTime = 0f;
     private float targetTime = 0f;
     private int potionIndex = 0;
+
+
+    private int currentSpriteIndex = 0;
+    private float spriteChangeInterval = 0.2f; // 0.2초마다 변경
+    private float spriteChangeTimer = 0f;
 
     private string UniqueID = "";
     // 저장할 데이터 구조
@@ -18,6 +30,37 @@ public class KettleController : MonoBehaviour, ISaveable
         public float CurrentTime;
         public float TargetTime;
         public int PotionIndex;
+    }
+
+    private void Update()
+    {
+        if (isMaking)
+        {
+            Debug.Log("솥 : 작동중 ");
+            // Sprite 반복 출력
+            spriteChangeTimer += Time.deltaTime;
+            if (spriteChangeTimer >= spriteChangeInterval)
+            {
+                spriteChangeTimer = 0f;
+                currentSpriteIndex = (currentSpriteIndex + 1) % makingSprites.Length;
+                if (spriteRenderer != null && makingSprites.Length > 0)
+                    spriteRenderer.sprite = makingSprites[currentSpriteIndex];
+            }
+        }
+        else
+        {
+            Debug.Log("솥 : 휴식중 ");
+            currentSpriteIndex = 0;
+            spriteChangeTimer = 0f;
+
+            if (spriteRenderer != null)
+            {
+                if (idleSprite != null)
+                    spriteRenderer.sprite = idleSprite; // idle 우선
+                else if (makingSprites != null && makingSprites.Length > 0)
+                    spriteRenderer.sprite = makingSprites[0]; // idle이 비었을 때만 대체
+            }
+        }
     }
 
     // 제작 시작
