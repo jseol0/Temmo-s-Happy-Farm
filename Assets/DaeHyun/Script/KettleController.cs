@@ -24,16 +24,6 @@ public class KettleController : MonoBehaviour, ISaveable
     private float spriteChangeTimer = 0f;
 
     private string UniqueID = "";
-    // ������ ������ ����
-    [System.Serializable]
-    public class KettleSaveData
-    {
-        public bool IsMaking;
-        public float CurrentTime;
-        public float TargetTime;
-        public int PotionIndex;
-    }
-    // 저장할 데이터 구조
 
     private PotionData potionData;
 
