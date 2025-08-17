@@ -17,7 +17,7 @@ MonoBehaviour:
   NameString: "\uC6B0\uBB3C"
   DescriptionString: 
   Cost:
-  - 0
+  - 1000
   - 0
   - 0
   SellPrice: 0
