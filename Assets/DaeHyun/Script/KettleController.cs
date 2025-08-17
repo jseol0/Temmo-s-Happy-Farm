@@ -110,16 +110,16 @@ public class KettleController : MonoBehaviour, ISaveable
     {
         GameObject effect = new GameObject("PotionEffect");
         effect.transform.position = transform.position + new Vector3(0, 0.5f, 0);
-        effect.transform.localScale = Vector3.one * 2f;
+        effect.transform.localScale = Vector3.one * 3f;
 
         SpriteRenderer sr = effect.AddComponent<SpriteRenderer>();
         sr.sprite = potionData.Icon;
         sr.sortingOrder = 10;
 
         effect.transform.DOMoveY(effect.transform.position.y + 1.5f, 1f);
-        sr.DOFade(0f, 2f);
+        sr.DOFade(0f, 3f);
 
-        Destroy(effect, 2.2f);
+        Destroy(effect, 3.2f);
     }
 
     // ISaveable 구현
