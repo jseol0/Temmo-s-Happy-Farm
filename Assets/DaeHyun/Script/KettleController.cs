@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections;
 using System;
+using DG.Tweening;
 
 
 public class KettleController : MonoBehaviour, ISaveable
@@ -23,8 +24,18 @@ public class KettleController : MonoBehaviour, ISaveable
     private float spriteChangeTimer = 0f;
 
     private string UniqueID = "";
+    // ������ ������ ����
+    [System.Serializable]
+    public class KettleSaveData
+    {
+        public bool IsMaking;
+        public float CurrentTime;
+        public float TargetTime;
+        public int PotionIndex;
+    }
     // 저장할 데이터 구조
 
+    private PotionData potionData;
 
     private void Awake()
     {
@@ -76,6 +87,7 @@ public class KettleController : MonoBehaviour, ISaveable
         Debug.Log("솥 : 포션 제작 시작 " + potionData.name);
 
         if (isMaking) return; // 이미 제작 중이면 무시
+        this.potionData = potionData;
         this.potionIndex = potionData.index;
         targetTime = potionData.TimeToMakeForSeconds;
         currentTime = 0f;
@@ -100,6 +112,24 @@ public class KettleController : MonoBehaviour, ISaveable
         isMaking = false;
         SaveManager.Instance.nowPlayer.AddPotion(potionIndex);
         Debug.Log("포션 제작 완료!");
+
+        ShowPotionEffect();
+    }
+
+    private void ShowPotionEffect()
+    {
+        GameObject effect = new GameObject("PotionEffect");
+        effect.transform.position = transform.position + new Vector3(0, 0.5f, 0);
+        effect.transform.localScale = Vector3.one * 2f;
+
+        SpriteRenderer sr = effect.AddComponent<SpriteRenderer>();
+        sr.sprite = potionData.Icon;
+        sr.sortingOrder = 10;
+
+        effect.transform.DOMoveY(effect.transform.position.y + 1.5f, 1f);
+        sr.DOFade(0f, 2f);
+
+        Destroy(effect, 2.2f);
     }
 
     // ISaveable 구현
@@ -111,7 +141,8 @@ public class KettleController : MonoBehaviour, ISaveable
             IsMaking = isMaking,
             CurrentTime = currentTime,
             TargetTime = targetTime,
-            PotionIndex = potionIndex
+            PotionIndex = potionIndex,
+            PotionData = potionData
         };
     }
 
@@ -123,6 +154,7 @@ public class KettleController : MonoBehaviour, ISaveable
         currentTime = data.CurrentTime;
         targetTime = data.TargetTime;
         potionIndex = data.PotionIndex;
+        potionData = data.PotionData;
 
         // 복원 시 제작 중이었다면 코루틴 재시작
         if (isMaking)
@@ -130,6 +162,20 @@ public class KettleController : MonoBehaviour, ISaveable
             StopAllCoroutines();
             StartCoroutine(MakePotionCoroutine());
         }
+    }
+
+    public void ResetState()
+    {
+        StopAllCoroutines();
+
+        Debug.Log("솥 상태 초기화");
+        isMaking = false;
+        currentTime = 0f;
+        targetTime = 0f;
+        potionIndex = 0;
+        potionData = null;
+        if (spriteRenderer != null && idleSprite != null)
+            spriteRenderer.sprite = idleSprite; // 초기화 시 idle 스프라이트로 설정
     }
 
     public string GetUniqueID()

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 4_LimeSmallVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 4
   NameString: "\uB77C\uC784 \uBB3C\uC57D"
   DescriptionString: 
   Cost:

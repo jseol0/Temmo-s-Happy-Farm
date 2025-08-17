@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 16_OrangeBigVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 16
   NameString: "\uB300\uC6A9\uB7C9 \uC624\uB80C\uC9C0 \uBB3C\uC57D"
   DescriptionString: 
   Cost:

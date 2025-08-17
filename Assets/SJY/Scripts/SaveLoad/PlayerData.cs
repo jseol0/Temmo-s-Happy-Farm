@@ -27,7 +27,7 @@ public class PlayerData
 
     public event Action<int> OnCropCountChanged;
     public event Action<int> OnFruitCountChanged;
-    public event Action<int> OnPotionCountChanged;
+    //public event Action<int> OnPotionCountChanged;
 
     public PlayerData()
     {
@@ -81,7 +81,7 @@ public class PlayerData
     public void AddPotion(int index)
     {
         PotionCount[index]++;
-        OnPotionCountChanged?.Invoke(index);
+        //OnPotionCountChanged?.Invoke(index);
     }
 
     public void SpendCrop(int index, int count)
@@ -113,19 +113,6 @@ public class PlayerData
         if (index < 0 || index >= PotionCount.Count || PotionCount[index] < count)
             return;
         PotionCount[index] -= count;
-        OnPotionCountChanged?.Invoke(index);
+        //OnPotionCountChanged?.Invoke(index);
     }
-
-    //public bool CheckIngredientsCount(List<string> name, List<int> count)
-    //{
-    //    return true;
-    //}
-    /*
-        SpentCrop
-        SpentFruit
-        SpentAnimalItem
-
-        CheckingredientsCount
-     */
-
 }

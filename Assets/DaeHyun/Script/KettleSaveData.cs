@@ -5,4 +5,5 @@ public class KettleSaveData
     public float CurrentTime;
     public float TargetTime;
     public int PotionIndex;
+    public PotionData PotionData;
 }

@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Security;
 using UnityEngine;
 
 public enum PotionType
@@ -27,6 +29,8 @@ public enum PotionType
     YellowBigVial,
 
 }
+
+[Serializable]
 [CreateAssetMenu(menuName = "Data/PotionData")]
 public class PotionData : ItemData, IDataWithKey<PotionType>
 {

@@ -17,7 +17,7 @@ MonoBehaviour:
   NameString: Farm
   DescriptionString: fARM
   Cost:
-  - 0
+  - 128
   - 0
   - 0
   SellPrice: 5

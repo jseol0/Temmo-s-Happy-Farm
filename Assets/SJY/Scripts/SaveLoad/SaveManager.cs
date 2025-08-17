@@ -124,12 +124,6 @@ public class SaveManager : MonoBehaviour
             File.Delete(filePath);
         }
 
-        foreach (var obj in FindObjectsOfType<MonoBehaviour>().OfType<IDynamicSpawned>())
-        {
-            Destroy(((MonoBehaviour)obj).gameObject);
-        }
-        PoolManager.Instance.ResetPool();
-
         AchievementManager.Instance.achievementProgresses.Clear();
         UnlockManager.Instance.ResetAllCharacters();
         TaskManager.Instance.ClearAllTasks();
@@ -140,12 +134,20 @@ public class SaveManager : MonoBehaviour
             character.ResetCharacterState();
         }
 
+        foreach (var obj in FindObjectsOfType<MonoBehaviour>().OfType<IDynamicSpawned>())
+        {
+            Destroy(((MonoBehaviour)obj).gameObject);
+        }
+        PoolManager.Instance.ResetPool();
+
         DataClear();
     }
 
     public void DataClear()
     {
         nowPlayer = new PlayerData();
+
+        KettleController.Instance.ResetState();
         OnPlayerDataLoaded?.Invoke(nowPlayer);
     }
 }

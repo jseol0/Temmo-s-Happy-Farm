@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 3_GreenSmallVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 3
   NameString: "\uCD08\uB85D \uBB3C\uC57D"
   DescriptionString: 
   Cost:

@@ -52,7 +52,7 @@ public class PotionButton1 : ItemButton
         // 현재 PlayerData에 구독 + 최신 값 동기화
         if (SaveManager.Instance != null && SaveManager.Instance.nowPlayer != null)
         {
-            SaveManager.Instance.nowPlayer.OnPotionCountChanged += HandlePotionCountChanged;
+            //SaveManager.Instance.nowPlayer.OnPotionCountChanged += HandlePotionCountChanged;
             currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[baseData.index].ToString();
         }
     }
@@ -61,7 +61,7 @@ public class PotionButton1 : ItemButton
     {
         if (SaveManager.Instance != null && SaveManager.Instance.nowPlayer != null)
         {
-            SaveManager.Instance.nowPlayer.OnPotionCountChanged -= HandlePotionCountChanged;
+            //SaveManager.Instance.nowPlayer.OnPotionCountChanged -= HandlePotionCountChanged;
         }
     }
 
@@ -94,7 +94,7 @@ public class PotionButton1 : ItemButton
 
     private void HandlePlayerDataLoaded(PlayerData playerData)
     {
-        playerData.OnPotionCountChanged += HandlePotionCountChanged;
+        //playerData.OnPotionCountChanged += HandlePotionCountChanged;
 
         currentCount.text = playerData.PotionCount[baseData.index].ToString();
     }
