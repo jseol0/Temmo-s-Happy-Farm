@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 21_YellowBigVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 21
   NameString: "\uB300\uC6A9\uB7C9 \uB178\uB780 \uBB3C\uC57D"
   DescriptionString: 
   Cost:

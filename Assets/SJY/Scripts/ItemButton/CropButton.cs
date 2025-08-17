@@ -31,6 +31,10 @@ public class CropButton : ItemButton
             SaveManager.Instance.nowPlayer.OnCropCountChanged += HandleCropCountChanged;
             currentCount.text = SaveManager.Instance.nowPlayer.CropCount[baseData.index].ToString();
         }
+        else
+        {
+            Debug.LogError("SaveManager or nowPlayer is null in CropButton OnEnable.");
+        }
     }
 
     private void OnDisable()

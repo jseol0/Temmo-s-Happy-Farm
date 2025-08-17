@@ -107,9 +107,9 @@ public class FarmController : BuildingEntity
             crop.SetCropData(CurrentCropData);
         }
 
-        // growTime = CurrentCropData.TimeToGrow;
+        growTime = CurrentCropData.TimeToGrow;
 
-        growTime = 10f;
+        //growTime = 10f;
         maxGrowthStage = CurrentCropData.MaxGrowthStage;
         wetTileDuration = (growTime / (CurrentCropData.WateringCount)) + 0.2f; // 오차때문에 0.1초남고 물 더주는거 방지
 

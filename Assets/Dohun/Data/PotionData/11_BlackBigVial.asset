@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 11_BlackBigVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 11
   NameString: "\uB300\uC6A9\uB7C9 \uAC80\uC740 \uBB3C\uC57D"
   DescriptionString: 
   Cost:

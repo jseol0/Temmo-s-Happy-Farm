@@ -636,6 +636,7 @@ MonoBehaviour:
   followImage: {fileID: 0}
   currentCount: {fileID: 2043923028230024015}
   point: {fileID: 4942185373641930693}
+  saleToggle: {fileID: 7152507385311230161}
 --- !u!1 &2364079021033839449
 GameObject:
   m_ObjectHideFlags: 0

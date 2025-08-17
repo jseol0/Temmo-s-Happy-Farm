@@ -1,5 +1,10 @@
 using UnityEngine;
 using System.Collections;
+<<<<<<< Updated upstream
+=======
+using System;
+using DG.Tweening;
+>>>>>>> Stashed changes
 
 
 public class KettleController : MonoBehaviour, ISaveable
@@ -22,6 +27,7 @@ public class KettleController : MonoBehaviour, ISaveable
     private float spriteChangeTimer = 0f;
 
     private string UniqueID = "";
+<<<<<<< Updated upstream
     // ÀúÀåÇÒ µ¥ÀÌÅÍ ±¸Á¶
     [System.Serializable]
     public class KettleSaveData
@@ -31,6 +37,11 @@ public class KettleController : MonoBehaviour, ISaveable
         public float TargetTime;
         public int PotionIndex;
     }
+=======
+    // ì €ì¥í•  ë°ì´í„° êµ¬ì¡°
+
+    private PotionData potionData;
+>>>>>>> Stashed changes
 
     private void Awake()
     {
@@ -81,7 +92,12 @@ public class KettleController : MonoBehaviour, ISaveable
     {
         Debug.Log("¼Ü : Æ÷¼Ç Á¦ÀÛ ½ÃÀÛ " + potionData.name);
 
+<<<<<<< Updated upstream
         if (isMaking) return; // ÀÌ¹Ì Á¦ÀÛ ÁßÀÌ¸é ¹«½Ã
+=======
+        if (isMaking) return; // ì´ë¯¸ ì œì‘ ì¤‘ì´ë©´ ë¬´ì‹œ
+        this.potionData = potionData;
+>>>>>>> Stashed changes
         this.potionIndex = potionData.index;
         targetTime = potionData.TimeToMakeForSeconds;
         currentTime = 0f;
@@ -104,7 +120,29 @@ public class KettleController : MonoBehaviour, ISaveable
     {
         isMaking = false;
         SaveManager.Instance.nowPlayer.AddPotion(potionIndex);
+<<<<<<< Updated upstream
         Debug.Log("Æ÷¼Ç Á¦ÀÛ ¿Ï·á!");
+=======
+        Debug.Log("í¬ì…˜ ì œì‘ ì™„ë£Œ!");
+
+        ShowPotionEffect();
+    }
+
+    private void ShowPotionEffect()
+    {
+        GameObject effect = new GameObject("PotionEffect");
+        effect.transform.position = transform.position + new Vector3(0, 0.5f, 0);
+        effect.transform.localScale = Vector3.one * 2f;
+
+        SpriteRenderer sr = effect.AddComponent<SpriteRenderer>();
+        sr.sprite = potionData.Icon;
+        sr.sortingOrder = 10;
+
+        effect.transform.DOMoveY(effect.transform.position.y + 1.5f, 1f);
+        sr.DOFade(0f, 2f);
+
+        Destroy(effect, 2.2f);
+>>>>>>> Stashed changes
     }
 
     // ISaveable ±¸Çö
@@ -115,7 +153,8 @@ public class KettleController : MonoBehaviour, ISaveable
             IsMaking = isMaking,
             CurrentTime = currentTime,
             TargetTime = targetTime,
-            PotionIndex = potionIndex
+            PotionIndex = potionIndex,
+            PotionData = potionData
         };
     }
 
@@ -126,6 +165,7 @@ public class KettleController : MonoBehaviour, ISaveable
         currentTime = data.CurrentTime;
         targetTime = data.TargetTime;
         potionIndex = data.PotionIndex;
+        potionData = data.PotionData;
 
         // º¹¿ø ½Ã Á¦ÀÛ ÁßÀÌ¾ú´Ù¸é ÄÚ·çÆ¾ Àç½ÃÀÛ
         if (isMaking)
@@ -133,6 +173,20 @@ public class KettleController : MonoBehaviour, ISaveable
             StopAllCoroutines();
             StartCoroutine(MakePotionCoroutine());
         }
+    }
+
+    public void ResetState()
+    {
+        StopAllCoroutines();
+
+        Debug.Log("ì†¥ ìƒíƒœ ì´ˆê¸°í™”");
+        isMaking = false;
+        currentTime = 0f;
+        targetTime = 0f;
+        potionIndex = 0;
+        potionData = null;
+        if (spriteRenderer != null && idleSprite != null)
+            spriteRenderer.sprite = idleSprite; // ì´ˆê¸°í™” ì‹œ idle ìŠ¤í”„ë¼ì´íŠ¸ë¡œ ì„¤ì •
     }
 
     public string GetUniqueID()

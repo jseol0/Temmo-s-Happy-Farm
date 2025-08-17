@@ -38,6 +38,7 @@ public class TabEvent : MonoBehaviour
         Tab selected = tabController.GetSelectedTab();
 
         tabRect.DOAnchorPosY(-480f, 0.3f).SetEase(Ease.InCubic);
+        if (selected == null) return;
         tabController.Deselect(selected);
     }
 

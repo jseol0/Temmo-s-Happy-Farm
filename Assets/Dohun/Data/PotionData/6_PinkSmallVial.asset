@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 6_PinkSmallVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 6
   NameString: "\uD551\uD06C \uBB3C\uC57D"
   DescriptionString: 
   Cost:

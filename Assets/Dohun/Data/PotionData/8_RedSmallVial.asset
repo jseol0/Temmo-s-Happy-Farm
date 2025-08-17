@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 8_RedSmallVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 8
   NameString: "\uBE68\uAC04 \uBB3C\uC57D"
   DescriptionString: 
   Cost:
