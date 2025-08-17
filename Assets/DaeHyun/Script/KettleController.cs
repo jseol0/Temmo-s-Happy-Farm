@@ -1,5 +1,6 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.Collections;
+using System;
 
 
 public class KettleController : MonoBehaviour, ISaveable
@@ -8,8 +9,8 @@ public class KettleController : MonoBehaviour, ISaveable
     public static KettleController Instance { get; private set; }
 
     [SerializeField] private SpriteRenderer spriteRenderer;
-    [SerializeField] private Sprite[] makingSprites; // ¹İº¹ÇÒ 4°³ ½ºÇÁ¶óÀÌÆ®
-    [SerializeField] private Sprite idleSprite;      // ±âº» ½ºÇÁ¶óÀÌÆ®
+    [SerializeField] private Sprite[] makingSprites; // ë°˜ë³µí•  4ê°œ ìŠ¤í”„ë¼ì´íŠ¸
+    [SerializeField] private Sprite idleSprite;      // ê¸°ë³¸ ìŠ¤í”„ë¼ì´íŠ¸
 
     public bool isMaking = false;
     private float currentTime = 0f;
@@ -18,19 +19,12 @@ public class KettleController : MonoBehaviour, ISaveable
 
 
     private int currentSpriteIndex = 0;
-    private float spriteChangeInterval = 0.2f; // 0.2ÃÊ¸¶´Ù º¯°æ
+    private float spriteChangeInterval = 0.2f; // 0.2ì´ˆë§ˆë‹¤ ë³€ê²½
     private float spriteChangeTimer = 0f;
 
     private string UniqueID = "";
-    // ÀúÀåÇÒ µ¥ÀÌÅÍ ±¸Á¶
-    [System.Serializable]
-    public class KettleSaveData
-    {
-        public bool IsMaking;
-        public float CurrentTime;
-        public float TargetTime;
-        public int PotionIndex;
-    }
+    // ì €ì¥í•  ë°ì´í„° êµ¬ì¡°
+
 
     private void Awake()
     {
@@ -49,8 +43,8 @@ public class KettleController : MonoBehaviour, ISaveable
     {
         if (isMaking)
         {
-            Debug.Log("¼Ü : ÀÛµ¿Áß ");
-            // Sprite ¹İº¹ Ãâ·Â
+            Debug.Log("ì†¥ : ì‘ë™ì¤‘ ");
+            // Sprite ë°˜ë³µ ì¶œë ¥
             spriteChangeTimer += Time.deltaTime;
             if (spriteChangeTimer >= spriteChangeInterval)
             {
@@ -62,26 +56,26 @@ public class KettleController : MonoBehaviour, ISaveable
         }
         else
         {
-            Debug.Log("¼Ü : ÈŞ½ÄÁß ");
+            Debug.Log("ì†¥ : íœ´ì‹ì¤‘ ");
             currentSpriteIndex = 0;
             spriteChangeTimer = 0f;
 
             if (spriteRenderer != null)
             {
                 if (idleSprite != null)
-                    spriteRenderer.sprite = idleSprite; // idle ¿ì¼±
+                    spriteRenderer.sprite = idleSprite; // idle ìš°ì„ 
                 else if (makingSprites != null && makingSprites.Length > 0)
-                    spriteRenderer.sprite = makingSprites[0]; // idleÀÌ ºñ¾úÀ» ¶§¸¸ ´ëÃ¼
+                    spriteRenderer.sprite = makingSprites[0]; // idleì´ ë¹„ì—ˆì„ ë•Œë§Œ ëŒ€ì²´
             }
         }
     }
 
-    // Á¦ÀÛ ½ÃÀÛ
+    // ì œì‘ ì‹œì‘
     public void StartMakePotion(PotionData potionData)
     {
-        Debug.Log("¼Ü : Æ÷¼Ç Á¦ÀÛ ½ÃÀÛ " + potionData.name);
+        Debug.Log("ì†¥ : í¬ì…˜ ì œì‘ ì‹œì‘ " + potionData.name);
 
-        if (isMaking) return; // ÀÌ¹Ì Á¦ÀÛ ÁßÀÌ¸é ¹«½Ã
+        if (isMaking) return; // ì´ë¯¸ ì œì‘ ì¤‘ì´ë©´ ë¬´ì‹œ
         this.potionIndex = potionData.index;
         targetTime = potionData.TimeToMakeForSeconds;
         currentTime = 0f;
@@ -95,7 +89,8 @@ public class KettleController : MonoBehaviour, ISaveable
         {
             yield return new WaitForSeconds(1f);
             currentTime += 1f;
-            // ÇÊ¿ä½Ã UI¿¡ ÁøÇà »óÈ² Ç¥½Ã
+            // í•„ìš”ì‹œ UIì— ì§„í–‰ ìƒí™© í‘œì‹œ
+            Debug.Log("ì§„í–‰ì‹œê°„" + currentTime);
         }
         CompletePotion();
     }
@@ -104,12 +99,13 @@ public class KettleController : MonoBehaviour, ISaveable
     {
         isMaking = false;
         SaveManager.Instance.nowPlayer.AddPotion(potionIndex);
-        Debug.Log("Æ÷¼Ç Á¦ÀÛ ¿Ï·á!");
+        Debug.Log("í¬ì…˜ ì œì‘ ì™„ë£Œ!");
     }
 
-    // ISaveable ±¸Çö
+    // ISaveable êµ¬í˜„
     public object CaptureState()
     {
+        Debug.Log("ì €ì¥ëœ IsMaking :" + isMaking);
         return new KettleSaveData
         {
             IsMaking = isMaking,
@@ -122,12 +118,13 @@ public class KettleController : MonoBehaviour, ISaveable
     public void RestoreState(object state)
     {
         var data = (KettleSaveData)state;
+        Debug.Log("ë¡œë“œëœ IsMaking :" + data.IsMaking);
         isMaking = data.IsMaking;
         currentTime = data.CurrentTime;
         targetTime = data.TargetTime;
         potionIndex = data.PotionIndex;
 
-        // º¹¿ø ½Ã Á¦ÀÛ ÁßÀÌ¾ú´Ù¸é ÄÚ·çÆ¾ Àç½ÃÀÛ
+        // ë³µì› ì‹œ ì œì‘ ì¤‘ì´ì—ˆë‹¤ë©´ ì½”ë£¨í‹´ ì¬ì‹œì‘
         if (isMaking)
         {
             StopAllCoroutines();
