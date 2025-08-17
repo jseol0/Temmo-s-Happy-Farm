@@ -35,6 +35,7 @@ public class SaveManager : MonoBehaviour
 
         SaveFileData saveFile = new SaveFileData();
         saveFile.playerData = nowPlayer;
+        saveFile.kettleData = (KettleSaveData)KettleController.Instance.CaptureState();
 
         var saveables = FindObjectsOfType<MonoBehaviour>().OfType<ISaveable>()
             .Where(s => s is IDynamicSpawned);
@@ -82,6 +83,8 @@ public class SaveManager : MonoBehaviour
         nowPlayer = saveFile.playerData;
         if (nowPlayer == null)
             Debug.LogWarning("Player data is null after loading.");
+        if (saveFile.kettleData != null)
+            KettleController.Instance.RestoreState(saveFile.kettleData);
 
         foreach (var obj in FindObjectsOfType<MonoBehaviour>().OfType<IDynamicSpawned>())
         {
