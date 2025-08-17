@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using DG.Tweening;
 using Gpm.Ui;
 using Gpm.Ui.Internal;
@@ -36,7 +36,7 @@ public class TabEvent : MonoBehaviour
     public void Hide()
     {
         Tab selected = tabController.GetSelectedTab();
-
+        if (selected == null) return;
         tabRect.DOAnchorPosY(-480f, 0.3f).SetEase(Ease.InCubic);
         if (selected == null) return;
         tabController.Deselect(selected);

@@ -20,24 +20,17 @@ public class PlacementUI : MonoBehaviour
 
     private Transform target;
     private RectTransform rect;
-    private float targetHalfHeight = 0.5f;
 
     void Awake()
     {
         rect = GetComponent<RectTransform>();
 
-        // 본인에게 Canvas가 붙어 있으면 좌표 꼬임. 발견 시 비활성화/경고.
         var selfCanvas = GetComponent<Canvas>();
-        if (selfCanvas != null)
-        {
-            Debug.LogWarning("[PlacementUI] Remove Canvas component from this object. It should be a child of a root Overlay Canvas.");
-            selfCanvas.enabled = false; // 임시 안전장치
-        }
+        if (selfCanvas != null) selfCanvas.enabled = false;
 
-        if (canvas == null) canvas = GetComponentInParent<Canvas>();
-        if (canvas == null) Debug.LogError("[PlacementUI] No parent Canvas found.");
+        if (!canvas) canvas = GetComponentInParent<Canvas>();
+        if (!canvas) Debug.LogError("[PlacementUI] No parent Canvas found.");
 
-        // 앵커/피벗 강제 세팅 (중앙 기준, 아래 피벗)
         rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
         rect.pivot = new Vector2(0.5f, 0.0f);
     }
@@ -45,22 +38,27 @@ public class PlacementUI : MonoBehaviour
     public void FollowTarget(Transform t)
     {
         target = t;
-        targetHalfHeight = EstimateHalfHeight(t);
+        gameObject.SetActive(true);
         UpdateUIPosition();
     }
 
     void Update()
     {
-        if (target == null) return;
+        // 타겟이 파괴/비활성화되면 자동으로 숨김
+        if (target == null || !target.gameObject || !target.gameObject.activeInHierarchy)
+        {
+            Hide();
+            return;
+        }
         UpdateUIPosition();
     }
 
     private void UpdateUIPosition()
     {
-        if (canvas == null || rect == null || target == null) return;
+        if (!canvas || !rect || !target) return;
 
-        // 대상 상단 월드 좌표 계산
-        Vector3 topWorldPos = target.position + Vector3.up * (EstimateHalfHeight(target) + extraWorldOffset);
+        float halfH = EstimateHalfHeight(target);
+        Vector3 topWorldPos = target.position + Vector3.up * (halfH + extraWorldOffset);
 
         Camera cam = (canvas.renderMode == RenderMode.ScreenSpaceOverlay)
             ? Camera.main
@@ -68,44 +66,46 @@ public class PlacementUI : MonoBehaviour
 
         Vector3 screenPoint = RectTransformUtility.WorldToScreenPoint(cam, topWorldPos);
 
-        // 기준을 "canvas.transform" (루트 Canvas RectTransform)으로 고정
         RectTransform canvasRect = canvas.transform as RectTransform;
         Vector2 localPoint;
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            canvasRect, screenPoint, (canvas.renderMode == RenderMode.ScreenSpaceOverlay) ? null : cam, out localPoint);
+            canvasRect, screenPoint,
+            (canvas.renderMode == RenderMode.ScreenSpaceOverlay) ? null : cam,
+            out localPoint
+        );
 
         rect.anchoredPosition = localPoint + pixelOffset;
     }
 
-
     private float EstimateHalfHeight(Transform t)
     {
-        var rend = t.GetComponent<Renderer>();
-        if (rend != null) return rend.bounds.extents.y;
-
-        var col = t.GetComponent<Collider>();
-        if (col != null) return col.bounds.extents.y;
-
         var sr = t.GetComponent<SpriteRenderer>();
-        if (sr != null) return sr.bounds.extents.y;
+        if (sr) return sr.bounds.extents.y;
 
         var col2d = t.GetComponent<Collider2D>();
-        if (col2d != null) return col2d.bounds.extents.y;
+        if (col2d) return col2d.bounds.extents.y;
 
-        return 0.5f; // 없음 대비 기본값
+        var rend = t.GetComponent<Renderer>();
+        if (rend) return rend.bounds.extents.y;
+
+        var col = t.GetComponent<Collider>();
+        if (col) return col.bounds.extents.y;
+
+        return 0.5f;
     }
 
     public void SetupButtons(GameObject obj, Action<GameObject> onConfirm, Action<GameObject> onDelete)
     {
         confirmButton.onClick.RemoveAllListeners();
         deleteButton.onClick.RemoveAllListeners();
-        confirmButton.onClick.AddListener(() => onConfirm?.Invoke(obj));
-        deleteButton.onClick.AddListener(() => onDelete?.Invoke(obj));
+
+        if (onConfirm != null) confirmButton.onClick.AddListener(() => onConfirm(obj));
+        if (onDelete != null) deleteButton.onClick.AddListener(() => onDelete(obj));
     }
 
     public void Hide()
     {
-        gameObject.SetActive(false);
         target = null;
+        gameObject.SetActive(false);
     }
 }
