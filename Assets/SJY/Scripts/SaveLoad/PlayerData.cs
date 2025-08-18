@@ -8,9 +8,9 @@ public class PlayerData
 {
     public string startTime;
 
-    public int gold = 10;
-    public int cropPoint = 0;
-    public int treePoint = 0;
+    public int gold = 10000;
+    public int cropPoint = 10000;
+    public int treePoint = 10000;
 
     //업적
     public List<AchievementProgress> achievementProgresses = new List<AchievementProgress>();
