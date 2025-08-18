@@ -1,52 +1,56 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using System.Collections;
 
 public class RevealZone : MonoBehaviour
 {
-    public Tilemap overlayTilemap;       // 덮개 타일맵
-    public Vector2Int startCell;         // 시작 위치 
-    public Vector2Int size;              // 영역 크기 
-    public CameraController cameraController; // 카메라 연결
-    public float cameraOffsetZ = -10f;
+    [Header("Tilemap (overlay to toggle)")]
+    public Tilemap overlayTilemap;                 // 덮개 타일맵
+    [SerializeField] private TilemapRenderer overlayRenderer; // 비워두면 자동 캐시
 
-    public void UnlockZoneWithCamera()
+    [Header("Sorting Order Switch")]
+    [Tooltip("숨김 상태의 TilemapRenderer.sortingOrder")]
+    public int hiddenOrder;
+    [Tooltip("드러난 상태의 TilemapRenderer.sortingOrder")]
+    public int revealedOrder;
+    [Tooltip("씬 시작 시 강제로 숨김으로 맞출지 여부")]
+    public bool forceHiddenOnAwake = false;
+
+    void Awake()
     {
-        Vector3Int centerCell = new Vector3Int(startCell.x + size.x / 2, startCell.y + size.y / 2, 0);
-        Vector3 worldCenter = overlayTilemap.CellToWorld(centerCell) + new Vector3(0.5f, 0.5f, cameraOffsetZ);
+        if (!overlayRenderer && overlayTilemap)
+            overlayRenderer = overlayTilemap.GetComponent<TilemapRenderer>();
 
-        cameraController.MoveToPosition(worldCenter, () =>
-        {
-            // 카메라 도착 후 해금
-            StartCoroutine(RevealCoroutine());
-            //RevealAllTilesAtOnce();
-        });
+        if (forceHiddenOnAwake && overlayRenderer)
+            overlayRenderer.sortingOrder = hiddenOrder;
     }
 
-    IEnumerator RevealCoroutine()
+    /// <summary>영역을 드러냄(정렬 순서만 변경)</summary>
+    public void Reveal()
     {
-        for (int y = 0; y < size.y; y++)
+        if (!EnsureRenderer()) return;
+        overlayRenderer.sortingOrder = revealedOrder;
+    }
+
+    /// <summary>다시 가림</summary>
+    public void Hide()
+    {
+        if (!EnsureRenderer()) return;
+        overlayRenderer.sortingOrder = hiddenOrder;
+    }
+
+    bool EnsureRenderer()
+    {
+        if (!overlayRenderer && overlayTilemap)
+            overlayRenderer = overlayTilemap.GetComponent<TilemapRenderer>();
+        if (!overlayRenderer)
         {
-            for (int x = 0; x < size.x; x++)
-            {
-                Vector3Int cellPos = new Vector3Int(startCell.x + x, startCell.y + y, 0);
-                overlayTilemap.SetTile(cellPos, null);
-                yield return new WaitForSeconds(0.05f);
-            }
+            Debug.LogError($"[RevealZone:{name}] TilemapRenderer가 없습니다.");
+            return false;
         }
+        return true;
     }
 
-    // 덮개가 한 번에 싹 사라짐
-    public void RevealAllTilesAtOnce()
-    {
-        for (int y = 0; y < size.y; y++)
-        {
-            for (int x = 0; x < size.x; x++)
-            {
-                Vector3Int cellPos = new Vector3Int(startCell.x + x, startCell.y + y, 0);
-                overlayTilemap.SetTile(cellPos, null);
-            }
-        }
-    }
-
+    // 에디터 테스트용
+    [ContextMenu("Test Reveal")] void _TestReveal() => Reveal();
+    [ContextMenu("Test Hide")] void _TestHide() => Hide();
 }
