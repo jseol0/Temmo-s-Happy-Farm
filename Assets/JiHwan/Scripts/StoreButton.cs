@@ -1,8 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class StoreButton : ItemButton
 {
@@ -21,7 +18,9 @@ public class StoreButton : ItemButton
             int count = SaveManager.Instance.nowPlayer.PotionCount[potionData.index];
             if (count > 0)
             {
-                StartCoroutine(SellPotionDelayed(count));
+                SaveManager.Instance.nowPlayer.SpendPotion(potionData.index, count);
+                GameManager.Instance.AddGold(potionData.PriceGold * count);
+                currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[potionData.index].ToString();
             }
         }
 
@@ -53,13 +52,13 @@ public class StoreButton : ItemButton
             lockImage.SetActive(true);
     }
 
-    private IEnumerator SellPotionDelayed(int count)
-    {
-        yield return new WaitForSeconds(2f);
+    //private IEnumerator SellPotionDelayed(int count)
+    //{
+    //    yield return new WaitForSeconds(2f);
 
-        SaveManager.Instance.nowPlayer.SpendPotion(potionData.index, count);
-        GameManager.Instance.AddGold(potionData.PriceGold * count);
-        currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[potionData.index].ToString();
-        saleToggle.Toggle();
-    }
+    //    SaveManager.Instance.nowPlayer.SpendPotion(potionData.index, count);
+    //    GameManager.Instance.AddGold(potionData.PriceGold * count);
+    //    currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[potionData.index].ToString();
+    //    saleToggle.Toggle();
+    //}
 }
