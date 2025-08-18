@@ -4517,7 +4517,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1560579074}
         m_TargetAssemblyTypeName: WindowManager, Assembly-CSharp
         m_MethodName: DecreaseYOffset
         m_Mode: 1
@@ -14648,7 +14648,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -17017,7 +17017,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1560579074}
         m_TargetAssemblyTypeName: WindowManager, Assembly-CSharp
         m_MethodName: IncreaseXOffset
         m_Mode: 1
@@ -20480,7 +20480,7 @@ MonoBehaviour:
   m_OnEndEdit:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1560579074}
         m_TargetAssemblyTypeName: WindowManager, Assembly-CSharp
         m_MethodName: ClampXOffset
         m_Mode: 1
@@ -20510,7 +20510,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1560579074}
         m_TargetAssemblyTypeName: WindowManager, Assembly-CSharp
         m_MethodName: OnOffsetInputChanged
         m_Mode: 1
@@ -21218,7 +21218,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1560579074}
         m_TargetAssemblyTypeName: WindowManager, Assembly-CSharp
         m_MethodName: ToggleTopMost
         m_Mode: 1
@@ -26566,7 +26566,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1560579074}
         m_TargetAssemblyTypeName: WindowManager, Assembly-CSharp
         m_MethodName: IncreaseYOffset
         m_Mode: 1
@@ -84741,7 +84741,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1560579074}
         m_TargetAssemblyTypeName: WindowManager, Assembly-CSharp
         m_MethodName: DecreaseXOffset
         m_Mode: 1
@@ -85158,7 +85158,7 @@ MonoBehaviour:
   m_OnEndEdit:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1560579074}
         m_TargetAssemblyTypeName: WindowManager, Assembly-CSharp
         m_MethodName: ClampYOffset
         m_Mode: 1
@@ -85188,7 +85188,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1560579074}
         m_TargetAssemblyTypeName: WindowManager, Assembly-CSharp
         m_MethodName: OnOffsetInputChanged
         m_Mode: 1
@@ -88956,8 +88956,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   canvasScaler: {fileID: 1336126603}
   screenWidthRatio: 0.25
-  XoffsetInput: {fileID: 0}
-  YoffsetInput: {fileID: 0}
+  XoffsetInput: {fileID: 566637297}
+  YoffsetInput: {fileID: 1384338088}
 --- !u!4 &1560579075
 Transform:
   m_ObjectHideFlags: 0
