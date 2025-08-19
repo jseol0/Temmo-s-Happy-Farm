@@ -25,6 +25,7 @@ public class PlayerData
     public List<bool> UnlockedCrops = new List<bool>();
     public List<bool> UnlockedFruits = new List<bool>();
 
+    //EventManager롤 Refactoring 하기!!!
     public event Action<int> OnCropCountChanged;
     public event Action<int> OnFruitCountChanged;
     //public event Action<int> OnPotionCountChanged;

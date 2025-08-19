@@ -23,9 +23,13 @@ public class CropButton : ItemButton
 
     private void OnEnable()
     {
-        if (baseData == null) return;
+        if (baseData == null)
+        {
+            Debug.LogError("CropButton baseData is null in OnEnable.");
+            return;
+        }
 
-        // 현재 PlayerData에 구독 + 최신 값 동기화
+        //탭이 열릴때마다 이벤트 구독 후 currentCount 값 갱신
         if (SaveManager.Instance != null && SaveManager.Instance.nowPlayer != null)
         {
             SaveManager.Instance.nowPlayer.OnCropCountChanged += HandleCropCountChanged;
@@ -39,7 +43,6 @@ public class CropButton : ItemButton
 
     private void OnDisable()
     {
-        // 구독 해제 (UI가 꺼진 동안 이벤트 받지 않음)
         if (SaveManager.Instance != null && SaveManager.Instance.nowPlayer != null)
         {
             SaveManager.Instance.nowPlayer.OnCropCountChanged -= HandleCropCountChanged;
@@ -62,14 +65,26 @@ public class CropButton : ItemButton
             Debug.LogError("CropButton can only handle CropData.");
         }
 
+        //최초 활성화시 해금 체크
         bool unlocked = SaveManager.Instance.nowPlayer.UnlockedCrops[baseData.index];
         isLocked = !unlocked;
         lockImage.SetActive(!unlocked);
 
+        //툴팁은 없습니다...
         if (toolTip == null)
         {
             toolTip = GameObject.Find("ToolTip");
             toolTip.GetComponent<ToolTip>().UpdateToolTip(baseData);
+        }
+
+        //이벤트 구독
+        if (SaveManager.Instance != null && SaveManager.Instance.nowPlayer != null)
+        {
+            SaveManager.Instance.nowPlayer.OnCropCountChanged += HandleCropCountChanged;
+        }
+        else
+        {
+            Debug.LogError("SaveManager or nowPlayer is null in CropButton OnEnable.");
         }
     }
 
@@ -102,6 +117,7 @@ public class CropButton : ItemButton
         }
     }
 
+    //해금 체크
     private bool CanUnlock(int cropIndex)
     {
         var cond = CropUnlockData.Conditions.Find(c => c.cropIndex == cropIndex);
