@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   achievementName: "\uBC8C\uBAA9\uC744 50\uBC88 \uD558\uAE30"
   achievementDescription: "\uBC8C\uBAA9 \uCE90\uB9AD\uD130\uB97C \uD574\uAE08\uD569\uB2C8\uB2E4!"
-  requiredCount: 50
+  requiredCount: 1
   rewardType: 4
   rewardValue: "\uBC8C\uBAA9"

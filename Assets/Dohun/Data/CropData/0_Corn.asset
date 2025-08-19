@@ -16,7 +16,7 @@ MonoBehaviour:
   index: 0
   NameString: "\uC625\uC218\uC218"
   DescriptionString: 
-  Cost: 1
+  Cost: []
   SellPrice: 1
   Icon: {fileID: -2785801568943743307, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxStackSize: 0
@@ -25,7 +25,7 @@ MonoBehaviour:
   type: 1
   SeedIcon: {fileID: 3690553341567383519, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxGrowthStage: 5
-  TimeToGrow: 60
+  TimeToGrow: 10
   WateringCount: 1
   Sprites:
   - {fileID: -7528199513585423542, guid: 05c6ce50cb0b1474daf6ed5e33b7f308, type: 3}
