@@ -19,6 +19,7 @@ public class ZoneManager : MonoBehaviour
     const string PPKey = "UnlockedRegions";
     HashSet<int> unlocked = new HashSet<int>();          // ← int로 통일
     Dictionary<int, ZoneEntry> map = new Dictionary<int, ZoneEntry>(); // ← int 키로 통일
+    public event Action<int> OnRegionUnlocked;
 
     void Awake()
     {
@@ -76,23 +77,21 @@ public class ZoneManager : MonoBehaviour
 
     public bool TryUnlock(int regionId, Action onComplete = null)
     {
-        if (regionId == 0)
-        {
-            Debug.LogError("[ZoneManager] regionId가 0입니다. 유효한 ID를 지정하세요.");
-            return false;
-        }
-
+        if (regionId == 0) { Debug.LogError("regionId 0 금지"); return false; }
         if (unlocked.Contains(regionId)) { onComplete?.Invoke(); return false; }
-
         if (!map.TryGetValue(regionId, out var entry) || entry.zone == null)
         {
             Debug.LogWarning($"[ZoneManager] Zone not found: {regionId}");
             return false;
         }
 
-        entry.zone.Reveal();                 // 즉시 드러내기
-        unlocked.Add(regionId);              // 저장
+        entry.zone.Reveal();
+        unlocked.Add(regionId);
         Save();
+
+        //  해금 이벤트 방송
+        OnRegionUnlocked?.Invoke(regionId);
+
         onComplete?.Invoke();
         return true;
     }
