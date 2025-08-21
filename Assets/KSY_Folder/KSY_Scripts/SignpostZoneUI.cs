@@ -1,3 +1,4 @@
+// SignpostZoneUI.cs (카메라 없는 버전에서 이어서)
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -5,42 +6,39 @@ using TMPro;
 public class SignpostZoneUI : MonoBehaviour
 {
     [Header("Unlock")]
-    [SerializeField] private int regionId; // 문자열 말고 int
+    [SerializeField] private int regionId;     // 이 팻말이 여는 지역
     [SerializeField] private int cost = 100;
 
     [Header("Popup UI")]
-    [SerializeField] private GameObject popupPanel; // 비활성 시작 권장
+    [SerializeField] private GameObject popupPanel;
     [SerializeField] private TMP_Text bodyText;
     [SerializeField] private Button yesButton;
     [SerializeField] private Button noButton;
 
-    bool isOpen;
+    [Header("Chain")]
+    [Tooltip("이 지역을 해금하면 등장할 '다음 지역'의 팻말 루트 오브젝트")]
+    [SerializeField] private GameObject nextSignpost;  // ← 다음 팻말(초기 비활성)
 
     void Awake()
     {
         if (popupPanel) popupPanel.SetActive(false);
         if (yesButton) yesButton.onClick.AddListener(OnClickYes);
         if (noButton) noButton.onClick.AddListener(OnClickNo);
+
+        // 시작 시: 이미 해금됐다면 자기 자신 끄기(씬 재진입 대비)
+        if (ZoneManager.Instance != null && ZoneManager.Instance.IsUnlocked(regionId))
+            gameObject.SetActive(false);
     }
 
-    void OnDestroy()
-    {
-        if (yesButton) yesButton.onClick.RemoveListener(OnClickYes);
-        if (noButton) noButton.onClick.RemoveListener(OnClickNo);
-    }
-
-   
     void OnMouseDown()
     {
-        // 이미 해금된 경우 메시지만
         if (ZoneManager.Instance != null && ZoneManager.Instance.IsUnlocked(regionId))
         {
-            OpenPopup($"이미 해금된 지역입니다.\n({regionId})");
+            OpenPopup($"이미 해금된 지역입니다.\n(id={regionId})");
             SFXManager.Instance?.PlayClick();
             return;
         }
-        bool isOpen = ZoneManager.Instance.IsUnlocked(regionId);
-        Debug.Log($"[Signpost] regionId={regionId}, IsUnlocked={isOpen}");
+
         int gold = SaveManager.Instance.nowPlayer.gold;
         OpenPopup($"이 지역을 해금하시겠습니까?\n비용: {cost}G   보유: {gold}G");
         SFXManager.Instance?.PlayClick();
@@ -51,44 +49,33 @@ public class SignpostZoneUI : MonoBehaviour
         if (!popupPanel) return;
         if (bodyText) bodyText.text = msg;
         popupPanel.SetActive(true);
-        isOpen = true;
     }
 
     void ClosePopup()
     {
         if (!popupPanel) return;
         popupPanel.SetActive(false);
-        isOpen = false;
     }
 
     void OnClickYes()
     {
         SFXManager.Instance?.PlayClick();
+        ClosePopup(); // 요청: Yes 누르면 즉시 닫기
 
-        // 누르자마자 닫기 (요청사항 반영)
-        ClosePopup();
+        if (ZoneManager.Instance.IsUnlocked(regionId)) return;
 
-        // 이미 해금 체크
-        if (ZoneManager.Instance != null && ZoneManager.Instance.IsUnlocked(regionId))
-            return;
-
-        // 골드 체크
         int gold = SaveManager.Instance.nowPlayer.gold;
-        if (gold < cost)
-        {
-            // 필요하면 여기서 토스트/알림만 띄우고 종료
-            Debug.Log($"골드 부족: 필요 {cost}, 보유 {gold}");
-            return;
-        }
+        if (gold < cost) { Debug.Log("골드 부족"); return; }
 
-        // 골드 차감
         SaveManager.Instance.nowPlayer.gold -= cost;
 
-        // 카메라 연출 없이 즉시 해금
         ZoneManager.Instance.TryUnlock(regionId, () =>
         {
-            // 완료 콜백 (이미 닫혔으므로 추가 처리만 필요하면 작성)
-            // 예: SFXManager.Instance?.PlayClick();
+            // 현재 팻말 숨기기
+            gameObject.SetActive(false);
+
+            // 다음 팻말 등장
+            if (nextSignpost != null) nextSignpost.SetActive(true);
         });
     }
 
