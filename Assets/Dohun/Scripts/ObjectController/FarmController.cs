@@ -81,7 +81,7 @@ public class FarmController : BuildingEntity
         growTimer = 0;
         currentGrowhStage = 0;
 
-        barObject.SetBar(true);
+        //barObject.SetBar(true);
         state = FarmState.Growing;
 
         Debug.Log($"{gameObject.name}: 씨앗 심기 완료");
@@ -149,11 +149,16 @@ public class FarmController : BuildingEntity
     protected override void OnPointerEnterEvent()
     {
         base.OnPointerEnterEvent();
+
+        if (state == FarmState.Growing)
+            barObject.SetBar(true);
     }
 
     protected override void OnPointerExitEvent()
     {
         base.OnPointerExitEvent();
+        if(barObject.enabled)
+            barObject.SetBar(false);
     }
 
     protected override void Update()
@@ -161,32 +166,32 @@ public class FarmController : BuildingEntity
         base.Update();
 
         //테스트용
-        if (Input.GetKeyDown(KeyCode.A))
-        {
-            Debug.Log("A");
-            SetNextCrop(CropType.pumpkin);
-        }
-        if (Input.GetKeyDown(KeyCode.B))
-        {
-            Debug.Log("B");
-            CompletePlantSeed();
-        }
-        if (Input.GetKeyDown(KeyCode.C))
-        {
-            Debug.Log("C");
-            SetFieldsWet();
-        }
-        if (Input.GetKeyDown(KeyCode.D))
-        {
-            Debug.Log("D");
-            CompleteHarvest();
-        }
+        //if (Input.GetKeyDown(KeyCode.A))
+        //{
+        //    Debug.Log("A");
+        //    SetNextCrop(CropType.pumpkin);
+        //}
+        //if (Input.GetKeyDown(KeyCode.B))
+        //{
+        //    Debug.Log("B");
+        //    CompletePlantSeed();
+        //}
+        //if (Input.GetKeyDown(KeyCode.C))
+        //{
+        //    Debug.Log("C");
+        //    SetFieldsWet();
+        //}
+        //if (Input.GetKeyDown(KeyCode.D))
+        //{
+        //    Debug.Log("D");
+        //    CompleteHarvest();
+        //}
 
-        if (Input.GetKeyDown(KeyCode.E))
-        {
-            Debug.Log("E");
-            SetNextCrop(CropType.nothing);
-        }
+        //if (Input.GetKeyDown(KeyCode.E))
+        //{
+        //    Debug.Log("E");
+        //    SetNextCrop(CropType.nothing);
+        //}
 
 
 
@@ -275,7 +280,7 @@ public class FarmController : BuildingEntity
                 TaskManager.Instance.AddTask(new Task(TaskType.Plant, crop.transform.position, crop.gameObject));
             }
         }
-        barObject.SetBar(true);
+        //barObject.SetBar(true);
     }
 
     public void CompleteWatering()
@@ -322,7 +327,7 @@ public class FarmController : BuildingEntity
     public void ResetFarm()
     {
         state = FarmState.None;
-        barObject.SetBar(false);
+        //barObject.SetBar(false);
         foreach (var crop in crops)
         {
             crop.ResetCropField();
@@ -476,7 +481,7 @@ public class FarmController : BuildingEntity
             }
         }
 
-        barObject.SetBar(true);
+        //barObject.SetBar(true);
         float growthPercentage = growTimer / growTime;
         barObject.SetBarScale(growthPercentage);
     }
