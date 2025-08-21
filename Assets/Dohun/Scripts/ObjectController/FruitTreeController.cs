@@ -40,6 +40,7 @@ public class FruitTreeController : BuildingEntity
         SetFruitData();
         SetGrow();
         isSet = true;
+        barObject.SetBar(false);
     }
 
     protected override void Awake()
@@ -173,7 +174,7 @@ public class FruitTreeController : BuildingEntity
 
     private void SetGrowAnim()
     {
-        barObject.gameObject.SetActive(true);
+        //barObject.gameObject.SetActive(true);
         TreeBaseObj.SetActive(true);
         TreeAnimationObj.SetActive(false);
     }
@@ -224,5 +225,19 @@ public class FruitTreeController : BuildingEntity
             // 모든 아이템이 운반 완료되면 성장 시작
             SetGrow();
         }
+    }
+
+    protected override void OnPointerEnterEvent()
+    {
+        base.OnPointerEnterEvent();
+        if (state == FruitTreeState.Grow)
+            barObject.SetBar(true);
+    }
+
+    protected override void OnPointerExitEvent()
+    {
+        base.OnPointerExitEvent();
+        if (barObject.enabled)
+            barObject.SetBar(false);
     }
 }

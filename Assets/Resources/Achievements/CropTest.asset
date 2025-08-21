@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b16f5dad0a16e224c833efacf04d18b4, type: 3}
   m_Name: CropTest
   m_EditorClassIdentifier: 
-  achievementName: "\uC0C8\uC2F9 \uD14C\uC2A4\uD2B8"
+  achievementName: "\uC138 \uBC88\uC9F8 \uC791\uBB3C \uD574\uAE08\uD558\uAE30"
   achievementDescription: "50 \uC0C8\uC2F9\uC744 \uC9C0\uAE09\uD569\uB2C8\uB2E4"
-  requiredCount: 7
+  requiredCount: 1
   rewardType: 2
-  rewardValue: 50
+  rewardValue: 100
