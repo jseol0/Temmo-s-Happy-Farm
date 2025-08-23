@@ -16997,10 +16997,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1740674367}
-        m_TargetAssemblyTypeName: StartUI, Assembly-CSharp
-        m_MethodName: OnResetButtonClick
-        m_Mode: 1
+      - m_Target: {fileID: 849325193}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -17021,10 +17021,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 849325193}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+      - m_Target: {fileID: 1740674367}
+        m_TargetAssemblyTypeName: StartUI, Assembly-CSharp
+        m_MethodName: OnResetButtonClick
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -89750,6 +89750,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canvasScaler: {fileID: 1336126603}
+  playerInfo: {fileID: 840400088}
   screenWidthRatio: 0.25
   XoffsetInput: {fileID: 566637297}
   YoffsetInput: {fileID: 1384338088}
@@ -89873,17 +89874,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   nowPlayer:
-    startTime: 
     gold: 10
     cropPoint: 0
     treePoint: 0
-    achievementProgresses: []
     CropCount: 
     FruitCount: 
     AnimalItemCount: 
     PotionCount: 
     UnlockedCrops: 0100000000000000000000000000
     UnlockedFruits: 00000000
+    achievementProgresses: []
   path: 
 --- !u!4 &1571309353
 Transform:

@@ -44,6 +44,7 @@ public class WindowManager : MonoBehaviour
     int targetWidth;
 
     public CanvasScaler canvasScaler;
+    public RectTransform playerInfo;
 
     private bool isTopMost = false; // 상단 고정 여부
 
@@ -62,7 +63,21 @@ public class WindowManager : MonoBehaviour
         int x = 0, y = 0;
         int.TryParse(XoffsetInput.text, out x);
         int.TryParse(YoffsetInput.text, out y);
+
+
         MoveWindowWithOffset(x, y);
+        playerInfo.anchoredPosition = new Vector2(playerInfo.anchoredPosition.x, -y * 1.75f);
+        //Vector2 screenPos = new Vector2(0, Screen.height - y);
+
+        ////스크린 좌표 -> UI 좌표 변환
+        //RectTransformUtility.ScreenPointToLocalPointInRectangle(
+        //    playerInfo.parent as RectTransform,
+        //    screenPos,
+        //    null,
+        //    out Vector2 localPos
+        //);
+
+        //playerInfo.anchoredPosition = new Vector2(playerInfo.anchoredPosition.x, localPos.y);
     }
 
     #endregion
@@ -203,7 +218,7 @@ public class WindowManager : MonoBehaviour
         targetWidth = Mathf.RoundToInt(screenWidth * screenWidthRatio);
         int x = screenWidth - targetWidth;
         int y = 0;
-        SetWindowPos(hwnd, HWND_TOP, x-offsetX, y-offsetY, targetWidth, screenHeight, SWP_SHOWWINDOW);
+        SetWindowPos(hwnd, HWND_TOP, x - offsetX, y - offsetY, targetWidth, screenHeight, SWP_SHOWWINDOW);
     }
 
     public void ToggleTopMost()

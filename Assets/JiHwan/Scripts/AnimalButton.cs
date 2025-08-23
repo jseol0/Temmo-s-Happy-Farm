@@ -9,6 +9,29 @@ public class AnimalButton : ItemButton
     public TextMeshProUGUI currentCount;
     public Image AnimalItemImage;
 
+    private void Awake()
+    {
+        SaveManager.Instance.OnPlayerDataLoaded += HandlePlayerDataLoaded;
+    }
+
+    private void OnDestroy()
+    {
+        if (SaveManager.Instance != null)
+            SaveManager.Instance.OnPlayerDataLoaded -= HandlePlayerDataLoaded;
+    }
+
+    private void OnEnable()
+    {
+        if (baseData == null) return;
+
+        EventManager.AddListener<AnimalItemCountChanged>(HandleAnimalItemCountChanged);
+        currentCount.text = SaveManager.Instance.nowPlayer.CropCount[baseData.index].ToString();
+    }
+
+    private void OnDisable()
+    {
+        EventManager.RemoveListener<AnimalItemCountChanged>(HandleAnimalItemCountChanged);
+    }
 
     public override void SetData(BaseData data)
     {
@@ -16,7 +39,7 @@ public class AnimalButton : ItemButton
         if (data.DataType == DataType.AnimalData)
         {
             AnimalData animalData = (AnimalData)data;
-            //currentCount.text = SaveManager.Instance.nowPlayer.AnimalItemCount[data.index].ToString();
+            currentCount.text = SaveManager.Instance.nowPlayer.AnimalItemCount[data.index].ToString();
             AnimalItemImage.sprite = animalData.DroppedItemData.Icon;
         }
         else
@@ -24,13 +47,26 @@ public class AnimalButton : ItemButton
             Debug.LogError("PotionButton can only handle PotionData.");
         }
 
-        if (isLocked)
-            lockImage.SetActive(true);
+        EventManager.AddListener<AnimalItemCountChanged>(HandleAnimalItemCountChanged);
+    }
 
-        // if (toolTip == null)
-        // {
-        //    toolTip = GameObject.Find("ToolTip");
-        //    toolTip.GetComponent<ToolTip>().UpdateToolTip(baseData);
-        // }
+    private void HandlePlayerDataLoaded(PlayerData playerData)
+    {
+        EventManager.AddListener<AnimalItemCountChanged>(HandleAnimalItemCountChanged);
+
+        // 최신 값 갱신
+        currentCount.text = playerData.CropCount[baseData.index].ToString();
+
+        bool unlocked = playerData.UnlockedCrops[baseData.index];
+        isLocked = !unlocked;
+        lockImage.SetActive(!unlocked);
+    }
+
+    private void HandleAnimalItemCountChanged(AnimalItemCountChanged e)
+    {
+        if (e.index == baseData.index)
+        {
+            currentCount.text = e.newCount.ToString();
+        }
     }
 }
