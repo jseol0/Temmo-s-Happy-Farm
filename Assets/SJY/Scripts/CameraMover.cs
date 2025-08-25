@@ -7,6 +7,8 @@ public class CameraMover : MonoBehaviour
     public TabEvent tabEvent;
     public WindowManager windowManager;
 
+    public ScreenRatioManager screenRatioManager;
+
     public float moveSpeed = 5f;
     public bool isFarmCamera = true;
 
