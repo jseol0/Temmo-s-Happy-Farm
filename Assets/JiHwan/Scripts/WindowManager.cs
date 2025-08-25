@@ -44,8 +44,14 @@ public class WindowManager : MonoBehaviour
     int targetWidth;
 
     public CanvasScaler canvasScaler;
+    public RectTransform playerInfo;
 
     private bool isTopMost = false; // 상단 고정 여부
+
+    [Header("씬 구성요소 사이즈 조절")]
+    public Camera mainCamera;
+    public float baseOrthographicSize = 15f;
+    public bool isCameraViewChanged = false;
 
     [Header("화면 너비 비율")]
     [Range(0.1f, 0.5f)]
@@ -62,34 +68,53 @@ public class WindowManager : MonoBehaviour
         int x = 0, y = 0;
         int.TryParse(XoffsetInput.text, out x);
         int.TryParse(YoffsetInput.text, out y);
+
+
         MoveWindowWithOffset(x, y);
+        playerInfo.anchoredPosition = new Vector2(playerInfo.anchoredPosition.x, -y * 1.75f);
+        //Vector2 screenPos = new Vector2(0, Screen.height - y);
+
+        ////스크린 좌표 -> UI 좌표 변환
+        //RectTransformUtility.ScreenPointToLocalPointInRectangle(
+        //    playerInfo.parent as RectTransform,
+        //    screenPos,
+        //    null,
+        //    out Vector2 localPos
+        //);
+
+        //playerInfo.anchoredPosition = new Vector2(playerInfo.anchoredPosition.x, localPos.y);
     }
 
     #endregion
     void Start()
     {
-        hwnd = FindWindow(null, Application.productName);
+#if UNITY_EDITOR
+        Debug.Log("Editor 모드 - 창 크기 조정 생략, 카메라뷰는 테스트 가능");
+        screenWidth = Screen.width;
+        screenHeight = Screen.height;
+        targetWidth = screenWidth;
+
+        UpdateCameraView();
+#else
+    hwnd = FindWindow(null, Application.productName);
         if (hwnd == IntPtr.Zero) return;
 
         screenWidth = Display.main.systemWidth;
         screenHeight = Display.main.systemHeight;
 
         targetWidth = Mathf.RoundToInt(screenWidth * screenWidthRatio);
-        int x = screenWidth - targetWidth;
-        int y = 0;
-
-        Debug.Log($"Screen Width: {screenWidth}, Screen Height: {screenHeight}");
-        Debug.Log($"Target Width: {targetWidth}, X Position: {x}, Y Position: {y}");
+        
+        //int x = screenWidth - targetWidth;
+        //int y = 0;
 
         // borderless
         SetWindowLong(hwnd, GWL_STYLE, WS_POPUP | WS_VISIBLE);
 
-        // â ��ġ �� ũ�� ����
-        SetWindowPos(hwnd, HWND_TOP, x, y, targetWidth, screenHeight, SWP_SHOWWINDOW);
+        // 창 위치 및 크기 지정
+        UpdateWindowRatio();
 
-        UpdateCanvasScaler();
-
-        ToggleTopMost(); // 초기 상태로 상단 고정 설정
+        ToggleTopMost();
+#endif
     }
 
     private void Update()
@@ -101,6 +126,7 @@ public class WindowManager : MonoBehaviour
                 screenWidthRatio += 0.10f;
 
                 UpdateWindowRatio();
+                OnOffsetInputChanged();
             }
         }
         else if (Input.GetKeyDown(KeyCode.RightArrow))
@@ -110,6 +136,7 @@ public class WindowManager : MonoBehaviour
                 screenWidthRatio -= 0.10f;
 
                 UpdateWindowRatio();
+                OnOffsetInputChanged();
             }
         }
     }
@@ -122,6 +149,7 @@ public class WindowManager : MonoBehaviour
 
         SetWindowPos(hwnd, HWND_TOP, x, y, targetWidth, screenHeight, SWP_SHOWWINDOW);
         UpdateCanvasScaler();
+        UpdateCameraView();
     }
 
     private void UpdateCanvasScaler()
@@ -144,6 +172,20 @@ public class WindowManager : MonoBehaviour
 
         // �߰�: RectTransform�� ������ ������ Ʈ���� (�ɼ�)
         LayoutRebuilder.ForceRebuildLayoutImmediate(canvasScaler.GetComponent<RectTransform>());
+    }
+
+    public void UpdateCameraView()
+    {
+        if (mainCamera == null) return;
+
+        float currentAspect = Mathf.Max(0.01f, (float)targetWidth / screenHeight);
+        float baseAspect = 1080f / 1920f;
+
+        // 가로가 줄어들수록 카메라 확대해서 더 많이 보이게
+        float sizeFactor = baseAspect / currentAspect;
+        float newSize = baseOrthographicSize * sizeFactor;
+
+        mainCamera.orthographicSize = newSize;
     }
 
     public void ClampXOffset()
@@ -200,10 +242,13 @@ public class WindowManager : MonoBehaviour
     }
     public void MoveWindowWithOffset(int offsetX, int offsetY) //offset 값을 받아 창 위치를 조정
     {
+
         targetWidth = Mathf.RoundToInt(screenWidth * screenWidthRatio);
         int x = screenWidth - targetWidth;
         int y = 0;
-        SetWindowPos(hwnd, HWND_TOP, x-offsetX, y-offsetY, targetWidth, screenHeight, SWP_SHOWWINDOW);
+
+        bool test = false;
+        test = SetWindowPos(hwnd, HWND_TOP, x - offsetX, y - offsetY, targetWidth, screenHeight, SWP_SHOWWINDOW);
     }
 
     public void ToggleTopMost()

@@ -16997,10 +16997,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1740674367}
-        m_TargetAssemblyTypeName: StartUI, Assembly-CSharp
-        m_MethodName: OnResetButtonClick
-        m_Mode: 1
+      - m_Target: {fileID: 849325193}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -17021,10 +17021,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 849325193}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+      - m_Target: {fileID: 1740674367}
+        m_TargetAssemblyTypeName: StartUI, Assembly-CSharp
+        m_MethodName: OnResetButtonClick
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -19987,7 +19987,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   tabEvent: {fileID: 2023063147}
-  screenRatioManager: {fileID: 1812117619}
+  windowManager: {fileID: 1560579074}
   moveSpeed: 8
   isFarmCamera: 1
   storePostition: {x: -20.34, y: -9.84, z: -10}
@@ -75300,7 +75300,6 @@ Transform:
   - {fileID: 1571309353}
   - {fileID: 19575202}
   - {fileID: 1065395124}
-  - {fileID: 1812117620}
   - {fileID: 1560579075}
   - {fileID: 1634862142}
   - {fileID: 1697773440}
@@ -89750,6 +89749,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canvasScaler: {fileID: 1336126603}
+  playerInfo: {fileID: 840400088}
+  mainCamera: {fileID: 515382958}
+  baseOrthographicSize: 15
+  isCameraViewChanged: 0
   screenWidthRatio: 0.25
   XoffsetInput: {fileID: 566637297}
   YoffsetInput: {fileID: 1384338088}
@@ -89873,17 +89876,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   nowPlayer:
-    startTime: 
     gold: 10
     cropPoint: 0
     treePoint: 0
-    achievementProgresses: []
     CropCount: 
     FruitCount: 
     AnimalItemCount: 
     PotionCount: 
     UnlockedCrops: 0100000000000000000000000000
     UnlockedFruits: 00000000
+    achievementProgresses: []
   path: 
 --- !u!4 &1571309353
 Transform:
@@ -95316,55 +95318,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1811292867}
   m_CullTransparentMesh: 1
---- !u!1 &1812117618
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1812117620}
-  - component: {fileID: 1812117619}
-  m_Layer: 0
-  m_Name: ScreenRatioManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1812117619
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1812117618}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8507ba87492931b4982607565110ba17, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  screenWidthRatio: 0.25
-  canvasScaler: {fileID: 1336126603}
-  mainCamera: {fileID: 515382958}
-  baseOrthographicSize: 15
-  isCameraViewChanged: 0
---- !u!4 &1812117620
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1812117618}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.484256, y: -34.549805, z: 0.31495598}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1088735290}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1812158143
 GameObject:
   m_ObjectHideFlags: 0

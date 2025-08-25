@@ -27,6 +27,7 @@ public class PotionButton : ItemButton
 
             if (CanCraft(potionData))
             {
+                SpendPotionRequiredItems();
                 KettleController.Instance.StartMakePotion(potionData);
             }
             else
@@ -127,5 +128,24 @@ public class PotionButton : ItemButton
         }
 
         return true;
+    }
+
+    private void SpendPotionRequiredItems()
+    {
+        for (int i = 0; i < potionData.RequiredCrops.Count; i++)
+        {
+            if (potionData.RequiredCrops[i].DataType == DataType.CropData)
+            {
+                SaveManager.Instance.nowPlayer.SpendCrop(potionData.RequiredCrops[i].index, potionData.UseCropCounts[i]);
+            }
+            else if (potionData.RequiredCrops[i].DataType == DataType.FruitData)
+            {
+                SaveManager.Instance.nowPlayer.SpendFruit(potionData.RequiredCrops[i].index, potionData.UseCropCounts[i]);
+            }
+            else if (potionData.RequiredCrops[i].DataType == DataType.AnimalItemData)
+            {
+                SaveManager.Instance.nowPlayer.SpendAnimalItem(potionData.RequiredCrops[i].index, potionData.UseCropCounts[i]);
+            }
+        }
     }
 }
