@@ -35,19 +35,15 @@ public class FruitButton : ItemButton
 
     private void OnEnable()
     {
-        if (baseData == null) return;  // baseData가 없으면 처리하지 않음
+        if (baseData == null) return;
 
-        if (SaveManager.Instance != null && SaveManager.Instance.nowPlayer != null)
-        {
-            SaveManager.Instance.nowPlayer.OnFruitCountChanged += HandleFruitCountChanged;
-            currentCount.text = SaveManager.Instance.nowPlayer.FruitCount[baseData.index].ToString();
-        }
+        EventManager.AddListener<FruitCountChanged>(HandleFruitCountChanged);
+        currentCount.text = SaveManager.Instance.nowPlayer.FruitCount[baseData.index].ToString();
     }
 
     private void OnDisable()
     {
-        if (SaveManager.Instance?.nowPlayer != null)
-            SaveManager.Instance.nowPlayer.OnFruitCountChanged -= HandleFruitCountChanged;
+        EventManager.RemoveListener<FruitCountChanged>(HandleFruitCountChanged);
     }
 
     public override void SetData(BaseData data)
@@ -81,7 +77,7 @@ public class FruitButton : ItemButton
 
     private void HandlePlayerDataLoaded(PlayerData playerData)
     {
-        playerData.OnFruitCountChanged += HandleFruitCountChanged;
+        EventManager.AddListener<FruitCountChanged>(HandleFruitCountChanged);
 
         currentCount.text = playerData.FruitCount[baseData.index].ToString();
         bool unlocked = playerData.UnlockedFruits[baseData.index];
@@ -89,11 +85,11 @@ public class FruitButton : ItemButton
         lockImage.SetActive(!unlocked);
     }
 
-    private void HandleFruitCountChanged(int index)
+    private void HandleFruitCountChanged(FruitCountChanged e)
     {
-        if (baseData.index == index)
+        if (e.index == baseData.index)
         {
-            currentCount.text = SaveManager.Instance.nowPlayer.FruitCount[baseData.index].ToString();
+            currentCount.text = e.newCount.ToString();
         }
 
         if (!SaveManager.Instance.nowPlayer.UnlockedFruits[baseData.index] && CanUnlock(baseData.index))
@@ -185,4 +181,6 @@ public class FruitButton : ItemButton
             iconImage.gameObject.SetActive(false);
         }
     }
+
+
 }

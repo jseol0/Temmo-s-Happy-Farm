@@ -5,7 +5,7 @@ using UnityEngine;
 public class CameraMover : MonoBehaviour
 {
     public TabEvent tabEvent;
-    public ScreenRatioManager screenRatioManager;
+    public WindowManager windowManager;
 
     public float moveSpeed = 5f;
     public bool isFarmCamera = true;
@@ -74,13 +74,13 @@ public class CameraMover : MonoBehaviour
 
         if (isFarmCamera)
         {
-            
+
             float clampedY = Mathf.Clamp(transform.position.y, minY, maxY);
             transform.position = new Vector3(0f, clampedY, transform.position.z);
         }
         else
         {
-            
+
             transform.position = storePostition;
         }
     }
@@ -119,10 +119,10 @@ public class CameraMover : MonoBehaviour
     private IEnumerator DelayedCameraUpdate(float newSize)
     {
         yield return null; // 1프레임 대기
-        if (screenRatioManager != null)
+        if (windowManager != null)
         {
-            screenRatioManager.baseOrthographicSize = newSize;
-            screenRatioManager.UpdateCameraView();
+            windowManager.baseOrthographicSize = newSize;
+            windowManager.UpdateCameraView();
         }
     }
 
@@ -141,7 +141,7 @@ public class CameraMover : MonoBehaviour
         DOTween.To(() => screenRatioManager.baseOrthographicSize,
                    x => screenRatioManager.baseOrthographicSize = x,
                    zoomSize, 1f)
-                   .OnUpdate(() => screenRatioManager.UpdateCameraView())
+                   .OnUpdate(() => windowManager.UpdateCameraView())
                    .SetEase(Ease.OutCubic);
     }
 
@@ -153,8 +153,8 @@ public class CameraMover : MonoBehaviour
 
         // 원래 위치와 줌으로 복귀하는 애니메이션 실행
         transform.DOMove(originalPosition, 1f).SetEase(Ease.OutCubic);
-        DOTween.To(() => screenRatioManager.baseOrthographicSize,
-                   x => screenRatioManager.baseOrthographicSize = x,
+        DOTween.To(() => windowManager.baseOrthographicSize,
+                   x => windowManager.baseOrthographicSize = x,
                    originalSize, 1f)
                    .OnUpdate(() => screenRatioManager.UpdateCameraView())
                    .SetEase(Ease.OutCubic)
