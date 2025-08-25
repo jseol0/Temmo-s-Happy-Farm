@@ -30,7 +30,7 @@ public abstract class AnimalController : MonoBehaviour
     {
         anim = GetComponent<Animator>();
         sr = GetComponent<SpriteRenderer>();
-        buildingLayerMask = LayerMask.GetMask("Building");
+        buildingLayerMask = LayerMask.GetMask("Placeable");
     }
 
     protected virtual void Update()
