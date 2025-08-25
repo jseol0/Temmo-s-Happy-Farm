@@ -5,7 +5,7 @@ using UnityEngine;
 public class CameraMover : MonoBehaviour
 {
     public TabEvent tabEvent;
-    public ScreenRatioManager screenRatioManager;
+    public WindowManager windowManager;
 
     public float moveSpeed = 5f;
     public bool isFarmCamera = true;
@@ -61,13 +61,13 @@ public class CameraMover : MonoBehaviour
 
         if (isFarmCamera)
         {
-            
+
             float clampedY = Mathf.Clamp(transform.position.y, minY, maxY);
             transform.position = new Vector3(0f, clampedY, transform.position.z);
         }
         else
         {
-            
+
             transform.position = storePostition;
         }
     }
@@ -106,10 +106,10 @@ public class CameraMover : MonoBehaviour
     private IEnumerator DelayedCameraUpdate(float newSize)
     {
         yield return null; // 1프레임 대기
-        if (screenRatioManager != null)
+        if (windowManager != null)
         {
-            screenRatioManager.baseOrthographicSize = newSize;
-            screenRatioManager.UpdateCameraView();
+            windowManager.baseOrthographicSize = newSize;
+            windowManager.UpdateCameraView();
         }
     }
 
@@ -127,13 +127,13 @@ public class CameraMover : MonoBehaviour
 
         // 연출 전 원래 상태를 기억
         Vector3 originalPosition = transform.position;
-        float originalSize = screenRatioManager.baseOrthographicSize;
+        float originalSize = windowManager.baseOrthographicSize;
 
         // DOTween을 사용하여 1초 동안 부드럽게 줌인
-        DOTween.To(() => screenRatioManager.baseOrthographicSize,
-                   x => screenRatioManager.baseOrthographicSize = x,
+        DOTween.To(() => windowManager.baseOrthographicSize,
+                   x => windowManager.baseOrthographicSize = x,
                    zoomSize, 1f)
-                   .OnUpdate(() => screenRatioManager.UpdateCameraView())
+                   .OnUpdate(() => windowManager.UpdateCameraView())
                    .SetEase(Ease.OutCubic);
 
         // 연출이 진행되는 전체 시간(duration)을 기록할 타이머
@@ -156,10 +156,10 @@ public class CameraMover : MonoBehaviour
 
         // 다시 1초 동안 원래 줌으로 복귀
         transform.DOMove(originalPosition, 1f).SetEase(Ease.OutCubic);
-        DOTween.To(() => screenRatioManager.baseOrthographicSize,
-                   x => screenRatioManager.baseOrthographicSize = x,
+        DOTween.To(() => windowManager.baseOrthographicSize,
+                   x => windowManager.baseOrthographicSize = x,
                    originalSize, 1f)
-                   .OnUpdate(() => screenRatioManager.UpdateCameraView())
+                   .OnUpdate(() => windowManager.UpdateCameraView())
                    .SetEase(Ease.OutCubic);
 
         // 줌아웃 애니메이션이 끝날 때까지 1초 대기

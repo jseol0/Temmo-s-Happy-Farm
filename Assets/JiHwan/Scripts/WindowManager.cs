@@ -48,6 +48,11 @@ public class WindowManager : MonoBehaviour
 
     private bool isTopMost = false; // 상단 고정 여부
 
+    [Header("씬 구성요소 사이즈 조절")]
+    public Camera mainCamera;
+    public float baseOrthographicSize = 15f;
+    public bool isCameraViewChanged = false;
+
     [Header("화면 너비 비율")]
     [Range(0.1f, 0.5f)]
     public float screenWidthRatio = 0.25f;
@@ -99,10 +104,10 @@ public class WindowManager : MonoBehaviour
         // borderless
         SetWindowLong(hwnd, GWL_STYLE, WS_POPUP | WS_VISIBLE);
 
-        // â ��ġ �� ũ�� ����
-        SetWindowPos(hwnd, HWND_TOP, x, y, targetWidth, screenHeight, SWP_SHOWWINDOW);
+        //// â ��ġ �� ũ�� ����
+        //SetWindowPos(hwnd, HWND_TOP, x, y, targetWidth, screenHeight, SWP_SHOWWINDOW);
 
-        UpdateCanvasScaler();
+        UpdateWindowRatio();
 
         ToggleTopMost(); // 초기 상태로 상단 고정 설정
     }
@@ -116,6 +121,7 @@ public class WindowManager : MonoBehaviour
                 screenWidthRatio += 0.10f;
 
                 UpdateWindowRatio();
+                OnOffsetInputChanged();
             }
         }
         else if (Input.GetKeyDown(KeyCode.RightArrow))
@@ -125,6 +131,7 @@ public class WindowManager : MonoBehaviour
                 screenWidthRatio -= 0.10f;
 
                 UpdateWindowRatio();
+                OnOffsetInputChanged();
             }
         }
     }
@@ -137,6 +144,7 @@ public class WindowManager : MonoBehaviour
 
         SetWindowPos(hwnd, HWND_TOP, x, y, targetWidth, screenHeight, SWP_SHOWWINDOW);
         UpdateCanvasScaler();
+        UpdateCameraView();
     }
 
     private void UpdateCanvasScaler()
@@ -159,6 +167,20 @@ public class WindowManager : MonoBehaviour
 
         // �߰�: RectTransform�� ������ ������ Ʈ���� (�ɼ�)
         LayoutRebuilder.ForceRebuildLayoutImmediate(canvasScaler.GetComponent<RectTransform>());
+    }
+
+    public void UpdateCameraView()
+    {
+        if (mainCamera == null) return;
+
+        float currentAspect = Mathf.Max(0.01f, (float)targetWidth / screenHeight);
+        float baseAspect = 1080f / 1920f;
+
+        // 가로가 줄어들수록 카메라 확대해서 더 많이 보이게
+        float sizeFactor = baseAspect / currentAspect;
+        float newSize = baseOrthographicSize * sizeFactor;
+
+        mainCamera.orthographicSize = newSize;
     }
 
     public void ClampXOffset()
@@ -215,10 +237,13 @@ public class WindowManager : MonoBehaviour
     }
     public void MoveWindowWithOffset(int offsetX, int offsetY) //offset 값을 받아 창 위치를 조정
     {
+
         targetWidth = Mathf.RoundToInt(screenWidth * screenWidthRatio);
         int x = screenWidth - targetWidth;
         int y = 0;
-        SetWindowPos(hwnd, HWND_TOP, x - offsetX, y - offsetY, targetWidth, screenHeight, SWP_SHOWWINDOW);
+
+        bool test = false;
+        test = SetWindowPos(hwnd, HWND_TOP, x - offsetX, y - offsetY, targetWidth, screenHeight, SWP_SHOWWINDOW);
     }
 
     public void ToggleTopMost()
