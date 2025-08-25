@@ -88,28 +88,33 @@ public class WindowManager : MonoBehaviour
     #endregion
     void Start()
     {
-        hwnd = FindWindow(null, Application.productName);
+#if UNITY_EDITOR
+        Debug.Log("Editor 모드 - 창 크기 조정 생략, 카메라뷰는 테스트 가능");
+        screenWidth = Screen.width;
+        screenHeight = Screen.height;
+        targetWidth = screenWidth;
+
+        UpdateCameraView();
+#else
+    hwnd = FindWindow(null, Application.productName);
         if (hwnd == IntPtr.Zero) return;
 
         screenWidth = Display.main.systemWidth;
         screenHeight = Display.main.systemHeight;
 
         targetWidth = Mathf.RoundToInt(screenWidth * screenWidthRatio);
-        int x = screenWidth - targetWidth;
-        int y = 0;
-
-        Debug.Log($"Screen Width: {screenWidth}, Screen Height: {screenHeight}");
-        Debug.Log($"Target Width: {targetWidth}, X Position: {x}, Y Position: {y}");
+        
+        //int x = screenWidth - targetWidth;
+        //int y = 0;
 
         // borderless
         SetWindowLong(hwnd, GWL_STYLE, WS_POPUP | WS_VISIBLE);
 
-        //// â ��ġ �� ũ�� ����
-        //SetWindowPos(hwnd, HWND_TOP, x, y, targetWidth, screenHeight, SWP_SHOWWINDOW);
-
+        // 창 위치 및 크기 지정
         UpdateWindowRatio();
 
-        ToggleTopMost(); // 초기 상태로 상단 고정 설정
+        ToggleTopMost();
+#endif
     }
 
     private void Update()
