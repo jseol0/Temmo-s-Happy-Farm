@@ -12,6 +12,8 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
     private float buildPercent;
     private GameObject buildingPrefab;
     BuildingType buildingType;
+
+    private bool isForMove;
     
     private string UniqueId;
     [SerializeField] private string prefabName;
@@ -25,6 +27,7 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
 
     private void OnEnable()
     {
+        isForMove = false;
         buildTimer = 0;
         isBuilding = false;
     }
@@ -33,7 +36,7 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
     void Update()
     {
 
-        if (!isBuilding) return;
+        if (!isBuilding || isForMove) return;
 
         buildTimer += Time.deltaTime;
 
@@ -109,6 +112,13 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
         barObject.gameObject.SetActive(true);
     }
 
+    public void SetConstructionFieldForMove(BuildingType type, Vector3 pos)
+    {
+        isForMove = true;
+        SetConstruction(type, pos);
+        barObject.SetBar(false);
+    }
+
     public string GetPrefabName()
     {
         return prefabName;
@@ -144,5 +154,10 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
         SetConstruction(data.type, null);
 
         buildTimer = data.buildTimer;
+    }
+
+    public void DestorySelf()
+    {
+        Destroy(gameObject);
     }
 }

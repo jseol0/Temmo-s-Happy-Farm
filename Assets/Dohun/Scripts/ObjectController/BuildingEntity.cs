@@ -1,9 +1,15 @@
 ﻿using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-
-public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler, ISaveable, IDynamicSpawned
+public enum BuildingState
+{
+    None,
+    DestroyQueued,
+    MoveQueued,
+}
+public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler, ISaveable, IDynamicSpawned
 {
     [SerializeField] protected SpriteRenderer sr;
     [SerializeField] protected Animator anim;
@@ -16,21 +22,88 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     protected string objectName;
     protected string description;
 
+    protected BuildingState buildingState = BuildingState.None;
+
+    protected ConstructionFieldController fieldToMove;
+
     [Header("외곽선 마테리얼")]
     [SerializeField] protected Material outlineMat;
     protected Material baseMat;
 
     protected string UniqueID = "";
-    
+
 
 
     protected Vector2 baseOffset; // 좌상단 좌표
 
+    //public abstract void EnterMoveSequence();
+    //public abstract void ExitMoveSequence();
+
+    public virtual void EnterDestroySequence()
+    {
+        if (buildingState != BuildingState.None) return;
+
+        buildingState = BuildingState.DestroyQueued;
+        Debug.Log($"{name} : 파괴 예정");
+    }
+    public virtual void ExitDestroySequence()
+    {
+        if (buildingState != BuildingState.DestroyQueued) return;
+
+        buildingState = BuildingState.None;
+    }
+
+
+
+    public virtual void EnterMoveSequence(ConstructionFieldController field)
+    {
+        if(buildingState != BuildingState.None) return;
+
+        fieldToMove = field;
+
+        buildingState = BuildingState.MoveQueued;
+    }
+
+    public virtual void ExitMoveSequence()
+    {
+        if(buildingState != BuildingState.MoveQueued) return;
+
+        buildingState = BuildingState.None;
+    }
+
+    public virtual void OnReadyToMove()
+    {
+        if (buildingState != BuildingState.MoveQueued) return;
+        transform.position = fieldToMove.transform.position;
+        fieldToMove.DestorySelf();
+
+        buildingState = BuildingState.None;
+    }
+
+
+    public void CancelDestroyOrMove()
+    {
+        switch (buildingState)
+        {
+            case BuildingState.None:
+                break;
+            case BuildingState.DestroyQueued:
+                ExitDestroySequence();
+                break;
+                //case BuildingState.MoveQueued:
+                //    ExitMoveSequence();
+                //    break;
+        }
+
+    }
+
+
+
 
     protected virtual void Awake()
     {
-        baseMat = sr.material; 
-        
+        baseMat = sr.material;
+
         if (string.IsNullOrEmpty(GetUniqueID()))
         {
             SetUniqueID(Guid.NewGuid().ToString());
@@ -43,6 +116,29 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         objectName = buildingData.name;
         description = buildingData.DescriptionString;
     }
+
+    protected virtual void OnDestroy()
+    {
+        
+    }
+
+    protected virtual void OnEnable()
+    {
+        if (BuildManager.Instance != null) BuildManager.Instance.AddBuildingList(gameObject);
+        else StartCoroutine(RegisterNextFrame());
+    }
+
+    protected virtual void OnDisable()
+    {
+        BuildManager.Instance.RemoveBuildingFromList(gameObject);
+    }
+
+    private IEnumerator RegisterNextFrame()
+    {
+        yield return null;
+        BuildManager.Instance.AddBuildingList(gameObject);
+    }
+
 
     protected virtual void Update()
     {
@@ -60,7 +156,7 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     }
 
-    public virtual void Destroy()
+    public virtual void DestroySelf()
     {
         // 파괴 애니메이션 재생
     }
@@ -72,7 +168,7 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     protected virtual void OnPointerEnterEvent()
     {
-        if(outlineMat == null)
+        if (outlineMat == null)
             Debug.LogWarning($"{gameObject.name} : 아웃라인 메테리얼이 비어있습니다 ");
         // 마우스 오버시 테두리 및 툴팁 표시
         sr.material = outlineMat;
@@ -91,13 +187,28 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        OnPointerClickEvent();
+        if (eventData.button == PointerEventData.InputButton.Left)
+            OnLeftClick(eventData);
+        else if(eventData.button == PointerEventData.InputButton.Right)
+            OnRightClick(eventData);
     }
 
-    protected virtual void OnPointerClickEvent()
+    protected virtual void OnLeftClick(PointerEventData eventData)
     {
-        // 클릭시 상호작용, 자식클래스에서 재정의
-        Debug.Log($"{objectName} clicked");
+        // 좌클릭시 상호작용, 자식클래스에서 재정의
+        Debug.Log($"{objectName} Left clicked");
+
+
+        if (GameManager.Instance.IsDestroyBuildingMode)
+            EnterDestroySequence();
+        //else if(GameManager.Instance.IsMoveBuildingMode)
+        //    enter
+    }
+
+    protected virtual void OnRightClick(PointerEventData eventData)
+    {
+        // 우클릭시 상호작용, 자식클래스에서 재정의
+        Debug.Log($"{objectName} Right clicked");
     }
 
     public string GetUniqueID()
@@ -112,7 +223,7 @@ public class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     public virtual void RestoreState(object state)
     {
-        
+
     }
 
     public string GetPrefabName()

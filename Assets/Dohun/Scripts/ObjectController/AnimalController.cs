@@ -142,4 +142,9 @@ public abstract class AnimalController : MonoBehaviour
 
         return hits != null;
     }
+
+    public void UpdateCenterPosition(Vector2 pos)
+    {
+        centerPos = pos;
+    }
 }

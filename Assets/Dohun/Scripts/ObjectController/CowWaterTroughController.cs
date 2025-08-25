@@ -41,7 +41,7 @@ public class CowWaterTroughController : BuildingEntity
         cowData = DataManager.Instance.GetAnimalData(AnimalType.Cow);
         remainingWater = 10;
         //sr.sprite = sprites[0];
-        BuildManager.Instance.AddAnimalBuildling(this.gameObject);
+        BuildManager.Instance.AddBuildingList(this.gameObject);
     }
 
     /// <summary>
@@ -127,11 +127,24 @@ public class CowWaterTroughController : BuildingEntity
         }
     }
 
-    private void OnDestroy()
+    protected override void OnDestroy()
     {
+        base.OnDestroy();
         foreach (var cow in cows)
         {
             Destroy(cow.gameObject);
         }
+    }
+
+    // 소 물통은 즉시 삭제
+    public override void EnterDestroySequence()
+    {
+        DestroySelf();
+    }
+
+    public override void DestroySelf()
+    {
+        base.DestroySelf();
+        Destroy(gameObject);
     }
 }

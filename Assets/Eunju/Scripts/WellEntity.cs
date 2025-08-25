@@ -11,9 +11,9 @@ public class WellEntity : BuildingEntity
         }
     }
 
-    public override void Destroy()
+    public override void DestroySelf()
     {
-        base.Destroy();
+        base.DestroySelf();
         if (LocationManager.Instance != null)
         {
             LocationManager.Instance.RemoveWell(this.transform);

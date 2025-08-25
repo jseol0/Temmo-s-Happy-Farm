@@ -9,12 +9,21 @@ public class GameManager : MonoBehaviour
 
     public PlayerInfo playerInfoUI;
 
+    // 클릭시 수행할 작업 상태 => enum으로 리팩토링하면 좋을것같음
     public bool isCropMode = false;
+    public bool IsDestroyBuildingMode { get; private set; }
+    public bool IsMoveBuildingMode { get; private set; }
+    public bool IsMovePreviewEnabled { get; private set; }
+    private BuildingEntity selectedBuilding;
+
+
     public CropData CurrentCropData { get; private set; }
     private Camera mainCamera;
 
     public void SetCropMode(CropData data)
     {
+        ResetClickMode();
+
         if (data == null)
         {
             Debug.LogWarning("작물 선택 모드 진입시 작물종류 설정 문제");
@@ -46,33 +55,100 @@ public class GameManager : MonoBehaviour
         mainCamera = Camera.main;
     }
 
+    private T GetBuildingComponentAtMouse<T>() where T : Component
+    {
+        Vector2 mousePos = Input.mousePosition;
+        Vector2 mousePosWorld = mainCamera.ScreenToWorldPoint(mousePos);
+
+        var hits = Physics2D.OverlapPointAll(mousePosWorld);
+        foreach (var hit in hits)
+        {
+            if (hit.gameObject.TryGetComponent<T>(out var comp))
+                return comp;
+        }
+        return null;
+    }
+
+
     private void Update()
     {
+        // 삭제 테스트
+        if (Input.GetKeyDown(KeyCode.D))
+        {
+            StartDestroyBuildingMode();
+        }
+        if(Input.GetKeyDown(KeyCode.M))
+        {
+            StartMoveBuildingMode();
+        }
+
         if (Input.GetKeyDown(KeyCode.Mouse0))
         {
             if (isCropMode)
             {
-                Vector2 mousePos = Input.mousePosition;
-                Vector2 mousePosWorld = mainCamera.ScreenToWorldPoint(mousePos);
-                var hits = Physics2D.OverlapCircleAll(mousePosWorld, 0.05f);
-                foreach (var hit in hits)
+                var farm = GetBuildingComponentAtMouse<FarmController>();
+                if (farm != null)
                 {
-                    if (hit.gameObject.TryGetComponent<FarmController>(out var farm))
+                    farm.SetNextCrop(GameManager.Instance.CurrentCropData.type);
+                    GameManager.Instance.EndCropMode();
+                }
+                return;
+            }
+            else if (IsDestroyBuildingMode)
+            {
+                var building = GetBuildingComponentAtMouse<BuildingEntity>();
+                if (building != null)
+                {
+                    building.EnterDestroySequence();
+                    ResetClickMode();
+                }
+                return;
+            }
+            else if (IsMoveBuildingMode)
+            {
+                if (!IsMovePreviewEnabled)
+                {
+                    var building = GetBuildingComponentAtMouse<BuildingEntity>();
+                    if (building != null)
                     {
-
-                        farm.SetNextCrop(GameManager.Instance.CurrentCropData.type);
-                        GameManager.Instance.EndCropMode();
+                        selectedBuilding = building;
+                        BuildManager.Instance.SetPreview(building.buildingData.type);
+                        IsMovePreviewEnabled = true;
                     }
                 }
+                else
+                {
+                    var field = BuildManager.Instance.Build();
+                    if (field == null) return; // Build 실패인 경우 그대로 미리보기 모드 이어감
+                    if (selectedBuilding != null)
+                    {
+                        selectedBuilding.EnterMoveSequence(field);
+                    }
+                    IsMovePreviewEnabled = false;
+                    selectedBuilding = null;
+                    ResetClickMode();
+                }
+                return;
             }
+
+
             else
                 BuildManager.Instance.Build();
         }
 
-        if (Input.GetKeyDown(KeyCode.Mouse1) && isCropMode)
+        //if (Input.GetKeyDown(KeyCode.Mouse1) && isCropMode)
+        //{
+        //    if (isCropMode)
+        //        EndCropMode();
+        //}
+
+        if (Input.GetKeyDown(KeyCode.Mouse1))
         {
-            if (isCropMode)
-                EndCropMode();
+            if (isCropMode || IsMoveBuildingMode || IsDestroyBuildingMode)
+                ResetClickMode();
+
+            BuildManager.Instance.CancelPreview();
+            IsMovePreviewEnabled = false;
         }
     }
 
@@ -131,5 +207,34 @@ public class GameManager : MonoBehaviour
             return;
         SaveManager.Instance.nowPlayer.treePoint -= value;
         playerInfoUI.UpdateInfo();
+    }
+
+    public void StartDestroyBuildingMode()
+    {
+        ResetClickMode();
+        IsDestroyBuildingMode = true;
+    }
+
+    public void EndDestroyBuildingMode()
+    {
+        IsDestroyBuildingMode = false;
+    }
+
+    public void StartMoveBuildingMode()
+    {
+        ResetClickMode();
+        IsMoveBuildingMode = true;
+    }
+
+    public void EndMoveBuildingMode()
+    {
+        IsMoveBuildingMode = false;
+    }
+
+    private void ResetClickMode()
+    {
+        if (isCropMode) EndCropMode();
+        if (IsDestroyBuildingMode) EndDestroyBuildingMode();
+        if (IsMoveBuildingMode) EndMoveBuildingMode();
     }
 }
