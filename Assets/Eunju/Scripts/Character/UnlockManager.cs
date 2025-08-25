@@ -75,7 +75,7 @@ public class UnlockManager : MonoBehaviour
 
                 if (playCameraEffect && mainCameraMover != null)
                 {
-                    mainCameraMover.FocusOnTarget(characterToUnlock.characterObject.transform, focusDuration, zoomSize);
+                    mainCameraMover.StartFocus(characterToUnlock.characterObject.transform, zoomSize);
                 }
             }
         }
