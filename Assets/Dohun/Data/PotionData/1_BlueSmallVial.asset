@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 1_BlueSmallVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 1
   NameString: "\uD478\uB978 \uBB3C\uC57D"
   DescriptionString: 
   Cost:
@@ -29,9 +29,9 @@ MonoBehaviour:
   TimeToMakeForSeconds: 45
   PriceGold: 15
   CropNames:
-  - "\uB2F9\uADFC"
-  - "\uC591\uBC30\uCD94"
-  - "\uD1A0\uB9C8\uD1A0"
+  - Carrot
+  - Cabbage
+  - Tomato
   UseCropCounts: 010000000100000001000000
   RequiredCrops:
   - {fileID: 11400000, guid: 7d7e4fb89463a2244b13f836bcc6c420, type: 2}

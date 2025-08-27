@@ -27,6 +27,9 @@ public class SaveManager : MonoBehaviour
 
         path = Application.persistentDataPath + "/";
         Debug.Log("Save Path: " + path);
+
+        if (nowPlayer == null)
+            nowPlayer = new PlayerData();
     }
 
     public void SaveData1()
@@ -35,6 +38,7 @@ public class SaveManager : MonoBehaviour
 
         SaveFileData saveFile = new SaveFileData();
         saveFile.playerData = nowPlayer;
+        saveFile.kettleData = (KettleSaveData)KettleController.Instance.CaptureState();
 
         var saveables = FindObjectsOfType<MonoBehaviour>().OfType<ISaveable>()
             .Where(s => s is IDynamicSpawned);
@@ -82,6 +86,8 @@ public class SaveManager : MonoBehaviour
         nowPlayer = saveFile.playerData;
         if (nowPlayer == null)
             Debug.LogWarning("Player data is null after loading.");
+        if (saveFile.kettleData != null)
+            KettleController.Instance.RestoreState(saveFile.kettleData);
 
         foreach (var obj in FindObjectsOfType<MonoBehaviour>().OfType<IDynamicSpawned>())
         {
@@ -90,6 +96,8 @@ public class SaveManager : MonoBehaviour
 
         // 여기서 풀매니저의 비활성 오브젝트 정리하기
 
+
+        Debug.Log("IDynamicSpawned count: " + FindObjectsOfType<MonoBehaviour>().Count(m => m is IDynamicSpawned));
 
         // 오브젝트 생성 및 복원
         foreach (var data in saveFile.dynamicObjects)
@@ -121,12 +129,6 @@ public class SaveManager : MonoBehaviour
             File.Delete(filePath);
         }
 
-        foreach (var obj in FindObjectsOfType<MonoBehaviour>().OfType<IDynamicSpawned>())
-        {
-            Destroy(((MonoBehaviour)obj).gameObject);
-        }
-        PoolManager.Instance.ResetPool();
-
         AchievementManager.Instance.achievementProgresses.Clear();
         UnlockManager.Instance.ResetAllCharacters();
         TaskManager.Instance.ClearAllTasks();
@@ -137,12 +139,23 @@ public class SaveManager : MonoBehaviour
             character.ResetCharacterState();
         }
 
+        foreach (var obj in FindObjectsOfType<MonoBehaviour>().OfType<IDynamicSpawned>())
+        {
+            //Destroy(((MonoBehaviour)obj).gameObject);
+            DestroyImmediate(((MonoBehaviour)obj).gameObject);
+        }
+        PoolManager.Instance.ResetPool();
+        KettleController.Instance.ResetState();
+
         DataClear();
+
+        SaveData1();
     }
 
     public void DataClear()
     {
         nowPlayer = new PlayerData();
+
         OnPlayerDataLoaded?.Invoke(nowPlayer);
     }
 }

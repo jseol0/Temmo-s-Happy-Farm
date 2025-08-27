@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 13_GoldBigVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 13
   NameString: "\uB300\uC6A9\uB7C9 \uD669\uAE08 \uBB3C\uC57D"
   DescriptionString: 
   Cost:
@@ -29,10 +29,10 @@ MonoBehaviour:
   TimeToMakeForSeconds: 600
   PriceGold: 345
   CropNames:
-  - "\uAC00\uC9C0"
-  - "\uC0AC\uACFC"
-  - "\uB2EC\uAC40"
-  - "\uC6B0\uC720"
+  - EggPlant
+  - Apple
+  - Egg
+  - Milk
   UseCropCounts: 1e000000030000000100000001000000
   RequiredCrops:
   - {fileID: 11400000, guid: 000b5f86b68b95242a31672a34a88864, type: 2}

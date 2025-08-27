@@ -1,23 +1,60 @@
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class StoreButton : ItemButton
 {
     [Header("포션")]
     public TextMeshProUGUI currentCount;
     public TextMeshProUGUI point;
+    public SlideToggle saleToggle;
 
+    private PotionData potionData;
+
+    private void Awake()
+    {
+        SaveManager.Instance.OnPlayerDataLoaded += HandlePlayerDataLoaded;
+    }
+
+    private void OnDestroy()
+    {
+        if (SaveManager.Instance != null)
+            SaveManager.Instance.OnPlayerDataLoaded -= HandlePlayerDataLoaded;
+    }
+
+    private void OnEnable()
+    {
+        if (baseData == null) return;
+
+        EventManager.AddListener<PotionCountChanged>(HandlePotionCountChanged);
+        currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[baseData.index].ToString();
+    }
+
+    private void OnDisable()
+    {
+        EventManager.RemoveListener<PotionCountChanged>(HandlePotionCountChanged);
+    }
+
+    private void Update()
+    {
+        if (saleToggle.isOn)
+        {
+            int count = SaveManager.Instance.nowPlayer.PotionCount[potionData.index];
+            if (count > 0)
+            {
+                SaveManager.Instance.nowPlayer.SpendPotion(potionData.index, count);
+                GameManager.Instance.AddGold(potionData.PriceGold * count);
+            }
+        }
+    }
 
     public override void SetData(BaseData data)
     {
         base.SetData(data);
         if (data.DataType == DataType.PotionData)
         {
-            PotionData potionData = (PotionData)data;
-            //currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[data.index].ToString();
-            point.text = data.SellPrice.ToString();
+            potionData = (PotionData)data;
+            currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[data.index].ToString();
+            point.text = potionData.PriceGold.ToString();
         }
         else
         {
@@ -26,11 +63,21 @@ public class StoreButton : ItemButton
 
         if (isLocked)
             lockImage.SetActive(true);
+    }
 
-        // if (toolTip == null)
-        // {
-        //    toolTip = GameObject.Find("ToolTip");
-        //    toolTip.GetComponent<ToolTip>().UpdateToolTip(baseData);
-        // }
+    private void HandlePlayerDataLoaded(PlayerData playerData)
+    {
+        EventManager.AddListener<PotionCountChanged>(HandlePotionCountChanged);
+
+        // 최신 값 갱신
+        currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[baseData.index].ToString();
+    }
+
+    private void HandlePotionCountChanged(PotionCountChanged e)
+    {
+        if (e.index == baseData.index)
+        {
+            currentCount.text = e.newCount.ToString();
+        }
     }
 }

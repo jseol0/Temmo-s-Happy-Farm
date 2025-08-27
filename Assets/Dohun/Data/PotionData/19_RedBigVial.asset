@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 19_RedBigVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 19
   NameString: "\uB300\uC6A9\uB7C9 \uBE68\uAC04 \uBB3C\uC57D"
   DescriptionString: 
   Cost:
@@ -29,9 +29,9 @@ MonoBehaviour:
   TimeToMakeForSeconds: 1500
   PriceGold: 1062
   CropNames:
-  - "\uB8E8\uBBF8\uB85C\uC988"
-  - "\uB2EC\uAC40"
-  - "\uC6B0\uC720"
+  - LumiRose
+  - Egg
+  - Milk
   UseCropCounts: 1e0000000100000001000000
   RequiredCrops:
   - {fileID: 11400000, guid: 6f112e7b505fcab4685efc2f6ec21037, type: 2}

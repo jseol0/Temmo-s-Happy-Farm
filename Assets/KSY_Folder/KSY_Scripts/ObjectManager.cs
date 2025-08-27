@@ -11,16 +11,15 @@ public class ObjectManager : MonoBehaviour
     public GridRenderer gridRenderer;
     public float gridSize = 1f;
 
-    private GameObject selectedPrefab;     // 현재 선택된 프리팹
-    private GameObject currentGhost;       // 화면에 따라다니는 고스트
+    private GameObject selectedPrefab;   // 배치할 프리팹
+    private GameObject currentGhost;     // 미리보기 고스트
     private SpriteRenderer ghostRenderer;
-    private GameObject selectedObject;     // 클릭한 실제 오브젝트
+    private GameObject selectedObject;   // 선택된 실제 오브젝트
 
     private int placeableMask;
 
     void Awake()
     {
-
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
     }
@@ -28,17 +27,19 @@ public class ObjectManager : MonoBehaviour
     void Start()
     {
         placeableMask = LayerMask.GetMask("Placeable");
-        placementUI.gameObject.SetActive(false);
+
+        if (!placementUI)
+            placementUI = Object.FindFirstObjectByType<PlacementUI>(FindObjectsInactive.Include);
+
+        if (placementUI) placementUI.gameObject.SetActive(false);
     }
 
     void Update()
     {
-        if (selectedPrefab == null)
-            return;
+        if (selectedPrefab == null) return;
 
-        // 마우스 위치 → 월드 그리드 스냅
         Vector3 mouseWorld = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        mouseWorld.z = 0;
+        mouseWorld.z = 0f;
 
         Vector3 snappedPos = new Vector3(
             Mathf.Round(mouseWorld.x / gridSize) * gridSize,
@@ -46,27 +47,35 @@ public class ObjectManager : MonoBehaviour
             0f
         );
 
-        // 고스트 표시
         if (currentGhost != null)
         {
             currentGhost.SetActive(true);
             currentGhost.transform.position = snappedPos;
 
-            // 겹치는 오브젝트 있는지 체크
             Collider2D hit = Physics2D.OverlapCircle(snappedPos, 0.1f, placeableMask);
-            ghostRenderer.color = (hit == null) ? new Color(0f, 1f, 0f, 0.5f) : new Color(1f, 0f, 0f, 0.5f);
 
-            // 클릭 시 배치
+            if (!ghostRenderer)
+            {
+                ghostRenderer = currentGhost.GetComponent<SpriteRenderer>();
+                if (!ghostRenderer) ghostRenderer = currentGhost.GetComponentInChildren<SpriteRenderer>();
+            }
+            if (ghostRenderer != null)
+            {
+                Color c = (hit == null) ? new Color(0f, 1f, 0f, 0.5f) : new Color(1f, 0f, 0f, 0.5f);
+                ghostRenderer.color = c;
+            }
+
+            // 새 오브젝트 배치
             if (Input.GetMouseButtonDown(0) && hit == null)
             {
                 GameObject placed = Instantiate(selectedPrefab, snappedPos, Quaternion.identity);
 
-                // 배치된 건물은 투명도 복구
-                SpriteRenderer placedRenderer = placed.GetComponent<SpriteRenderer>();
+                var placedRenderer = placed.GetComponent<SpriteRenderer>();
+                if (!placedRenderer) placedRenderer = placed.GetComponentInChildren<SpriteRenderer>();
                 if (placedRenderer != null)
                 {
                     Color c = placedRenderer.color;
-                    c.a = 1f;
+                    c.a = 1f; // 고스트에서 실물로 복구
                     placedRenderer.color = c;
                 }
 
@@ -74,7 +83,7 @@ public class ObjectManager : MonoBehaviour
                 SelectObject(placed);
             }
 
-            // 이미 존재하는 오브젝트 클릭 → 선택
+            // 기존 오브젝트 선택
             if (Input.GetMouseButtonDown(0) && hit != null)
             {
                 SelectObject(hit.gameObject);
@@ -103,6 +112,7 @@ public class ObjectManager : MonoBehaviour
 
         currentGhost = Instantiate(selectedPrefab);
         ghostRenderer = currentGhost.GetComponent<SpriteRenderer>();
+        if (!ghostRenderer) ghostRenderer = currentGhost.GetComponentInChildren<SpriteRenderer>();
 
         if (ghostRenderer != null)
         {
@@ -112,7 +122,9 @@ public class ObjectManager : MonoBehaviour
         }
 
         currentGhost.SetActive(true);
-        currentGhost.layer = 0;
+
+        int ignoreRaycast = LayerMask.NameToLayer("Ignore Raycast");
+        currentGhost.layer = (ignoreRaycast >= 0) ? ignoreRaycast : 0;
     }
 
     void ResetGhost()
@@ -122,31 +134,43 @@ public class ObjectManager : MonoBehaviour
         {
             Destroy(currentGhost);
             currentGhost = null;
+            ghostRenderer = null;
         }
     }
 
     void SelectObject(GameObject obj)
     {
         selectedObject = obj;
+
+        if (!placementUI)
+        {
+            placementUI = Object.FindFirstObjectByType<PlacementUI>(FindObjectsInactive.Include);
+            if (!placementUI)
+            {
+                Debug.LogWarning("PlacementUI not found");
+                return;
+            }
+        }
+
         placementUI.gameObject.SetActive(true);
         placementUI.FollowTarget(obj.transform);
-        placementUI.SetupButtons(obj, MoveObject, ConfirmPlacement, DeleteObject);
-    }
-
-    void MoveObject(GameObject obj)
-    {
-        obj.GetComponent<PlaceableObject>().EnableDragging();
+        placementUI.SetupButtons(obj, ConfirmPlacement, DeleteObject);
     }
 
     void ConfirmPlacement(GameObject obj)
     {
-        placementUI.Hide();
-        obj.GetComponent<PlaceableObject>().DisableDragging();
+        // 혹시 잠겨 있었다면 확정 시 풀어준다
+        var drag = obj.GetComponent<DraggableObject>();
+        if (drag != null) drag.DragLocked = false;
+
+        if (placementUI) placementUI.Hide();
     }
 
+    // Delete: UI를 먼저 닫고, 오브젝트 삭제
     void DeleteObject(GameObject obj)
     {
+        if (placementUI) placementUI.Hide();
+        selectedObject = null;
         Destroy(obj);
-        placementUI.Hide();
     }
 }

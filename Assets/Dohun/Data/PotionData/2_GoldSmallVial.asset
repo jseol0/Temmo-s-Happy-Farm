@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 2_GoldSmallVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 2
   NameString: "\uD669\uAE08 \uBB3C\uC57D"
   DescriptionString: 
   Cost:
@@ -29,8 +29,8 @@ MonoBehaviour:
   TimeToMakeForSeconds: 60
   PriceGold: 23
   CropNames:
-  - "\uAC00\uC9C0"
-  - "\uC0AC\uACFC"
+  - EggPlant
+  - Apple
   UseCropCounts: 0300000001000000
   RequiredCrops:
   - {fileID: 11400000, guid: 000b5f86b68b95242a31672a34a88864, type: 2}

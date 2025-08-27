@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 14_GreenBigVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 14
   NameString: "\uB300\uC6A9\uB7C9 \uCD08\uB85D \uBB3C\uC57D"
   DescriptionString: 
   Cost:
@@ -29,9 +29,9 @@ MonoBehaviour:
   TimeToMakeForSeconds: 750
   PriceGold: 435
   CropNames:
-  - "\uC544\uCFE0\uC544\uD50C\uB7FC"
-  - "\uB2EC\uAC40"
-  - "\uC6B0\uC720"
+  - AquaPlum
+  - Egg
+  - Milk
   UseCropCounts: 1e0000000100000001000000
   RequiredCrops:
   - {fileID: 11400000, guid: fd39d2b3807f09f4aa6de5b56c73cebd, type: 2}

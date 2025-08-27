@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 7_PurpleSmallVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 7
   NameString: "\uD37C\uD50C \uBB3C\uC57D"
   DescriptionString: 
   Cost:
@@ -29,7 +29,7 @@ MonoBehaviour:
   TimeToMakeForSeconds: 135
   PriceGold: 51
   CropNames:
-  - "\uBB34"
+  - Radish
   UseCropCounts: 03000000
   RequiredCrops:
   - {fileID: 11400000, guid: f243d5c6750e4964ba554b6316f4b87f, type: 2}

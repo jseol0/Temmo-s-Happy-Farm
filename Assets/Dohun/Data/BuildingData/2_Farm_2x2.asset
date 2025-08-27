@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   DataType: 0
   index: 4
-  NameString: Farm
+  NameString: "\uBC2D"
   DescriptionString: fARM
   Cost:
-  - 0
+  - 32
   - 0
   - 0
   SellPrice: 5

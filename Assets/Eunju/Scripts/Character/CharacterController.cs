@@ -30,9 +30,8 @@ public class CharacterController : MonoBehaviour
     public Queue<Task> taskQueue = new();            // 캐릭터 작업 큐
     public Task currentTask;                         // 현재 수행 중인 작업
 
-    // 자원 및 위치
-    [Header("자원 및 위치")]
     // 물 시스템 관련
+    [Header("캐릭터 물통")]
     public int maxWater = 3;
     public int currentWater = 3;
 
@@ -214,6 +213,22 @@ public class CharacterController : MonoBehaviour
         transform.position = startingPoint.position;
 
         Debug.Log(gameObject.name + " 캐릭터의 상태가 초기화되었습니다.");
+    }
+
+    // 물통 최대치를 업그레이드
+    public void UpgradeMaxWater(int amount)
+    {
+        maxWater += amount;
+        Debug.Log($"{gameObject.name}의 물통 크기가 {maxWater}로 업그레이드되었습니다.");
+        // 참고: 현재 물 양도 함께 채워줄지 여부는 기획에 따라 결정
+        // currentWater = maxWater;
+    }
+
+    // 이동 속도를 업그레이드
+    public void UpgradeMoveSpeed(float amount)
+    {
+        moveSpeed += amount;
+        Debug.Log($"{gameObject.name}의 이동 속도가 {moveSpeed}로 업그레이드되었습니다.");
     }
 
 }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 11_BlackBigVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 11
   NameString: "\uB300\uC6A9\uB7C9 \uAC80\uC740 \uBB3C\uC57D"
   DescriptionString: 
   Cost:
@@ -29,9 +29,9 @@ MonoBehaviour:
   TimeToMakeForSeconds: 300
   PriceGold: 180
   CropNames:
-  - "\uC625\uC218\uC218"
-  - "\uB2EC\uAC40"
-  - "\uC6B0\uC720"
+  - Corn
+  - Egg
+  - Milk
   UseCropCounts: 1e0000000100000001000000
   RequiredCrops:
   - {fileID: 11400000, guid: 5cc8bc8b7ca495e4d95fd2c5b1ed306b, type: 2}

@@ -12,8 +12,20 @@ public class SFXManager : MonoBehaviour
         else Destroy(gameObject);
     }
 
+    private void Update()
+    {
+        // 매 프레임 왼쪽 마우스 버튼 다운 체크
+        if (Input.GetMouseButtonDown(0))
+        {
+            PlayClick();
+        }
+    }
+
     public void PlayClick()
     {
-        audioSource.Play();
+        if (audioSource != null)
+        {
+            audioSource.Play();
+        }
     }
 }

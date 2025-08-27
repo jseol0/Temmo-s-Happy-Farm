@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 16_OrangeBigVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 16
   NameString: "\uB300\uC6A9\uB7C9 \uC624\uB80C\uC9C0 \uBB3C\uC57D"
   DescriptionString: 
   Cost:
@@ -29,10 +29,10 @@ MonoBehaviour:
   TimeToMakeForSeconds: 1050
   PriceGold: 585
   CropNames:
-  - "\uBCBC"
-  - "\uC624\uB80C\uC9C0"
-  - "\uB2EC\uAC40"
-  - "\uC6B0\uC720"
+  - Rice
+  - Orange
+  - Egg
+  - Milk
   UseCropCounts: 1e000000030000000100000001000000
   RequiredCrops:
   - {fileID: 11400000, guid: 53537374d3d574a4a908afb370373baf, type: 2}

@@ -6,82 +6,54 @@ using UnityEngine;
 [Serializable]
 public class PlayerData
 {
-    public string startTime;
-
-    public int gold = 10;
-    public int cropPoint = 0;
-    public int treePoint = 0;
-
-    //업적
-    public List<AchievementProgress> achievementProgresses = new List<AchievementProgress>();
-
-    //작물수확
-    public List<int> CropCount = new List<int>();
-    public List<int> FruitCount = new List<int>();
-    public List<int> AnimalItemCount = new List<int>(); // 0 Egg , 1 Milk
-    public List<int> PotionCount = new List<int>();
-
-    //해금 상태
-    public List<bool> UnlockedCrops = new List<bool>();
-    public List<bool> UnlockedFruits = new List<bool>();
-
-    public event Action<int> OnCropCountChanged;
-    public event Action<int> OnFruitCountChanged;
-    public event Action<int> OnPotionCountChanged;
+    public int gold;
+    public int cropPoint;
+    public int treePoint;
+    public List<int> CropCount;
+    public List<int> FruitCount;
+    public List<int> AnimalItemCount;
+    public List<int> PotionCount;
+    public List<bool> UnlockedCrops;
+    public List<bool> UnlockedFruits;
+    public List<AchievementProgress> achievementProgresses;
 
     public PlayerData()
     {
-        for (int i = 0; i < 14; i++)
-        {
-            CropCount.Add(0);
-            if (i == 0)
-                UnlockedCrops.Add(true);
-            else
-                UnlockedCrops.Add(false);
-        }
+        gold = 10000;
+        cropPoint = 10000;
+        treePoint = 10000;
 
-        for (int i = 0; i < 4; i++)
-        {
-            FruitCount.Add(0);
-            if (i == 0)
-                UnlockedFruits.Add(true);
-            else
-                UnlockedFruits.Add(false);
-        }
-
-        for (int i = 0; i < 2; i++)
-        {
-            AnimalItemCount.Add(0);
-        }
-
-        for (int i = 0; i < 22; i++)
-        {
-            PotionCount.Add(0);
-        }
+        CropCount = new List<int>(new int[14]);       // 기본 길이 14, 값 0
+        FruitCount = new List<int>(new int[4]);
+        AnimalItemCount = new List<int>(new int[2]);
+        PotionCount = new List<int>(new int[22]);     // 필요한 길이
+        UnlockedCrops = new List<bool> { true, false, false, false, false, false, false, false, false, false, false, false, false, false };
+        UnlockedFruits = new List<bool> { true, false, false, false };
+        achievementProgresses = new List<AchievementProgress>();
     }
 
     public void AddCrop(int index)
     {
         CropCount[index]++;
-        OnCropCountChanged?.Invoke(index);
+        EventManager.Trigger(new CropCountChanged { index = index, newCount = CropCount[index] });
     }
 
     public void AddFruit(int index)
     {
         FruitCount[index]++;
-        OnFruitCountChanged?.Invoke(index);
+        EventManager.Trigger(new FruitCountChanged { index = index, newCount = CropCount[index] });
     }
 
     public void AddAnimalItem(int index)
     {
         AnimalItemCount[index]++;
-        // OnAnimalItemCountChanged?.Invoke(index); // 이벤트가 필요하다면 추가
+        EventManager.Trigger(new AnimalItemCountChanged { index = index, newCount = AnimalItemCount[index] });
     }
 
     public void AddPotion(int index)
     {
         PotionCount[index]++;
-        OnPotionCountChanged?.Invoke(index);
+        EventManager.Trigger(new PotionCountChanged { index = index, newCount = AnimalItemCount[index] });
     }
 
     public void SpendCrop(int index, int count)
@@ -89,7 +61,7 @@ public class PlayerData
         if (index < 0 || index >= CropCount.Count || CropCount[index] < count)
             return;
         CropCount[index] -= count;
-        OnCropCountChanged?.Invoke(index);
+        EventManager.Trigger(new CropCountChanged { index = index, newCount = CropCount[index] });
     }
 
     public void SpendFruit(int index, int count)
@@ -97,7 +69,7 @@ public class PlayerData
         if (index < 0 || index >= FruitCount.Count || FruitCount[index] < count)
             return;
         FruitCount[index] -= count;
-        OnFruitCountChanged?.Invoke(index);
+        EventManager.Trigger(new FruitCountChanged { index = index, newCount = CropCount[index] });
     }
 
     public void SpendAnimalItem(int index, int count)
@@ -105,7 +77,7 @@ public class PlayerData
         if (index < 0 || index >= AnimalItemCount.Count || AnimalItemCount[index] < count)
             return;
         AnimalItemCount[index] -= count;
-        // OnAnimalItemCountChanged?.Invoke(index); // 이벤트가 필요하다면 추가
+        EventManager.Trigger(new AnimalItemCountChanged { index = index, newCount = AnimalItemCount[index] });
     }
 
     public void SpendPotion(int index, int count)
@@ -113,19 +85,6 @@ public class PlayerData
         if (index < 0 || index >= PotionCount.Count || PotionCount[index] < count)
             return;
         PotionCount[index] -= count;
-        OnPotionCountChanged?.Invoke(index);
+        EventManager.Trigger(new PotionCountChanged { index = index, newCount = AnimalItemCount[index] });
     }
-
-    //public bool CheckIngredientsCount(List<string> name, List<int> count)
-    //{
-    //    return true;
-    //}
-    /*
-        SpentCrop
-        SpentFruit
-        SpentAnimalItem
-
-        CheckingredientsCount
-     */
-
 }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 10_YellowSmallVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 10
   NameString: "\uB178\uB780 \uBB3C\uC57D"
   DescriptionString: 
   Cost:
@@ -29,9 +29,9 @@ MonoBehaviour:
   TimeToMakeForSeconds: 180
   PriceGold: 90
   CropNames:
-  - "\uB124\uBE14\uB77C"
-  - "\uC624\uC774"
-  - "\uBCF5\uC22D\uC544"
+  - Nebula
+  - Cucumber
+  - Peach
   UseCropCounts: 010000000100000001000000
   RequiredCrops:
   - {fileID: 11400000, guid: 1ad871bb07cfc9749b8cec2aef73c079, type: 2}

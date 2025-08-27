@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 21_YellowBigVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 21
   NameString: "\uB300\uC6A9\uB7C9 \uB178\uB780 \uBB3C\uC57D"
   DescriptionString: 
   Cost:
@@ -29,11 +29,11 @@ MonoBehaviour:
   TimeToMakeForSeconds: 1800
   PriceGold: 1620
   CropNames:
-  - "\uB124\uBE14\uB77C"
-  - "\uC624\uC774"
-  - "\uBCF5\uC22D\uC544"
-  - "\uB2EC\uAC40"
-  - "\uC6B0\uC720"
+  - Nebula
+  - Cucumber
+  - Peach
+  - Egg
+  - Milk
   UseCropCounts: 0f0000000f000000030000000100000001000000
   RequiredCrops:
   - {fileID: 11400000, guid: 1ad871bb07cfc9749b8cec2aef73c079, type: 2}

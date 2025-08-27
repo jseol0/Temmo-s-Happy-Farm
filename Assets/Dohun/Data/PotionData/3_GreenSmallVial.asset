@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 3_GreenSmallVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 3
   NameString: "\uCD08\uB85D \uBB3C\uC57D"
   DescriptionString: 
   Cost:
@@ -29,7 +29,7 @@ MonoBehaviour:
   TimeToMakeForSeconds: 75
   PriceGold: 29
   CropNames:
-  - "\uC544\uCFE0\uC544\uD50C\uB7FC"
+  - AquaPlum
   UseCropCounts: 03000000
   RequiredCrops:
   - {fileID: 11400000, guid: fd39d2b3807f09f4aa6de5b56c73cebd, type: 2}

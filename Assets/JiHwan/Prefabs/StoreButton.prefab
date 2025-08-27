@@ -626,7 +626,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemImage: {fileID: 995960273003463193}
-  mouseOnImage: {fileID: 1470996554587344893}
+  mouseOnImage: {fileID: 0}
   lockImage: {fileID: 1523325595050725831}
   itemName: {fileID: 6372620840861798458}
   toolTip: {fileID: 0}
@@ -636,6 +636,7 @@ MonoBehaviour:
   followImage: {fileID: 0}
   currentCount: {fileID: 2043923028230024015}
   point: {fileID: 4942185373641930693}
+  saleToggle: {fileID: 7152507385311230161}
 --- !u!1 &2364079021033839449
 GameObject:
   m_ObjectHideFlags: 0
@@ -1808,6 +1809,7 @@ MonoBehaviour:
   handle: {fileID: 4495968441411927885}
   fill: {fileID: 8272368362722615793}
   slideDuration: 0.075
+  isOn: 0
 --- !u!114 &6842789215850452524
 MonoBehaviour:
   m_ObjectHideFlags: 0

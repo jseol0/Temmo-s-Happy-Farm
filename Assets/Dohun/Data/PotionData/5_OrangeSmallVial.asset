@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 5_OrangeSmallVial
   m_EditorClassIdentifier: 
   DataType: 5
-  index: 0
+  index: 5
   NameString: "\uC624\uB80C\uC9C0 \uBB3C\uC57D"
   DescriptionString: 
   Cost:
@@ -29,8 +29,8 @@ MonoBehaviour:
   TimeToMakeForSeconds: 105
   PriceGold: 39
   CropNames:
-  - "\uBCBC"
-  - "\uC624\uB80C\uC9C0"
+  - Rice
+  - Orange
   UseCropCounts: 0300000001000000
   RequiredCrops:
   - {fileID: 11400000, guid: 53537374d3d574a4a908afb370373baf, type: 2}
