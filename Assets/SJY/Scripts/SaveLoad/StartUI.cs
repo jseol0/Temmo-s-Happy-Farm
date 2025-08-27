@@ -8,6 +8,12 @@ public class StartUI : MonoBehaviour
 {
     public GameObject infoPanel;
     public GameObject selectPanel;
+    //DaeHyun Edit
+    public GameObject MorningPanel;
+    public GameObject AfternoonPanel;
+    public GameObject EveningPanel;
+    public GameObject NightPanel;
+    //DaeHyun Edit
 
     public GameObject startButton;
 
@@ -16,6 +22,35 @@ public class StartUI : MonoBehaviour
     void Start()
     {
         UpdateUI();
+        SetTimePanel();
+    }
+
+    private void SetTimePanel()
+    {
+        DateTime now = DateTime.Now;
+        int hour = now.Hour;
+
+        MorningPanel.SetActive(false);
+        AfternoonPanel.SetActive(false);
+        EveningPanel.SetActive(false);
+        NightPanel.SetActive(false);
+
+        if (hour >= 7 && hour < 12)
+        {
+            MorningPanel.SetActive(true);
+        }
+        else if (hour >= 12 && hour < 18)
+        {
+            AfternoonPanel.SetActive(true);
+        }
+        else if (hour >= 18 && hour < 22)
+        {
+            EveningPanel.SetActive(true);
+        }
+        else
+        {
+            NightPanel.SetActive(true);
+        }
     }
 
     void UpdateUI()
