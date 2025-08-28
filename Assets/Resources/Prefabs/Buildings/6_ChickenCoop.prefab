@@ -107,7 +107,7 @@ MonoBehaviour:
   size: {x: 3, y: 3}
   PrefabName: 6_ChickenCoop
   interactable: 0
-  outlineMat: {fileID: 2100000, guid: be9afe1e6bb0c9c47bf4c97a19eec0a3, type: 2}
+  outlineMat: {fileID: 2100000, guid: a9bdb1610a2855c4e9a5c226d31d7158, type: 2}
   maxChickens: 3
 --- !u!61 &911283832140997737
 BoxCollider2D:

@@ -362,7 +362,7 @@ MonoBehaviour:
   size: {x: 2, y: 2}
   PrefabName: 8_AppleTree
   interactable: 0
-  outlineMat: {fileID: 2100000, guid: be9afe1e6bb0c9c47bf4c97a19eec0a3, type: 2}
+  outlineMat: {fileID: 2100000, guid: a9bdb1610a2855c4e9a5c226d31d7158, type: 2}
   TreeBaseObj: {fileID: 1521512141281802455}
   TreeAnimationObj: {fileID: 8315743979194080748}
   barObject: {fileID: 7618515262695518803}
