@@ -20244,11 +20244,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   tabEvent: {fileID: 2023063147}
-  screenRatioManager: {fileID: 1812117619}
+  windowManager: {fileID: 1560579074}
   moveSpeed: 8
   isFarmCamera: 1
   storePostition: {x: -20.34, y: -9.84, z: -10}
   farmPostition: {x: 0, y: -9.84, z: -10}
+  isFocusing: 0
   followSmoothSpeed: 0.125
   lockXToZero: 1
   minY: -50
@@ -28553,7 +28554,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &903987574
 RectTransform:
   m_ObjectHideFlags: 0
@@ -28629,14 +28630,13 @@ MonoBehaviour:
   characterNameText: {fileID: 1963395166}
   closeButton: {fileID: 814315444}
   backgroundCloseButton: {fileID: 1009438186}
-  waterUpgradeSlot: {fileID: 2054367166}
-  speedUpgradeSlot: {fileID: 589460766}
-  maxWaterText: {fileID: 196356060}
-  moveSpeedText: {fileID: 1302113060}
-  confirmationPanel: {fileID: 1053246877}
-  confirmationText: {fileID: 918893457}
+  upgradeWaterButton: {fileID: 2040343976}
+  upgradeSpeedButton: {fileID: 1307950900}
+  confirmPanel: {fileID: 1053246877}
+  confirmText: {fileID: 918893457}
   yesButton: {fileID: 1831152340}
   noButton: {fileID: 79188524}
+  cameraMover: {fileID: 0}
 --- !u!1 &907996323
 GameObject:
   m_ObjectHideFlags: 0
@@ -28900,8 +28900,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   emoteAnchor: {fileID: 591147196}
   emoteController: {fileID: 503779311}
+  characterController: {fileID: 0}
+  cameraMover: {fileID: 0}
   upgradePanel: {fileID: 0}
-  mainCamera: {fileID: 0}
   zoomSize: 4
 --- !u!114 &909478134
 MonoBehaviour:
@@ -29857,7 +29858,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1009438183
 RectTransform:
   m_ObjectHideFlags: 0
@@ -75964,7 +75965,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1053246878
 RectTransform:
   m_ObjectHideFlags: 0
@@ -76680,8 +76681,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   emoteAnchor: {fileID: 0}
   emoteController: {fileID: 0}
+  characterController: {fileID: 1096206044}
+  cameraMover: {fileID: 515382959}
   upgradePanel: {fileID: 903987577}
-  mainCamera: {fileID: 515382959}
   zoomSize: 7
 --- !u!1 &1108358717
 GameObject:
@@ -91174,6 +91176,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canvasScaler: {fileID: 1336126603}
+  playerInfo: {fileID: 0}
+  mainCamera: {fileID: 0}
+  baseOrthographicSize: 15
+  isCameraViewChanged: 0
   screenWidthRatio: 0.25
   XoffsetInput: {fileID: 566637297}
   YoffsetInput: {fileID: 1384338088}
@@ -91209,7 +91215,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1563089740
 RectTransform:
   m_ObjectHideFlags: 0
@@ -91376,17 +91382,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   nowPlayer:
-    startTime: 
     gold: 10
     cropPoint: 0
     treePoint: 0
-    achievementProgresses: []
     CropCount: 
     FruitCount: 
     AnimalItemCount: 
     PotionCount: 
     UnlockedCrops: 0100000000000000000000000000
     UnlockedFruits: 00000000
+    achievementProgresses: []
   path: 
 --- !u!4 &1571309353
 Transform:
