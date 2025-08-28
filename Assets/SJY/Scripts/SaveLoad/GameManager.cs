@@ -1,7 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 public class GameManager : MonoBehaviour
 {
@@ -19,6 +22,9 @@ public class GameManager : MonoBehaviour
 
     public CropData CurrentCropData { get; private set; }
     private Camera mainCamera;
+
+    // UI클릭 체크용 
+    private List<RaycastResult> rayResults = new();
 
     public void SetCropMode(CropData data)
     {
@@ -84,6 +90,8 @@ public class GameManager : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Mouse0))
         {
+            if (IsPointerOverUI()) return; // UI클릭시 건설하는거 막기
+
             if (isCropMode)
             {
                 var farm = GetBuildingComponentAtMouse<FarmController>();
@@ -94,6 +102,8 @@ public class GameManager : MonoBehaviour
                 }
                 return;
             }
+
+
             else if (IsDestroyBuildingMode)
             {
                 var building = GetBuildingComponentAtMouse<BuildingEntity>();
@@ -236,5 +246,25 @@ public class GameManager : MonoBehaviour
         if (isCropMode) EndCropMode();
         if (IsDestroyBuildingMode) EndDestroyBuildingMode();
         if (IsMoveBuildingMode) EndMoveBuildingMode();
+    }
+
+    private bool IsPointerOverUI()
+    {
+        if (EventSystem.current == null) return false;
+
+        var ped = new PointerEventData(EventSystem.current)
+        {
+            position = Input.mousePosition
+        };
+
+        rayResults.Clear();
+        EventSystem.current.RaycastAll(ped, rayResults);
+
+        for (int i = 0; i < rayResults.Count; i++)
+        {
+            if (rayResults[i].module is GraphicRaycaster)
+                return true;
+        }
+        return false;
     }
 }
