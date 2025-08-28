@@ -4099,7 +4099,7 @@ TextureImporter:
         height: 37
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 10, y: 11, z: 10, w: 11}
       customData: 
       outline: []
       physicsShape: []
@@ -9681,13 +9681,13 @@ TextureImporter:
       name: ALL UI ASSETS on one sheet_265
       rect:
         serializedVersion: 2
-        x: 529
-        y: 643
-        width: 128
-        height: 9
+        x: 544
+        y: 644
+        width: 16
+        height: 7
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 2, y: 3, z: 2, w: 2}
       customData: 
       outline: []
       physicsShape: []
@@ -30973,6 +30973,182 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: ALL UI ASSETS on one sheet_1233
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 644
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e001e48140f092439785363a3322581
+      internalID: -1666947940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ALL UI ASSETS on one sheet_1234
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 644
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 084485a1cd130344fbd3be23140ce278
+      internalID: -1524171466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ALL UI ASSETS on one sheet_1235
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 644
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a4bdc69c5cda314396ea748640aeb3c
+      internalID: 1515465081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ALL UI ASSETS on one sheet_1236
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 644
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f36d494320cd0a14582383f79cb7c7d7
+      internalID: -1314565039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ALL UI ASSETS on one sheet_1237
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 644
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c89152e3c0ed90489488536b7e326fe
+      internalID: -2087988368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ALL UI ASSETS on one sheet_1238
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 644
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 2, y: 3, z: 2, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7065bd1547864dd44bb9d5f3167ea7c7
+      internalID: 655898122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ALL UI ASSETS on one sheet_1239
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 645
+        width: 14
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 1, y: 2, z: 1, w: 1}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25c7a55c5382d28409b84524c08bbd5c
+      internalID: -1994068181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ALL UI ASSETS on one sheet_1240
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 645
+        width: 14
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 1, y: 2, z: 1, w: 1}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96632ac6a6f71db4b9a2a576e1a4aea8
+      internalID: 2055941014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -31249,7 +31425,15 @@ TextureImporter:
       ALL UI ASSETS on one sheet_1230: 9195447375774103254
       ALL UI ASSETS on one sheet_1231: -2519810537219139962
       ALL UI ASSETS on one sheet_1232: 5510051530314128302
+      ALL UI ASSETS on one sheet_1233: -1666947940
+      ALL UI ASSETS on one sheet_1234: -1524171466
+      ALL UI ASSETS on one sheet_1235: 1515465081
+      ALL UI ASSETS on one sheet_1236: -1314565039
+      ALL UI ASSETS on one sheet_1237: -2087988368
+      ALL UI ASSETS on one sheet_1238: 655898122
+      ALL UI ASSETS on one sheet_1239: -1994068181
       ALL UI ASSETS on one sheet_124: -9059305923482209473
+      ALL UI ASSETS on one sheet_1240: 2055941014
       ALL UI ASSETS on one sheet_125: 8079455815301583235
       ALL UI ASSETS on one sheet_126: -8200584491240250445
       ALL UI ASSETS on one sheet_127: 3522404096469732715

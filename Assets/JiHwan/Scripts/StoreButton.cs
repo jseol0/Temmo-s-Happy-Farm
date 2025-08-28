@@ -9,7 +9,30 @@ public class StoreButton : ItemButton
     public SlideToggle saleToggle;
 
     private PotionData potionData;
-    private int lastPotionCount;
+
+    private void Awake()
+    {
+        SaveManager.Instance.OnPlayerDataLoaded += HandlePlayerDataLoaded;
+    }
+
+    private void OnDestroy()
+    {
+        if (SaveManager.Instance != null)
+            SaveManager.Instance.OnPlayerDataLoaded -= HandlePlayerDataLoaded;
+    }
+
+    private void OnEnable()
+    {
+        if (baseData == null) return;
+
+        EventManager.AddListener<PotionCountChanged>(HandlePotionCountChanged);
+        currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[baseData.index].ToString();
+    }
+
+    private void OnDisable()
+    {
+        EventManager.RemoveListener<PotionCountChanged>(HandlePotionCountChanged);
+    }
 
     private void Update()
     {
@@ -20,18 +43,9 @@ public class StoreButton : ItemButton
             {
                 SaveManager.Instance.nowPlayer.SpendPotion(potionData.index, count);
                 GameManager.Instance.AddGold(potionData.PriceGold * count);
-                currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[potionData.index].ToString();
             }
         }
-
-        int currentPotionCount = SaveManager.Instance.nowPlayer.PotionCount[potionData.index];
-        if (currentPotionCount != lastPotionCount)
-        {
-            lastPotionCount = currentPotionCount;
-            currentCount.text = lastPotionCount.ToString();
-        }
     }
-
 
     public override void SetData(BaseData data)
     {
@@ -39,8 +53,7 @@ public class StoreButton : ItemButton
         if (data.DataType == DataType.PotionData)
         {
             potionData = (PotionData)data;
-            lastPotionCount = SaveManager.Instance.nowPlayer.PotionCount[data.index];
-            currentCount.text = lastPotionCount.ToString();
+            currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[data.index].ToString();
             point.text = potionData.PriceGold.ToString();
         }
         else
@@ -52,13 +65,19 @@ public class StoreButton : ItemButton
             lockImage.SetActive(true);
     }
 
-    //private IEnumerator SellPotionDelayed(int count)
-    //{
-    //    yield return new WaitForSeconds(2f);
+    private void HandlePlayerDataLoaded(PlayerData playerData)
+    {
+        EventManager.AddListener<PotionCountChanged>(HandlePotionCountChanged);
 
-    //    SaveManager.Instance.nowPlayer.SpendPotion(potionData.index, count);
-    //    GameManager.Instance.AddGold(potionData.PriceGold * count);
-    //    currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[potionData.index].ToString();
-    //    saleToggle.Toggle();
-    //}
+        // 최신 값 갱신
+        currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[baseData.index].ToString();
+    }
+
+    private void HandlePotionCountChanged(PotionCountChanged e)
+    {
+        if (e.index == baseData.index)
+        {
+            currentCount.text = e.newCount.ToString();
+        }
+    }
 }
