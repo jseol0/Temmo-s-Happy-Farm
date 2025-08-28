@@ -77,6 +77,9 @@ public class StorageState : IState
             character.droppedItem.Release(); // 드랍된 아이템 풀로 리턴
             character.droppedItem = null;
 
+            // 저장작업 완료 이벤트 트리거
+            EventManager.Trigger(new TaskCompletedWellOrStorage(character));
+
             character.ItemBubble.HideItemIcon();
         }
 

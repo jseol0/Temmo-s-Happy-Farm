@@ -199,7 +199,7 @@ MonoBehaviour:
   size: {x: 4, y: 4}
   PrefabName: 2_Farm_2x2
   interactable: 0
-  outlineMat: {fileID: 2100000, guid: be9afe1e6bb0c9c47bf4c97a19eec0a3, type: 2}
+  outlineMat: {fileID: 2100000, guid: a9bdb1610a2855c4e9a5c226d31d7158, type: 2}
   barObject: {fileID: 9142775655596276337}
   crops:
   - {fileID: 270494669611511358}

@@ -2,6 +2,7 @@
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class BuildManager : MonoBehaviour
 {
@@ -9,15 +10,24 @@ public class BuildManager : MonoBehaviour
 
 
     public static BuildManager Instance;
-    
+
     [SerializeField] private PreviewController preview;
+    [SerializeField] private GameObject destructionMarker;
     [SerializeField] private GameObject constructionField;
     [SerializeField] private float cellSize;
 
     private List<CowWaterTroughController> cowBuildings = new();
     private List<ChickenCoopController> chickenBuildings = new();
+    private List<FruitTreeController> fruitTrees = new();
+    private List<FarmController> farms = new();
 
 
+
+    public int CowBuildingCount => cowBuildings.Count;
+    public int ChickenBuildingCount => chickenBuildings.Count;
+    public int FruitTreeCount => fruitTrees.Count;
+
+    public int[] FarmCount = new int[4];
 
 
     private void Awake()
@@ -36,19 +46,28 @@ public class BuildManager : MonoBehaviour
 
     private void Start()
     {
-        if(preview == null)
+        if (preview == null)
         {
             Debug.LogError("BuildManager의 Preview 설정 필요!!");
             return;
+        }
+        if (destructionMarker == null)
+        {
+            Debug.LogError("BuildManager의 DestructionMarker 설정 필요!! ");
+        }
+        if (constructionField == null)
+        {
+            Debug.LogError("BuildManager의 ConstructionField 설정 필요!! ");
         }
         preview.SetCellSize(cellSize);
     }
 
 
-    public void SetPreview(BuildingType type)
+    public PreviewController SetPreview(BuildingType type)
     {
         var data = Get(type);
         preview.SetPreview(data);
+        return preview;
     }
 
     public void SetPreview(FruitType type)
@@ -71,7 +90,8 @@ public class BuildManager : MonoBehaviour
 
     public void CancelPreview()
     {
-        preview.TurnOff();
+        if (preview.enabled)
+            preview.TurnOff();
     }
 
     public void abcd(BuildingType type)
@@ -79,20 +99,25 @@ public class BuildManager : MonoBehaviour
 
     }
 
-    public void Build()
+    public ConstructionFieldController Build()
     {
         //
-        if(!preview.gameObject.activeSelf || !preview.CanBuild())
+        if (!preview.gameObject.activeSelf || !preview.CanBuild())
         {
-            return;
+            return null;
         }
         BuildingType type = preview.buildingType;
 
         //type로 건섫
         var field = PoolManager.Instance.Get(constructionField);
-        if (field.TryGetComponent<ConstructionFieldController>(out var fieldController))
+        ConstructionFieldController controller = null;
+        if (field.TryGetComponent<ConstructionFieldController>(out var fieldcontroller))
         {
-            fieldController.SetConstruction(type, preview.transform.position);
+            if (!GameManager.Instance.IsMoveBuildingMode)
+                fieldcontroller.SetConstruction(type, preview.transform.position);
+            else // 건물이동인경우는 
+                fieldcontroller.SetConstructionFieldForMove(type, preview.transform.position);
+            controller = fieldcontroller;
         }
         else
         {
@@ -100,6 +125,26 @@ public class BuildManager : MonoBehaviour
         }
 
         preview.TurnOff();
+
+        return controller;
+    }
+
+    public ConstructionFieldController BuildConstructionFieldForMove(BuildingType type, Vector3 pos)
+    {
+        //type로 건섫
+        var field = PoolManager.Instance.Get(constructionField);
+        ConstructionFieldController controller = null;
+        if (field.TryGetComponent<ConstructionFieldController>(out var fieldcontroller))
+        {
+            fieldcontroller.SetConstructionFieldForMove(type, pos);
+            controller = fieldcontroller;
+        }
+        else
+        {
+            Debug.LogWarning("BuildManager의 ConstructionFieldController가 없습니다");
+        }
+
+        return controller;
     }
 
     private BuildingData Get(BuildingType type)
@@ -110,18 +155,61 @@ public class BuildManager : MonoBehaviour
         return data;
     }
 
-    public void AddAnimalBuildling(GameObject go)
+    private bool TryAddBuildingToList<T>(GameObject go, List<T> list) where T : Component
     {
-        if (go.TryGetComponent<CowWaterTroughController>(out var cow))
+        if (go.TryGetComponent<T>(out var comp))
         {
-            cowBuildings.Add(cow);
+            // 건물이 농장인 경우 해당 크기의 FarmcCount[i] 수정
+            if (comp is FarmController)
+            {
+                var farm = comp as FarmController;
+                int farmSizeIndex = (int)farm.Size.x - 3;
+                if (farmSizeIndex >= 0 && farmSizeIndex <= 3)
+                {
+                    FarmCount[farmSizeIndex]++;
+                }
+            }
+            if (!list.Contains(comp)) list.Add(comp);
+            return true;
         }
-        else if (go.TryGetComponent<ChickenCoopController>(out var chicken))
+        return false;
+    }
+
+    private bool TryRemoveBuildingFromList<T>(GameObject go, List<T> list) where T : Component
+    {
+        if (go.TryGetComponent<T>(out var comp))
         {
-            chickenBuildings.Add(chicken);
+            // 건물이 농장인 경우 해당 크기의 FarmcCount[i] 수정
+            if (comp is FarmController)
+            {
+                var farm = comp as FarmController;
+                int farmSizeIndex = (int)farm.Size.x - 3;
+                if (farmSizeIndex >= 0 && farmSizeIndex <= 3)
+                {
+                    FarmCount[farmSizeIndex]--;
+                }
+            }
+            return list.Remove(comp);
         }
-        else
-            Debug.Log("추가하려는 건물이 AnimalBuilding이 아님");
+        return false;
+    }
+
+    public void AddBuildingList(GameObject go)
+    {
+        if (go == null) return;
+        if (TryAddBuildingToList(go, cowBuildings)) return;
+        if (TryAddBuildingToList(go, chickenBuildings)) return;
+        if (TryAddBuildingToList(go, fruitTrees)) return;
+        if (TryAddBuildingToList(go, farms)) return;
+    }
+
+    public void RemoveBuildingFromList(GameObject go)
+    {
+        if (go == null) return;
+        if (TryRemoveBuildingFromList(go, cowBuildings)) return;
+        if (TryRemoveBuildingFromList(go, chickenBuildings)) return;
+        if (TryRemoveBuildingFromList(go, fruitTrees)) return;
+        if (TryRemoveBuildingFromList(go, farms)) return;
     }
 
     public bool TryAddAnimal(BaseData inputData)
@@ -133,7 +221,7 @@ public class BuildManager : MonoBehaviour
         }
 
         var animalData = inputData as AnimalData;
-        if(animalData.Type == AnimalType.Cow)
+        if (animalData.Type == AnimalType.Cow)
         {
             for (int i = 0; i < cowBuildings.Count; i++)
             {
@@ -145,7 +233,7 @@ public class BuildManager : MonoBehaviour
         }
         else if (animalData.Type == AnimalType.Chicken)
         {
-            for(int i = 0; i < chickenBuildings.Count; i++)
+            for (int i = 0; i < chickenBuildings.Count; i++)
             {
                 if (chickenBuildings[i].TryAddChicken())
                     return true;
@@ -155,5 +243,29 @@ public class BuildManager : MonoBehaviour
         }
 
         return false;
+    }
+
+    /// <summary>
+    /// 리스트 등록 테스트용
+    /// </summary>
+    public void PrintListCounts()
+    {
+
+        Debug.Log($"소 물통: {CowBuildingCount}");
+        Debug.Log($"닭장: {ChickenBuildingCount}");
+        Debug.Log($"과일나무: {fruitTrees.Count}");
+        Debug.Log($"농장: {string.Join(", ", FarmCount)}");
+    }
+
+    private void Update()
+    {
+        // 테스트
+        if (Input.GetKeyDown(KeyCode.P))
+            PrintListCounts();
+    }
+
+    public BuildingDestructionMarker GetDestructionMarker()
+    {
+        return PoolManager.Instance.Get(destructionMarker).GetComponent<BuildingDestructionMarker>();
     }
 }

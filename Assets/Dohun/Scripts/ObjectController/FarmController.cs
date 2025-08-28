@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 /// <summary>
 /// 작물을 기르는 농장 컨트롤러
@@ -132,9 +133,9 @@ public class FarmController : BuildingEntity
         ResetFarm();
     }
 
-    protected override void OnPointerClickEvent()
+    protected override void OnLeftClick(PointerEventData eventData)
     {
-        base.OnPointerClickEvent();
+        base.OnLeftClick(eventData);
 
         Debug.Log($"{name} 클릭됨  ");
 
@@ -157,7 +158,7 @@ public class FarmController : BuildingEntity
     protected override void OnPointerExitEvent()
     {
         base.OnPointerExitEvent();
-        if(barObject.enabled)
+        if (barObject.enabled)
             barObject.SetBar(false);
     }
 
@@ -261,6 +262,10 @@ public class FarmController : BuildingEntity
     {
         // 농작물 획득 이벤트 트리거
         Debug.Log($"{gameObject.name}: 수확 완료");
+
+
+
+
         ResetFarm();
 
     }
@@ -326,8 +331,19 @@ public class FarmController : BuildingEntity
     /// </summary>
     public void ResetFarm()
     {
+        // 농장 초기화 전 파괴/ 이동 체크
+        if (buildingState == BuildingState.DestroyQueued)
+        {
+            DestroySelf();
+            return;
+        }
+        else if (buildingState == BuildingState.MoveQueued)
+        {
+            OnReadyToMove();
+        }
+
         state = FarmState.None;
-        //barObject.SetBar(false);
+        barObject.SetBar(false);
         foreach (var crop in crops)
         {
             crop.ResetCropField();
@@ -363,6 +379,7 @@ public class FarmController : BuildingEntity
         data.IsWateredList = isWateredList;
         data.IsHarvestedList = isHarvestedList;
         data.IsWatingList = isWaitingList;
+        data.commonData = CaptureCommonState();
 
         return data;
     }
@@ -447,6 +464,8 @@ public class FarmController : BuildingEntity
 
         wetTimer = data.WetTimer;
         this.state = data.State;
+
+        RestoreCommonState(data.commonData);
     }
 
     private void RestoreGrowingData()
@@ -552,5 +571,30 @@ public class FarmController : BuildingEntity
             // 모든 픽업 태스크가 완료되면 수확을 최종 완료 처리
             CompleteHarvest();
         }
+    }
+
+
+    public override void DestroySelf()
+    {
+        base.DestroySelf();
+        Destroy(gameObject);
+    }
+
+    public override void EnterDestroySequence()
+    {
+        base.EnterDestroySequence();
+
+        // 막 짓고 아무것도 안한 상태에서는 이동 가능
+        if (state == FarmState.None)
+            DestroySelf();
+    }
+
+    public override void EnterMoveSequence(ConstructionFieldController field)
+    {
+        base.EnterMoveSequence(field);
+
+        // 막 짓고 아무것도 안한 상태에서는 이동 가능
+        if(state == FarmState.None)
+            OnReadyToMove();
     }
 }

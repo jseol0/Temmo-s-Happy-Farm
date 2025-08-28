@@ -67,10 +67,6 @@ public class FruitTreeController : BuildingEntity
         Debug.Log("resetall 끝");
     }
 
-    protected override void OnPointerClickEvent()
-    {
-        base.OnPointerClickEvent();
-    }
 
     protected override void Update()
     {
@@ -166,6 +162,17 @@ public class FruitTreeController : BuildingEntity
 
     private void SetGrow()
     {
+        // 성장 시작 전에 파괴/이동 체크
+        if (buildingState == BuildingState.DestroyQueued)
+        {
+            DestroySelf();
+            return;
+        }
+        else if (buildingState == BuildingState.MoveQueued)
+        {
+            OnReadyToMove();
+        }
+
         SetGrowAnim();
 
         growTimer = 0f;
@@ -239,5 +246,29 @@ public class FruitTreeController : BuildingEntity
         base.OnPointerExitEvent();
         if (barObject.enabled)
             barObject.SetBar(false);
+    }
+
+    public override void EnterDestroySequence()
+    {
+        base.EnterDestroySequence();
+
+        // 성장중일때는 즉시 삭제 가능
+        if (state == FruitTreeState.Grow)
+            DestroySelf();
+    }
+
+    public override void DestroySelf()
+    {
+        base.DestroySelf();
+        Destroy(gameObject);
+    }
+
+    public override void EnterMoveSequence(ConstructionFieldController field)
+    {
+        base.EnterMoveSequence(field);
+
+        // 성장중일때는 즉시 이동 가능
+        if (state == FruitTreeState.Grow)
+            OnReadyToMove();
     }
 }
