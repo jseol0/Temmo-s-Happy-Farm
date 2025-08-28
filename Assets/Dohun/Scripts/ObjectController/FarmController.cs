@@ -379,6 +379,7 @@ public class FarmController : BuildingEntity
         data.IsWateredList = isWateredList;
         data.IsHarvestedList = isHarvestedList;
         data.IsWatingList = isWaitingList;
+        data.commonData = CaptureCommonState();
 
         return data;
     }
@@ -463,6 +464,8 @@ public class FarmController : BuildingEntity
 
         wetTimer = data.WetTimer;
         this.state = data.State;
+
+        RestoreCommonState(data.commonData);
     }
 
     private void RestoreGrowingData()

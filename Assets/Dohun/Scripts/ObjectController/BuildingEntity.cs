@@ -22,6 +22,8 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
     protected string objectName;
     protected string description;
 
+    protected BuildingDestructionMarker marker;
+
     protected BuildingState buildingState = BuildingState.None;
 
     protected ConstructionFieldController fieldToMove;
@@ -43,6 +45,12 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
     {
         if (buildingState != BuildingState.None) return;
 
+        if (marker == null)
+        {
+            marker = BuildManager.Instance.GetDestructionMarker();
+        }
+        marker.AttachMarker(this);
+
         buildingState = BuildingState.DestroyQueued;
         Debug.Log($"{name} : 파괴 예정");
     }
@@ -50,23 +58,65 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
     {
         if (buildingState != BuildingState.DestroyQueued) return;
 
+        if (marker != null)
+        {
+            marker.DetachMarker();
+            marker = null;
+        }
+
         buildingState = BuildingState.None;
     }
 
+    public CommonBuildingSaveData CaptureCommonState()
+    {
+        var data = new CommonBuildingSaveData();
+        data.State = buildingState;
+        if (fieldToMove != null) data.moveDestination = fieldToMove.transform.position;
 
+        return data;
+    }
+
+    public void RestoreCommonState(CommonBuildingSaveData data)
+    {
+        switch (data.State)
+        {
+            case BuildingState.None:
+                break;
+            case BuildingState.DestroyQueued:
+                EnterDestroySequence();
+                break;
+            case BuildingState.MoveQueued:
+                var field = BuildManager.Instance.BuildConstructionFieldForMove(buildingData.type, data.moveDestination);
+                fieldToMove = field;
+                EnterMoveSequence(field);
+                break;
+        }
+    }
 
     public virtual void EnterMoveSequence(ConstructionFieldController field)
     {
-        if(buildingState != BuildingState.None) return;
+        if (buildingState != BuildingState.None) return;
 
         fieldToMove = field;
+
+        if (marker == null)
+        {
+            marker = BuildManager.Instance.GetDestructionMarker();
+        }
+        marker.AttachMarker(this);
 
         buildingState = BuildingState.MoveQueued;
     }
 
     public virtual void ExitMoveSequence()
     {
-        if(buildingState != BuildingState.MoveQueued) return;
+        if (buildingState != BuildingState.MoveQueued) return;
+
+        if (marker != null)
+        {
+            marker.DetachMarker();
+            marker = null;
+        }
 
         buildingState = BuildingState.None;
     }
@@ -76,6 +126,12 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
         if (buildingState != BuildingState.MoveQueued) return;
         transform.position = fieldToMove.transform.position;
         fieldToMove.DestorySelf();
+
+        if (marker != null)
+        {
+            marker.DetachMarker();
+            marker = null;
+        }
 
         buildingState = BuildingState.None;
     }
@@ -90,9 +146,9 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
             case BuildingState.DestroyQueued:
                 ExitDestroySequence();
                 break;
-                //case BuildingState.MoveQueued:
-                //    ExitMoveSequence();
-                //    break;
+            case BuildingState.MoveQueued:
+                ExitMoveSequence();
+                break;
         }
 
     }
@@ -119,7 +175,7 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
 
     protected virtual void OnDestroy()
     {
-        
+
     }
 
     protected virtual void OnEnable()
@@ -158,6 +214,12 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
 
     public virtual void DestroySelf()
     {
+        if (marker != null)
+        {
+            marker.DetachMarker();
+            marker = null;
+        }
+
         // 파괴 애니메이션 재생
     }
 
@@ -189,7 +251,7 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
     {
         if (eventData.button == PointerEventData.InputButton.Left)
             OnLeftClick(eventData);
-        else if(eventData.button == PointerEventData.InputButton.Right)
+        else if (eventData.button == PointerEventData.InputButton.Right)
             OnRightClick(eventData);
     }
 

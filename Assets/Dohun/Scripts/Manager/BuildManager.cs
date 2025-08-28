@@ -12,6 +12,7 @@ public class BuildManager : MonoBehaviour
     public static BuildManager Instance;
 
     [SerializeField] private PreviewController preview;
+    [SerializeField] private GameObject destructionMarker;
     [SerializeField] private GameObject constructionField;
     [SerializeField] private float cellSize;
 
@@ -20,7 +21,7 @@ public class BuildManager : MonoBehaviour
     private List<FruitTreeController> fruitTrees = new();
     private List<FarmController> farms = new();
 
-    
+
 
     public int CowBuildingCount => cowBuildings.Count;
     public int ChickenBuildingCount => chickenBuildings.Count;
@@ -49,6 +50,14 @@ public class BuildManager : MonoBehaviour
         {
             Debug.LogError("BuildManager의 Preview 설정 필요!!");
             return;
+        }
+        if (destructionMarker == null)
+        {
+            Debug.LogError("BuildManager의 DestructionMarker 설정 필요!! ");
+        }
+        if (constructionField == null)
+        {
+            Debug.LogError("BuildManager의 ConstructionField 설정 필요!! ");
         }
         preview.SetCellSize(cellSize);
     }
@@ -120,6 +129,24 @@ public class BuildManager : MonoBehaviour
         return controller;
     }
 
+    public ConstructionFieldController BuildConstructionFieldForMove(BuildingType type, Vector3 pos)
+    {
+        //type로 건섫
+        var field = PoolManager.Instance.Get(constructionField);
+        ConstructionFieldController controller = null;
+        if (field.TryGetComponent<ConstructionFieldController>(out var fieldcontroller))
+        {
+            fieldcontroller.SetConstructionFieldForMove(type, pos);
+            controller = fieldcontroller;
+        }
+        else
+        {
+            Debug.LogWarning("BuildManager의 ConstructionFieldController가 없습니다");
+        }
+
+        return controller;
+    }
+
     private BuildingData Get(BuildingType type)
     {
         var data = DataManager.Instance.GetBuildingData(type);
@@ -131,7 +158,7 @@ public class BuildManager : MonoBehaviour
     private bool TryAddBuildingToList<T>(GameObject go, List<T> list) where T : Component
     {
         if (go.TryGetComponent<T>(out var comp))
-        {           
+        {
             // 건물이 농장인 경우 해당 크기의 FarmcCount[i] 수정
             if (comp is FarmController)
             {
@@ -153,11 +180,11 @@ public class BuildManager : MonoBehaviour
         if (go.TryGetComponent<T>(out var comp))
         {
             // 건물이 농장인 경우 해당 크기의 FarmcCount[i] 수정
-            if(comp is FarmController)
+            if (comp is FarmController)
             {
                 var farm = comp as FarmController;
                 int farmSizeIndex = (int)farm.Size.x - 3;
-                if(farmSizeIndex >= 0 && farmSizeIndex <= 3)
+                if (farmSizeIndex >= 0 && farmSizeIndex <= 3)
                 {
                     FarmCount[farmSizeIndex]--;
                 }
@@ -233,7 +260,12 @@ public class BuildManager : MonoBehaviour
     private void Update()
     {
         // 테스트
-        if(Input.GetKeyDown(KeyCode.P))
+        if (Input.GetKeyDown(KeyCode.P))
             PrintListCounts();
+    }
+
+    public BuildingDestructionMarker GetDestructionMarker()
+    {
+        return PoolManager.Instance.Get(destructionMarker).GetComponent<BuildingDestructionMarker>();
     }
 }
