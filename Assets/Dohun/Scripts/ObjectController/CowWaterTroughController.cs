@@ -86,19 +86,6 @@ public class CowWaterTroughController : BuildingEntity
             sr.sprite = sprites[2];
     }
 
-    protected override void Update()
-    {
-        base.Update();
-        if (Input.GetKeyDown(KeyCode.M))
-        {
-            Initialize();
-            TryAddCow();
-        }
-        if (Input.GetKeyDown(KeyCode.N))
-        {
-            Water();
-        }
-    }
 
     public override object CaptureState()
     {
@@ -146,5 +133,18 @@ public class CowWaterTroughController : BuildingEntity
     {
         base.DestroySelf();
         Destroy(gameObject);
+    }
+
+    public override void EnterMoveSequence(ConstructionFieldController field)
+    {
+        base.EnterMoveSequence(field);
+
+        OnReadyToMove();
+
+        foreach(var cow in cows)
+        {
+            cow.UpdateCenterPosition(transform.position);
+            cow.ResetPositionToParent();
+        }
     }
 }

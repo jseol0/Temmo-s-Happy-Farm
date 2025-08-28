@@ -147,4 +147,11 @@ public abstract class AnimalController : MonoBehaviour
     {
         centerPos = pos;
     }
+
+    public void ResetPositionToParent()
+    {
+        transform.position = centerPos;
+
+        StartMove();
+    }
 }

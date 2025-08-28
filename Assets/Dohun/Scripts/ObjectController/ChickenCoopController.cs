@@ -76,16 +76,6 @@ public class ChickenCoopController : BuildingEntity
         base.Start();
     }
 
-    protected override void Update()
-    {
-        base.Update();
-
-        if(Input.GetKeyDown(KeyCode.M))
-        {
-            Initialize();
-            TryAddChicken();
-        }
-    }
 
     protected override void OnDestroy()
     {
@@ -107,5 +97,18 @@ public class ChickenCoopController : BuildingEntity
         base.DestroySelf();
         Destroy(gameObject);
     }
-    
+
+    public override void EnterMoveSequence(ConstructionFieldController field)
+    {
+        base.EnterMoveSequence(field);
+        // 닭장은 즉시 이동
+        OnReadyToMove();
+
+        // 소속된 닭들의 이동기준위치 및 현재위치 수정
+        foreach(var chicken in chickens)
+        {
+            chicken.UpdateCenterPosition(transform.position);
+            chicken.ResetPositionToParent();
+        }
+    }
 }
