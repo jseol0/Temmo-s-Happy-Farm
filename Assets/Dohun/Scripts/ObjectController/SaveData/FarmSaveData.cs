@@ -16,5 +16,5 @@ public class FarmSaveData
     public List<bool> IsWateredList;
     public List<bool> IsHarvestedList;
     public List<bool> IsWatingList;
-    
+    public CommonBuildingSaveData commonData;
 }

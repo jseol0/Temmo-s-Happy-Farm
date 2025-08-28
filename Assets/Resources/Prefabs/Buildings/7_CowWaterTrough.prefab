@@ -107,7 +107,7 @@ MonoBehaviour:
   size: {x: 2, y: 1}
   PrefabName: 7_CowWaterTrough
   interactable: 0
-  outlineMat: {fileID: 2100000, guid: be9afe1e6bb0c9c47bf4c97a19eec0a3, type: 2}
+  outlineMat: {fileID: 2100000, guid: a9bdb1610a2855c4e9a5c226d31d7158, type: 2}
   maxCows: 3
   sprites:
   - {fileID: -4081154064787909112, guid: cb38f54f1fdf20f499d54933120731ed, type: 3}

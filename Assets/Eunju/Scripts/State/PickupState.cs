@@ -61,6 +61,9 @@ public class PickupState : IState
 
                 Task storageTask = new Task(TaskType.Storage, center, closestStorage.gameObject);
                 character.EnqueueTask(storageTask);
+
+                // 저장 태스크 등록됐음을 알리는 이벤트 트리거
+                EventManager.Trigger(new TaskEnquedToWellOrStorage(closestStorage, character));
             }
             else
             {
