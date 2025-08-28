@@ -11,115 +11,84 @@ public class UpgradePanelController : MonoBehaviour
     public Button closeButton;
     public Button backgroundCloseButton;
 
-    [Header("업그레이드 슬롯 (부모 오브젝트)")]
-    public GameObject waterUpgradeSlot;
-    public GameObject speedUpgradeSlot;
+    [Header("업그레이드 버튼")]
+    public Button upgradeWaterButton;
+    public Button upgradeSpeedButton;
 
-    [Header("물통 크기 UI")]
-    public TextMeshProUGUI maxWaterText;
-
-    [Header("이동 속도 UI")]
-    public TextMeshProUGUI moveSpeedText;
-
-    [Header("업그레이드 확인 창")]
-    public GameObject confirmationPanel;
-    public TextMeshProUGUI confirmationText;
+    [Header("확인창")]
+    public GameObject confirmPanel;
+    public TextMeshProUGUI confirmText;
     public Button yesButton;
     public Button noButton;
 
-    private System.Action onConfirmAction;
-
-    private bool justOpened = false;
+    public CameraMover cameraMover; // Close 시 줌 해제용
+    public bool IsOpen { get; private set; }
+    private System.Action pendingAction;
 
     private void Awake()
     {
-        closeButton.onClick.AddListener(Hide);
-        backgroundCloseButton.onClick.AddListener(Hide);
-        noButton.onClick.AddListener(HideConfirmation);
-        yesButton.onClick.AddListener(() => {
-            onConfirmAction?.Invoke();
-            Hide();
-        });
+        if (closeButton != null) closeButton.onClick.AddListener(Close);
+        if (backgroundCloseButton != null) backgroundCloseButton.onClick.AddListener(Close);
+
+        if (upgradeWaterButton != null)
+            upgradeWaterButton.onClick.AddListener(() =>
+                ShowConfirm($"물통 크기 {targetCharacter?.maxWater} → {targetCharacter.maxWater + 3}\n소모재료: ???",
+                () => targetCharacter.UpgradeMaxWater(3)));
+
+        if (upgradeSpeedButton != null)
+            upgradeSpeedButton.onClick.AddListener(() =>
+                ShowConfirm($"이동 속도 {targetCharacter?.moveSpeed:F1} → {targetCharacter.moveSpeed + 0.5f:F1}\n소모재료: ???",
+                () => targetCharacter.UpgradeMoveSpeed(0.5f)));
+
+        if (yesButton != null) yesButton.onClick.AddListener(ConfirmYes);
+        if (noButton != null) noButton.onClick.AddListener(() => { if (confirmPanel != null) confirmPanel.SetActive(false); });
 
         gameObject.SetActive(false);
+        if (confirmPanel != null) confirmPanel.SetActive(false);
     }
 
-    private void LateUpdate()
-    {
-        if (justOpened)
-        {
-            justOpened = false;
-        }
-    }
-
-    /// <summary>
-    /// UI를 표시하고 특정 캐릭터의 정보로 업데이트
-    /// </summary>
     public void Show(CharacterController character)
     {
         targetCharacter = character;
-        if (targetCharacter == null) return;
+        if (characterNameText != null)
+            characterNameText.text = character.gameObject.name;
 
         gameObject.SetActive(true);
-        justOpened = true; // UI가 방금
-        confirmationPanel.SetActive(false);
 
-        // 캐릭터 구분 없이 모든 슬롯을 항상 활성화
-        if (waterUpgradeSlot != null) waterUpgradeSlot.SetActive(true);
-        if (speedUpgradeSlot != null) speedUpgradeSlot.SetActive(true);
+        foreach (Transform child in transform)
+            child.gameObject.SetActive(true);
 
-        UpdateUI();
+        if (confirmPanel != null)
+            confirmPanel.SetActive(false);
+
+        IsOpen = true;
     }
 
-    public void Hide()
+    public void Close()
     {
-        if (justOpened) return;
+        foreach (Transform child in transform)
+            child.gameObject.SetActive(false);
 
-        if (Camera.main != null && Camera.main.GetComponent<CameraMover>() != null)
-        {
-            Camera.main.GetComponent<CameraMover>().EndFocus();
-        }
+        if (confirmPanel != null)
+            confirmPanel.SetActive(false);
 
-        gameObject.SetActive(false);
-        HideConfirmation();
+        IsOpen = false;
+
+        // UpgradePanel 닫힐 때 카메라 줌 해제
+        if (cameraMover != null)
+            cameraMover.isFocusing = false;
     }
 
-    private void UpdateUI()
+    private void ShowConfirm(string message, System.Action confirmAction)
     {
-        characterNameText.text = targetCharacter.gameObject.name;
-        maxWaterText.text = $"물통 크기: {targetCharacter.maxWater}";
-        moveSpeedText.text = $"이동 속도: {targetCharacter.moveSpeed}";
+        if (confirmPanel != null) confirmPanel.SetActive(true);
+        if (confirmText != null) confirmText.text = message;
+        pendingAction = confirmAction;
     }
 
-    public void OnUpgradeMaxWaterClicked()
+    private void ConfirmYes()
     {
-        int cost = 1; // 예시 비용
-        if (SaveManager.Instance.nowPlayer.gold >= cost)
-        {
-            string message = $"물통 크기를 {targetCharacter.maxWater} -> {targetCharacter.maxWater + 3} \n\n(소모 재료: {cost} 골드)";
-            ShowConfirmation(message, () => {
-                GameManager.Instance.SpendGold(cost);
-                targetCharacter.UpgradeMaxWater(3);
-                UpdateUI();
-            });
-        }
-        else 
-        {
-            Debug.LogError($"골드 부족! 현재 골드: {SaveManager.Instance.nowPlayer.gold}");
-        }
-    }
-
-    // 이동 속도 업그레이드 함수 (OnUpgradeMoveSpeedClicked) ...
-
-    private void ShowConfirmation(string message, System.Action onConfirm)
-    {
-        confirmationText.text = message;
-        onConfirmAction = onConfirm;
-        confirmationPanel.SetActive(true);
-    }
-
-    private void HideConfirmation()
-    {
-        confirmationPanel.SetActive(false);
+        pendingAction?.Invoke();
+        if (confirmPanel != null) confirmPanel.SetActive(false);
     }
 }

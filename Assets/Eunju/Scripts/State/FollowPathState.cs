@@ -72,7 +72,7 @@ public class FollowPathState : IState
         // 1. 랜덤 이동인 경우
         if (this.task == null)
         {
-            Debug.Log("[FollowPathState] 작업 없음. Idle 상태로 전환.");
+            //Debug.Log("[FollowPathState] 작업 없음. Idle 상태로 전환.");
             character.ChangeState(new IdleState(character));
             return;
         }
