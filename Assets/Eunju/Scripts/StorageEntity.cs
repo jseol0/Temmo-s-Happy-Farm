@@ -65,6 +65,15 @@ public class StorageEntity : BuildingEntity
         }
     }
 
+    public override void OnReadyToMove()
+    {
+        base.OnReadyToMove();
+        if (LocationManager.Instance != null)
+        {
+            LocationManager.Instance.AddStorage(this.transform);
+        }
+    }
+
     private void OnTaskEnqueued(TaskEnquedToWellOrStorage e)
     {
         if (e.WellTransform == this.transform)

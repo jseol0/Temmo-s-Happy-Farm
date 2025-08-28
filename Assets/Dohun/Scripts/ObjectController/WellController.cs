@@ -72,6 +72,15 @@ public class WellController : BuildingEntity
         }
     }
 
+    public override void OnReadyToMove()
+    {
+        base.OnReadyToMove();
+        if (LocationManager.Instance != null)
+        {
+            LocationManager.Instance.AddWell(this.transform);
+        }
+    }
+
     private void OnTaskEnqueued(TaskEnquedToWellOrStorage e)
     {
         if (e.WellTransform == this.transform)
@@ -101,6 +110,7 @@ public class WellController : BuildingEntity
             }
         }
     }
+
 
     protected override void OnEnable()
     {
