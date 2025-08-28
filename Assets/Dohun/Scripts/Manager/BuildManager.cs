@@ -20,10 +20,13 @@ public class BuildManager : MonoBehaviour
     private List<FruitTreeController> fruitTrees = new();
     private List<FarmController> farms = new();
 
+    
+
     public int CowBuildingCount => cowBuildings.Count;
     public int ChickenBuildingCount => chickenBuildings.Count;
     public int FruitTreeCount => fruitTrees.Count;
-    public int FarmCount => farms.Count;
+
+    public int[] FarmCount = new int[4];
 
 
     private void Awake()
@@ -128,7 +131,17 @@ public class BuildManager : MonoBehaviour
     private bool TryAddBuildingToList<T>(GameObject go, List<T> list) where T : Component
     {
         if (go.TryGetComponent<T>(out var comp))
-        {
+        {           
+            // 건물이 농장인 경우 해당 크기의 FarmcCount[i] 수정
+            if (comp is FarmController)
+            {
+                var farm = comp as FarmController;
+                int farmSizeIndex = (int)farm.Size.x - 3;
+                if (farmSizeIndex >= 0 && farmSizeIndex <= 3)
+                {
+                    FarmCount[farmSizeIndex]++;
+                }
+            }
             if (!list.Contains(comp)) list.Add(comp);
             return true;
         }
@@ -139,6 +152,16 @@ public class BuildManager : MonoBehaviour
     {
         if (go.TryGetComponent<T>(out var comp))
         {
+            // 건물이 농장인 경우 해당 크기의 FarmcCount[i] 수정
+            if(comp is FarmController)
+            {
+                var farm = comp as FarmController;
+                int farmSizeIndex = (int)farm.Size.x - 3;
+                if(farmSizeIndex >= 0 && farmSizeIndex <= 3)
+                {
+                    FarmCount[farmSizeIndex]--;
+                }
+            }
             return list.Remove(comp);
         }
         return false;
@@ -193,5 +216,24 @@ public class BuildManager : MonoBehaviour
         }
 
         return false;
+    }
+
+    /// <summary>
+    /// 리스트 등록 테스트용
+    /// </summary>
+    public void PrintListCounts()
+    {
+
+        Debug.Log($"소 물통: {CowBuildingCount}");
+        Debug.Log($"닭장: {ChickenBuildingCount}");
+        Debug.Log($"과일나무: {fruitTrees.Count}");
+        Debug.Log($"농장: {string.Join(", ", FarmCount)}");
+    }
+
+    private void Update()
+    {
+        // 테스트
+        if(Input.GetKeyDown(KeyCode.P))
+            PrintListCounts();
     }
 }
