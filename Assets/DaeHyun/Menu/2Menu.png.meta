@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: c31cd0d219fbe64449fe6314f8b4bbfd
+guid: fae3b8a803355ef4f9cef1839b425aed
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -115,7 +115,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -153,7 +153,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -163,45 +163,6 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WindowsStoreApps
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -823,7 +784,34 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      2Menu_0: 4702938005792911023
+      2Menu_1: 5956199294424841381
+      2Menu_10: -1498258461539631093
+      2Menu_11: 523537737724636326
+      2Menu_12: 3146235157669055154
+      2Menu_13: -5660157417107132443
+      2Menu_14: 4245297448390762793
+      2Menu_15: 4325167178348602867
+      2Menu_16: 1458333463833530722
+      2Menu_17: -237580854568432012
+      2Menu_18: 1421240478506114818
+      2Menu_19: 2181167383312372231
+      2Menu_2: 4959944521937908673
+      2Menu_20: 7477512613644742321
+      2Menu_21: 898669493055078096
+      2Menu_22: 2157916167687795684
+      2Menu_23: 8081250696633770881
+      2Menu_24: 3273851827379881204
+      2Menu_25: -5638082971453378722
+      2Menu_26: -4324491232740835375
+      2Menu_3: -5851878287278797074
+      2Menu_4: -7544978875865609923
+      2Menu_5: 5587002650586378836
+      2Menu_6: 3422492303613924810
+      2Menu_7: 6952200523165831592
+      2Menu_8: 3339611061155691483
+      2Menu_9: -1145595112582240086
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

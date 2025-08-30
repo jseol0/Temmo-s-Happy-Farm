@@ -44,6 +44,10 @@ public class WateringState : IState
                 Task fillWaterTask = new Task(TaskType.FillWater, closestWell.position, closestWell.gameObject);
                 character.currentTask = fillWaterTask;
 
+                // 우물로 가는 Task 발생 이벤트 트리거
+                EventManager.Trigger(new TaskEnquedToWellOrStorage(closestWell, character));
+
+
                 // 우물로 가는 경로를 찾아 상태 전환
                 var path = Pathfinding.Instance.FindPath(character.transform.position, fillWaterTask.targetPosition);
                 if (path != null && path.Count > 0)

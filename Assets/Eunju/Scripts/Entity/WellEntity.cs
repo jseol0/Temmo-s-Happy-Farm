@@ -1,22 +1,22 @@
 using UnityEngine;
 
-public class StorageEntity : BuildingEntity
+public class WellEntity : BuildingEntity
 {
     protected override void Initialize()
     {
         base.Initialize();
         if (LocationManager.Instance != null)
         {
-            LocationManager.Instance.AddStorage(this.transform);
+            LocationManager.Instance.AddWell(this.transform);
         }
     }
 
-    public override void Destroy()
+    public override void DestroySelf()
     {
-        base.Destroy();
+        base.DestroySelf();
         if (LocationManager.Instance != null)
         {
-            LocationManager.Instance.RemoveStorage(this.transform);
+            LocationManager.Instance.RemoveWell(this.transform);
         }
     }
 }

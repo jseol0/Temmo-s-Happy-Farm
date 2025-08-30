@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 38a3bbce8fa12834ab5354748a59507d
+guid: 0560e0d5a943e594983c6365a99ebf1a
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -323,7 +323,14 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      1Menu_0: 2145013869245034365
+      1Menu_1: 5493700974689832300
+      1Menu_2: 6216512204851404882
+      1Menu_3: -5558046064907793783
+      1Menu_4: 15589648959998887
+      1Menu_5: 1055302661763045140
+      1Menu_6: -8461282446246051583
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

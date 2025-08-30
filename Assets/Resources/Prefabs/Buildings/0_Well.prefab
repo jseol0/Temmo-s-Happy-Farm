@@ -78,7 +78,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 10
-  m_Sprite: {fileID: -3225624534407843338, guid: f11d1eabeeb5b0c49a7070899689a2ed, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b47ee2348a3476949bb12a9bcabc4453, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -107,7 +107,7 @@ MonoBehaviour:
   size: {x: 2, y: 2}
   PrefabName: 0_Well
   interactable: 0
-  outlineMat: {fileID: 2100000, guid: be9afe1e6bb0c9c47bf4c97a19eec0a3, type: 2}
+  outlineMat: {fileID: 2100000, guid: a9bdb1610a2855c4e9a5c226d31d7158, type: 2}
 --- !u!61 &4143946302288924118
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -146,7 +146,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2, y: 1.9375}
+    oldSize: {x: 2.3125, y: 2.1875}
     newSize: {x: 0.32, y: 0.31}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
