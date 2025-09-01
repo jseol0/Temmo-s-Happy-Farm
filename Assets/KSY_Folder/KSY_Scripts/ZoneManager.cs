@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class ZoneManager : MonoBehaviour
@@ -10,18 +9,14 @@ public class ZoneManager : MonoBehaviour
     [Serializable]
     public class ZoneEntry
     {
-        public int regionId;    // 고유 ID
-        public RevealZone zone; // 씬 반영 컨트롤러
+        public int regionId;     // 유니크 ID (0 금지 권장)
+        public RevealZone zone;  // 덮개 제어
     }
 
     [Header("Zone Map")]
     public List<ZoneEntry> zones = new List<ZoneEntry>();
 
-    readonly HashSet<int> unlocked = new HashSet<int>();
-    readonly Dictionary<int, ZoneEntry> map = new Dictionary<int, ZoneEntry>();
-
-    public event Action<int> OnRegionUnlocked;
-    public event Action OnAllCleared;
+    private readonly Dictionary<int, ZoneEntry> map = new Dictionary<int, ZoneEntry>();
 
     void Awake()
     {
@@ -29,7 +24,6 @@ public class ZoneManager : MonoBehaviour
         else { Destroy(gameObject); return; }
 
         BuildMap();
-        HideAllZones();
     }
 
     void BuildMap()
@@ -38,90 +32,60 @@ public class ZoneManager : MonoBehaviour
         var seen = new HashSet<int>();
         foreach (var z in zones)
         {
-            if (z == null || z.zone == null)
-            {
-                Debug.LogWarning("[ZoneManager] ZoneEntry가 비어있습니다.", this);
-                continue;
-            }
+            if (z == null || z.zone == null) continue;
             if (z.regionId == 0)
-                Debug.LogError("[ZoneManager] regionId가 0입니다.", z.zone);
-
-            if (!seen.Add(z.regionId))
+                Debug.LogError("[ZoneManager] regionId=0 금지", z.zone);
+            if (seen.Contains(z.regionId))
             {
                 Debug.LogError($"[ZoneManager] 중복 regionId: {z.regionId}", z.zone);
                 continue;
             }
+            seen.Add(z.regionId);
             map[z.regionId] = z;
         }
     }
 
-    void HideAllZones()
+    public void ResetAllZonesAndApply(IReadOnlyCollection<int> unlocked)
     {
-        foreach (var kv in map)
-            kv.Value.zone?.Hide();
-    }
+        // 전부 숨기기
+        foreach (var kv in map) kv.Value.zone?.Hide();
 
-    void RevealIfExists(int id)
-    {
-        if (map.TryGetValue(id, out var e) && e.zone != null)
-            e.zone.Reveal();
-    }
-
-    // ---- 공개 API ----
-
-    public bool IsUnlocked(int id) => unlocked.Contains(id);
-
-    public bool Unlock(int id)
-    {
-        if (id == 0) { Debug.LogError("regionId 0 금지"); return false; }
-        if (unlocked.Contains(id)) return false;
-        if (!map.ContainsKey(id))
+        // 해금 목록만 드러내기
+        if (unlocked == null) return;
+        foreach (var id in unlocked)
         {
-            Debug.LogWarning($"[ZoneManager] Zone not found: {id}");
+            if (map.TryGetValue(id, out var e) && e.zone != null)
+                e.zone.Reveal();
+        }
+    }
+
+    public bool IsUnlocked(int regionId)
+    {
+        return SaveManager.Instance != null && SaveManager.Instance.IsRegionUnlocked(regionId);
+    }
+
+    public bool TryUnlock(int regionId, Action onComplete = null)
+    {
+        if (regionId == 0) { Debug.LogError("[ZoneManager] regionId=0 금지"); return false; }
+        if (SaveManager.Instance == null) { Debug.LogError("[ZoneManager] SaveManager 없음"); return false; }
+
+        // 이미 해금?
+        if (SaveManager.Instance.IsRegionUnlocked(regionId)) { onComplete?.Invoke(); return false; }
+
+        // 존재 여부 확인
+        if (!map.TryGetValue(regionId, out var entry) || entry.zone == null)
+        {
+            Debug.LogWarning($"[ZoneManager] Zone not found: {regionId}");
             return false;
         }
 
-        unlocked.Add(id);
-        RevealIfExists(id);
-        OnRegionUnlocked?.Invoke(id);
+        // 화면 반영
+        entry.zone.Reveal();
+
+        // 저장원장에 기록 (regionId만 전달)
+        SaveManager.Instance.TryUnlockRegion(regionId);
+
+        onComplete?.Invoke();
         return true;
-    }
-    
-    public bool TryUnlock(int id, System.Action onComplete = null)
-    {
-        var ok = Unlock(id);
-        if (ok) onComplete?.Invoke();
-        return ok;
-    }
-
-    public bool Lock(int id, bool hideInScene = true)
-    {
-        if (!unlocked.Remove(id)) return false;
-        if (hideInScene && map.TryGetValue(id, out var e) && e.zone != null)
-            e.zone.Hide();
-        return true;
-    }
-
-    public void ResetAll(bool hideZonesInScene = true)
-    {
-        unlocked.Clear();
-        if (hideZonesInScene) HideAllZones();
-        OnAllCleared?.Invoke();
-    }
-
-    public IReadOnlyCollection<int> ExportUnlocked()
-        => unlocked.ToArray();
-
-    public void ApplyUnlocked(IEnumerable<int> ids, bool reveal = true)
-    {
-        unlocked.Clear();
-        foreach (var id in ids)
-            unlocked.Add(id);
-
-        if (reveal)
-        {
-            HideAllZones();
-            foreach (var id in unlocked) RevealIfExists(id);
-        }
     }
 }
