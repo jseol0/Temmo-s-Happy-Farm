@@ -25,6 +25,7 @@ public class CharacterController : MonoBehaviour
     // 작업 설정
     [Header("작업 설정")]
     public CharacterRole role = CharacterRole.Main;  // 캐릭터 역할 (기본값은 Main)
+    public bool canUseWater = false;
     public TaskSelector mySelector;
     public List<TaskType> allowedTaskTypes = new();  // 어떤 작업을 수행할 수 있는지 명시
     public Queue<Task> taskQueue = new();            // 캐릭터 작업 큐
@@ -37,8 +38,9 @@ public class CharacterController : MonoBehaviour
 
     // 아이템 운반
     [Header("아이템 운반")]
-    public ItemData carriedItem; // 픽업한 아이템 정보를 임시로 저장할 변수
-    public DroppedItemController droppedItem; // 픽업한 아이템 스크립트
+    public int maxCarryCount = 1;   // 운반 가능한 기본 개수
+    public List<ItemData> carriedItems = new List<ItemData>();
+    public List<DroppedItemController> droppedItems = new List<DroppedItemController>();
     [SerializeField] private ItemBubbleController itembubble;
     public ItemBubbleController ItemBubble => itembubble;
 
@@ -78,6 +80,36 @@ public class CharacterController : MonoBehaviour
     /// 캐릭터 역할에 따라 적절한 작업을 선택
     private Task SelectNextTask()
     {
+        // 아이템 운반 중일 때의 판단 로직
+        if (carriedItems.Count > 0)
+        {
+            bool isFull = carriedItems.Count >= maxCarryCount;
+
+            // 가장 가까운 픽업 Task를 찾기 (거리가 가까운 순서대로 정렬)
+            Task closestPickupTask = TaskManager.Instance.allTasks
+                .Where(t => t.type == TaskType.Pickup && !t.IsReservedOrAssigned())
+                .OrderBy(t => Vector3.Distance(transform.position, t.targetPosition))
+                .FirstOrDefault();
+
+            // 조건 1: 가방이 덜 찼고, 주울 아이템도 남아있는가? -> 그럼 더 주우러 간다.
+            if (!isFull && closestPickupTask != null)
+            {
+                return closestPickupTask;
+            }
+
+            // 조건 2: 가방이 꽉 찼거나, 더 이상 주울 아이템이 없는가? -> 그럼 저장고로 간다.
+            Transform closestStorage = LocationManager.Instance.GetClosestStorage(transform.position);
+            if (closestStorage != null)
+            {
+                return new Task(TaskType.Storage, closestStorage.position, closestStorage.gameObject);
+            }
+            else
+            {
+                // 저장고를 못 찾으면, 대기
+                return null;
+            }
+        }
+
         if (role == CharacterRole.Main && mySelector != null)
         {
             // 우선순위 + 거리 기반
@@ -86,8 +118,7 @@ public class CharacterController : MonoBehaviour
 
         if (role == CharacterRole.Worker && allowedTaskTypes.Count > 0)
         {
-            // Worker는 allowedTaskTypes 리스트 순서대로 태스크를 찾습니다.
-            // 이것이 우선순위가 됩니다.
+            // Worker는 allowedTaskTypes 리스트 순서대로 태스크를 찾기(우선순위)
             foreach (TaskType allowedType in allowedTaskTypes)
             {
                 Task task = TaskManager.Instance.allTasks
@@ -96,8 +127,6 @@ public class CharacterController : MonoBehaviour
                 if (task != null)
                 {
                     // 유효한 태스크를 찾으면 바로 반환
-                    // 물 관련 작업이지만 물이 없을 경우를 대비하여 여기서도 체크 가능
-                    // (이전 코드에서 IdleState 내부에 이미 이 로직이 있으므로, 여기서도 구현 가능)
                     if ((task.type == TaskType.WaterGround || task.type == TaskType.FillTrough) && currentWater <= 0)
                     {
                         // 물이 없으므로 다음 태스크 타입으로 넘어감
@@ -112,7 +141,7 @@ public class CharacterController : MonoBehaviour
         return null;
     }
 
-    /// FSM 상태 전환
+    // FSM 상태 전환
     public void ChangeState(IState newState)
     {
         currentState?.Exit();
@@ -120,13 +149,13 @@ public class CharacterController : MonoBehaviour
         currentState.Enter();
     }
 
-    /// 작업 큐에 작업 추가
+    // 작업 큐에 작업 추가
     public void EnqueueTask(Task task)
     {
         taskQueue.Enqueue(task);
     }
 
-    /// 애니메이션 완료 콜백 처리
+    // 애니메이션 완료 콜백 처리
     public void OnWorkAnimationComplete()
     {
         if (currentState is WateringState ws) ws.OnAnimationComplete();
@@ -136,7 +165,7 @@ public class CharacterController : MonoBehaviour
         else if (currentState is FillWaterState fw) fw.OnAnimationComplete();
     }
 
-    /// 현재 작업 완료 후 Idle로 복귀
+    // 현재 작업 완료 후 Idle로 복귀
     public void CompleteCurrentTaskAndIdle()
     {
         if (currentTask != null)
@@ -200,7 +229,9 @@ public class CharacterController : MonoBehaviour
         taskQueue.Clear();
         currentTask = null;
 
-        carriedItem = null;
+        carriedItems.Clear();
+        droppedItems.Clear();
+
         if (itembubble != null)
         {
             itembubble.HideItemIcon();
@@ -229,6 +260,13 @@ public class CharacterController : MonoBehaviour
     {
         moveSpeed += amount;
         Debug.Log($"{gameObject.name}의 이동 속도가 {moveSpeed}로 업그레이드되었습니다.");
+    }
+
+    // 운반 개수 업그레이드
+    public void UpgradeCarryCount(int amount)
+    {
+        maxCarryCount += amount;
+        Debug.Log($"{gameObject.name}의 운반 가능 개수가 {maxCarryCount}로 업그레이드되었습니다.");
     }
 
 }

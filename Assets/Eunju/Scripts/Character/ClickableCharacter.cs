@@ -6,12 +6,18 @@ public class ClickableCharacter : MonoBehaviour
     public EmoteController emoteController;
     private bool isEmoteShowing = false;
 
+    [HideInInspector]
     public CharacterController characterController;
+
     public CameraMover cameraMover;
     public UpgradePanelController upgradePanel;
 
     public float zoomSize = 7f;
 
+    private void Awake()
+    {
+        characterController = GetComponent<CharacterController>();
+    }
     private void OnMouseDown()
     {
         Debug.Log($"{name} 클릭됨"); // 클릭 이벤트 확인
