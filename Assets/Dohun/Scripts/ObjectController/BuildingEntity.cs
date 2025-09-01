@@ -11,7 +11,7 @@ public enum BuildingState
 }
 public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler, ISaveable, IDynamicSpawned
 {
-    [SerializeField] protected SpriteRenderer sr;
+    public SpriteRenderer sr;
     [SerializeField] protected Animator anim;
     [SerializeField] public BuildingData buildingData;
     [SerializeField] protected Vector2 size;
