@@ -5,11 +5,11 @@ public class ClickableCharacter : MonoBehaviour
     public Transform emoteAnchor;
     public EmoteController emoteController;
 
-    [Header("¾÷±×·¹ÀÌµå UI")]
-    public UpgradePanelController upgradePanel;
+    [Header("ï¿½ï¿½ï¿½×·ï¿½ï¿½Ìµï¿½ UI")]
+    public CharacterPanelController upgradePanel;
     public CameraMover mainCamera;
-    // public float zoomDuration = 1.5f; // Ä«¸Þ¶ó ¿¬Ãâ ½Ã°£
-    public float zoomSize = 7f;       // ÁÜÀÎ Å©±â
+    // public float zoomDuration = 1.5f; // Ä«ï¿½Þ¶ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ã°ï¿½
+    public float zoomSize = 7f;       // ï¿½ï¿½ï¿½ï¿½ Å©ï¿½ï¿½
 
     private CharacterController character;
 
@@ -50,7 +50,7 @@ public class ClickableCharacter : MonoBehaviour
         }
     }
 
-    // Emote°¡ ³¡³µÀ» ¶§ È£ÃâµÇ´Â ÄÝ¹é
+    // Emoteï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ È£ï¿½ï¿½Ç´ï¿½ ï¿½Ý¹ï¿½
     private void OnEmoteFinished()
     {
         isEmoteShowing = false;
