@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Collections;
 
 public class UpgradePanelController : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class UpgradePanelController : MonoBehaviour
     [Header("UI 패널")]
     public GameObject characterInfoPanel;
     public GameObject checkPanel;
+    public Transform emoteAnchor;
 
     [Header("공통 UI 요소")]
     public TextMeshProUGUI characterNameText;
@@ -42,7 +44,10 @@ public class UpgradePanelController : MonoBehaviour
         if (upgradeSpeedButton != null) upgradeSpeedButton.onClick.AddListener(OnUpgradeMoveSpeedClicked);
         if (upgradeCarryButton != null) upgradeCarryButton.onClick.AddListener(OnUpgradeCarryCountClicked);
 
-        gameObject.SetActive(false);
+        if (characterInfoPanel != null) characterInfoPanel.SetActive(false);
+        if (checkPanel != null) checkPanel.SetActive(false);
+        if (backgroundCloseButton != null) backgroundCloseButton.gameObject.SetActive(false);
+        if (emoteAnchor != null) emoteAnchor.transform.parent.gameObject.SetActive(false);
     }
 
     private void LateUpdate()
@@ -58,11 +63,14 @@ public class UpgradePanelController : MonoBehaviour
         targetCharacter = character;
         if (targetCharacter == null) return;
 
-        gameObject.SetActive(true);
         justOpened = true;
 
         characterInfoPanel.SetActive(true);
         checkPanel.SetActive(false);
+        emoteAnchor.transform.parent.gameObject.SetActive(true);
+
+        // 배경 닫기 버튼
+        StartCoroutine(ActivateBackgroundButtonDelayed());
 
         UpdateUI();
         IsOpen = true;
@@ -77,8 +85,22 @@ public class UpgradePanelController : MonoBehaviour
             cameraMover.isFocusing = false;
         }
 
-        gameObject.SetActive(false);
+        StopAllCoroutines();
+
+        characterInfoPanel.SetActive(false);
+        backgroundCloseButton.gameObject.SetActive(false);
+        checkPanel.SetActive(false);
+
+        emoteAnchor.transform.parent.gameObject.SetActive(false);
+
         IsOpen = false;
+    }
+
+    private IEnumerator ActivateBackgroundButtonDelayed()
+    {
+        backgroundCloseButton.gameObject.SetActive(false);
+        yield return null;
+        backgroundCloseButton.gameObject.SetActive(true);
     }
 
     private void UpdateUI()
@@ -89,9 +111,6 @@ public class UpgradePanelController : MonoBehaviour
 
         if (upgradeWaterButton != null)
         {
-            // ▼▼▼ [수정된 부분] ▼▼▼
-            // 버튼(upgradeWaterButton)의 부모(transform.parent) 게임오브젝트를
-            // 캐릭터의 canUseWater 능력에 따라 껐다 켭니다.
             upgradeWaterButton.transform.parent.gameObject.SetActive(targetCharacter.canUseWater);
         }
     }
@@ -105,13 +124,10 @@ public class UpgradePanelController : MonoBehaviour
             ShowConfirmation(message, () => {
                 GameManager.Instance.SpendGold(cost);
                 targetCharacter.UpgradeMaxWater(3);
-                // UpdateUI(); // 확인창에서 '예'를 누르면 창이 닫히므로, 굳이 호출할 필요 없음
             });
         }
         else { Debug.Log("골드가 부족합니다."); }
     }
-
-    // --- ▼▼▼ [구현된 부분] ▼▼▼ ---
 
     public void OnUpgradeMoveSpeedClicked()
     {
@@ -146,8 +162,6 @@ public class UpgradePanelController : MonoBehaviour
         }
         else { Debug.Log("골드가 부족합니다."); }
     }
-
-    // --- ▲▲▲ [여기까지] ▲▲▲ ---
 
     private void ShowConfirmation(string message, System.Action onConfirm)
     {
