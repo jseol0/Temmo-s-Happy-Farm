@@ -2,56 +2,66 @@
 
 public class ClickableCharacter : MonoBehaviour
 {
-    public Transform emoteAnchor;
+    [Header("이모트")]
     public EmoteController emoteController;
-    private bool isEmoteShowing = false;
+    private GameObject currentEmoteBubble;
 
+    [Header("업그레이드 UI")]
+    [HideInInspector]
     public CharacterController characterController;
     public CameraMover cameraMover;
     public UpgradePanelController upgradePanel;
-
     public float zoomSize = 7f;
 
+    private void Awake()
+    {
+        characterController = GetComponent<CharacterController>();
+    }
     private void OnMouseDown()
     {
-        Debug.Log($"{name} 클릭됨"); // 클릭 이벤트 확인
+        Debug.Log($"{name} 클릭됨");
 
-        if (upgradePanel == null)
-        {
-            Debug.LogError("UpgradePanelController가 할당되지 않았습니다!");
-            return;
-        }
-
-        if (cameraMover == null)
-        {
-            Debug.LogError("CameraMover가 할당되지 않았습니다!");
-            return;
-        }
-
-        // 이미 다른 캐릭터 UI가 열려있으면 무시
         if (upgradePanel.IsOpen) return;
 
-        // 카메라 줌인
         cameraMover.FocusOnTargetUntilRelease(transform, zoomSize);
 
-        // UpgradePanel 보여주기
-        // UpgradePanel 열기
         upgradePanel.Show(characterController);
-        upgradePanel.cameraMover = cameraMover; // 업그레이드 창에서 Close 시 줌 해제 가능
+        upgradePanel.cameraMover = cameraMover;
 
-        // Emote 처리 (선택사항)
-        /*
-        if (emoteController != null && emoteAnchor != null && !isEmoteShowing)
+
+        if (emoteController != null && upgradePanel.emoteAnchor != null)
         {
-            isEmoteShowing = true;
-            emoteController.SpawnEmoteBubble(emoteAnchor, OnEmoteFinished);
-            EmoteTracker.Instance.IncrementClickCount();
+            // 이전 이모트가 혹시 남아있다면 안전하게 파괴
+            if (currentEmoteBubble != null) Destroy(currentEmoteBubble);
+            // 새로운 랜덤 이모트를 생성하고 변수에 기억해 둠
+            currentEmoteBubble = emoteController.SpawnEmoteBubble(upgradePanel.emoteAnchor);
         }
-        */
+
+        if (upgradePanel.closeButton != null)
+        {
+            upgradePanel.closeButton.onClick.RemoveAllListeners();
+            upgradePanel.closeButton.onClick.AddListener(CloseUIAndEmote);
+        }
+        if (upgradePanel.backgroundCloseButton != null)
+        {
+            upgradePanel.backgroundCloseButton.onClick.RemoveAllListeners();
+            upgradePanel.backgroundCloseButton.onClick.AddListener(CloseUIAndEmote);
+        }
     }
 
-/*    private void OnEmoteFinished()
+    private void CloseUIAndEmote()
     {
-        isEmoteShowing = false;
-    }*/
+        if (upgradePanel != null && upgradePanel.IsOpen)
+        {
+            // UpgradePanelController에 있는 원래 Close 함수를 호출
+            upgradePanel.Close();
+
+            // 이모트가 있다면 파괴
+            if (currentEmoteBubble != null)
+            {
+                Destroy(currentEmoteBubble);
+                currentEmoteBubble = null;
+            }
+        }
+    }
 }
