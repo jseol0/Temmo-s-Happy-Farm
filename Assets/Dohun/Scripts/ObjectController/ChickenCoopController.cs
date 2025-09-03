@@ -68,7 +68,7 @@ public class ChickenCoopController : BuildingEntity
     {
         // 데이터매니저에서 닭 데이터 가져오기
         chickenData = DataManager.Instance.GetAnimalData(AnimalType.Chicken);
-        BuildManager.Instance.AddAnimalBuildling(this.gameObject);
+        BuildManager.Instance.AddBuildingList(this.gameObject);
     }
 
     protected override void Start()
@@ -76,24 +76,39 @@ public class ChickenCoopController : BuildingEntity
         base.Start();
     }
 
-    protected override void Update()
-    {
-        base.Update();
 
-        if(Input.GetKeyDown(KeyCode.M))
-        {
-            Initialize();
-            TryAddChicken();
-        }
-    }
-
-    private void OnDestroy()
+    protected override void OnDestroy()
     {
+        base.OnDestroy();
         foreach(var chicken in chickens)
         {
             Destroy(chicken.gameObject);
         }
     }
 
+    // 닭장은 즉시 삭제
+    public override void EnterDestroySequence()
+    {
+        DestroySelf();
+    }
 
+    public override void DestroySelf()
+    {
+        base.DestroySelf();
+        Destroy(gameObject);
+    }
+
+    public override void EnterMoveSequence(ConstructionFieldController field)
+    {
+        base.EnterMoveSequence(field);
+        // 닭장은 즉시 이동
+        OnReadyToMove();
+
+        // 소속된 닭들의 이동기준위치 및 현재위치 수정
+        foreach(var chicken in chickens)
+        {
+            chicken.UpdateCenterPosition(transform.position);
+            chicken.ResetPositionToParent();
+        }
+    }
 }

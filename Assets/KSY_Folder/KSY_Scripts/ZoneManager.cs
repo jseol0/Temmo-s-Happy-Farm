@@ -9,17 +9,14 @@ public class ZoneManager : MonoBehaviour
     [Serializable]
     public class ZoneEntry
     {
-        public int regionId;     // 고유 ID (반드시 유니크, 0 금지 권장)
-        public RevealZone zone;  // 영역 컨트롤러
+        public int regionId;     // 유니크 ID (0 금지 권장)
+        public RevealZone zone;  // 덮개 제어
     }
 
     [Header("Zone Map")]
     public List<ZoneEntry> zones = new List<ZoneEntry>();
 
-    const string PPKey = "UnlockedRegions";
-    HashSet<int> unlocked = new HashSet<int>();          // ← int로 통일
-    Dictionary<int, ZoneEntry> map = new Dictionary<int, ZoneEntry>(); // ← int 키로 통일
-    public event Action<int> OnRegionUnlocked;
+    private readonly Dictionary<int, ZoneEntry> map = new Dictionary<int, ZoneEntry>();
 
     void Awake()
     {
@@ -27,17 +24,6 @@ public class ZoneManager : MonoBehaviour
         else { Destroy(gameObject); return; }
 
         BuildMap();
-        HideAllZones();
-    }
-
-    void Start()
-    {
-        // 1) 전부 숨김
-        
-
-        // 2) 저장값 적용
-        Load();
-        ApplyUnlockedOnLoad();
     }
 
     void BuildMap()
@@ -46,15 +32,9 @@ public class ZoneManager : MonoBehaviour
         var seen = new HashSet<int>();
         foreach (var z in zones)
         {
-            if (z == null || z.zone == null)
-            {
-                Debug.LogWarning("[ZoneManager] ZoneEntry가 비어있습니다.", this);
-                continue;
-            }
+            if (z == null || z.zone == null) continue;
             if (z.regionId == 0)
-            {
-                Debug.LogError("[ZoneManager] regionId가 0입니다. 반드시 고유한 양수로 지정하세요.", z.zone);
-            }
+                Debug.LogError("[ZoneManager] regionId=0 금지", z.zone);
             if (seen.Contains(z.regionId))
             {
                 Debug.LogError($"[ZoneManager] 중복 regionId: {z.regionId}", z.zone);
@@ -65,74 +45,47 @@ public class ZoneManager : MonoBehaviour
         }
     }
 
-    void HideAllZones()
+    public void ResetAllZonesAndApply(IReadOnlyCollection<int> unlocked)
     {
-        foreach (var kv in map)
+        // 전부 숨기기
+        foreach (var kv in map) kv.Value.zone?.Hide();
+
+        // 해금 목록만 드러내기
+        if (unlocked == null) return;
+        foreach (var id in unlocked)
         {
-            kv.Value.zone?.Hide();
+            if (map.TryGetValue(id, out var e) && e.zone != null)
+                e.zone.Reveal();
         }
     }
 
-    public bool IsUnlocked(int regionId) => unlocked.Contains(regionId);
+    public bool IsUnlocked(int regionId)
+    {
+        return SaveManager.Instance != null && SaveManager.Instance.IsRegionUnlocked(regionId);
+    }
 
     public bool TryUnlock(int regionId, Action onComplete = null)
     {
-        if (regionId == 0) { Debug.LogError("regionId 0 금지"); return false; }
-        if (unlocked.Contains(regionId)) { onComplete?.Invoke(); return false; }
+        if (regionId == 0) { Debug.LogError("[ZoneManager] regionId=0 금지"); return false; }
+        if (SaveManager.Instance == null) { Debug.LogError("[ZoneManager] SaveManager 없음"); return false; }
+
+        // 이미 해금?
+        if (SaveManager.Instance.IsRegionUnlocked(regionId)) { onComplete?.Invoke(); return false; }
+
+        // 존재 여부 확인
         if (!map.TryGetValue(regionId, out var entry) || entry.zone == null)
         {
             Debug.LogWarning($"[ZoneManager] Zone not found: {regionId}");
             return false;
         }
 
+        // 화면 반영
         entry.zone.Reveal();
-        unlocked.Add(regionId);
-        Save();
 
-        //  해금 이벤트 방송
-        OnRegionUnlocked?.Invoke(regionId);
+        // 저장원장에 기록 (regionId만 전달)
+        SaveManager.Instance.TryUnlockRegion(regionId);
 
         onComplete?.Invoke();
         return true;
     }
-
-    void ApplyUnlockedOnLoad()
-    {
-        Debug.Log("[ZoneManager] Loaded unlocked: " + string.Join(",", unlocked));
-        foreach (var id in unlocked)
-        {
-            if (map.TryGetValue(id, out var entry) && entry.zone != null)
-                entry.zone.Reveal();
-        }
-    }
-
-    void Save()
-    {
-        // int CSV 저장
-        string data = string.Join(",", unlocked);
-        PlayerPrefs.SetString(PPKey, data);
-        PlayerPrefs.Save();
-    }
-
-    void Load()
-    {
-        unlocked.Clear();
-        string data = PlayerPrefs.GetString(PPKey, "");
-        if (string.IsNullOrEmpty(data)) return;
-        foreach (var s in data.Split(','))
-        {
-            if (int.TryParse(s, out var id))
-                unlocked.Add(id);
-        }
-    }
-
-#if UNITY_EDITOR
-    [ContextMenu("DEBUG: Clear Unlocked Regions")]
-    void _DebugClear()
-    {
-        PlayerPrefs.DeleteKey(PPKey);
-        PlayerPrefs.Save();
-        Debug.Log("[ZoneManager] Cleared saved unlocked regions.");
-    }
-#endif
 }

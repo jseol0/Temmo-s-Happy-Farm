@@ -1,58 +1,67 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class ClickableCharacter : MonoBehaviour
 {
-    public Transform emoteAnchor;
+    [Header("이모트")]
     public EmoteController emoteController;
+    private GameObject currentEmoteBubble;
 
-    [Header("���׷��̵� UI")]
-    public CharacterPanelController upgradePanel;
-    public CameraMover mainCamera;
-    // public float zoomDuration = 1.5f; // ī�޶� ���� �ð�
-    public float zoomSize = 7f;       // ���� ũ��
+    [Header("업그레이드 UI")]
+    [HideInInspector]
+    public CharacterController characterController;
+    public CameraMover cameraMover;
+    public UpgradePanelController upgradePanel;
+    public float zoomSize = 7f;
 
-    private CharacterController character;
-
-    private bool isEmoteShowing = false;
-
-    private void Start()
+    private void Awake()
     {
-        character = GetComponent<CharacterController>();
-
-        //if (mainCamera == null) mainCamera = Camera.main.GetComponent<CameraMover>();
-        //if (upgradePanel == null) upgradePanel = FindObjectOfType<UpgradePanelController>(true);
+        characterController = GetComponent<CharacterController>();
     }
-
     private void OnMouseDown()
     {
-        OpenUpgradePanel();
+        Debug.Log($"{name} 클릭됨");
 
-        /*if (emoteController != null && emoteAnchor != null && !isEmoteShowing)
+        if (upgradePanel.IsOpen) return;
+
+        cameraMover.FocusOnTargetUntilRelease(transform, zoomSize);
+
+        upgradePanel.Show(characterController);
+        upgradePanel.cameraMover = cameraMover;
+
+
+        if (emoteController != null && upgradePanel.emoteAnchor != null)
         {
-            isEmoteShowing = true;
-            emoteController.SpawnEmoteBubble(emoteAnchor, OnEmoteFinished);
-            EmoteTracker.Instance.IncrementClickCount();
-        }*/
-    }
-
-    private void OpenUpgradePanel()
-    {
-        if (upgradePanel != null && upgradePanel.gameObject.activeSelf) return;
-
-        if (mainCamera != null)
-        {
-            mainCamera.StartFocus(transform, zoomSize);
+            // 이전 이모트가 혹시 남아있다면 안전하게 파괴
+            if (currentEmoteBubble != null) Destroy(currentEmoteBubble);
+            // 새로운 랜덤 이모트를 생성하고 변수에 기억해 둠
+            currentEmoteBubble = emoteController.SpawnEmoteBubble(upgradePanel.emoteAnchor);
         }
 
-        if (upgradePanel != null && character != null)
+        if (upgradePanel.closeButton != null)
         {
-            upgradePanel.Show(character);
+            upgradePanel.closeButton.onClick.RemoveAllListeners();
+            upgradePanel.closeButton.onClick.AddListener(CloseUIAndEmote);
+        }
+        if (upgradePanel.backgroundCloseButton != null)
+        {
+            upgradePanel.backgroundCloseButton.onClick.RemoveAllListeners();
+            upgradePanel.backgroundCloseButton.onClick.AddListener(CloseUIAndEmote);
         }
     }
 
-    // Emote�� ������ �� ȣ��Ǵ� �ݹ�
-    private void OnEmoteFinished()
+    private void CloseUIAndEmote()
     {
-        isEmoteShowing = false;
+        if (upgradePanel != null && upgradePanel.IsOpen)
+        {
+            // UpgradePanelController에 있는 원래 Close 함수를 호출
+            upgradePanel.Close();
+
+            // 이모트가 있다면 파괴
+            if (currentEmoteBubble != null)
+            {
+                Destroy(currentEmoteBubble);
+                currentEmoteBubble = null;
+            }
+        }
     }
 }

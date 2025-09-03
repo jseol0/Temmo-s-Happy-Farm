@@ -23,6 +23,9 @@ public class FillWaterState : IState
         character.currentWater = character.maxWater;
         // Debug.Log("[FillWaterState] 물 채움 완료 → Idle");
 
+        //물채우기 끝났음을 알리는 이벤트 트리거
+        EventManager.Trigger(new TaskCompletedWellOrStorage(character));
+
         character.CompleteCurrentTaskAndIdle();
     }
 

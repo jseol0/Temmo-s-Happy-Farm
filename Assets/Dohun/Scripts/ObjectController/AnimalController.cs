@@ -30,7 +30,7 @@ public abstract class AnimalController : MonoBehaviour
     {
         anim = GetComponent<Animator>();
         sr = GetComponent<SpriteRenderer>();
-        buildingLayerMask = LayerMask.GetMask("Building");
+        buildingLayerMask = LayerMask.GetMask("Placeable");
     }
 
     protected virtual void Update()
@@ -141,5 +141,17 @@ public abstract class AnimalController : MonoBehaviour
 
 
         return hits != null;
+    }
+
+    public void UpdateCenterPosition(Vector2 pos)
+    {
+        centerPos = pos;
+    }
+
+    public void ResetPositionToParent()
+    {
+        transform.position = centerPos;
+
+        StartMove();
     }
 }

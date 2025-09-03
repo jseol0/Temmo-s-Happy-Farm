@@ -38,8 +38,8 @@ public class PickupState : IState
         if (item != null)
         {
             // 캐릭터에 아이템 데이터 저장
-            character.carriedItem = item.Data;
-            character.droppedItem = item;
+            character.carriedItems.Add(item.Data);
+            character.droppedItems.Add(item);
 
             // 아이템 스프라이트를 가져와서 UI에 표시
             character.ItemBubble.ShowItemIcon(item.GetSprite());
@@ -51,7 +51,7 @@ public class PickupState : IState
             yield return new WaitForSeconds(1f);
 
 
-            // 저장고로 이동하는 Storage 태스크를 큐에 추가
+            /*// 저장고로 이동하는 Storage 태스크를 큐에 추가
             Transform closestStorage = LocationManager.Instance.GetClosestStorage(character.transform.position);
             if (closestStorage != null)
             {
@@ -61,14 +61,17 @@ public class PickupState : IState
 
                 Task storageTask = new Task(TaskType.Storage, center, closestStorage.gameObject);
                 character.EnqueueTask(storageTask);
+
+                // 이벤트 트리거
+                EventManager.Trigger(new TaskEnquedToWellOrStorage(closestStorage, character));
             }
             else
             {
-                Debug.LogWarning("[PickupState] 주변에 저장고가 없음! 아이템을 버리고 Idle로 돌아감");
-                character.carriedItem = null; // 아이템 버리기
+                Debug.LogWarning("[PickupState] 주변에 저장고가 없음! 아이템을 버림");
+                character.carriedItems.Clear();
+                character.droppedItems.Clear();
                 character.ItemBubble.HideItemIcon();
-                // 이후 자동으로 Idle 상태로 복귀
-            }
+            }*/
 
         }
 
