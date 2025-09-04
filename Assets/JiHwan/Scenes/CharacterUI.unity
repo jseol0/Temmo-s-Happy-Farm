@@ -853,6 +853,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4796135dfa196f945a8bb8153612ae64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterID: 
+  name: "\uD2F0\uBAA8"
   startingPoint: {fileID: 0}
   moveSpeed: 2
   stopDistance: 0.1
@@ -860,6 +862,7 @@ MonoBehaviour:
   anim: {fileID: 0}
   lastMoveDir: {x: 0, y: -1}
   role: 1
+  canUseWater: 0
   mySelector: {fileID: 0}
   allowedTaskTypes: 030000000600000007000000
   currentTask:
@@ -871,8 +874,9 @@ MonoBehaviour:
     reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
-  carriedItem: {fileID: 0}
-  droppedItem: {fileID: 0}
+  maxCarryCount: 1
+  carriedItems: []
+  droppedItems: []
   itembubble: {fileID: 388415524}
   maxIdleTime: 2
   randomMoveRadius: 3
@@ -2679,6 +2683,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c189b50a3502661419b91d5ffbbf577e, type: 2}
   - {fileID: 11400000, guid: 85c33f3f3e4f88d499f4dc6193aeff65, type: 2}
   achievementProgresses: []
+  fruitAchievements: []
+  cropAchievements: []
 --- !u!4 &202567161
 Transform:
   m_ObjectHideFlags: 0
@@ -5864,6 +5870,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4796135dfa196f945a8bb8153612ae64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterID: 
+  name: "\uD2F0\uBAA8"
   startingPoint: {fileID: 0}
   moveSpeed: 2
   stopDistance: 0.1
@@ -5871,6 +5879,7 @@ MonoBehaviour:
   anim: {fileID: 0}
   lastMoveDir: {x: 0, y: -1}
   role: 1
+  canUseWater: 0
   mySelector: {fileID: 0}
   allowedTaskTypes: 040000000600000007000000
   currentTask:
@@ -5882,8 +5891,9 @@ MonoBehaviour:
     reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
-  carriedItem: {fileID: 0}
-  droppedItem: {fileID: 0}
+  maxCarryCount: 1
+  carriedItems: []
+  droppedItems: []
   itembubble: {fileID: 786261255}
   maxIdleTime: 2
   randomMoveRadius: 3
@@ -8537,11 +8547,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   tabEvent: {fileID: 2023063147}
   windowManager: {fileID: 0}
-  screenRatioManager: {fileID: 1812117619}
   moveSpeed: 8
   isFarmCamera: 1
   storePostition: {x: -20.34, y: -9.84, z: -10}
   farmPostition: {x: 0, y: -9.84, z: -10}
+  isFocusing: 0
   followSmoothSpeed: 0.125
   lockXToZero: 1
   minY: -50
@@ -10601,6 +10611,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 715094159}
   m_CullTransparentMesh: 1
+--- !u!1 &730085252
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 730085253}
+  - component: {fileID: 730085255}
+  - component: {fileID: 730085254}
+  m_Layer: 5
+  m_Name: Gauge_4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &730085253
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 730085252}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 985221265}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 322.65613, y: -22.60012}
+  m_SizeDelta: {x: 92.18747, y: 45.20024}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &730085254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 730085252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -1994068181, guid: 650c7af04dfea474694fe4911ad8beb2, type: 3}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 0.2
+--- !u!222 &730085255
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 730085252}
+  m_CullTransparentMesh: 1
 --- !u!1 &742154559
 GameObject:
   m_ObjectHideFlags: 0
@@ -11882,6 +11967,7 @@ RectTransform:
   - {fileID: 515633148}
   - {fileID: 1346207347}
   - {fileID: 2023719339}
+  - {fileID: 1191942312}
   m_Father: {fileID: 1336126605}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.1, y: 0.55}
@@ -11939,17 +12025,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d76fcd854ecc8e644a93b7d31f243ad5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  characterNameText: {fileID: 920952621}
+  characterInfoPanel: {fileID: 824437225}
+  checkPanel: {fileID: 1346207346}
+  emoteAnchor: {fileID: 1191942312}
+  characterNameInput: {fileID: 1300033555}
   closeButton: {fileID: 2023719340}
-  confirmationPanel: {fileID: 1346207346}
-  confirmationText: {fileID: 1377222971}
+  backgroundCloseButton: {fileID: 0}
+  upgradeButtons:
+  - {fileID: 1735521923}
+  - {fileID: 2064895400}
+  - {fileID: 792049498}
+  confirmText: {fileID: 1377222971}
   yesButton: {fileID: 1354319203}
   noButton: {fileID: 1863165063}
+  cameraMover: {fileID: 515382959}
   statGauges:
-  - statName: "\uBB3C\uD1B5"
+  - statName: "\uC774\uB3D9 \uC18D\uB3C4"
+    panel: {fileID: 985221264}
+    slots: []
+    level: 0
+    maxLevel: 5
+    upgradeCost: 0
+    costText: {fileID: 2065467829}
+  - statName: "\uC6B4\uBC18 \uAC1C\uC218"
+    panel: {fileID: 1846087986}
+    slots: []
+    level: 0
+    maxLevel: 4
+    upgradeCost: 0
+    costText: {fileID: 1142200165}
+  - statName: "\uBB3C\uD1B5 \uD06C\uAE30"
     panel: {fileID: 1165247755}
     slots: []
     level: 0
+    maxLevel: 4
+    upgradeCost: 0
+    costText: {fileID: 1614329163}
   gaugeOnSprite: {fileID: 2055941014, guid: 650c7af04dfea474694fe4911ad8beb2, type: 3}
   gaugeOffSprite: {fileID: -1994068181, guid: 650c7af04dfea474694fe4911ad8beb2, type: 3}
 --- !u!1 &840400087
@@ -13224,10 +13335,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2776a22b50e685748a313fd068e2df23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  emoteAnchor: {fileID: 591147196}
   emoteController: {fileID: 503779311}
-  upgradePanel: {fileID: 0}
-  mainCamera: {fileID: 515382959}
+  characterController: {fileID: 0}
+  cameraMover: {fileID: 515382959}
+  upgradePanel: {fileID: 824437229}
   zoomSize: 7
 --- !u!114 &909478134
 MonoBehaviour:
@@ -13253,6 +13364,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4796135dfa196f945a8bb8153612ae64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterID: 
+  name: "\uD2F0\uBAA8"
   startingPoint: {fileID: 711570124}
   moveSpeed: 2
   stopDistance: 0.1
@@ -13260,6 +13373,7 @@ MonoBehaviour:
   anim: {fileID: 0}
   lastMoveDir: {x: 0, y: -1}
   role: 0
+  canUseWater: 0
   mySelector: {fileID: 0}
   allowedTaskTypes: 0000000001000000020000000300000004000000050000000600000007000000
   currentTask:
@@ -13271,8 +13385,9 @@ MonoBehaviour:
     reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
-  carriedItem: {fileID: 0}
-  droppedItem: {fileID: 0}
+  maxCarryCount: 1
+  carriedItems: []
+  droppedItems: []
   itembubble: {fileID: 37410576}
   maxIdleTime: 2
   randomMoveRadius: 3
@@ -13934,6 +14049,7 @@ RectTransform:
   - {fileID: 767057000}
   - {fileID: 846600844}
   - {fileID: 995660141}
+  - {fileID: 730085253}
   m_Father: {fileID: 949600015}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.0256952, y: 0.0904}
@@ -15094,6 +15210,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4796135dfa196f945a8bb8153612ae64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterID: 
+  name: "\uD2F0\uBAA8"
   startingPoint: {fileID: 0}
   moveSpeed: 2
   stopDistance: 0.1
@@ -15101,6 +15219,7 @@ MonoBehaviour:
   anim: {fileID: 0}
   lastMoveDir: {x: 0, y: -1}
   role: 1
+  canUseWater: 0
   mySelector: {fileID: 0}
   allowedTaskTypes: 0000000001000000020000000600000007000000
   currentTask:
@@ -15112,8 +15231,9 @@ MonoBehaviour:
     reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
-  carriedItem: {fileID: 0}
-  droppedItem: {fileID: 0}
+  maxCarryCount: 1
+  carriedItems: []
+  droppedItems: []
   itembubble: {fileID: 182017281}
   maxIdleTime: 2
   randomMoveRadius: 3
@@ -15389,7 +15509,7 @@ GameObject:
   - component: {fileID: 1142200166}
   - component: {fileID: 1142200165}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Txt_cost
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15436,8 +15556,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Button
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: dbb9281119056004a92272bd7dfb7f68, type: 2}
+  m_sharedMaterial: {fileID: 6038840113817148033, guid: dbb9281119056004a92272bd7dfb7f68, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -15823,6 +15943,41 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1191942311
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1191942312}
+  m_Layer: 5
+  m_Name: emote
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1191942312
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1191942311}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 824437226}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 184, y: 150}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1194284828
@@ -27648,6 +27803,7 @@ MonoBehaviour:
     UnlockedCrops: 0100000000000000000000000000
     UnlockedFruits: 00000000
     achievementProgresses: []
+    characterDataList: []
   path: 
 --- !u!4 &1571309353
 Transform:
@@ -28356,6 +28512,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4796135dfa196f945a8bb8153612ae64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterID: 
+  name: "\uD2F0\uBAA8"
   startingPoint: {fileID: 0}
   moveSpeed: 2
   stopDistance: 0.1
@@ -28363,6 +28521,7 @@ MonoBehaviour:
   anim: {fileID: 0}
   lastMoveDir: {x: 0, y: -1}
   role: 1
+  canUseWater: 0
   mySelector: {fileID: 0}
   allowedTaskTypes: 050000000600000007000000
   currentTask:
@@ -28374,8 +28533,9 @@ MonoBehaviour:
     reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
-  carriedItem: {fileID: 0}
-  droppedItem: {fileID: 0}
+  maxCarryCount: 1
+  carriedItems: []
+  droppedItems: []
   itembubble: {fileID: 2022477928}
   maxIdleTime: 2
   randomMoveRadius: 3
@@ -28695,7 +28855,7 @@ GameObject:
   - component: {fileID: 1614329164}
   - component: {fileID: 1614329163}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Txt_cost
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -28742,8 +28902,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Button
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: dbb9281119056004a92272bd7dfb7f68, type: 2}
+  m_sharedMaterial: {fileID: 6038840113817148033, guid: dbb9281119056004a92272bd7dfb7f68, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -29215,8 +29375,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   preview: {fileID: 1201046506}
+  destructionMarker: {fileID: 0}
   constructionField: {fileID: 5022811215065944454, guid: e5f683ece6feba64aa2dc203866069bf, type: 3}
   cellSize: 1
+  FarmCount: 00000000000000000000000000000000
 --- !u!4 &1634862142
 Transform:
   m_ObjectHideFlags: 0
@@ -40992,6 +41154,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   contentParent: {fileID: 2031402183}
   achievementPrefab: {fileID: 4251246174004585123, guid: 0a9faa2fe1c0b6046877087efddf7e13, type: 3}
+  type: 0
   scrollRect: {fileID: 344128363}
   spawnedItems: []
 --- !u!114 &2031402185
@@ -41478,7 +41641,7 @@ GameObject:
   - component: {fileID: 2065467830}
   - component: {fileID: 2065467829}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Txt_cost
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -41525,8 +41688,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Button
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: dbb9281119056004a92272bd7dfb7f68, type: 2}
+  m_sharedMaterial: {fileID: 6038840113817148033, guid: dbb9281119056004a92272bd7dfb7f68, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

@@ -1,193 +1,239 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Collections;
 
-/// <summary>
-/// 캐릭터 상세 패널 UI + 스탯 게이지 UI를 관리하는 컨트롤러
-/// </summary>
 public class CharacterPanelController : MonoBehaviour
 {
     private CharacterController targetCharacter;
 
-    [Header("기본 UI 구성요소")]
-    public TextMeshProUGUI characterNameText;
-    public Button closeButton;
+    [Header("UI 그룹")]
+    public GameObject characterInfoPanel;
+    public GameObject checkPanel;
+    public Transform emoteAnchor;
 
-    [Header("업그레이드 확인창")]
-    public GameObject confirmationPanel;
-    public TextMeshProUGUI confirmationText;
-    public Button yesButton;
-    public Button noButton;
+    [Header("캐릭터 UI 요소")]
+    public TMP_InputField characterNameInput;
+    public Button closeButton, backgroundCloseButton;
 
-    /// <summary>확인창에서 '예'를 눌렀을 때 실행할 액션</summary>
-    private System.Action onConfirmAction;
+    [Header("업그레이드 버튼")]
+    public Button[] upgradeButtons; // 0:속도, 1:운반, 2:물통
 
-    /// <summary>UI가 막 열렸는지 여부 (열자마자 닫히는 것을 방지)</summary>
+    [Header("확인창 UI 요소")]
+    public TextMeshProUGUI confirmText;
+    public Button yesButton, noButton;
+
+    public CameraMover cameraMover;
+    public bool IsOpen { get; private set; }
+
+    private System.Action pendingAction;
     private bool justOpened = false;
 
     [System.Serializable]
     public class StatGauge
     {
-        public string statName;        // "물통", "속도" 등
-        public GameObject panel;       // 게이지 패널(부모 오브젝트)
-        [HideInInspector] public Image[] slots; // 자식 칸 이미지들
-        [HideInInspector] public int level = 0; // 현재 업그레이드 단계
+        public string statName;
+        public GameObject panel;
+        [HideInInspector] public Image[] slots;
+        [HideInInspector] public int level = 0;
+        public int maxLevel = 5;
+        public int upgradeCost = 100;
+        public TextMeshProUGUI costText;
     }
 
     [Header("스탯 게이지 UI")]
-    public StatGauge[] statGauges;   // 물통/속도 등 스탯별 게이지
-    public Sprite gaugeOnSprite;     // 켜진 칸
-    public Sprite gaugeOffSprite;    // 꺼진 칸
+    public StatGauge[] statGauges;
+    public Sprite gaugeOnSprite, gaugeOffSprite;
 
     private void Awake()
     {
-        // 버튼 이벤트 연결
-        closeButton.onClick.AddListener(Hide);
-        noButton.onClick.AddListener(HideConfirmation);
-        yesButton.onClick.AddListener(() => {
-            onConfirmAction?.Invoke();
-            Hide();
-        });
+        if (closeButton) closeButton.onClick.AddListener(Close);
+        //if (backgroundCloseButton) backgroundCloseButton.onClick.AddListener(Close);
+        if (noButton) noButton.onClick.AddListener(HideConfirmation);
+        if (yesButton) yesButton.onClick.AddListener(ConfirmYes);
 
-        // 각 패널 자식 Image 가져오기
+        // 업그레이드 버튼 통합 이벤트 연결
+        for (int i = 0; i < upgradeButtons.Length; i++)
+        {
+            int idx = i;
+            if (upgradeButtons[idx] != null)
+                upgradeButtons[idx].onClick.AddListener(() => OnUpgradeClicked(idx));
+        }
+
+        if (characterInfoPanel) characterInfoPanel.SetActive(false);
+        if (checkPanel) checkPanel.SetActive(false);
+        //if (backgroundCloseButton) backgroundCloseButton.gameObject.SetActive(false);
+        if (emoteAnchor) emoteAnchor.transform.parent.gameObject.SetActive(false);
+
+        if (characterNameInput != null)
+        {
+            characterNameInput.onEndEdit.AddListener(OnNameChanged);
+            characterNameInput.onSelect.AddListener(_ => GameManager.Instance?.SetUIInputState(true));
+            characterNameInput.onDeselect.AddListener(_ => GameManager.Instance?.SetUIInputState(false));
+        }
+
         foreach (var stat in statGauges)
         {
             if (stat.panel != null)
-            {
                 stat.slots = stat.panel.GetComponentsInChildren<Image>(includeInactive: true);
-            }
+            if (stat.costText != null)
+                stat.costText.text = $"비용: {stat.upgradeCost}골드";
         }
-
-        // 시작 시 UI 비활성화
-        gameObject.SetActive(false);
     }
 
     private void LateUpdate()
     {
-        if (justOpened)
-            justOpened = false;
+        if (justOpened) justOpened = false;
     }
 
-    /// <summary>
-    /// UI 표시 및 대상 캐릭터 지정
-    /// </summary>
     public void Show(CharacterController character)
     {
         targetCharacter = character;
         if (targetCharacter == null) return;
-
-        gameObject.SetActive(true);
         justOpened = true;
-        confirmationPanel.SetActive(false);
-
-        if (statGauges[0].panel != null) statGauges[0].panel.SetActive(true);
-        //if (statGauges[1].panel != null) statGauges[1].panel.SetActive(true);
-
+        characterInfoPanel.SetActive(true);
+        checkPanel.SetActive(false);
+        emoteAnchor.transform.parent.gameObject.SetActive(true);
+        //StartCoroutine(ActivateBackgroundButtonDelayed());
         UpdateUI();
+        IsOpen = true;
     }
 
-    /// <summary>
-    /// UI 닫기
-    /// </summary>
-    public void Hide()
+    public void Close()
     {
         if (justOpened) return;
-
-        if (Camera.main != null && Camera.main.GetComponent<CameraMover>() != null)
-        {
-            Camera.main.GetComponent<CameraMover>().EndFocus();
-        }
-
-        gameObject.SetActive(false);
-        HideConfirmation();
+        cameraMover.isFocusing = false;
+        StopAllCoroutines();
+        characterInfoPanel.SetActive(false);
+        //backgroundCloseButton.gameObject.SetActive(false);
+        checkPanel.SetActive(false);
+        emoteAnchor.transform.parent.gameObject.SetActive(false);
+        GameManager.Instance?.SetUIInputState(false);
+        IsOpen = false;
     }
 
-    /// <summary>
-    /// UI 갱신 (텍스트 + 게이지)
-    /// </summary>
+    private IEnumerator ActivateBackgroundButtonDelayed()
+    {
+        backgroundCloseButton.gameObject.SetActive(false);
+        yield return null;
+        backgroundCloseButton.gameObject.SetActive(true);
+    }
+
     private void UpdateUI()
     {
-        // 텍스트 갱신
-        characterNameText.text = targetCharacter.gameObject.name;
+        if (targetCharacter == null) return;
+        characterNameInput.text = targetCharacter.gameObject.name;
+        if (upgradeButtons.Length > 2 && upgradeButtons[2] != null)
+            upgradeButtons[2].transform.parent.gameObject.SetActive(targetCharacter.canUseWater);
 
-        // 게이지 UI 갱신
-        // maxWater → 게이지 레벨 변환
-        int waterLevel = Mathf.Clamp((targetCharacter.maxWater - 5) / 3, 0, statGauges[0].slots.Length);
-        SetStatLevel(0, waterLevel); // 0번 인덱스를 물 저장량 게이지라고 가정
-        RefreshAllGaugeUI();
+        // StatGauge UI 갱신
+        if (statGauges != null && statGauges.Length > 0)
+        {
+            if (statGauges.Length > 0)
+                SetStatLevel(0, Mathf.Clamp(Mathf.RoundToInt((targetCharacter.moveSpeed - 2f) / 0.2f), 0, statGauges[0].slots.Length)); // 속도
+            if (statGauges.Length > 1)
+                SetStatLevel(1, Mathf.Clamp(targetCharacter.maxCarryCount - 1, 0, statGauges[1].slots.Length)); // 운반
+            if (statGauges.Length > 2)
+                SetStatLevel(2, Mathf.Clamp((targetCharacter.maxWater - 5) / 3, 0, statGauges[2].slots.Length)); // 물통
+            RefreshAllGaugeUI();
+        }
+
+        // 업그레이드 버튼 활성화/비활성화
+        for (int i = 0; i < statGauges.Length && i < upgradeButtons.Length; i++)
+            if (upgradeButtons[i] != null)
+                upgradeButtons[i].interactable = statGauges[i].level < statGauges[i].maxLevel;
     }
 
-    /// <summary>
-    /// 스탯 업그레이드 버튼 (물 저장량)
-    /// </summary>
-    public void OnUpgradeMaxWaterClicked()
+    private void OnNameChanged(string newName)
     {
-        int cost = 1;
-        if (SaveManager.Instance.nowPlayer.gold >= cost)
-        {
-            string message =
-                $"물 저장량 {targetCharacter.maxWater} → {targetCharacter.maxWater + 3}\n\n" +
-                $"(소모 골드: {cost}개)";
-
-            ShowConfirmation(message, () => {
-                GameManager.Instance.SpendGold(cost);
-                targetCharacter.UpgradeMaxWater(3);
-
-                UpdateUI();
-            });
-        }
-        else
-        {
-            Debug.LogError($"골드 부족! 현재 골드: {SaveManager.Instance.nowPlayer.gold}");
-        }
+        if (targetCharacter != null)
+            targetCharacter.name = newName;
     }
 
-    // ============ 게이지 관리 ============
+    // ====== 업그레이드 버튼 통합 ======
+    private void OnUpgradeClicked(int statIdx)
+    {
+        if (statIdx < 0 || statIdx >= statGauges.Length) return;
+        var stat = statGauges[statIdx];
+        if (stat.level >= stat.maxLevel)
+        {
+            Debug.Log("최대 업그레이드 단계입니다.");
+            return;
+        }
+        int cost = stat.upgradeCost;
+        if (SaveManager.Instance.nowPlayer.gold < cost)
+        {
+            Debug.Log("골드가 부족합니다.");
+            return;
+        }
 
-    /// <summary>
-    /// 특정 스탯 레벨 설정 후 UI 반영
-    /// </summary>
+        string statName = stat.statName;
+        string before = "", after = "";
+        System.Action upgradeAction = null;
+
+        switch (statIdx)
+        {
+            case 0: // 속도
+                before = $"{targetCharacter.moveSpeed:F1}";
+                after = $"{targetCharacter.moveSpeed + 0.2f:F1}";
+                upgradeAction = () => targetCharacter.UpgradeMoveSpeed(0.2f);
+                break;
+            case 1: // 운반
+                before = $"{targetCharacter.maxCarryCount}";
+                after = $"{targetCharacter.maxCarryCount + 1}";
+                upgradeAction = () => targetCharacter.UpgradeCarryCount(1);
+                break;
+            case 2: // 물통
+                before = $"{targetCharacter.maxWater}";
+                after = $"{targetCharacter.maxWater + 3}";
+                upgradeAction = () => targetCharacter.UpgradeMaxWater(3);
+                break;
+        }
+
+        string message = $"{statName}을(를) {before} → {after}로 업그레이드 하시겠습니까?\n(비용: {cost} 골드)";
+        ShowConfirmation(message, () =>
+        {
+            GameManager.Instance.SpendGold(cost);
+            upgradeAction?.Invoke();
+            stat.level++;
+            UpdateUI();
+        });
+    }
+
+    // ====== StatGauge 관리 ======
     private void SetStatLevel(int statIndex, int newLevel)
     {
         if (statIndex < 0 || statIndex >= statGauges.Length) return;
-
         var stat = statGauges[statIndex];
         stat.level = Mathf.Clamp(newLevel, 0, stat.slots.Length);
         UpdateGaugeUI(stat);
     }
 
-    /// <summary>
-    /// 특정 스탯 게이지 UI 갱신
-    /// </summary>
     private void UpdateGaugeUI(StatGauge stat)
     {
         for (int i = 0; i < stat.slots.Length; i++)
-        {
             stat.slots[i].sprite = (i < stat.level) ? gaugeOnSprite : gaugeOffSprite;
-        }
     }
 
-    /// <summary>
-    /// 모든 게이지 UI 갱신
-    /// </summary>
     private void RefreshAllGaugeUI()
     {
         foreach (var stat in statGauges)
-        {
             UpdateGaugeUI(stat);
-        }
     }
 
-    // ============ 확인창 관리 ============
+    // ====== 확인창 관리 ======
     private void ShowConfirmation(string message, System.Action onConfirm)
     {
-        confirmationText.text = message;
-        onConfirmAction = onConfirm;
-        confirmationPanel.SetActive(true);
+        confirmText.text = message;
+        pendingAction = onConfirm;
+        checkPanel.SetActive(true);
     }
 
-    private void HideConfirmation()
+    private void HideConfirmation() => checkPanel.SetActive(false);
+
+    private void ConfirmYes()
     {
-        confirmationPanel.SetActive(false);
+        pendingAction?.Invoke();
+        HideConfirmation();
     }
 }
