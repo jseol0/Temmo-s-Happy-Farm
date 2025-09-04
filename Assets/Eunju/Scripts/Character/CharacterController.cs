@@ -11,10 +11,17 @@ public enum CharacterRole
 
 /// 캐릭터 자동 행동을 제어하는 FSM 컨트롤러
 /// 현재 상태에 따라 움직이며, 우선순위에 따라 작업을 선택해 수행
-public class CharacterController : MonoBehaviour
+public class CharacterController : MonoBehaviour, ISaveable
 {
+    [Header("캐릭터 식별자")]
+    [Tooltip("세이브 데이터와 매칭될 이 캐릭터의 고유 ID.")]
+    public string characterID;
+
+    private CharacterData initialData;
+
     // 캐릭터 기본 설정
     [Header("캐릭터 기본 설정")]
+    public string name = "티모";
     public Transform startingPoint;                  // main 캐릭터 시작 위치
     public float moveSpeed = 1.6f;                   // 캐릭터 이동 속도
     public float stopDistance = 0.1f;                // 목표 도착 판정 거리
@@ -56,10 +63,21 @@ public class CharacterController : MonoBehaviour
         anim = GetComponent<Animator>();
         mySelector = GetComponent<TaskSelector>();
         ChangeState(new IdleState(this));
+
+        initialData = new CharacterData
+        {
+            characterID = this.characterID,
+            characterName = this.name,
+            moveSpeed = this.moveSpeed,
+            maxCarryCount = this.maxCarryCount,
+            maxWater = this.maxWater
+        };
     }
 
     void Update()
     {
+
+        //Debug.Log($"현재 캐릭터 [{characterID}]의 실제 이름: {this.name}");
         currentState?.Update();
 
         // Idle 상태이고 작업이 없을 때 → 작업 선택
@@ -237,13 +255,21 @@ public class CharacterController : MonoBehaviour
             itembubble.HideItemIcon();
         }
 
+        if (initialData != null)
+        {
+            this.name = initialData.characterName;
+            this.moveSpeed = initialData.moveSpeed;
+            this.maxCarryCount = initialData.maxCarryCount;
+            this.maxWater = initialData.maxWater;
+        }
+
         currentWater = maxWater;
 
         ChangeState(new IdleState(this));
 
         transform.position = startingPoint.position;
 
-        Debug.Log(gameObject.name + " 캐릭터의 상태가 초기화되었습니다.");
+        Debug.Log(gameObject.name + " 캐릭터의 상태와 스탯이 초기화되었습니다.");
     }
 
     // 물통 최대치를 업그레이드
@@ -267,6 +293,39 @@ public class CharacterController : MonoBehaviour
     {
         maxCarryCount += amount;
         Debug.Log($"{gameObject.name}의 운반 가능 개수가 {maxCarryCount}로 업그레이드되었습니다.");
+    }
+
+    public string GetUniqueID()
+    {
+        return characterID;
+    }
+
+    public object CaptureState()
+    {
+        // 현재 캐릭터의 스탯을 CharacterData 객체에 담아서 반환
+        return new CharacterData
+        {
+            characterID = this.characterID,
+            characterName = this.name,
+            moveSpeed = this.moveSpeed,
+            maxCarryCount = this.maxCarryCount,
+            maxWater = this.maxWater
+        };
+    }
+
+    public void RestoreState(object state)
+    {
+        // 로드된 데이터를 CharacterData로 변환
+        var saveData = state as CharacterData;
+        if (saveData == null) return;
+
+        // 저장된 값으로 현재 캐릭터의 스탯을 덮어쓰기
+        this.name = saveData.characterName;
+        this.moveSpeed = saveData.moveSpeed;
+        this.maxCarryCount = saveData.maxCarryCount;
+        this.maxWater = saveData.maxWater;
+
+        Debug.Log($"[{characterID}] 캐릭터 데이터 복원 완료. 속도: {moveSpeed} 운반개수: {maxCarryCount} 물통크기: {maxWater}");
     }
 
 }
