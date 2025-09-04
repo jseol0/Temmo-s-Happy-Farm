@@ -53,7 +53,25 @@ public class UpgradePanelController : MonoBehaviour
         {
             // onSelect와 onDeselect를 사용하지 않고, 오직 onEndEdit만 사용합니다.
             characterNameInput.onEndEdit.AddListener(OnNameChanged);
+
+            // 🔻 InputField가 선택되었을 때 GameManager에 알림
+            characterNameInput.onSelect.AddListener((_) => {
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.SetUIInputState(true);
+                }
+            });
+
+            // 🔻 InputField 선택이 해제되었을 때 GameManager에 알림
+            characterNameInput.onDeselect.AddListener((_) => {
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.SetUIInputState(false);
+                }
+            });
         }
+
+
 
     }
 
@@ -99,6 +117,11 @@ public class UpgradePanelController : MonoBehaviour
         checkPanel.SetActive(false);
 
         emoteAnchor.transform.parent.gameObject.SetActive(false);
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.SetUIInputState(false);
+        }
 
         IsOpen = false;
     }

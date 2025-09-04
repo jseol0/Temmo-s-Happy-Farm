@@ -89424,7 +89424,7 @@ MonoBehaviour:
   characterInfoPanel: {fileID: 824437225}
   checkPanel: {fileID: 1053246877}
   emoteAnchor: {fileID: 480456932}
-  characterNameText: {fileID: 1879788490}
+  characterNameInput: {fileID: 1300033555}
   closeButton: {fileID: 814315444}
   backgroundCloseButton: {fileID: 1009438186}
   upgradeSpeedButton: {fileID: 1878981171}
@@ -95704,7 +95704,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1559993789
 MonoBehaviour:
   m_ObjectHideFlags: 0

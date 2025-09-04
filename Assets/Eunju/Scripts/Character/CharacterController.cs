@@ -77,7 +77,7 @@ public class CharacterController : MonoBehaviour, ISaveable
     void Update()
     {
 
-        Debug.Log($"현재 캐릭터 [{characterID}]의 실제 이름: {this.name}");
+        //Debug.Log($"현재 캐릭터 [{characterID}]의 실제 이름: {this.name}");
         currentState?.Update();
 
         // Idle 상태이고 작업이 없을 때 → 작업 선택
