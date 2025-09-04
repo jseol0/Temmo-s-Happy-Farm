@@ -16,6 +16,7 @@ public class PlayerData
     public List<bool> UnlockedCrops;
     public List<bool> UnlockedFruits;
     public List<AchievementProgress> achievementProgresses;
+    public List<CharacterData> characterDataList;
 
     public PlayerData()
     {
@@ -30,6 +31,7 @@ public class PlayerData
         UnlockedCrops = new List<bool> { true, false, false, false, false, false, false, false, false, false, false, false, false, false };
         UnlockedFruits = new List<bool> { true, false, false, false };
         achievementProgresses = new List<AchievementProgress>();
+        characterDataList = new List<CharacterData>();
     }
 
     public void AddCrop(int index)

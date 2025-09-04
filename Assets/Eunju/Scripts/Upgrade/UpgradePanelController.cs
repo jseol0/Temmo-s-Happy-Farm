@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections;
@@ -7,22 +7,22 @@ public class UpgradePanelController : MonoBehaviour
 {
     private CharacterController targetCharacter;
 
-    [Header("UI ÆÐ³Î")]
+    [Header("UI íŒ¨ë„")]
     public GameObject characterInfoPanel;
     public GameObject checkPanel;
     public Transform emoteAnchor;
 
-    [Header("°øÅë UI ¿ä¼Ò")]
-    public TextMeshProUGUI characterNameText;
+    [Header("ê³µí†µ UI ìš”ì†Œ")]
+    public TMP_InputField characterNameInput;
     public Button closeButton;
     public Button backgroundCloseButton;
 
-    [Header("¾÷±×·¹ÀÌµå ¹öÆ°")]
+    [Header("ì—…ê·¸ë ˆì´ë“œ ë²„íŠ¼")]
     public Button upgradeSpeedButton;
     public Button upgradeCarryButton;
     public Button upgradeWaterButton;
 
-    [Header("È®ÀÎÃ¢ UI ¿ä¼Ò")]
+    [Header("í™•ì¸ì°½ UI ìš”ì†Œ")]
     public TextMeshProUGUI confirmText;
     public Button yesButton;
     public Button noButton;
@@ -48,6 +48,31 @@ public class UpgradePanelController : MonoBehaviour
         if (checkPanel != null) checkPanel.SetActive(false);
         if (backgroundCloseButton != null) backgroundCloseButton.gameObject.SetActive(false);
         if (emoteAnchor != null) emoteAnchor.transform.parent.gameObject.SetActive(false);
+
+        if (characterNameInput != null)
+        {
+            // onSelectì™€ onDeselectë¥¼ ì‚¬ìš©í•˜ì§€ ì•Šê³ , ì˜¤ì§ onEndEditë§Œ ì‚¬ìš©í•©ë‹ˆë‹¤.
+            characterNameInput.onEndEdit.AddListener(OnNameChanged);
+
+            // ðŸ”» InputFieldê°€ ì„ íƒë˜ì—ˆì„ ë•Œ GameManagerì— ì•Œë¦¼
+            characterNameInput.onSelect.AddListener((_) => {
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.SetUIInputState(true);
+                }
+            });
+
+            // ðŸ”» InputField ì„ íƒì´ í•´ì œë˜ì—ˆì„ ë•Œ GameManagerì— ì•Œë¦¼
+            characterNameInput.onDeselect.AddListener((_) => {
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.SetUIInputState(false);
+                }
+            });
+        }
+
+
+
     }
 
     private void LateUpdate()
@@ -69,7 +94,7 @@ public class UpgradePanelController : MonoBehaviour
         checkPanel.SetActive(false);
         emoteAnchor.transform.parent.gameObject.SetActive(true);
 
-        // ¹è°æ ´Ý±â ¹öÆ°
+        // ë°°ê²½ ë‹«ê¸° ë²„íŠ¼
         StartCoroutine(ActivateBackgroundButtonDelayed());
 
         UpdateUI();
@@ -93,6 +118,11 @@ public class UpgradePanelController : MonoBehaviour
 
         emoteAnchor.transform.parent.gameObject.SetActive(false);
 
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.SetUIInputState(false);
+        }
+
         IsOpen = false;
     }
 
@@ -107,7 +137,7 @@ public class UpgradePanelController : MonoBehaviour
     {
         if (targetCharacter == null) return;
 
-        characterNameText.text = targetCharacter.gameObject.name;
+        characterNameInput.text = targetCharacter.name;
 
         if (upgradeWaterButton != null)
         {
@@ -115,52 +145,62 @@ public class UpgradePanelController : MonoBehaviour
         }
     }
 
+    private void OnNameChanged(string newName)
+    {
+        if (targetCharacter != null)
+        {
+            Debug.Log($"ìºë¦­í„° ì´ë¦„ ë³€ê²½: '{targetCharacter.name}' -> '{newName}'");
+            // ìž…ë ¥ëœ ìµœì¢… í…ìŠ¤íŠ¸ë¡œ ìºë¦­í„°ì˜ ì´ë¦„ì„ ì¦‰ì‹œ ë³€ê²½í•©ë‹ˆë‹¤.
+            targetCharacter.name = newName;
+        }
+    }
+
     public void OnUpgradeMaxWaterClicked()
     {
-        int cost = 0; // Å×½ºÆ® ºñ¿ë
+        int cost = 0; // í…ŒìŠ¤íŠ¸ ë¹„ìš©
         if (SaveManager.Instance.nowPlayer.gold >= cost)
         {
-            string message = $"¹°Åë Å©±â¸¦ {targetCharacter.maxWater} ¡æ {targetCharacter.maxWater + 3} ·Î ¾÷±×·¹ÀÌµå ÇÏ½Ã°Ú½À´Ï±î?\n(ºñ¿ë: {cost} °ñµå)";
+            string message = $"ë¬¼í†µ í¬ê¸°ë¥¼ {targetCharacter.maxWater} â†’ {targetCharacter.maxWater + 3} ë¡œ ì—…ê·¸ë ˆì´ë“œ í•˜ì‹œê² ìŠµë‹ˆê¹Œ?\n(ë¹„ìš©: {cost} ê³¨ë“œ)";
             ShowConfirmation(message, () => {
                 GameManager.Instance.SpendGold(cost);
                 targetCharacter.UpgradeMaxWater(3);
             });
         }
-        else { Debug.Log("°ñµå°¡ ºÎÁ·ÇÕ´Ï´Ù."); }
+        else { Debug.Log("ê³¨ë“œê°€ ë¶€ì¡±í•©ë‹ˆë‹¤."); }
     }
 
     public void OnUpgradeMoveSpeedClicked()
     {
-        int cost = 0; // Å×½ºÆ® ºñ¿ë
+        int cost = 0; // í…ŒìŠ¤íŠ¸ ë¹„ìš©
         float currentSpeed = targetCharacter.moveSpeed;
-        float upgradeAmount = 0.2f; // ÇÑ¹ø¿¡ ¿À¸£´Â ¼öÄ¡
+        float upgradeAmount = 0.2f; // í•œë²ˆì— ì˜¤ë¥´ëŠ” ìˆ˜ì¹˜
 
         if (SaveManager.Instance.nowPlayer.gold >= cost)
         {
-            string message = $"ÀÌµ¿ ¼Óµµ¸¦ {currentSpeed:F1} ¡æ {currentSpeed + upgradeAmount:F1} ·Î ¾÷±×·¹ÀÌµå ÇÏ½Ã°Ú½À´Ï±î?\n(ºñ¿ë: {cost} °ñµå)";
+            string message = $"ì´ë™ ì†ë„ë¥¼ {currentSpeed:F1} â†’ {currentSpeed + upgradeAmount:F1} ë¡œ ì—…ê·¸ë ˆì´ë“œ í•˜ì‹œê² ìŠµë‹ˆê¹Œ?\n(ë¹„ìš©: {cost} ê³¨ë“œ)";
             ShowConfirmation(message, () => {
                 GameManager.Instance.SpendGold(cost);
                 targetCharacter.UpgradeMoveSpeed(upgradeAmount);
             });
         }
-        else { Debug.Log("°ñµå°¡ ºÎÁ·ÇÕ´Ï´Ù."); }
+        else { Debug.Log("ê³¨ë“œê°€ ë¶€ì¡±í•©ë‹ˆë‹¤."); }
     }
 
     public void OnUpgradeCarryCountClicked()
     {
-        int cost = 0; // Å×½ºÆ® ºñ¿ë
+        int cost = 0; // í…ŒìŠ¤íŠ¸ ë¹„ìš©
         int currentCarry = targetCharacter.maxCarryCount;
-        int upgradeAmount = 1; // ÇÑ¹ø¿¡ ¿À¸£´Â ¼öÄ¡
+        int upgradeAmount = 1; // í•œë²ˆì— ì˜¤ë¥´ëŠ” ìˆ˜ì¹˜
 
         if (SaveManager.Instance.nowPlayer.gold >= cost)
         {
-            string message = $"¿î¹Ý °³¼ö¸¦ {currentCarry} ¡æ {currentCarry + upgradeAmount} ·Î ¾÷±×·¹ÀÌµå ÇÏ½Ã°Ú½À´Ï±î?\n(ºñ¿ë: {cost} °ñµå)";
+            string message = $"ìš´ë°˜ ê°œìˆ˜ë¥¼ {currentCarry} â†’ {currentCarry + upgradeAmount} ë¡œ ì—…ê·¸ë ˆì´ë“œ í•˜ì‹œê² ìŠµë‹ˆê¹Œ?\n(ë¹„ìš©: {cost} ê³¨ë“œ)";
             ShowConfirmation(message, () => {
                 GameManager.Instance.SpendGold(cost);
                 targetCharacter.UpgradeCarryCount(upgradeAmount);
             });
         }
-        else { Debug.Log("°ñµå°¡ ºÎÁ·ÇÕ´Ï´Ù."); }
+        else { Debug.Log("ê³¨ë“œê°€ ë¶€ì¡±í•©ë‹ˆë‹¤."); }
     }
 
     private void ShowConfirmation(string message, System.Action onConfirm)

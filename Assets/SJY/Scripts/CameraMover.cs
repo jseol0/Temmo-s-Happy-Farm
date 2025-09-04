@@ -27,6 +27,12 @@ public class CameraMover : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.Instance != null && GameManager.Instance.IsUIInputActive)
+        {
+            Debug.Log("카메라 이동이 UI 입력 때문에 막혔습니다!");
+            return;
+        }
+
         if (isFocusing) return;
 
         float vertical = Input.GetAxisRaw("Vertical");

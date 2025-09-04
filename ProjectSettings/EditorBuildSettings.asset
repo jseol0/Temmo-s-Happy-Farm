@@ -29,12 +29,15 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Final/New Scene.unity
     guid: aae6e13004efff44e83b243a5b804962
-  - enabled: 1
+  - enabled: 0
     path: Assets/DaeHyun/FinalScene/FinalSceneTESTESTESTEST.unity
     guid: 83982d2b0686295458cbdf5138f3e99e
   - enabled: 0
     path: Assets/KSY_Folder/KSY_Scene/KSY_TestScene.unity
     guid: 3952d904fcf59d84da91a4d23789c0ef
+  - enabled: 1
+    path: Assets/Eunju/test.unity
+    guid: d25d2128456e9d7498e29afcb7f13c03
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 3590b91b4603b465dbb4216d601bff33, type: 3}
   m_UseUCBPForAssetBundles: 0
