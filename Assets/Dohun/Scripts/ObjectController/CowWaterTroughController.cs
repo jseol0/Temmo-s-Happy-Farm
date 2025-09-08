@@ -119,6 +119,7 @@ public class CowWaterTroughController : BuildingEntity
         base.OnDestroy();
         foreach (var cow in cows)
         {
+            if(cow.gameObject != null)
             Destroy(cow.gameObject);
         }
     }

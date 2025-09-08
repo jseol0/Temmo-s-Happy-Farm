@@ -348,7 +348,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 24
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -867,7 +867,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_19
+      name: chicken_jump_0
       rect:
         serializedVersion: 2
         x: 0
@@ -889,7 +889,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_20
+      name: chicken_jump_1
       rect:
         serializedVersion: 2
         x: 16
@@ -911,7 +911,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_21
+      name: chicken_jump_2
       rect:
         serializedVersion: 2
         x: 32
@@ -933,7 +933,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_22
+      name: chicken_jump_3
       rect:
         serializedVersion: 2
         x: 48
@@ -955,7 +955,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_23
+      name: chicken_jump_4
       rect:
         serializedVersion: 2
         x: 64
@@ -977,7 +977,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_24
+      name: chicken_jump_5
       rect:
         serializedVersion: 2
         x: 80
@@ -999,7 +999,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_25
+      name: chicken_jump_6
       rect:
         serializedVersion: 2
         x: 96
@@ -1021,7 +1021,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_26
+      name: chicken_jump_7
       rect:
         serializedVersion: 2
         x: 0
@@ -1043,7 +1043,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_27
+      name: chicken_jump_8
       rect:
         serializedVersion: 2
         x: 16
@@ -1065,7 +1065,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_28
+      name: chicken_jump_9
       rect:
         serializedVersion: 2
         x: 32
@@ -1087,7 +1087,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_29
+      name: chicken_jump_10
       rect:
         serializedVersion: 2
         x: 48
@@ -1109,7 +1109,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_30
+      name: chicken_jump_11
       rect:
         serializedVersion: 2
         x: 64
@@ -1131,7 +1131,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_31
+      name: chicken_jump_12
       rect:
         serializedVersion: 2
         x: 80
@@ -1153,7 +1153,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_32
+      name: chicken_jump_13
       rect:
         serializedVersion: 2
         x: 96
@@ -1879,7 +1879,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_65
+      name: chicken_eat_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1901,7 +1901,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_66
+      name: chicken_eat_1
       rect:
         serializedVersion: 2
         x: 16
@@ -1923,7 +1923,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_67
+      name: chicken_eat_2
       rect:
         serializedVersion: 2
         x: 32
@@ -1945,7 +1945,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_68
+      name: chicken_eat_3
       rect:
         serializedVersion: 2
         x: 48
@@ -1967,7 +1967,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_69
+      name: chicken_eat_4
       rect:
         serializedVersion: 2
         x: 64
@@ -1989,7 +1989,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_70
+      name: chicken_eat_5
       rect:
         serializedVersion: 2
         x: 80
@@ -2671,169 +2671,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chicken default_101
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 16
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 663a5a4e6ecc6784b9cf10ca9a3137a1
-      internalID: 1277293374
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chicken default_102
-      rect:
-        serializedVersion: 2
-        x: 16
-        y: 16
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e75e8f9cadce3b149aeae6751380fb9b
-      internalID: 627544656
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chicken default_103
-      rect:
-        serializedVersion: 2
-        x: 32
-        y: 16
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 46915fd88e102c640a283321093f2cad
-      internalID: 1682118636
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chicken default_104
-      rect:
-        serializedVersion: 2
-        x: 48
-        y: 16
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3517bc316c61e4a4fb684809d9ac02f5
-      internalID: -2134734073
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chicken default_105
-      rect:
-        serializedVersion: 2
-        x: 64
-        y: 16
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8adbdc749cf206e4d8785182cd3ea0e1
-      internalID: 1263459228
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chicken default_106
-      rect:
-        serializedVersion: 2
-        x: 80
-        y: 16
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f0cb44d14efcaff4299fe1484c46bfde
-      internalID: -1865443055
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chicken default_107
-      rect:
-        serializedVersion: 2
-        x: 96
-        y: 16
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c4549df921fd95f4489a9d7cbc89381f
-      internalID: -1769387903
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: chicken default_108
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2853,9 +2699,9 @@ TextureImporter:
         x: 16
         y: 0
         width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2875,9 +2721,9 @@ TextureImporter:
         x: 32
         y: 0
         width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2897,9 +2743,9 @@ TextureImporter:
         x: 48
         y: 0
         width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2919,9 +2765,9 @@ TextureImporter:
         x: 64
         y: 0
         width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2941,9 +2787,9 @@ TextureImporter:
         x: 80
         y: 0
         width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2963,9 +2809,9 @@ TextureImporter:
         x: 96
         y: 0
         width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3008,20 +2854,6 @@ TextureImporter:
       chicken default_112: -1477646186
       chicken default_113: 1669998664
       chicken default_114: -1756945370
-      chicken default_19: 6237027198601124099
-      chicken default_20: -7797474387975084813
-      chicken default_21: 4486546360906989458
-      chicken default_22: -3039949152344333083
-      chicken default_23: 2558093052701403116
-      chicken default_24: -1390837387361933439
-      chicken default_25: 4269272125321565752
-      chicken default_26: 4742631071457591001
-      chicken default_27: 3636949341625426894
-      chicken default_28: -700689887364286993
-      chicken default_29: -8304510859527044815
-      chicken default_30: -4343126440884284281
-      chicken default_31: -4360610976322679048
-      chicken default_32: -4176116443817605860
       chicken default_33: -4100912580987908474
       chicken default_34: -358091714192281438
       chicken default_35: -773883028251105005
@@ -3057,13 +2889,7 @@ TextureImporter:
       chicken default_62: -5675419401044024154
       chicken default_63: 8705351230142264358
       chicken default_64: -4307585347158149492
-      chicken default_65: 2260436181257670024
-      chicken default_66: -7969013631944876305
-      chicken default_67: -1881911046037572354
-      chicken default_68: -2363314857015718186
-      chicken default_69: 2263774949819271576
       chicken default_7: -6928136726984045291
-      chicken default_70: -5758237211449355475
       chicken default_71: 15515514866399373
       chicken default_72: -10158691352000299
       chicken default_73: -5544923647437897469
@@ -3095,10 +2921,30 @@ TextureImporter:
       chicken default_97: 8164736097289823789
       chicken default_98: -4859634774143968569
       chicken default_99: 5553785126739092068
+      chicken_eat_0: 2260436181257670024
+      chicken_eat_1: -7969013631944876305
+      chicken_eat_2: -1881911046037572354
+      chicken_eat_3: -2363314857015718186
+      chicken_eat_4: 2263774949819271576
+      chicken_eat_5: -5758237211449355475
       chicken_idle_0: -6174349503739923551
       chicken_idle_1: -4812885601785895558
       chicken_idle_2: 6877820912553480941
       chicken_idle_3: -1892848800793342284
+      chicken_jump_0: 6237027198601124099
+      chicken_jump_1: -7797474387975084813
+      chicken_jump_10: -8304510859527044815
+      chicken_jump_11: -4343126440884284281
+      chicken_jump_12: -4360610976322679048
+      chicken_jump_13: -4176116443817605860
+      chicken_jump_2: 4486546360906989458
+      chicken_jump_3: -3039949152344333083
+      chicken_jump_4: 2558093052701403116
+      chicken_jump_5: -1390837387361933439
+      chicken_jump_6: 4269272125321565752
+      chicken_jump_7: 4742631071457591001
+      chicken_jump_8: 3636949341625426894
+      chicken_jump_9: -700689887364286993
       chicken_move_0: -5703264408656064166
       chicken_move_1: -3142377164031669894
       chicken_move_2: -7875415901339155580

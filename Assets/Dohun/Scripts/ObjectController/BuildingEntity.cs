@@ -171,22 +171,22 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
     {
         objectName = buildingData.name;
         description = buildingData.DescriptionString;
+        if (BuildManager.Instance != null) BuildManager.Instance.AddBuildingList(gameObject);
+        else StartCoroutine(RegisterNextFrame());
     }
 
     protected virtual void OnDestroy()
     {
 
+        BuildManager.Instance.RemoveBuildingFromList(gameObject);
     }
 
     protected virtual void OnEnable()
     {
-        if (BuildManager.Instance != null) BuildManager.Instance.AddBuildingList(gameObject);
-        else StartCoroutine(RegisterNextFrame());
     }
 
     protected virtual void OnDisable()
     {
-        BuildManager.Instance.RemoveBuildingFromList(gameObject);
     }
 
     private IEnumerator RegisterNextFrame()
