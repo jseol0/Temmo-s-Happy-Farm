@@ -2397,6 +2397,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4796135dfa196f945a8bb8153612ae64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterID: 
+  name: "\uD2F0\uBAA8"
   startingPoint: {fileID: 0}
   moveSpeed: 2
   stopDistance: 0.1
@@ -2404,6 +2406,7 @@ MonoBehaviour:
   anim: {fileID: 0}
   lastMoveDir: {x: 0, y: -1}
   role: 1
+  canUseWater: 0
   mySelector: {fileID: 0}
   allowedTaskTypes: 030000000600000007000000
   currentTask:
@@ -2415,8 +2418,9 @@ MonoBehaviour:
     reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
-  carriedItem: {fileID: 0}
-  droppedItem: {fileID: 0}
+  maxCarryCount: 1
+  carriedItems: []
+  droppedItems: []
   itembubble: {fileID: 388415524}
   maxIdleTime: 2
   randomMoveRadius: 3
@@ -16227,6 +16231,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4796135dfa196f945a8bb8153612ae64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterID: 
+  name: "\uD2F0\uBAA8"
   startingPoint: {fileID: 0}
   moveSpeed: 2
   stopDistance: 0.1
@@ -16234,6 +16240,7 @@ MonoBehaviour:
   anim: {fileID: 0}
   lastMoveDir: {x: 0, y: -1}
   role: 1
+  canUseWater: 0
   mySelector: {fileID: 0}
   allowedTaskTypes: 040000000600000007000000
   currentTask:
@@ -16245,8 +16252,9 @@ MonoBehaviour:
     reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
-  carriedItem: {fileID: 0}
-  droppedItem: {fileID: 0}
+  maxCarryCount: 1
+  carriedItems: []
+  droppedItems: []
   itembubble: {fileID: 786261255}
   maxIdleTime: 2
   randomMoveRadius: 3
@@ -29592,7 +29600,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2776a22b50e685748a313fd068e2df23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  emoteAnchor: {fileID: 591147196}
   emoteController: {fileID: 503779311}
   characterController: {fileID: 0}
   cameraMover: {fileID: 0}
@@ -29622,6 +29629,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4796135dfa196f945a8bb8153612ae64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterID: 
+  name: "\uD2F0\uBAA8"
   startingPoint: {fileID: 711570124}
   moveSpeed: 5
   stopDistance: 0.1
@@ -29629,6 +29638,7 @@ MonoBehaviour:
   anim: {fileID: 0}
   lastMoveDir: {x: 0, y: -1}
   role: 0
+  canUseWater: 0
   mySelector: {fileID: 909478134}
   allowedTaskTypes: 0000000001000000020000000300000004000000050000000600000007000000
   currentTask:
@@ -29640,8 +29650,9 @@ MonoBehaviour:
     reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
-  carriedItem: {fileID: 0}
-  droppedItem: {fileID: 0}
+  maxCarryCount: 1
+  carriedItems: []
+  droppedItems: []
   itembubble: {fileID: 37410576}
   maxIdleTime: 2
   randomMoveRadius: 3
@@ -30113,19 +30124,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zones:
   - regionId: 1
-    zone: {fileID: 0}
+    zone: {fileID: 72038918}
   - regionId: 2
-    zone: {fileID: 0}
+    zone: {fileID: 613614860}
   - regionId: 3
-    zone: {fileID: 0}
+    zone: {fileID: 1537444788}
   - regionId: 4
-    zone: {fileID: 0}
+    zone: {fileID: 497813605}
   - regionId: 5
-    zone: {fileID: 0}
+    zone: {fileID: 644178360}
   - regionId: 6
-    zone: {fileID: 0}
-  - regionId: 0
-    zone: {fileID: 0}
+    zone: {fileID: 1626691387}
 --- !u!1 &990579655
 GameObject:
   m_ObjectHideFlags: 0
@@ -77351,6 +77360,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4796135dfa196f945a8bb8153612ae64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterID: 
+  name: "\uD2F0\uBAA8"
   startingPoint: {fileID: 0}
   moveSpeed: 2
   stopDistance: 0.1
@@ -77358,6 +77369,7 @@ MonoBehaviour:
   anim: {fileID: 0}
   lastMoveDir: {x: 0, y: -1}
   role: 1
+  canUseWater: 0
   mySelector: {fileID: 0}
   allowedTaskTypes: 0000000001000000020000000600000007000000
   currentTask:
@@ -77369,8 +77381,9 @@ MonoBehaviour:
     reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
-  carriedItem: {fileID: 0}
-  droppedItem: {fileID: 0}
+  maxCarryCount: 1
+  carriedItems: []
+  droppedItems: []
   itembubble: {fileID: 182017281}
   maxIdleTime: 2
   randomMoveRadius: 3
@@ -92732,6 +92745,7 @@ MonoBehaviour:
     UnlockedCrops: 0100000000000000000000000000
     UnlockedFruits: 00000000
     achievementProgresses: []
+    characterDataList: []
   path: 
 --- !u!4 &1571309353
 Transform:
@@ -93402,6 +93416,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4796135dfa196f945a8bb8153612ae64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterID: 
+  name: "\uD2F0\uBAA8"
   startingPoint: {fileID: 0}
   moveSpeed: 2
   stopDistance: 0.1
@@ -93409,6 +93425,7 @@ MonoBehaviour:
   anim: {fileID: 0}
   lastMoveDir: {x: 0, y: -1}
   role: 1
+  canUseWater: 0
   mySelector: {fileID: 0}
   allowedTaskTypes: 050000000600000007000000
   currentTask:
@@ -93420,8 +93437,9 @@ MonoBehaviour:
     reservedBy: {fileID: 0}
   maxWater: 5
   currentWater: 5
-  carriedItem: {fileID: 0}
-  droppedItem: {fileID: 0}
+  maxCarryCount: 1
+  carriedItems: []
+  droppedItems: []
   itembubble: {fileID: 2022477928}
   maxIdleTime: 2
   randomMoveRadius: 3
@@ -110152,7 +110170,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1359842336696139641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -110891,7 +110909,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3086552652053880802
 RectTransform:
   m_ObjectHideFlags: 0
@@ -111361,7 +111379,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!222 &3644106229087247393
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -111389,7 +111407,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!222 &3801731100786539245
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -113013,7 +113031,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &5818985633385836935
 MonoBehaviour:
   m_ObjectHideFlags: 0
