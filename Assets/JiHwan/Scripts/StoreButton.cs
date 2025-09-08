@@ -44,6 +44,7 @@ public class StoreButton : ItemButton
             {
                 SaveManager.Instance.nowPlayer.SpendPotion(potionData.index, count);
                 GameManager.Instance.AddGold(potionData.PriceGold * count);
+                TryGetCharacterPoint();
             }
         }
     }
@@ -86,7 +87,7 @@ public class StoreButton : ItemButton
     private void TryGetCharacterPoint()
     {
         int chance = Random.Range(1, 101);
-        if (chance <= 20) // 20%
+        if (chance <= 100) // 20%
         {
             int value = 1;  // 얻을 포인트       얻을 포인트도 랜덤으로?
             GameManager.Instance.AddCharacterPoint(value);
