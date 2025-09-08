@@ -188,7 +188,7 @@ public class UpgradePanelController : MonoBehaviour
 
     public void OnUpgradeCarryCountClicked()
     {
-        int cost = 0; // 테스트 비용
+        int cost = 10; // 테스트 비용
         int currentCarry = targetCharacter.maxCarryCount;
         int upgradeAmount = 1; // 한번에 오르는 수치
 

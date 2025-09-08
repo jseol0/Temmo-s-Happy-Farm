@@ -34,7 +34,7 @@ public class ClickableCharacter : MonoBehaviour
             // 이전 이모트가 혹시 남아있다면 안전하게 파괴
             if (currentEmoteBubble != null) Destroy(currentEmoteBubble);
             // 새로운 랜덤 이모트를 생성하고 변수에 기억해 둠
-            currentEmoteBubble = emoteController.SpawnEmoteBubble(upgradePanel.emoteAnchor);
+            currentEmoteBubble = emoteController.SpawnEmoteBubble(upgradePanel.emoteAnchor, characterController.characterID); ;
         }
 
         if (upgradePanel.closeButton != null)
