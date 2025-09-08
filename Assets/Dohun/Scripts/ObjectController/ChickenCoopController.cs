@@ -15,7 +15,7 @@ public class ChickenCoopController : BuildingEntity
         ChickenCoopSaveData data = new();
 
         data.currentChickensNum = currentChickens;
-        foreach(var chicken in chickens)
+        foreach (var chicken in chickens)
         {
             data.chickenSaveData.Add((ChickenSaveData)chicken.CaptureState());
         }
@@ -26,11 +26,11 @@ public class ChickenCoopController : BuildingEntity
     {
         Initialize();
         ChickenCoopSaveData data = (ChickenCoopSaveData)state;
-        
-        for(int i = 0; i < data.currentChickensNum; i++)
+
+        for (int i = 0; i < data.currentChickensNum; i++)
         {
             TryAddChicken();
-            chickens[i].RestoreState(data.chickenSaveData[i],gameObject);
+            chickens[i].RestoreState(data.chickenSaveData[i], gameObject);
         }
     }
 
@@ -42,7 +42,7 @@ public class ChickenCoopController : BuildingEntity
             return false;
         }
 
-        var go = Instantiate(chickenData.Prefab,transform.position,Quaternion.identity);
+        var go = Instantiate(chickenData.Prefab, transform.position, Quaternion.identity);
         var chicken = go.GetComponent<ChickenController>();
         if (chicken != null)
         {
@@ -80,9 +80,10 @@ public class ChickenCoopController : BuildingEntity
     protected override void OnDestroy()
     {
         base.OnDestroy();
-        foreach(var chicken in chickens)
+        foreach (var chicken in chickens)
         {
-            Destroy(chicken.gameObject);
+            if (chicken.gameObject != null)
+                Destroy(chicken.gameObject);
         }
     }
 
@@ -105,7 +106,7 @@ public class ChickenCoopController : BuildingEntity
         OnReadyToMove();
 
         // 소속된 닭들의 이동기준위치 및 현재위치 수정
-        foreach(var chicken in chickens)
+        foreach (var chicken in chickens)
         {
             chicken.UpdateCenterPosition(transform.position);
             chicken.ResetPositionToParent();

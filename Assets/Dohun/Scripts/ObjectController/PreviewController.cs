@@ -1,4 +1,5 @@
-﻿using Unity.VisualScripting;
+﻿using DG.Tweening;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -9,7 +10,6 @@ public class PreviewController : MonoBehaviour
     private Camera cam;
     private Vector3 mousePos;
     private BoxCollider2D col;
-    private Vector3 lossyScale;
     private LayerMask layerMask;
     [SerializeField] private float cellSize = 1f;
     [SerializeField] private Tilemap groundTilemap;
@@ -21,7 +21,7 @@ public class PreviewController : MonoBehaviour
     void Start()
     {
         cam = Camera.main;
-        sr = GetComponent<SpriteRenderer>();
+        sr = GetComponentInChildren<SpriteRenderer>();
         col = GetComponent<BoxCollider2D>();
         layerMask = LayerMask.GetMask("Placeable");
 
@@ -41,7 +41,11 @@ public class PreviewController : MonoBehaviour
         sr.sprite = sourceSR.sprite;
         sr.color = new Color(1, 1, 1, 0.4f); // 반투명
 
-        size = data.Prefab.GetComponent<BuildingEntity>().Size;
+        if (data.Prefab.TryGetComponent<BuildingEntity>(out var building))
+        {
+            size = building.Size;
+            sr.transform.localScale = building.sr.transform.localScale;
+        }
 
         buildingType = data.type;
         // 기존 콜라이더 제거
@@ -50,7 +54,7 @@ public class PreviewController : MonoBehaviour
 
         // 콜라이더 복사
         var sourceCol = original.GetComponent<BoxCollider2D>();
-        if(sourceCol == null)
+        if (sourceCol == null)
         {
             Debug.LogWarning($"{original.name} 의 콜라이더가 없습니다");
             return;
@@ -63,7 +67,6 @@ public class PreviewController : MonoBehaviour
             col.isTrigger = true;
         }
 
-        lossyScale = transform.lossyScale;
 
         gameObject.SetActive(true);
     }
@@ -83,10 +86,10 @@ public class PreviewController : MonoBehaviour
         mousePos.x = Mathf.Floor(mousePos.x / cellSize) * cellSize + cellSize / 2f;
         mousePos.y = Mathf.Floor(mousePos.y / cellSize) * cellSize + cellSize / 2f;
 
-        float halfOffset = cellSize / 2f ; // 짝수사이즈인 건물은 0.5칸 보정
+        float halfOffset = cellSize / 2f; // 짝수사이즈인 건물은 0.5칸 보정
         if (Mathf.RoundToInt(size.x) % 2 == 0)
             mousePos.x += halfOffset;
-        if(Mathf.RoundToInt(size.y) % 2 == 0)
+        if (Mathf.RoundToInt(size.y) % 2 == 0)
             mousePos.y += halfOffset;
 
         transform.position = mousePos;
@@ -111,17 +114,17 @@ public class PreviewController : MonoBehaviour
         Collider2D hit = Physics2D.OverlapBox(center, size, 0f, layerMask);
         if (hit != null) return false;
 
-        
+
 
         Vector3Int min = groundTilemap.WorldToCell(bound.min);
         Vector3Int max = groundTilemap.WorldToCell(bound.max);
 
-        for(int i = min.x;  i <= max.x; i++)
+        for (int i = min.x; i <= max.x; i++)
         {
-            for(int j = min.y; j <= max.y; j++)
+            for (int j = min.y; j <= max.y; j++)
             {
                 var cell = new Vector3Int(i, j, 0);
-                if(!groundTilemap.HasTile(cell)) return false;
+                if (!groundTilemap.HasTile(cell)) return false;
             }
         }
 

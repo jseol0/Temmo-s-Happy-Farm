@@ -29491,7 +29491,7 @@ GameObject:
   - component: {fileID: 909478133}
   - component: {fileID: 909478132}
   - component: {fileID: 909478131}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: main
   m_TagString: Player
   m_Icon: {fileID: 0}

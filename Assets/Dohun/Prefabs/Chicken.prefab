@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 1720083520506201097}
   - component: {fileID: 285218631267357995}
   - component: {fileID: 6956886924198868248}
-  m_Layer: 0
+  - component: {fileID: 570435178407327371}
+  m_Layer: 11
   m_Name: Chicken
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46,11 +47,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f456137f43a20c478ac609eea32b54b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveRange: 2
-  moveSpeed: 3
-  movePeriod: 3
+  baseTimeToWaitAnim: 1
+  distibutionTimeToWaitAnim: 0.5
+  WaitAnimNums: 2
+  heartAnimDuration: 2
+  heartAnimCooltime: 1
   chickenAOC: {fileID: 22100000, guid: 915011bb52a379f4496db66633e3bf34, type: 2}
-  EggData: {fileID: 11400000, guid: e17ebb12798d4684e8709de275b44672, type: 2}
+  EggData: {fileID: 0}
 --- !u!212 &285218631267357995
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -94,8 +97,8 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: 1841958811001303414, guid: e44c0d04bb991904bb82136dd95aa9cf, type: 3}
+  m_SortingOrder: 7
+  m_Sprite: {fileID: -6174349503739923551, guid: 67b76339c5130294d873b5ce72b31b32, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -128,3 +131,39 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!58 &570435178407327371
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6424787985396093027}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 1

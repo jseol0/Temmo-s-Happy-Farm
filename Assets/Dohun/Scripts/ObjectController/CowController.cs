@@ -78,6 +78,7 @@ public class CowController : AnimalController
         // 애니메이션클립 오버라이드
         anim.runtimeAnimatorController = adultCowAOC;
 
+        isAdult = true;
         state = CowState.Adult;
         Debug.Log($"{name} : 성장 완료");
 
@@ -109,6 +110,7 @@ public class CowController : AnimalController
         float radius = 0.7f;
 
         Vector2 waterPos = cowWaterTrough.transform.position + randDirVector * radius; // 주변범위로 범위 조정
+        Debug.Log("물통주변으로 이동시작");
         StartMove(waterPos);
     }
 
@@ -126,6 +128,7 @@ public class CowController : AnimalController
 
     protected override void CheckStopStatus()
     {
+        base.CheckStopStatus();
         if (!isGoingToWater) return;
 
         // 물마시기 시도
@@ -140,6 +143,9 @@ public class CowController : AnimalController
             EventManager.AddListener<WateredTrough>(OnWateredTrough);
         }
             isGoingToWater = false;
+        
+        // 물 마시고 랜덤이동
+        Invoke(nameof(StartMove), 0.4f);
     }
 
     private void OnWateredTrough(WateredTrough e)
