@@ -7,8 +7,6 @@ public class CameraMover : MonoBehaviour
     public TabEvent tabEvent;
     public WindowManager windowManager;
 
-    public ScreenRatioManager screenRatioManager;
-
     public float moveSpeed = 5f;
     public bool isFarmCamera = true;
 
@@ -19,7 +17,7 @@ public class CameraMover : MonoBehaviour
     [SerializeField]
     private Vector3 farmPostition = new Vector3(0f, -9.84f, -10f);
 
-    private bool isFocusing = false;
+    public bool isFocusing = false;
     public float followSmoothSpeed = 0.125f;
 
     /** 2025 08 17 추가 사항 **/
@@ -27,14 +25,14 @@ public class CameraMover : MonoBehaviour
     [SerializeField] private float minY = -50f; // 원하는 최소 Y
     [SerializeField] private float maxY = 30f;  // Y는 30까지 허용 (31 이상 불가)
 
-
-    private Transform focusTarget;
-    private Vector3 originalPosition;
-    private float originalSize;
-
-
     void Update()
     {
+        if (GameManager.Instance != null && GameManager.Instance.IsUIInputActive)
+        {
+            Debug.Log("카메라 이동이 UI 입력 때문에 막혔습니다!");
+            return;
+        }
+
         if (isFocusing) return;
 
         float vertical = Input.GetAxisRaw("Vertical");
@@ -64,15 +62,7 @@ public class CameraMover : MonoBehaviour
     /** 2025 08 17 추가 사항 **/
     void LateUpdate()
     {
-        if (isFocusing)
-        {
-            if (focusTarget != null)
-            {
-                Vector3 targetPos = new Vector3(focusTarget.position.x, focusTarget.position.y, transform.position.z);
-                transform.position = Vector3.Lerp(transform.position, targetPos, followSmoothSpeed);
-            }
-            return; // 주목 중일 땐 아래 로직 실행 안 함
-        }
+        if (isFocusing) return;
 
         if (isFarmCamera)
         {
@@ -128,41 +118,93 @@ public class CameraMover : MonoBehaviour
         }
     }
 
-    public void StartFocus(Transform target, float zoomSize)
+    public void FocusOnTarget(Transform focusTarget, float duration, float zoomSize)
+    {
+        // 이미 다른 연출 중이면 실행하지 않음
+        if (isFocusing) return;
+        StartCoroutine(FocusRoutine(focusTarget, duration, zoomSize));
+    }
+
+    private IEnumerator FocusRoutine(Transform focusTarget, float duration, float zoomSize)
+    {
+        isFocusing = true;
+
+        // 연출 전 원래 상태를 기억
+        Vector3 originalPosition = transform.position;
+        float originalSize = windowManager.baseOrthographicSize;
+
+        // DOTween을 사용하여 1초 동안 부드럽게 줌인
+        DOTween.To(() => windowManager.baseOrthographicSize,
+         x => windowManager.baseOrthographicSize = x,
+         zoomSize, 1f)
+         .OnUpdate(() => windowManager.UpdateCameraView())
+         .SetEase(Ease.OutCubic);
+
+        // 연출이 진행되는 전체 시간(duration)을 기록할 타이머
+        float timer = 0f;
+
+        // 지정된 시간(duration) 동안 매 프레임 타겟을 따라감
+        while (timer < duration)
+        {
+            if (focusTarget != null) // 타겟이 사라지는 경우를 대비
+            {
+                // 목표 위치 계산 (카메라의 z값은 유지)
+                Vector3 targetPos = new Vector3(focusTarget.position.x, focusTarget.position.y, transform.position.z);
+
+                // Lerp를 사용해 부드럽게 타겟의 위치로 이동
+                transform.position = Vector3.Lerp(transform.position, targetPos, followSmoothSpeed);
+            }
+            timer += Time.deltaTime;
+
+            yield return null; // 다음 프레임까지 대기
+        }
+
+        // 다시 1초 동안 원래 줌으로 복귀
+        transform.DOMove(originalPosition, 1f).SetEase(Ease.OutCubic);
+        DOTween.To(() => windowManager.baseOrthographicSize,
+             x => windowManager.baseOrthographicSize = x,
+             originalSize, 1f)
+             .OnUpdate(() => windowManager.UpdateCameraView())
+             .SetEase(Ease.OutCubic);
+
+        // 줌아웃 애니메이션이 끝날 때까지 1초 대기
+        yield return new WaitForSeconds(1f);
+
+        isFocusing = false;
+    }
+
+    // UpgradePanel용: UpgradePanel이 닫힐 때까지 지속적으로 줌 유지
+    public void FocusOnTargetUntilRelease(Transform focusTarget, float zoomSize)
     {
         if (isFocusing) return;
-
-        isFocusing = true;
-        focusTarget = target;
-
-        // 연출 전 상태 저장
-        originalPosition = transform.position;
-        originalSize = screenRatioManager.baseOrthographicSize;
-
-        // 줌인 애니메이션만 실행
-        DOTween.To(() => screenRatioManager.baseOrthographicSize,
-                   x => screenRatioManager.baseOrthographicSize = x,
-                   zoomSize, 1f)
-                   .OnUpdate(() => windowManager.UpdateCameraView())
-                   .SetEase(Ease.OutCubic);
+        StartCoroutine(FocusUntilReleaseRoutine(focusTarget, zoomSize));
     }
 
-    public void EndFocus()
+    private IEnumerator FocusUntilReleaseRoutine(Transform focusTarget, float zoomSize)
     {
-        if (!isFocusing) return;
+        isFocusing = true;
+        Vector3 originalPosition = transform.position;
+        float originalSize = windowManager.baseOrthographicSize;
 
-        focusTarget = null; // 타겟 추적 중지
+        DOTween.To(() => windowManager.baseOrthographicSize,
+            x => windowManager.baseOrthographicSize = x,
+            zoomSize, 1f)
+            .OnUpdate(() => windowManager.UpdateCameraView())
+            .SetEase(Ease.OutCubic);
 
-        // 원래 위치와 줌으로 복귀하는 애니메이션 실행
+        while (isFocusing && focusTarget != null)
+        {
+            Vector3 targetPos = new Vector3(focusTarget.position.x, focusTarget.position.y, transform.position.z);
+            transform.position = Vector3.Lerp(transform.position, targetPos, followSmoothSpeed);
+            yield return null;
+        }
+
         transform.DOMove(originalPosition, 1f).SetEase(Ease.OutCubic);
         DOTween.To(() => windowManager.baseOrthographicSize,
-                   x => windowManager.baseOrthographicSize = x,
-                   originalSize, 1f)
-                   .OnUpdate(() => screenRatioManager.UpdateCameraView())
-                   .SetEase(Ease.OutCubic)
-                   .OnComplete(() => {
-                        // 애니메이션이 완전히 끝난 후 isFocusing을 false로 변경
-                        isFocusing = false;
-                   });
+            x => windowManager.baseOrthographicSize = x,
+            originalSize, 1f)
+            .OnUpdate(() => windowManager.UpdateCameraView())
+            .SetEase(Ease.OutCubic);
     }
+
 }

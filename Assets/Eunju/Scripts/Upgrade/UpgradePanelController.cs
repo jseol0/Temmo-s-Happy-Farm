@@ -1,47 +1,78 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Collections;
 
 public class UpgradePanelController : MonoBehaviour
 {
     private CharacterController targetCharacter;
 
-    [Header("°øÅë UI ¿ä¼Ò")]
-    public TextMeshProUGUI characterNameText;
+    [Header("UI íŒ¨ë„")]
+    public GameObject characterInfoPanel;
+    public GameObject checkPanel;
+    public Transform emoteAnchor;
+
+    [Header("ê³µí†µ UI ìš”ì†Œ")]
+    public TMP_InputField characterNameInput;
     public Button closeButton;
     public Button backgroundCloseButton;
 
-    [Header("¾÷±×·¹ÀÌµå ½½·Ô (ºÎ¸ð ¿ÀºêÁ§Æ®)")]
-    public GameObject waterUpgradeSlot;
-    public GameObject speedUpgradeSlot;
+    [Header("ì—…ê·¸ë ˆì´ë“œ ë²„íŠ¼")]
+    public Button upgradeSpeedButton;
+    public Button upgradeCarryButton;
+    public Button upgradeWaterButton;
 
-    [Header("¹°Åë Å©±â UI")]
-    public TextMeshProUGUI maxWaterText;
-
-    [Header("ÀÌµ¿ ¼Óµµ UI")]
-    public TextMeshProUGUI moveSpeedText;
-
-    [Header("¾÷±×·¹ÀÌµå È®ÀÎ Ã¢")]
-    public GameObject confirmationPanel;
-    public TextMeshProUGUI confirmationText;
+    [Header("í™•ì¸ì°½ UI ìš”ì†Œ")]
+    public TextMeshProUGUI confirmText;
     public Button yesButton;
     public Button noButton;
 
-    private System.Action onConfirmAction;
+    public CameraMover cameraMover;
+    public bool IsOpen { get; private set; }
 
+    private System.Action pendingAction;
     private bool justOpened = false;
 
     private void Awake()
     {
-        closeButton.onClick.AddListener(Hide);
-        backgroundCloseButton.onClick.AddListener(Hide);
-        noButton.onClick.AddListener(HideConfirmation);
-        yesButton.onClick.AddListener(() => {
-            onConfirmAction?.Invoke();
-            Hide();
-        });
+        if (closeButton != null) closeButton.onClick.AddListener(Close);
+        if (backgroundCloseButton != null) backgroundCloseButton.onClick.AddListener(Close);
+        if (noButton != null) noButton.onClick.AddListener(HideConfirmation);
+        if (yesButton != null) yesButton.onClick.AddListener(ConfirmYes);
 
-        gameObject.SetActive(false);
+        if (upgradeWaterButton != null) upgradeWaterButton.onClick.AddListener(OnUpgradeMaxWaterClicked);
+        if (upgradeSpeedButton != null) upgradeSpeedButton.onClick.AddListener(OnUpgradeMoveSpeedClicked);
+        if (upgradeCarryButton != null) upgradeCarryButton.onClick.AddListener(OnUpgradeCarryCountClicked);
+
+        if (characterInfoPanel != null) characterInfoPanel.SetActive(false);
+        if (checkPanel != null) checkPanel.SetActive(false);
+        if (backgroundCloseButton != null) backgroundCloseButton.gameObject.SetActive(false);
+        if (emoteAnchor != null) emoteAnchor.transform.parent.gameObject.SetActive(false);
+
+        if (characterNameInput != null)
+        {
+            // onSelectì™€ onDeselectë¥¼ ì‚¬ìš©í•˜ì§€ ì•Šê³ , ì˜¤ì§ onEndEditë§Œ ì‚¬ìš©í•©ë‹ˆë‹¤.
+            characterNameInput.onEndEdit.AddListener(OnNameChanged);
+
+            // ðŸ”» InputFieldê°€ ì„ íƒë˜ì—ˆì„ ë•Œ GameManagerì— ì•Œë¦¼
+            characterNameInput.onSelect.AddListener((_) => {
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.SetUIInputState(true);
+                }
+            });
+
+            // ðŸ”» InputField ì„ íƒì´ í•´ì œë˜ì—ˆì„ ë•Œ GameManagerì— ì•Œë¦¼
+            characterNameInput.onDeselect.AddListener((_) => {
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.SetUIInputState(false);
+                }
+            });
+        }
+
+
+
     }
 
     private void LateUpdate()
@@ -52,74 +83,141 @@ public class UpgradePanelController : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// UI¸¦ Ç¥½ÃÇÏ°í Æ¯Á¤ Ä³¸¯ÅÍÀÇ Á¤º¸·Î ¾÷µ¥ÀÌÆ®
-    /// </summary>
     public void Show(CharacterController character)
     {
         targetCharacter = character;
         if (targetCharacter == null) return;
 
-        gameObject.SetActive(true);
-        justOpened = true; // UI°¡ ¹æ±Ý
-        confirmationPanel.SetActive(false);
+        justOpened = true;
 
-        // Ä³¸¯ÅÍ ±¸ºÐ ¾øÀÌ ¸ðµç ½½·ÔÀ» Ç×»ó È°¼ºÈ­
-        if (waterUpgradeSlot != null) waterUpgradeSlot.SetActive(true);
-        if (speedUpgradeSlot != null) speedUpgradeSlot.SetActive(true);
+        characterInfoPanel.SetActive(true);
+        checkPanel.SetActive(false);
+        emoteAnchor.transform.parent.gameObject.SetActive(true);
+
+        // ë°°ê²½ ë‹«ê¸° ë²„íŠ¼
+        StartCoroutine(ActivateBackgroundButtonDelayed());
 
         UpdateUI();
+        IsOpen = true;
     }
 
-    public void Hide()
+    public void Close()
     {
         if (justOpened) return;
 
-        if (Camera.main != null && Camera.main.GetComponent<CameraMover>() != null)
+        if (cameraMover != null)
         {
-            Camera.main.GetComponent<CameraMover>().EndFocus();
+            cameraMover.isFocusing = false;
         }
 
-        gameObject.SetActive(false);
-        HideConfirmation();
+        StopAllCoroutines();
+
+        characterInfoPanel.SetActive(false);
+        backgroundCloseButton.gameObject.SetActive(false);
+        checkPanel.SetActive(false);
+
+        emoteAnchor.transform.parent.gameObject.SetActive(false);
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.SetUIInputState(false);
+        }
+
+        IsOpen = false;
+    }
+
+    private IEnumerator ActivateBackgroundButtonDelayed()
+    {
+        backgroundCloseButton.gameObject.SetActive(false);
+        yield return null;
+        backgroundCloseButton.gameObject.SetActive(true);
     }
 
     private void UpdateUI()
     {
-        characterNameText.text = targetCharacter.gameObject.name;
-        maxWaterText.text = $"¹°Åë Å©±â: {targetCharacter.maxWater}";
-        moveSpeedText.text = $"ÀÌµ¿ ¼Óµµ: {targetCharacter.moveSpeed}";
+        if (targetCharacter == null) return;
+
+        characterNameInput.text = targetCharacter.name;
+
+        if (upgradeWaterButton != null)
+        {
+            upgradeWaterButton.transform.parent.gameObject.SetActive(targetCharacter.canUseWater);
+        }
+    }
+
+    private void OnNameChanged(string newName)
+    {
+        if (targetCharacter != null)
+        {
+            Debug.Log($"ìºë¦­í„° ì´ë¦„ ë³€ê²½: '{targetCharacter.name}' -> '{newName}'");
+            // ìž…ë ¥ëœ ìµœì¢… í…ìŠ¤íŠ¸ë¡œ ìºë¦­í„°ì˜ ì´ë¦„ì„ ì¦‰ì‹œ ë³€ê²½í•©ë‹ˆë‹¤.
+            targetCharacter.name = newName;
+        }
     }
 
     public void OnUpgradeMaxWaterClicked()
     {
-        int cost = 1; // ¿¹½Ã ºñ¿ë
+        int cost = 0; // í…ŒìŠ¤íŠ¸ ë¹„ìš©
         if (SaveManager.Instance.nowPlayer.gold >= cost)
         {
-            string message = $"¹°Åë Å©±â¸¦ {targetCharacter.maxWater} -> {targetCharacter.maxWater + 3} \n\n(¼Ò¸ð Àç·á: {cost} °ñµå)";
+            string message = $"ë¬¼í†µ í¬ê¸°ë¥¼ {targetCharacter.maxWater} â†’ {targetCharacter.maxWater + 3} ë¡œ ì—…ê·¸ë ˆì´ë“œ í•˜ì‹œê² ìŠµë‹ˆê¹Œ?\n(ë¹„ìš©: {cost} ê³¨ë“œ)";
             ShowConfirmation(message, () => {
                 GameManager.Instance.SpendGold(cost);
                 targetCharacter.UpgradeMaxWater(3);
-                UpdateUI();
             });
         }
-        else 
-        {
-            Debug.LogError($"°ñµå ºÎÁ·! ÇöÀç °ñµå: {SaveManager.Instance.nowPlayer.gold}");
-        }
+        else { Debug.Log("ê³¨ë“œê°€ ë¶€ì¡±í•©ë‹ˆë‹¤."); }
     }
 
-    // ÀÌµ¿ ¼Óµµ ¾÷±×·¹ÀÌµå ÇÔ¼ö (OnUpgradeMoveSpeedClicked) ...
+    public void OnUpgradeMoveSpeedClicked()
+    {
+        int cost = 0; // í…ŒìŠ¤íŠ¸ ë¹„ìš©
+        float currentSpeed = targetCharacter.moveSpeed;
+        float upgradeAmount = 0.2f; // í•œë²ˆì— ì˜¤ë¥´ëŠ” ìˆ˜ì¹˜
+
+        if (SaveManager.Instance.nowPlayer.gold >= cost)
+        {
+            string message = $"ì´ë™ ì†ë„ë¥¼ {currentSpeed:F1} â†’ {currentSpeed + upgradeAmount:F1} ë¡œ ì—…ê·¸ë ˆì´ë“œ í•˜ì‹œê² ìŠµë‹ˆê¹Œ?\n(ë¹„ìš©: {cost} ê³¨ë“œ)";
+            ShowConfirmation(message, () => {
+                GameManager.Instance.SpendGold(cost);
+                targetCharacter.UpgradeMoveSpeed(upgradeAmount);
+            });
+        }
+        else { Debug.Log("ê³¨ë“œê°€ ë¶€ì¡±í•©ë‹ˆë‹¤."); }
+    }
+
+    public void OnUpgradeCarryCountClicked()
+    {
+        int cost = 0; // í…ŒìŠ¤íŠ¸ ë¹„ìš©
+        int currentCarry = targetCharacter.maxCarryCount;
+        int upgradeAmount = 1; // í•œë²ˆì— ì˜¤ë¥´ëŠ” ìˆ˜ì¹˜
+
+        if (SaveManager.Instance.nowPlayer.gold >= cost)
+        {
+            string message = $"ìš´ë°˜ ê°œìˆ˜ë¥¼ {currentCarry} â†’ {currentCarry + upgradeAmount} ë¡œ ì—…ê·¸ë ˆì´ë“œ í•˜ì‹œê² ìŠµë‹ˆê¹Œ?\n(ë¹„ìš©: {cost} ê³¨ë“œ)";
+            ShowConfirmation(message, () => {
+                GameManager.Instance.SpendGold(cost);
+                targetCharacter.UpgradeCarryCount(upgradeAmount);
+            });
+        }
+        else { Debug.Log("ê³¨ë“œê°€ ë¶€ì¡±í•©ë‹ˆë‹¤."); }
+    }
 
     private void ShowConfirmation(string message, System.Action onConfirm)
     {
-        confirmationText.text = message;
-        onConfirmAction = onConfirm;
-        confirmationPanel.SetActive(true);
+        confirmText.text = message;
+        pendingAction = onConfirm;
+        checkPanel.SetActive(true);
     }
 
     private void HideConfirmation()
     {
-        confirmationPanel.SetActive(false);
+        checkPanel.SetActive(false);
+    }
+
+    private void ConfirmYes()
+    {
+        pendingAction?.Invoke();
+        HideConfirmation();
     }
 }

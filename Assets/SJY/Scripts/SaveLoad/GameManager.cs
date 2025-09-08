@@ -10,6 +10,9 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
+    // UI 입력 상태
+    public bool IsUIInputActive { get; private set; }
+
     public PlayerInfo playerInfoUI;
 
     // 클릭시 수행할 작업 상태 => enum으로 리팩토링하면 좋을것같음
@@ -44,6 +47,12 @@ public class GameManager : MonoBehaviour
         isCropMode = false;
         // 크롭모드 종료 트리거 
         EventManager.Trigger(new EndCropModeEvent());
+    }
+
+    public void SetUIInputState(bool isActive)
+    {
+        IsUIInputActive = isActive;
+        Debug.Log($"UI Input State Changed: {isActive}");
     }
 
     private void Awake()
