@@ -28064,10 +28064,10 @@ MonoBehaviour:
   m_ChildAlignment: 1
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 450, y: 300}
+  m_CellSize: {x: 300, y: 250}
   m_Spacing: {x: 2, y: 2}
   m_Constraint: 1
-  m_ConstraintCount: 2
+  m_ConstraintCount: 3
 --- !u!114 &789335845
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86548,8 +86548,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   contentParent: {fileID: 789335843}
-  itemButtonPrefab: {fileID: 2244166494818973433, guid: c64075e59c00d3547b35298d416094c7, type: 3}
-  buildingObectPrefab: {fileID: 2244166494818973433, guid: df112698c91e54a4ba67489e3c27f658, type: 3}
+  itemButtonPrefab: {fileID: 966035429047511174, guid: 23273be20fe988c40b9d5ebac6a19d99, type: 3}
+  buildingObectPrefab: {fileID: 5707639304260526302, guid: a3c98803f55ff5446982356b396cf517, type: 3}
   itemDataList:
   - {fileID: 11400000, guid: a7d036b7457ccd0479fbdc97f7353e58, type: 2}
   - {fileID: 11400000, guid: ebe653f24db18974f8c03f6ab5d5d54a, type: 2}
