@@ -21,6 +21,7 @@ public class NPCController : MonoBehaviour
         transform.position = spawnPosition;
         minX = minXPos;
         maxX = maxXPos;
+
         StartCoroutine(NPCLifecycle());
     }
 
@@ -39,12 +40,12 @@ public class NPCController : MonoBehaviour
     private IEnumerator MoveTo(Vector3 target)
     {
         Vector3 currentPos = transform.position;
-
         List<Vector3> waypoints = GenerateRandomPath(currentPos, target);
 
         foreach (var point in waypoints)
         {
             yield return StartCoroutine(MoveAxis(point));
+
             Color randomColor = new Color(Random.value, Random.value, Random.value);
             sr.color = randomColor;
         }
@@ -56,41 +57,40 @@ public class NPCController : MonoBehaviour
     {
         List<Vector3> points = new List<Vector3>();
 
-        int waypointCount = Random.Range(4, 10);
-
+        int waypointCount = Random.Range(4, 8);
         Vector3 lastPos = start;
 
         for (int i = 0; i < waypointCount; i++)
         {
-            bool moveX = Random.value > 0.4f;
+            // 랜덤 좌표 생성
+            float randX = Random.Range(minX, maxX);
+            float randY = Random.Range(Mathf.Min(start.y, target.y), Mathf.Max(start.y, target.y));
 
-            if (moveX)
+            //X 먼저 갈지, Y 먼저 갈지 랜덤 결정
+            bool xFirst = Random.value > 0.5f;
+
+            if (xFirst)
             {
-                // X축 방향으로 target.x 범위 안에서 랜덤 이동
-                //float randX = Random.Range(Mathf.Min(lastPos.x, target.x), Mathf.Max(lastPos.x, target.x));
-                float randX = Random.Range(minX, maxX);
-                Debug.Log($"randX: {randX}, minX: {minX}, maxX: {maxX}");
-                points.Add(new Vector3(randX, lastPos.y, lastPos.z));
-                lastPos = points[points.Count - 1];
+                Vector3 pointX = new Vector3(randX, lastPos.y, lastPos.z);
+                Vector3 pointY = new Vector3(pointX.x, randY, pointX.z);
 
-                if (i == waypointCount - 1)
-                {
-                    points[i] = new Vector3(target.x, lastPos.y, lastPos.z);
-                }
+                points.Add(pointX);
+                points.Add(pointY);
+                lastPos = pointY;
             }
             else
             {
-                // Y축 방향으로 target.y 범위 안에서 랜덤 이동
-                float randY = Random.Range(Mathf.Min(lastPos.y, target.y), Mathf.Max(lastPos.y, target.y));
-                points.Add(new Vector3(lastPos.x, randY, lastPos.z));
-                lastPos = points[points.Count - 1];
+                Vector3 pointY = new Vector3(lastPos.x, randY, lastPos.z);
+                Vector3 pointX = new Vector3(randX, pointY.y, pointY.z);
 
-                if (i == waypointCount - 1)
-                {
-                    points[i] = new Vector3(lastPos.x, target.y, lastPos.z);
-                }
+                points.Add(pointY);
+                points.Add(pointX);
+                lastPos = pointX;
             }
         }
+
+        points.Add(new Vector3(target.x, lastPos.y, lastPos.z));
+        points.Add(new Vector3(target.x, target.y, lastPos.z));
 
         return points;
     }
