@@ -9,6 +9,7 @@ public class PlayerData
     public int gold;
     public int cropPoint;
     public int treePoint;
+    public int characterPoint;
     public List<int> CropCount;
     public List<int> FruitCount;
     public List<int> AnimalItemCount;
@@ -23,6 +24,7 @@ public class PlayerData
         gold = 10000;
         cropPoint = 10000;
         treePoint = 10000;
+        characterPoint = 10000;
 
         CropCount = new List<int>(new int[14]);       // 기본 길이 14, 값 0
         FruitCount = new List<int>(new int[4]);

@@ -224,6 +224,12 @@ public class GameManager : MonoBehaviour
         playerInfoUI.UpdateInfo();
     }
 
+    public void AddCharacterPoint(int value)
+    {
+        SaveManager.Instance.nowPlayer.characterPoint += value;
+        playerInfoUI.UpdateInfo();
+    }
+
     public void SpendGold(int value)
     {
         if (SaveManager.Instance.nowPlayer.gold - value < 0)
@@ -245,6 +251,14 @@ public class GameManager : MonoBehaviour
         if (SaveManager.Instance.nowPlayer.treePoint - value < 0)
             return;
         SaveManager.Instance.nowPlayer.treePoint -= value;
+        playerInfoUI.UpdateInfo();
+    }
+
+    public void SpendCharacterPoint(int value)
+    {
+        if (SaveManager.Instance.nowPlayer.characterPoint - value < 0)
+            return;
+        SaveManager.Instance.nowPlayer.characterPoint -= value;
         playerInfoUI.UpdateInfo();
     }
 
