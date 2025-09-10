@@ -85,6 +85,16 @@ public class SaveManager : MonoBehaviour
         Debug.Log("Save");
 
         SaveFileData saveFile = new SaveFileData();
+
+        // 캐릭터 데이터 저장 로직
+        nowPlayer.characterDataList.Clear();
+        var charactersToSave = FindObjectsOfType<CharacterController>();
+
+        foreach (var character in charactersToSave)
+        {
+            nowPlayer.characterDataList.Add((CharacterData)character.CaptureState());
+        }
+
         saveFile.playerData = nowPlayer;
         saveFile.kettleData = (KettleSaveData)KettleController.Instance.CaptureState();
 
@@ -142,6 +152,19 @@ public class SaveManager : MonoBehaviour
 
         if (saveFile.kettleData != null)
             KettleController.Instance.RestoreState(saveFile.kettleData);
+
+        // 캐릭터 데이터 로드
+        var charactersToLoad = FindObjectsOfType<CharacterController>(true);
+        foreach (var character in charactersToLoad)
+        {
+            CharacterData data = nowPlayer.characterDataList
+                .FirstOrDefault(d => d.characterID == character.GetUniqueID());
+
+            if (data != null)
+            {
+                character.RestoreState(data);
+            }
+        }
 
         // 동적 오브젝트 정리
         foreach (var obj in FindObjectsOfType<MonoBehaviour>().OfType<IDynamicSpawned>())

@@ -59,7 +59,7 @@ public class KettleController : MonoBehaviour, ISaveable
         }
         else
         {
-            Debug.Log("솥 : 휴식중 ");
+            //Debug.Log("솥 : 휴식중 ");
             currentSpriteIndex = 0;
             spriteChangeTimer = 0f;
 

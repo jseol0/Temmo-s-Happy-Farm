@@ -246,8 +246,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b58d8379839c904b9476653b6dfc53c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  controller: {fileID: 982014267}
-  slider: {fileID: 61621290}
 --- !u!114 &61621290
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1585,7 +1583,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectPrefabs:
-  - {fileID: 3812695437026711911, guid: aef751911e482c24996b31703f1bb63a, type: 3}
+  - {fileID: 6489768055508642794, guid: 88647c95f697ede469e4a05fe5ac4f20, type: 3}
   placementUI: {fileID: 1220707883}
   gridRenderer: {fileID: 1478490910}
   gridSize: 1
@@ -3688,6 +3686,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e65886b8742fcd48b9541ff4f2a7c21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  safeMinAlpha: 0.25
 --- !u!4 &982014268
 Transform:
   m_ObjectHideFlags: 0

@@ -10,6 +10,9 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
+    // UI 입력 상태
+    public bool IsUIInputActive { get; private set; }
+
     public PlayerInfo playerInfoUI;
 
     // 클릭시 수행할 작업 상태 => enum으로 리팩토링하면 좋을것같음
@@ -46,6 +49,12 @@ public class GameManager : MonoBehaviour
         EventManager.Trigger(new EndCropModeEvent());
     }
 
+    public void SetUIInputState(bool isActive)
+    {
+        IsUIInputActive = isActive;
+        Debug.Log($"UI Input State Changed: {isActive}");
+    }
+
     private void Awake()
     {
         if (Instance == null)
@@ -79,13 +88,21 @@ public class GameManager : MonoBehaviour
     private void Update()
     {
         // 삭제 테스트
+        //if (Input.GetKeyDown(KeyCode.D))
+        //{
+        //    StartDestroyBuildingMode();
+        //}
+        //if(Input.GetKeyDown(KeyCode.M))
+        //{
+        //    StartMoveBuildingMode();
+        //}
+        // 건물 갯수에 비례한 가격 체크
         if (Input.GetKeyDown(KeyCode.D))
         {
-            StartDestroyBuildingMode();
-        }
-        if (Input.GetKeyDown(KeyCode.M))
-        {
-            StartMoveBuildingMode();
+            int cur3x3Farm = BuildManager.Instance.FarmCount[2];
+            var farmData =  DataManager.Instance.GetBuildingData(BuildingType.Farm_3);
+            (int gold, int crop, int tree) = farmData.IncrementalPriceData.GetCost(cur3x3Farm);
+            Debug.Log($"현재 3x3 농장 갯수 : {cur3x3Farm} / 골드가격 : {gold}, 작물포인트 : {crop}, 나무포인트 : {tree}");
         }
 
         if (Input.GetKeyDown(KeyCode.Mouse0))
@@ -143,7 +160,10 @@ public class GameManager : MonoBehaviour
 
 
             else
-                BuildManager.Instance.Build();
+            {
+                if (BuildManager.Instance.Build(out var data) != null)
+                    OnBuild(data);
+            }
         }
 
         //if (Input.GetKeyDown(KeyCode.Mouse1) && isCropMode)
@@ -160,6 +180,15 @@ public class GameManager : MonoBehaviour
             BuildManager.Instance.CancelPreview();
             IsMovePreviewEnabled = false;
         }
+    }
+
+    /// <summary>
+    /// 건물을 짓기 시작했을 때, 재화 소모 처리
+    /// </summary>
+    /// <param name="data"></param>
+    private void OnBuild(BuildingData data)
+    {
+
     }
 
     public void Save()
