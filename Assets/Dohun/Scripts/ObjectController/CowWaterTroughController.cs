@@ -41,7 +41,7 @@ public class CowWaterTroughController : BuildingEntity
         cowData = DataManager.Instance.GetAnimalData(AnimalType.Cow);
         remainingWater = 10;
         //sr.sprite = sprites[0];
-        BuildManager.Instance.AddBuildingList(this.gameObject);
+        //BuildManager.Instance.AddBuildingList(this.gameObject);
     }
 
     /// <summary>

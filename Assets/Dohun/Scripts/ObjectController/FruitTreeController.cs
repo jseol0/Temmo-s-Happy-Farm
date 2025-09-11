@@ -48,6 +48,7 @@ public class FruitTreeController : BuildingEntity
         base.Awake();
 
         anim = TreeAnimationObj.GetComponent<Animator>();
+        barObject.SetBar(false);
     }
 
     protected override void Start()

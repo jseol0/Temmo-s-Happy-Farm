@@ -161,7 +161,7 @@ public class BuildManager : MonoBehaviour
         return data;
     }
 
-    private bool TryAddBuildingToList<T>(GameObject go, List<T> list) where T : Component
+    private bool TryAddBuildingToList<T>(GameObject go, List<T> list) where T : BuildingEntity
     {
         if (go.TryGetComponent<T>(out var comp))
         {
@@ -176,12 +176,14 @@ public class BuildManager : MonoBehaviour
                 }
             }
             if (!list.Contains(comp)) list.Add(comp);
+
+            UpdateBuildingCost(comp.buildingData);
             return true;
         }
         return false;
     }
 
-    private bool TryRemoveBuildingFromList<T>(GameObject go, List<T> list) where T : Component
+    private bool TryRemoveBuildingFromList<T>(GameObject go, List<T> list) where T : BuildingEntity
     {
         if (go.TryGetComponent<T>(out var comp))
         {
@@ -195,7 +197,10 @@ public class BuildManager : MonoBehaviour
                     FarmCount[farmSizeIndex]--;
                 }
             }
-            return list.Remove(comp);
+            list.Remove(comp);
+
+            UpdateBuildingCost(comp.buildingData);
+            return true;
         }
         return false;
     }
@@ -273,5 +278,59 @@ public class BuildManager : MonoBehaviour
     public BuildingDestructionMarker GetDestructionMarker()
     {
         return PoolManager.Instance.Get(destructionMarker).GetComponent<BuildingDestructionMarker>();
+    }
+
+    public (int gold, int crop, int tree) GetCostByCurrentNumber(BuildingData buildingData)
+    {
+        if (buildingData.IncrementalPriceData == null) return (0, 0, 0);
+
+        int index = 0;
+
+        switch (buildingData.type)
+        {
+            case BuildingType.Farm_1:
+                break;
+            case BuildingType.Farm_2:
+                break;
+            case BuildingType.Farm_3:
+                index = FarmCount[2];
+                break;
+            case BuildingType.Farm_4:
+                break;
+        }
+
+        return buildingData.IncrementalPriceData.GetCost(index);
+    }
+
+    public void UpdateBuildingCost(BuildingData buildingData)
+    {
+        (int gold, int crop, int tree) = GetCostByCurrentNumber (buildingData);
+
+        buildingData.Cost[0] = gold;
+        buildingData.Cost[1] = crop;
+        buildingData.Cost[2] = tree;
+
+        EventManager.Trigger(new BuildingCountChanged(buildingData));
+    }
+
+    public int GetCurrentBuildingNumber(BuildingData buildingData)
+    {
+        switch (buildingData.type)
+        {
+            case BuildingType.Farm_1:
+                return FarmCount[0];
+            case BuildingType.Farm_2:
+                return FarmCount[1];
+            case BuildingType.Farm_3:
+                return FarmCount[2];
+            case BuildingType.Farm_4:
+                return FarmCount[3];
+            case BuildingType.CowWaterTrough:
+                return CowBuildingCount;
+            case BuildingType.ChickenCoop:
+                return ChickenBuildingCount;
+            default:
+                return 0;
+        }
     }
 }

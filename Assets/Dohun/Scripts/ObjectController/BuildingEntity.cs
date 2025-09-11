@@ -165,14 +165,17 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
             SetUniqueID(Guid.NewGuid().ToString());
             Debug.Log($"{name} 오브젝트의 Unique ID는 {UniqueID}입니다");
         }
+        if (BuildManager.Instance != null) BuildManager.Instance.AddBuildingList(gameObject);
+        else StartCoroutine(RegisterNextFrame());
+
+        
+
     }
 
     protected virtual void Start()
     {
         objectName = buildingData.name;
         description = buildingData.DescriptionString;
-        if (BuildManager.Instance != null) BuildManager.Instance.AddBuildingList(gameObject);
-        else StartCoroutine(RegisterNextFrame());
     }
 
     protected virtual void OnDestroy()
@@ -302,4 +305,6 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
     {
         PrefabName = name;
     }
+
+
 }

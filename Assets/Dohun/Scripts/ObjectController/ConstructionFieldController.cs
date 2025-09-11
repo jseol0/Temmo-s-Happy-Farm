@@ -11,6 +11,7 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
     private float buildTime;
     private float buildPercent;
     private GameObject buildingPrefab;
+    private BuildingEntity buildingScript;
     BuildingType buildingType;
 
     private bool isForMove;
@@ -46,7 +47,7 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
         // 건설 완료시
         if(buildTimer > buildTime)
         {
-            Build();
+            CompleteBuild();
         }
     }
 
@@ -61,13 +62,17 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
     }
 #endif
 
-    private void Build()
+    private void InitialBuildAndDeactivate()
     {
         GameObject building = Instantiate(buildingPrefab, transform.position, Quaternion.identity);
-        var buildingScript = building.GetComponent<BuildingEntity>();
-
+        buildingScript = building.GetComponent<BuildingEntity>();
         buildingScript.SetUp(transform.position);
+        building.SetActive(false);
+    }
 
+    private void CompleteBuild()
+    {
+        buildingScript.gameObject.SetActive(true);
         Debug.Log("건설 완료");
         isBuilding = false;
         gameObject.SetActive(false);
@@ -115,6 +120,9 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
         Debug.Log("건설 시작");
         isBuilding = true;
         barObject.gameObject.SetActive(true);
+
+        if(!isForMove)
+            InitialBuildAndDeactivate();
     }
 
     public void SetConstructionFieldForMove(BuildingType type, Vector3 pos)

@@ -120,6 +120,7 @@ public class FarmController : BuildingEntity
     protected override void Awake()
     {
         base.Awake();
+        barObject.SetBar(false);
     }
 
     protected override void Start()

@@ -83,7 +83,7 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             case DataType.BuildingData:
                 if (CanPurchase(baseData))
                 {
-                    Purchase();
+                    //Purchase(); 실제 건물 건설하면 구입하는걸로 변경
                     var buildingData = baseData as BuildingData;
                     BuildManager.Instance.SetPreview(buildingData.type);
                 }
@@ -127,7 +127,7 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     private bool CanPurchase(BaseData data)
     {
         var player = SaveManager.Instance.nowPlayer;
-
+        
         if (data.Cost[0] > 0 && player.gold < data.Cost[0])
             return false;
         if (data.Cost[1] > 0 && player.cropPoint < data.Cost[1])
@@ -159,4 +159,5 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     {
         return BuildManager.Instance.TryAddAnimal(baseData);
     }
+
 }

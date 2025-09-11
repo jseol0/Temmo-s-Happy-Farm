@@ -188,7 +188,21 @@ public class GameManager : MonoBehaviour
     /// <param name="data"></param>
     private void OnBuild(BuildingData data)
     {
+        if (data.IncrementalPriceData == null)
+        {
+            SpendGold((int)data.Cost[0]);
+            SpendCropPoint((int)data.Cost[1]);
+            SpendTreePoint((int)data.Cost[2]);
+        }
+        else
+        {
+            int buildingCount = BuildManager.Instance.GetCurrentBuildingNumber(data);
+            (int gold, int crop, int tree) = data.IncrementalPriceData.GetCost(buildingCount - 1);
 
+            SpendGold(gold);
+            SpendCropPoint(crop);
+            SpendTreePoint(tree);
+        }
     }
 
     public void Save()
