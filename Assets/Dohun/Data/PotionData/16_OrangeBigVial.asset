@@ -27,7 +27,7 @@ MonoBehaviour:
   Prefab: {fileID: 0}
   type: 16
   TimeToMakeForSeconds: 1050
-  PriceGold: 585
+  PriceGold: 630
   CropNames:
   - Rice
   - Orange

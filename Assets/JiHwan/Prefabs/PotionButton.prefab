@@ -2852,6 +2852,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9132673143553959992}
+  - component: {fileID: 7329872246835488027}
   m_Layer: 5
   m_Name: CreateToggle
   m_TagString: Untagged
@@ -2880,6 +2881,22 @@ RectTransform:
   m_AnchoredPosition: {x: 344.99997, y: 35}
   m_SizeDelta: {x: 170, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7329872246835488027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6644171203677016870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afcabafc919452946bd5b63ed9ee4092, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  handle: {fileID: 4495968441411927885}
+  fill: {fileID: 8272368362722615793}
+  slideDuration: 0.2
+  isOn: 0
 --- !u!1 &6817220615461501427
 GameObject:
   m_ObjectHideFlags: 0
