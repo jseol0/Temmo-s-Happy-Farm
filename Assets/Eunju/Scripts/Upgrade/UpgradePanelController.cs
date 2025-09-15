@@ -171,9 +171,9 @@ public class UpgradePanelController : MonoBehaviour
 
     public void OnUpgradeMoveSpeedClicked()
     {
-        int cost = 0; // 테스트 비용
+        int cost = 0;
         float currentSpeed = targetCharacter.moveSpeed;
-        float upgradeAmount = 0.2f; // 한번에 오르는 수치
+        float upgradeAmount = 0.2f;
 
         if (SaveManager.Instance.nowPlayer.gold >= cost)
         {
@@ -188,9 +188,9 @@ public class UpgradePanelController : MonoBehaviour
 
     public void OnUpgradeCarryCountClicked()
     {
-        int cost = 10; // 테스트 비용
+        int cost = 10;
         int currentCarry = targetCharacter.maxCarryCount;
-        int upgradeAmount = 1; // 한번에 오르는 수치
+        int upgradeAmount = 1;
 
         if (SaveManager.Instance.nowPlayer.gold >= cost)
         {

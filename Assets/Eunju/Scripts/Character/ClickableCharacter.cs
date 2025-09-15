@@ -17,7 +17,8 @@ public class ClickableCharacter : MonoBehaviour
     {
         characterController = GetComponent<CharacterController>();
     }
-    private void OnMouseDown()
+
+    public void HandleClick()
     {
         Debug.Log($"{name} 클릭됨");
 
