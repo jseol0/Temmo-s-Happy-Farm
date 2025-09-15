@@ -21392,8 +21392,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1599131c4341d6844aaf8dddc41883cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  StartingWell: {fileID: 0}
-  StartingStorage: {fileID: 0}
+  StartingWell: {fileID: 16869383217705016}
+  StartingStorage: {fileID: 586486106246897827}
 --- !u!4 &503779315
 Transform:
   m_ObjectHideFlags: 0
@@ -21817,6 +21817,7 @@ MonoBehaviour:
   farmPostition: {x: 0, y: -9.84, z: -10}
   isFocusing: 0
   followSmoothSpeed: 0.125
+  mapBoundaryTilemap: {fileID: 1037179941}
   lockXToZero: 1
   minY: -50
   maxY: 30
@@ -96850,7 +96851,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1559993789
 MonoBehaviour:
   m_ObjectHideFlags: 0

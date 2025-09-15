@@ -1,6 +1,7 @@
 using DG.Tweening;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class CameraMover : MonoBehaviour
 {
@@ -20,10 +21,29 @@ public class CameraMover : MonoBehaviour
     public bool isFocusing = false;
     public float followSmoothSpeed = 0.125f;
 
+    private Camera cam;
+    public Tilemap mapBoundaryTilemap;
+    private float worldMinX, worldMaxX, worldMinY, worldMaxY; // 타일맵 경계값
+
     /** 2025 08 17 추가 사항 **/
     [SerializeField] private bool lockXToZero = true;
     [SerializeField] private float minY = -50f; // 원하는 최소 Y
     [SerializeField] private float maxY = 30f;  // Y는 30까지 허용 (31 이상 불가)
+
+    void Awake()
+    {
+        cam = GetComponent<Camera>();
+
+        if (mapBoundaryTilemap != null)
+        {
+            worldMinX = mapBoundaryTilemap.localBounds.min.x;
+            worldMaxX = mapBoundaryTilemap.localBounds.max.x;
+            worldMinY = mapBoundaryTilemap.localBounds.min.y;
+            worldMaxY = mapBoundaryTilemap.localBounds.max.y;
+
+            Debug.Log($"[카메라 경계 자동 계산 완료] X({worldMinX} ~ {worldMaxX}), Y({worldMinY} ~ {worldMaxY})");
+        }
+    }
 
     void Update()
     {
@@ -195,6 +215,19 @@ public class CameraMover : MonoBehaviour
         while (isFocusing && focusTarget != null)
         {
             Vector3 targetPos = new Vector3(focusTarget.position.x, focusTarget.position.y, transform.position.z);
+
+            if (mapBoundaryTilemap != null)
+            {
+                float camHalfHeight = cam.orthographicSize;
+                float camHalfWidth = camHalfHeight * cam.aspect;
+
+                if ((worldMaxX - worldMinX) < (camHalfWidth * 2)) { targetPos.x = (worldMaxX + worldMinX) / 2; }
+                else { targetPos.x = Mathf.Clamp(targetPos.x, worldMinX + camHalfWidth, worldMaxX - camHalfWidth); }
+
+                if ((worldMaxY - worldMinY) < (camHalfHeight * 2)) { targetPos.y = (worldMaxY + worldMinY) / 2; }
+                else { targetPos.y = Mathf.Clamp(targetPos.y, worldMinY + camHalfHeight, worldMaxY - camHalfHeight); }
+            }
+
             transform.position = Vector3.Lerp(transform.position, targetPos, followSmoothSpeed);
             yield return null;
         }
