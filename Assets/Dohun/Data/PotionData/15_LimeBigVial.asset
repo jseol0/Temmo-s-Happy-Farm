@@ -27,7 +27,7 @@ MonoBehaviour:
   Prefab: {fileID: 0}
   type: 15
   TimeToMakeForSeconds: 900
-  PriceGold: 630
+  PriceGold: 585
   CropNames:
   - NapaCabbage
   - Egg

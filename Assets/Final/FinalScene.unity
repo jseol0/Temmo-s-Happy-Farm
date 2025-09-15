@@ -17646,12 +17646,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 415303651}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.49, y: -54.2, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -26.66614, y: -13.085834, z: -0.35630393}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 652608364}
+  m_Father: {fileID: 1194284830}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &415303653
 MonoBehaviour:
@@ -17667,9 +17667,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   npcPrefab: {fileID: 4530223548192609952, guid: 323f7c3638b62b2428b26791cb4fd7e5, type: 3}
   spawnPoint: {fileID: 415303652}
-  vendingPoint: {fileID: 1508065690}
+  vendingPoint: {fileID: 1222966938}
   minX: {fileID: 546013384}
   maxX: {fileID: 739739914}
+  minSpawn: 3
+  maxSpawn: 6
 --- !u!1 &415423793
 GameObject:
   m_ObjectHideFlags: 0
@@ -21009,7 +21011,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 546013384}
-  - component: {fileID: 546013385}
   m_Layer: 0
   m_Name: minXPos
   m_TagString: Untagged
@@ -21025,30 +21026,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 546013383}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -16, y: -54.2, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -29.17614, y: -13.085834, z: -0.35630393}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 652608364}
+  m_Father: {fileID: 1194284830}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &546013385
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 546013383}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 640a2a3fa56e65941bd49181706c9149, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  npcPrefab: {fileID: 4530223548192609952, guid: 323f7c3638b62b2428b26791cb4fd7e5, type: 3}
-  spawnPoint: {fileID: 546013384}
-  vendingPoint: {fileID: 1508065690}
-  minX: {fileID: 0}
-  maxX: {fileID: 0}
 --- !u!1 &549578320
 GameObject:
   m_ObjectHideFlags: 0
@@ -25887,9 +25871,6 @@ Transform:
   - {fileID: 1181309409}
   - {fileID: 593416954}
   - {fileID: 1829177711}
-  - {fileID: 415303652}
-  - {fileID: 546013384}
-  - {fileID: 739739914}
   m_Father: {fileID: 1194284830}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &653786205
@@ -27203,7 +27184,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 739739914}
-  - component: {fileID: 739739915}
   m_Layer: 0
   m_Name: maxXPos
   m_TagString: Untagged
@@ -27219,30 +27199,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 739739913}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -11, y: -54.2, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -24.17614, y: -13.085834, z: -0.35630393}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 652608364}
+  m_Father: {fileID: 1194284830}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &739739915
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 739739913}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 640a2a3fa56e65941bd49181706c9149, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  npcPrefab: {fileID: 4530223548192609952, guid: 323f7c3638b62b2428b26791cb4fd7e5, type: 3}
-  spawnPoint: {fileID: 739739914}
-  vendingPoint: {fileID: 1508065690}
-  minX: {fileID: 546013384}
-  maxX: {fileID: 739739914}
 --- !u!1 &742154559
 GameObject:
   m_ObjectHideFlags: 0
@@ -78783,6 +78746,10 @@ Transform:
   - {fileID: 1215953967}
   - {fileID: 1744746273}
   - {fileID: 47378344}
+  - {fileID: 415303652}
+  - {fileID: 546013384}
+  - {fileID: 739739914}
+  - {fileID: 1222966938}
   - {fileID: 652608364}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -80176,6 +80143,37 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &1222966937
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1222966938}
+  m_Layer: 0
+  m_Name: TargetPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1222966938
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1222966937}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -26.76614, y: -4.595833, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1194284830}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1224339478
 GameObject:
   m_ObjectHideFlags: 0
@@ -93528,6 +93526,9 @@ MonoBehaviour:
     FruitCount: 
     AnimalItemCount: 
     PotionCount: 
+    PotionCost: 0a0000000f000000170000001d00000023000000270000002e000000330000003b000000410000005a000000b40000000e01000059010000b30100004902000076020000b202000096030000260400009204000054060000
+    CreatePotion: 00000000000000000000000000000000000000000000
+    SalePotion: 00000000000000000000000000000000000000000000
     UnlockedCrops: 0100000000000000000000000000
     UnlockedFruits: 00000000
     achievementProgresses: []
