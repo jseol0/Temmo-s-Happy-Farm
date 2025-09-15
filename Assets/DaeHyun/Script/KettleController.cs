@@ -2,6 +2,7 @@
 using System.Collections;
 using System;
 using DG.Tweening;
+using UnityEngine.UI;
 
 
 public class KettleController : MonoBehaviour, ISaveable
@@ -12,6 +13,7 @@ public class KettleController : MonoBehaviour, ISaveable
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Sprite[] makingSprites; // 반복할 4개 스프라이트
     [SerializeField] private Sprite idleSprite;      // 기본 스프라이트
+    [SerializeField] private Slider slider;
 
     public bool isMaking = false;
     private float currentTime = 0f;
@@ -57,7 +59,7 @@ public class KettleController : MonoBehaviour, ISaveable
         }
         else
         {
-            Debug.Log("솥 : 휴식중 ");
+            //Debug.Log("솥 : 휴식중 ");
             currentSpriteIndex = 0;
             spriteChangeTimer = 0f;
 
@@ -82,6 +84,14 @@ public class KettleController : MonoBehaviour, ISaveable
         targetTime = potionData.TimeToMakeForSeconds;
         currentTime = 0f;
         isMaking = true;
+
+        if (slider != null)
+        {
+            slider.gameObject.SetActive(true); // 보이게 만들기
+            slider.minValue = 0f;
+            slider.maxValue = targetTime;
+            slider.value = 0f;
+        }
         StartCoroutine(MakePotionCoroutine());
     }
 
@@ -92,6 +102,9 @@ public class KettleController : MonoBehaviour, ISaveable
             yield return new WaitForSeconds(1f);
             currentTime += 1f;
             // 필요시 UI에 진행 상황 표시
+            if (slider != null)
+                slider.value = currentTime;
+
             Debug.Log("진행시간" + currentTime);
         }
         CompletePotion();
@@ -102,6 +115,9 @@ public class KettleController : MonoBehaviour, ISaveable
         isMaking = false;
         SaveManager.Instance.nowPlayer.AddPotion(potionIndex);
         Debug.Log("포션 제작 완료!");
+
+        if (slider != null)
+            slider.gameObject.SetActive(false);
 
         ShowPotionEffect();
     }

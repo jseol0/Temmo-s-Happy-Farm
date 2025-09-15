@@ -17,10 +17,6 @@ public class ChickenController : AnimalController
     private AnimalData data;
     public AnimalItemData EggData; // private로 하고 데이터매니저를 통해서 Egg 가져올것
 
-    private void Start()
-    {
-    }
-
     protected override void Update()
     {
         if (state == ChickenState.None) return;
@@ -69,6 +65,7 @@ public class ChickenController : AnimalController
         anim.runtimeAnimatorController = chickenAOC;
 
         state = ChickenState.Chicken;
+        isAdult = true;
         Debug.Log($"{name} : 성장 완료");
     }
 

@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 7128311136327121683}
   - component: {fileID: 7139592332110500532}
   - component: {fileID: -3318500103807097044}
-  m_Layer: 0
+  - component: {fileID: 4054641870855052248}
+  m_Layer: 11
   m_Name: Cow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -77,7 +78,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 7
   m_Sprite: {fileID: -4717620426641519026, guid: c240d5bc63981b048aa2688ce7c90896, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -123,5 +124,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0e93521c45ed9b469dd3247847c47c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  baseTimeToWaitAnim: 1
+  distibutionTimeToWaitAnim: 0.5
+  WaitAnimNums: 2
+  heartAnimDuration: 2
+  heartAnimCooltime: 1
   adultCowAOC: {fileID: 22100000, guid: e00b95195fb99954d865c20b04ca5d33, type: 2}
-  milkData: {fileID: 11400000, guid: a239afe7790d3fc4dbb7e14595e6139c, type: 2}
+  milkData: {fileID: 0}
+--- !u!58 &4054641870855052248
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4437917053594051772}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 1.5
