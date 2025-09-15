@@ -20,6 +20,8 @@ public class PotionButton : ItemButton
 
     private void Update()
     {
+        ToggleSwitch();
+
         if (createToggle.isOn)
         {
             if (potionData == null)
@@ -99,6 +101,9 @@ public class PotionButton : ItemButton
                     ingredients[i].gameObject.SetActive(false);
                 }
             }
+
+            if (SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] && !createToggle.isOn)
+                createToggle.Toggle();
         }
         else
         {
@@ -147,5 +152,13 @@ public class PotionButton : ItemButton
                 SaveManager.Instance.nowPlayer.SpendAnimalItem(potionData.RequiredCrops[i].index, potionData.UseCropCounts[i]);
             }
         }
+    }
+
+    private void ToggleSwitch()
+    {
+        if (SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] && !createToggle.isOn)
+            SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] = false;
+        else if (!SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] && createToggle.isOn)
+            SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] = true;
     }
 }
