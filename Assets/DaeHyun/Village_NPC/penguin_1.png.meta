@@ -285,6 +285,45 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -1709,7 +1748,71 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      penguin_1_0: -8877154134227633732
+      penguin_1_1: -5089342585073023901
+      penguin_1_10: 4203420881958912478
+      penguin_1_11: -5891581667637737567
+      penguin_1_12: -6396947449171925289
+      penguin_1_13: 3583829903526174403
+      penguin_1_14: -1213568718215232967
+      penguin_1_15: -5770493893591739281
+      penguin_1_16: -5525640569194114631
+      penguin_1_17: 8262009584618148711
+      penguin_1_18: 981889035659057141
+      penguin_1_19: -5328897937156361366
+      penguin_1_2: -2373754895885933210
+      penguin_1_20: -5785146169591200366
+      penguin_1_21: 7582835219874376226
+      penguin_1_22: 3611731325226369912
+      penguin_1_23: -3025631575137997897
+      penguin_1_24: -615489261885862655
+      penguin_1_25: 5478704829939572142
+      penguin_1_26: 2705943158256307382
+      penguin_1_27: -5025334143264570295
+      penguin_1_28: 154560204783148031
+      penguin_1_29: -125676557350351648
+      penguin_1_3: 1271686070235581983
+      penguin_1_30: -1997814141030854444
+      penguin_1_31: 4486496522268670766
+      penguin_1_32: 6827524538438855879
+      penguin_1_33: -4007400099266713196
+      penguin_1_34: -7273859084342441617
+      penguin_1_35: 5109978310133979143
+      penguin_1_36: 3758829714746153351
+      penguin_1_37: -5166913973130789392
+      penguin_1_38: 5243730502761144570
+      penguin_1_39: 7767778816816885348
+      penguin_1_4: -5534265303781797318
+      penguin_1_40: 1912070437197061331
+      penguin_1_41: 3504695563456443788
+      penguin_1_42: -634929191728386605
+      penguin_1_43: 1998362561433639010
+      penguin_1_44: -9187160137077697435
+      penguin_1_45: -5921669591167498577
+      penguin_1_46: 7775196950679197054
+      penguin_1_47: 6626915567613118304
+      penguin_1_48: -5095486037156099257
+      penguin_1_49: -5424187284681121586
+      penguin_1_5: 3455553178095314325
+      penguin_1_50: 2235737421387177804
+      penguin_1_51: -2158580338174639509
+      penguin_1_52: 635973183699430834
+      penguin_1_53: 8926182111105300968
+      penguin_1_54: -8407227925823715647
+      penguin_1_55: 5541605938554878636
+      penguin_1_56: -1538730216722218292
+      penguin_1_57: 4789972341624468904
+      penguin_1_58: -60962589559464269
+      penguin_1_59: -3145424608092373047
+      penguin_1_6: -793216380168031070
+      penguin_1_60: 486058166443286249
+      penguin_1_61: 3961150366943261479
+      penguin_1_62: 7329387277683691647
+      penguin_1_63: -710237762824781927
+      penguin_1_7: -1725459311115302080
+      penguin_1_8: -1222502137601996568
+      penguin_1_9: 3193888704814336847
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

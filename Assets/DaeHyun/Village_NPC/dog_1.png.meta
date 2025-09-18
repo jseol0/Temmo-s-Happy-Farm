@@ -285,6 +285,45 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -1709,7 +1748,71 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      dog_1_0: -8822964745596161490
+      dog_1_1: 7344659274553346034
+      dog_1_10: 44185946523065229
+      dog_1_11: -2048827523447971665
+      dog_1_12: 8531835754009180679
+      dog_1_13: 690380811361054711
+      dog_1_14: 3892434163456347278
+      dog_1_15: -2306577704922078487
+      dog_1_16: 853494483008539140
+      dog_1_17: -2111627939188094808
+      dog_1_18: 4870918468608438130
+      dog_1_19: -532162433305845211
+      dog_1_2: 4012464663506218954
+      dog_1_20: -7573129980734677097
+      dog_1_21: 8732541016316423750
+      dog_1_22: -4740483774537809980
+      dog_1_23: -4580825126585807340
+      dog_1_24: -6292666961593970897
+      dog_1_25: -6458805002133611241
+      dog_1_26: -2548820551496251452
+      dog_1_27: -7163588916483967292
+      dog_1_28: -8156805055952218024
+      dog_1_29: -6978071214050027967
+      dog_1_3: -4580975539929579683
+      dog_1_30: -7537999328059393823
+      dog_1_31: -475180837711489982
+      dog_1_32: 6959006466487255465
+      dog_1_33: 7444902898430028007
+      dog_1_34: 6945597066666455223
+      dog_1_35: -6020383189997931284
+      dog_1_36: -5653823094697416236
+      dog_1_37: -9086993333555050073
+      dog_1_38: -7803769563206319621
+      dog_1_39: 1396593533608734600
+      dog_1_4: 1304906387726826887
+      dog_1_40: 5902200200890838221
+      dog_1_41: -2436417209635008487
+      dog_1_42: 8851807981907373125
+      dog_1_43: 6102011193172011680
+      dog_1_44: -8972087955339397458
+      dog_1_45: 3441231445357133237
+      dog_1_46: 7557184458988352060
+      dog_1_47: 7405663193675344826
+      dog_1_48: 3911619879383936134
+      dog_1_49: 1497791197866925878
+      dog_1_5: -1424219314953613090
+      dog_1_50: 3640495969324198684
+      dog_1_51: 2046040919132990620
+      dog_1_52: -6173512340631332449
+      dog_1_53: 4655079150485885876
+      dog_1_54: -2540875215467509679
+      dog_1_55: -887448460778101057
+      dog_1_56: 1866249154915791399
+      dog_1_57: 5751617179713684922
+      dog_1_58: 7955951592965175590
+      dog_1_59: 1714479688634091731
+      dog_1_6: -804048438504138782
+      dog_1_60: -7418672155910377961
+      dog_1_61: 6528799074239787960
+      dog_1_62: 4213594876251174459
+      dog_1_63: 958934784696446832
+      dog_1_7: -8312443754975706761
+      dog_1_8: 3215257896197394071
+      dog_1_9: -5245200360909235531
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
