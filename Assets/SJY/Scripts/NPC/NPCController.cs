@@ -9,6 +9,9 @@ public class NPCController : MonoBehaviour
     private Vector3 targetPosition;
     private float minX, maxX;
 
+    //추후에 애니메이션 추가
+    //private Animator anim;
+
     //테스트용 색변경
     private SpriteRenderer sr;
 
@@ -30,6 +33,7 @@ public class NPCController : MonoBehaviour
         yield return StartCoroutine(MoveTo(targetPosition));
 
         // 잠깐 멈춰서 물약 구매
+        PurchasePotion();
         yield return new WaitForSeconds(2f);
 
         yield return StartCoroutine(MoveTo(spawnPosition));
@@ -57,7 +61,7 @@ public class NPCController : MonoBehaviour
     {
         List<Vector3> points = new List<Vector3>();
 
-        int waypointCount = Random.Range(4, 8);
+        int waypointCount = Random.Range(3, 6);
         Vector3 lastPos = start;
 
         for (int i = 0; i < waypointCount; i++)
@@ -101,6 +105,54 @@ public class NPCController : MonoBehaviour
         {
             transform.position = Vector3.MoveTowards(transform.position, target, moveSpeed * Time.deltaTime);
             yield return null;
+        }
+    }
+
+    private void PurchasePotion()
+    {
+        List<int> PotionList = new List<int>();
+        int potionIndex;
+
+        for (int i = 0; i < 22; i++)
+        {
+            if (SaveManager.Instance.nowPlayer.PotionCount[i] != 0)
+            {
+                PotionList.Add(i);
+            }
+        }
+
+        if (PotionList.Count == 0)
+        {
+            return;
+        }
+        else
+        {
+            int index = Random.Range(0, PotionList.Count);
+            potionIndex = PotionList[index];
+
+            int count = SaveManager.Instance.nowPlayer.PotionCount[potionIndex];
+            if (count > 0)
+            {
+                int purchaseCount = Random.Range(1, count + 1);
+                // count를 랜덤으로 구매
+                SaveManager.Instance.nowPlayer.SpendPotion(potionIndex, purchaseCount);
+                GameManager.Instance.AddGold(SaveManager.Instance.nowPlayer.PotionCost[potionIndex] * purchaseCount);
+                // 캐릭터 포인트
+                TryGetCharacterPoint();
+            }
+        }
+    }
+
+    private void TryGetCharacterPoint()
+    {
+        int chance = Random.Range(1, 101);
+        if (chance <= 20) // 20%
+        {
+            int value = 1;  // 얻을 포인트       얻을 포인트도 랜덤으로?
+            GameManager.Instance.AddCharacterPoint(value);
+            Debug.Log($"포션 판매로 {value} 캐릭터 포인트 획득");
+
+            //여기서 NPC 머리위로 포인트 획득 이펙트 띄우기
         }
     }
 }
