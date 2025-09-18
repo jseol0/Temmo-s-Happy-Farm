@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using DG.Tweening.Core.Easing;
 
 #region Achievement Data
 
@@ -8,6 +7,7 @@ using DG.Tweening.Core.Easing;
 [System.Serializable]
 public class AchievementProgress
 {
+    public AchievementType type; // 업적 타입 (작물, 과일)
     public string achievementName;
     public string achievementDescription;
     public int actionCount;
@@ -36,7 +36,10 @@ public class AchievementManager : MonoBehaviour
 
     public List<AchievementDefinition> achievementDefinitions = new List<AchievementDefinition>(); // 업적 정의 리스트
     public List<AchievementProgress> achievementProgresses = new List<AchievementProgress>(); // 플레이어 진행 데이터 리스트
+    public List<AchievementProgress> fruitAchievements = new List<AchievementProgress>();
+    public List<AchievementProgress> cropAchievements = new List<AchievementProgress>();
     public event System.Action<string> OnAchievementChanged; // 업적 변경 이벤트
+    public event System.Action OnAchievementClaimed; // 업적 보상 수령 이벤트
 
     private void Awake()
     {
@@ -61,15 +64,17 @@ public class AchievementManager : MonoBehaviour
         foreach (var def in AchievementManager.Instance.achievementDefinitions)
         {
             AchievementProgress saved = SaveManager.Instance.nowPlayer.achievementProgresses.Find(p => p.achievementName == def.achievementName);
+            AchievementProgress progress;
             if (saved != null)
             {
-                AchievementManager.Instance.achievementProgresses.Add(saved);
+                progress = saved;
             }
             else
             {
                 // 저장 데이터에 없으면 새로 생성
-                AchievementManager.Instance.achievementProgresses.Add(new AchievementProgress
+                progress = new AchievementProgress
                 {
+                    type = def.type,
                     achievementName = def.achievementName,
                     achievementDescription = def.achievementDescription,
                     actionCount = 0,
@@ -79,8 +84,16 @@ public class AchievementManager : MonoBehaviour
                     rewardType = def.rewardType,
                     rewardValue = def.rewardValue
 
-                });
+                };
             }
+            
+            if (progress.type == AchievementType.Crop)
+                cropAchievements.Add(progress);
+            else if (progress.type == AchievementType.Fruit)
+                fruitAchievements.Add(progress);
+    
+            // 기존 통합 리스트에도 추가 (저장 위해 유지)
+            achievementProgresses.Add(progress);
         }
     }
 
@@ -156,6 +169,7 @@ public class AchievementManager : MonoBehaviour
         else // 업적 정의가 없는 경우
             Debug.LogWarning($"Achievement '{achievementName}' not found.");
         OnAchievementChanged?.Invoke(achievementName); // 업적 변경 이벤트 호출
+        OnAchievementClaimed?.Invoke(); // 업적 보상 수령 이벤트 호출
     }
 
     public bool isClaimed(string achievementName)

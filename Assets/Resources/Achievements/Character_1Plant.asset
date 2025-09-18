@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b16f5dad0a16e224c833efacf04d18b4, type: 3}
   m_Name: Character_1Plant
   m_EditorClassIdentifier: 
+  type: 0
   achievementName: "\uC528\uC557\uC744 50\uBC88 \uC2EC\uAE30"
   achievementDescription: "\uC528\uC557 \uCE90\uB9AD\uD130\uB97C \uD574\uAE08\uD569\uB2C8\uB2E4!"
-  requiredCount: 9
+  requiredCount: 2
   rewardType: 4
   rewardValue: "\uC528\uC557"
