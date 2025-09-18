@@ -24,11 +24,31 @@ public class BuildManager : MonoBehaviour
 
 
     public int CowBuildingCount => cowBuildings.Count;
+
+    private int cowCount;
+    public int CowCount
+    {
+        get { return cowCount; }
+        private set
+        {
+            cowCount = value;
+            EventManager.Trigger<AnimalCountChanged>(new AnimalCountChanged(AnimalType.Cow, cowCount));
+        }
+    }
     public int ChickenBuildingCount => chickenBuildings.Count;
-    public int FruitTreeCount => fruitTrees.Count;
+    private int chickenCount;
+    public int ChickenCount
+    {
+        get { return chickenCount; }
+        private set
+        {
+            chickenCount = value;
+            EventManager.Trigger<AnimalCountChanged>(new AnimalCountChanged(AnimalType.Chicken, chickenCount));
+        }
+    }
 
     public int[] FarmCount = new int[4];
-
+    public int[] FruitTreeCount = new int[4]; // apple, orange, pear, peach 순서
 
     private void Awake()
     {
@@ -60,8 +80,14 @@ public class BuildManager : MonoBehaviour
             Debug.LogError("BuildManager의 ConstructionField 설정 필요!! ");
         }
         preview.SetCellSize(cellSize);
+
+        EventManager.AddListener<AnimalDestroyed>(OnAnimalDestroyed);
     }
 
+    private void OnDestroy()
+    {
+        EventManager.RemoveListener<AnimalDestroyed>(OnAnimalDestroyed);
+    }
 
     public PreviewController SetPreview(BuildingType type)
     {
@@ -75,6 +101,9 @@ public class BuildManager : MonoBehaviour
         BuildingType buildtype = type switch
         {
             FruitType.Apple => BuildingType.AppleTree,
+            FruitType.Orange => BuildingType.OrangeTree,
+            FruitType.Pear => BuildingType.PearTree,
+            FruitType.Peach => BuildingType.PeachTree,
             _ => BuildingType.None
         };
 
@@ -92,11 +121,6 @@ public class BuildManager : MonoBehaviour
     {
         if (preview.enabled)
             preview.TurnOff();
-    }
-
-    public void abcd(BuildingType type)
-    {
-
     }
 
     public ConstructionFieldController Build()
@@ -175,6 +199,27 @@ public class BuildManager : MonoBehaviour
                     FarmCount[farmSizeIndex]++;
                 }
             }
+            else if (comp is FruitTreeController)
+            {
+                var tree = comp as FruitTreeController;
+                switch (tree.buildingData.type)
+                {
+                    case BuildingType.AppleTree:
+                        FruitTreeCount[0]++;
+                        break;
+                    case BuildingType.OrangeTree:
+                        FruitTreeCount[1]++;
+                        break;
+                    case BuildingType.PearTree:
+                        FruitTreeCount[2]++;
+                        break;
+                    case BuildingType.PeachTree:
+                        FruitTreeCount[3]++;
+                        break;
+                    default:
+                        break;
+                }
+            }
             if (!list.Contains(comp)) list.Add(comp);
 
             UpdateBuildingCost(comp.buildingData);
@@ -195,6 +240,27 @@ public class BuildManager : MonoBehaviour
                 if (farmSizeIndex >= 0 && farmSizeIndex <= 3)
                 {
                     FarmCount[farmSizeIndex]--;
+                }
+            }
+            else if (comp is FruitTreeController)
+            {
+                var tree = comp as FruitTreeController;
+                switch (tree.buildingData.type)
+                {
+                    case BuildingType.AppleTree:
+                        FruitTreeCount[0]--;
+                        break;
+                    case BuildingType.OrangeTree:
+                        FruitTreeCount[1]--;
+                        break;
+                    case BuildingType.PearTree:
+                        FruitTreeCount[2]--;
+                        break;
+                    case BuildingType.PeachTree:
+                        FruitTreeCount[3]--;
+                        break;
+                    default:
+                        break;
                 }
             }
             list.Remove(comp);
@@ -237,7 +303,9 @@ public class BuildManager : MonoBehaviour
             for (int i = 0; i < cowBuildings.Count; i++)
             {
                 if (cowBuildings[i].TryAddCow())
+                {
                     return true;
+                }
             }
             Debug.Log("소 물통에 빈 자리 없음");
             return false;
@@ -247,13 +315,32 @@ public class BuildManager : MonoBehaviour
             for (int i = 0; i < chickenBuildings.Count; i++)
             {
                 if (chickenBuildings[i].TryAddChicken())
+                {
                     return true;
+                }
             }
             Debug.Log("닭장에 빈 자리 없음");
             return false;
         }
 
         return false;
+    }
+
+    public void AddCow() => CowCount++;
+    public void AddChicken() => ChickenCount++;
+
+
+    private void OnAnimalDestroyed(AnimalDestroyed e)
+    {
+        switch (e.data.Type)
+        {
+            case AnimalType.Cow:
+                CowCount--;
+                break;
+            case AnimalType.Chicken:
+                ChickenCount--;
+                break;
+        }
     }
 
     /// <summary>
@@ -284,27 +371,17 @@ public class BuildManager : MonoBehaviour
     {
         if (buildingData.IncrementalPriceData == null) return (0, 0, 0);
 
-        int index = 0;
+        int index = GetCurrentBuildingNumber(buildingData);
 
-        switch (buildingData.type)
-        {
-            case BuildingType.Farm_1:
-                break;
-            case BuildingType.Farm_2:
-                break;
-            case BuildingType.Farm_3:
-                index = FarmCount[2];
-                break;
-            case BuildingType.Farm_4:
-                break;
-        }
+
 
         return buildingData.IncrementalPriceData.GetCost(index);
     }
 
     public void UpdateBuildingCost(BuildingData buildingData)
     {
-        (int gold, int crop, int tree) = GetCostByCurrentNumber (buildingData);
+        if(buildingData.IncrementalPriceData ==null) return;
+        (int gold, int crop, int tree) = GetCostByCurrentNumber(buildingData);
 
         buildingData.Cost[0] = gold;
         buildingData.Cost[1] = crop;
@@ -329,6 +406,14 @@ public class BuildManager : MonoBehaviour
                 return CowBuildingCount;
             case BuildingType.ChickenCoop:
                 return ChickenBuildingCount;
+            case BuildingType.AppleTree:
+                return FruitTreeCount[0];
+            case BuildingType.OrangeTree:
+                return FruitTreeCount[1];
+            case BuildingType.PearTree:
+                return FruitTreeCount[2];
+            case BuildingType.PeachTree:
+                return FruitTreeCount[3];
             default:
                 return 0;
         }

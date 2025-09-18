@@ -72,3 +72,22 @@ public struct BuildingCountChanged
     public BuildingCountChanged(BuildingData data)
     { this.data = data; }
 }
+
+public struct AnimalDestroyed
+{
+    public AnimalData data;
+
+    public AnimalDestroyed(AnimalData data) { this.data = data; }
+}
+
+public struct AnimalCountChanged
+{
+    public AnimalType Type;
+    public int Count;
+
+    public AnimalCountChanged(AnimalType type, int count)
+    {
+        this.Type = type;
+        this.Count = count;
+    }
+}

@@ -14,6 +14,9 @@ public abstract class AnimalController : MonoBehaviour
     protected Animator anim;
     protected SpriteRenderer sr;
 
+
+    protected AnimalData data;
+
     protected float moveRange;
     protected float moveSpeed;
     protected float movePeriod;
@@ -53,6 +56,11 @@ public abstract class AnimalController : MonoBehaviour
     private void Start()
     {
         groundTile = Pathfinding.Instance.tilemap;
+    }
+
+    private void OnDestroy()
+    {
+        EventManager.Trigger(new AnimalDestroyed(this.data));
     }
 
     protected virtual void Update()

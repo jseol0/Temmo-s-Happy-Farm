@@ -10,6 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 898b2068494853a49910960dd99ded67, type: 3}
-  m_Name: Farm_4x4
+  m_Name: Animal_Cow
   m_EditorClassIdentifier: 
-  price: 
+  GoldMultiplier: 1.5
+  CropMultiplier: 1.2
+  TreeMultiplier: 1.5
+  GoldPrice: 00000000d0070000b80b0000941100005e1a0000
+  CropPrice: a00f0000c012000080160000001b000066200000
+  TreePrice: 

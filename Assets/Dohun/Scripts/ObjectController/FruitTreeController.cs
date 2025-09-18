@@ -140,6 +140,7 @@ public class FruitTreeController : BuildingEntity
         // Invoke(nameof(SetGrow), 1f);
 
         DropFruit();
+        SetGrowAnim();
         state = FruitTreeState.WaitingPickUp;
     }
 

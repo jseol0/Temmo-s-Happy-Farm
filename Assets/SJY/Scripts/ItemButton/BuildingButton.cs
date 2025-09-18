@@ -52,6 +52,12 @@ public class BuildingButton : ItemButton
         }
     }
 
+    private void OnEnable()
+    {
+        if(baseData != null)
+        SetData(baseData);
+    }
+
     private void OnDisable()
     {
         EventManager.RemoveListener<BuildingCountChanged>(OnBuildingCountChanged);

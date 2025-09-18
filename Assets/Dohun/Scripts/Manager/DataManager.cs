@@ -170,4 +170,20 @@ public class DataManager : MonoBehaviour
     }
     public List<PotionData> GetPotionDataList() => potionDataList;
 
+    public BuildingData GetBuildingDataByFruitType(FruitType type)
+    {
+        switch(type)
+        {
+            case FruitType.Apple:
+                return GetBuildingData(BuildingType.AppleTree);
+            case FruitType.Orange:
+                return GetBuildingData(BuildingType.OrangeTree);
+            case FruitType.Pear:
+                return GetBuildingData(BuildingType.PearTree);
+            case FruitType.Peach:
+                return GetBuildingData(BuildingType.PeachTree);
+            default: return null;
+        }
+    }
+
 }

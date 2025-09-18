@@ -13,6 +13,7 @@ public class AnimalData : BaseData, IDataWithKey<AnimalType>
     public float MovePeriod;
     public AnimalItemData DroppedItemData; // 생산하는 아이템 데이터
     public GameObject Prefab;
+    public IncrementalPriceData IncrementalPriceData;
 
 
     public AnimalType GetKey()

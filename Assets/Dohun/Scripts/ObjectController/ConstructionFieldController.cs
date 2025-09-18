@@ -73,6 +73,7 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
     private void CompleteBuild()
     {
         buildingScript.gameObject.SetActive(true);
+        buildingScript.MarkCompleted();
         Debug.Log("건설 완료");
         isBuilding = false;
         gameObject.SetActive(false);
@@ -169,7 +170,7 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
         buildTimer = data.buildTimer;
     }
 
-    public void DestorySelf()
+    public void DestroySelf()
     {
         Destroy(gameObject);
     }

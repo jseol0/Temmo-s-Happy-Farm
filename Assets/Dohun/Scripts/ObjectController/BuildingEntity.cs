@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -21,6 +22,7 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
     [SerializeField] protected bool interactable;
     protected string objectName;
     protected string description;
+    protected bool isBuildCompleted = false;
 
     protected BuildingDestructionMarker marker;
 
@@ -34,7 +36,11 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
 
     protected string UniqueID = "";
 
+    private PlacementUI placementUI;
+    private bool isPlacementUIOnThis;
 
+
+    private LayerMask layerMask;
 
     protected Vector2 baseOffset; // 좌상단 좌표
 
@@ -43,7 +49,11 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
 
     public virtual void EnterDestroySequence()
     {
-        if (buildingState != BuildingState.None) return;
+        //if (buildingState != BuildingState.None) return;
+        if(buildingState == BuildingState.MoveQueued)
+        {
+            ExitMoveSequence();
+        }    
 
         if (marker == null)
         {
@@ -93,6 +103,24 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
         }
     }
 
+    public void OnMoveButtonClicked()
+    {
+        GameManager.Instance.StartBuildingMovePreview(this);
+        if (placementUI) placementUI.Hide();
+    }
+
+    public void OnDestroyButtonClicked()
+    {
+        EnterDestroySequence();
+        if (placementUI) placementUI.Hide();
+    }
+
+    
+    public void OnPlacementUIHide()
+    {
+        isPlacementUIOnThis = false;
+    }
+
     public virtual void EnterMoveSequence(ConstructionFieldController field)
     {
         if (buildingState != BuildingState.None) return;
@@ -118,6 +146,8 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
             marker = null;
         }
 
+        fieldToMove.DestroySelf();
+
         buildingState = BuildingState.None;
     }
 
@@ -125,7 +155,7 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
     {
         if (buildingState != BuildingState.MoveQueued) return;
         transform.position = fieldToMove.transform.position;
-        fieldToMove.DestorySelf();
+        fieldToMove.DestroySelf();
 
         if (marker != null)
         {
@@ -168,8 +198,11 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
         if (BuildManager.Instance != null) BuildManager.Instance.AddBuildingList(gameObject);
         else StartCoroutine(RegisterNextFrame());
 
-        
 
+        layerMask = LayerMask.GetMask("Placeable");
+
+        if (!placementUI)
+            placementUI = UnityEngine.Object.FindFirstObjectByType<PlacementUI>(FindObjectsInactive.Include);
     }
 
     protected virtual void Start()
@@ -201,6 +234,22 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
 
     protected virtual void Update()
     {
+        if(isPlacementUIOnThis && Input.GetMouseButtonDown(1))
+        {
+            Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            var hits = Physics2D.OverlapPointAll(mousePos,layerMask);
+            bool isOnThis = false;
+            foreach (var hit in hits)
+            {
+                if( hit.transform == this.transform || hit.transform.IsChildOf(transform))
+                {
+                    isOnThis = true;
+                    break;
+                }
+            }
+            if (!isOnThis)
+            placementUI.Hide();
+        }
     }
 
     public virtual void SetUp(Vector2 offset)
@@ -221,6 +270,12 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
         {
             marker.DetachMarker();
             marker = null;
+        }
+
+        if(placementUI && placementUI.GetTarget() == transform)
+        {
+            //파괴될 때 PlacementUI가 이 오브젝트에 표시되고있는 경우
+            placementUI.Hide();
         }
 
         // 파괴 애니메이션 재생
@@ -274,6 +329,28 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
     {
         // 우클릭시 상호작용, 자식클래스에서 재정의
         Debug.Log($"{objectName} Right clicked");
+
+        if(isPlacementUIOnThis) // 이미 우클릭해서 배치UI가 있을때 다시 우클릭하면 이동/삭제 대기상태 취소
+        {
+            if (buildingState == BuildingState.DestroyQueued)
+                ExitDestroySequence();
+            else if (buildingState == BuildingState.MoveQueued)
+                ExitMoveSequence();
+            placementUI.Hide();
+            return;
+        }
+
+        if (placementUI)
+        {
+            isPlacementUIOnThis = true;
+            placementUI.gameObject.SetActive(true);
+            placementUI.FollowTarget(transform);
+            placementUI.SetupButtons(
+                gameObject,
+                onConfirm: _ => OnMoveButtonClicked(),
+                onDelete: _ => OnDestroyButtonClicked()
+            );
+        }
     }
 
     public string GetUniqueID()
@@ -306,5 +383,8 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
         PrefabName = name;
     }
 
-
+    public void MarkCompleted()
+    {
+        isBuildCompleted = true;
+    }
 }

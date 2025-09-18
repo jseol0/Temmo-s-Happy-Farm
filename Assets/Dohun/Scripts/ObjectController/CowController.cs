@@ -16,7 +16,6 @@ public class CowController : AnimalController
     private bool isGoingToWater = false;
     private bool isWatered = false;
 
-    private AnimalData data;
     public AnimalItemData milkData;
 
 

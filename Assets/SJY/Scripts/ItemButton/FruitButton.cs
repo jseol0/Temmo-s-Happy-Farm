@@ -21,6 +21,8 @@ public class FruitButton : ItemButton
     private int? cost1Index;
     private int? cost2Index;
 
+    private BuildingData treeData;
+
     private void Awake()
     {
         // SaveManager에서 PlayerData 로드가 끝났을 때 재구독
@@ -57,7 +59,17 @@ public class FruitButton : ItemButton
             point.text = data.SellPrice.ToString();
             growTime.text = ((int)fruitData.TimeToGrow / 60).ToString() + "M " + ((int)fruitData.TimeToGrow % 60).ToString() + "S";
 
+            treeData = DataManager.Instance.GetBuildingDataByFruitType(fruitData.type);
+            if (treeData.IncrementalPriceData!= null)
+            {
+                EventManager.AddListener<BuildingCountChanged>(OnBuildingCostChanged); 
+                for (int i = 0; i < 3; i++)
+                {
+                    baseData.Cost[i] = treeData.Cost[i];
+                }
+            }
             SetCostUI();
+
         }
         else
         {
@@ -117,6 +129,18 @@ public class FruitButton : ItemButton
     {
         isLocked = false;
         lockImage.SetActive(false);
+    }
+
+    private void OnBuildingCostChanged(BuildingCountChanged e)
+    {
+        if (treeData != null && treeData.type == e.data.type)
+        {
+            for(int i = 0; i < 3; i ++)
+            {
+                baseData.Cost[i] = treeData.Cost[i];
+            }
+            SetCostUI();
+        }
     }
 
     private void SetCostUI()

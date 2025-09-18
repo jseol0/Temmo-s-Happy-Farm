@@ -135,13 +135,13 @@ public class GameManager : MonoBehaviour
             {
                 if (!IsMovePreviewEnabled)
                 {
-                    var building = GetBuildingComponentAtMouse<BuildingEntity>();
-                    if (building != null)
-                    {
-                        selectedBuilding = building;
-                        BuildManager.Instance.SetPreview(building.buildingData.type);
-                        IsMovePreviewEnabled = true;
-                    }
+                    //var building = GetBuildingComponentAtMouse<BuildingEntity>();
+                    //if (building != null)
+                    //{
+                    //    selectedBuilding = building;
+                    //    BuildManager.Instance.SetPreview(building.buildingData.type);
+                    //    IsMovePreviewEnabled = true;
+                    //}
                 }
                 else
                 {
@@ -202,7 +202,17 @@ public class GameManager : MonoBehaviour
             SpendGold(gold);
             SpendCropPoint(crop);
             SpendTreePoint(tree);
+
+            Debug.Log("asdf");
         }
+    }
+
+    public void StartBuildingMovePreview(BuildingEntity building)
+    {
+        IsMoveBuildingMode = true;
+        selectedBuilding = building;
+        BuildManager.Instance.SetPreview(building.buildingData.type);
+        IsMovePreviewEnabled = true;
     }
 
     public void Save()

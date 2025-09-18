@@ -8,12 +8,15 @@ public class CowWaterTroughController : BuildingEntity
 
     private List<CowController> cows = new();
     private int currentCows;
+    public int CurrentCows => currentCows;
     private AnimalData cowData;
 
     private int remainingWater = 10;
 
     public bool TryAddCow()
     {
+        if (!isBuildCompleted) return false;
+
         if (currentCows >= maxCows)
         {
             Debug.LogWarning($"{name} 최대 소 제한 초과");
@@ -26,6 +29,7 @@ public class CowWaterTroughController : BuildingEntity
             cow.SetUp(gameObject);
             cows.Add(cow);
             currentCows++;
+            BuildManager.Instance.AddCow();
             return true;
         }
         else
@@ -104,6 +108,7 @@ public class CowWaterTroughController : BuildingEntity
     public override void RestoreState(object state)
     {
         Initialize();
+        MarkCompleted();
         CowWaterTroughSaveData data = (CowWaterTroughSaveData)state;
         remainingWater = data.RemainingWater;
 
