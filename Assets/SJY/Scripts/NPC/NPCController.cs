@@ -4,20 +4,22 @@ using UnityEngine;
 
 public class NPCController : MonoBehaviour
 {
+    public enum NPCType { Vending, Decoration }
+    private NPCType npcType;
+
     public float moveSpeed = 2f;
     private Vector3 spawnPosition;
     private Vector3 targetPosition;
     private float minX, maxX;
 
     //추후에 애니메이션 추가
-    //private Animator anim;
+    private Animator anim;
+    private Vector3 lastDirection;
 
-    //테스트용 색변경
-    private SpriteRenderer sr;
 
-    public void Init(Vector3 spawnPos, Vector3 targetPos, float minXPos, float maxXPos)
+    public void Init(Vector3 spawnPos, Vector3 targetPos, float minXPos, float maxXPos, NPCType type = NPCType.Vending)
     {
-        sr = GetComponent<SpriteRenderer>();
+        anim = GetComponent<Animator>();
 
         spawnPosition = spawnPos;
         targetPosition = targetPos;
@@ -25,7 +27,10 @@ public class NPCController : MonoBehaviour
         minX = minXPos;
         maxX = maxXPos;
 
-        StartCoroutine(NPCLifecycle());
+        if (npcType == NPCType.Vending)
+            StartCoroutine(NPCLifecycle());
+        else
+            StartCoroutine(DecorationLifecycle());
     }
 
     private IEnumerator NPCLifecycle()
@@ -33,11 +38,18 @@ public class NPCController : MonoBehaviour
         yield return StartCoroutine(MoveTo(targetPosition));
 
         // 잠깐 멈춰서 물약 구매
+        PurchaseAnimtion();
         PurchasePotion();
         yield return new WaitForSeconds(2f);
 
         yield return StartCoroutine(MoveTo(spawnPosition));
 
+        Destroy(gameObject);
+    }
+
+    private IEnumerator DecorationLifecycle()
+    {
+        yield return StartCoroutine(MoveTo(targetPosition));
         Destroy(gameObject);
     }
 
@@ -50,11 +62,14 @@ public class NPCController : MonoBehaviour
         {
             yield return StartCoroutine(MoveAxis(point));
 
-            Color randomColor = new Color(Random.value, Random.value, Random.value);
-            sr.color = randomColor;
+            if (Random.value < 0.5f)
+            {
+                SetIdleAnimation();
+                yield return new WaitForSeconds(1f);
+            }
         }
 
-        yield return StartCoroutine(MoveAxis(target));
+        //yield return StartCoroutine(MoveAxis(target));
     }
 
     private List<Vector3> GenerateRandomPath(Vector3 start, Vector3 target)
@@ -93,8 +108,15 @@ public class NPCController : MonoBehaviour
             }
         }
 
-        points.Add(new Vector3(target.x, lastPos.y, lastPos.z));
-        points.Add(new Vector3(target.x, target.y, lastPos.z));
+        //points.Add(new Vector3(target.x, lastPos.y, lastPos.z));
+        //points.Add(new Vector3(target.x, target.y, lastPos.z));
+
+        float finalX = Random.Range(target.x - 1.0f, target.x + 1.0f);
+        Debug.Log(finalX);
+        Vector3 finalPos = new Vector3(finalX, target.y, lastPos.z);
+
+        points.Add(new Vector3(finalPos.x, lastPos.y, lastPos.z));
+        points.Add(finalPos);
 
         return points;
     }
@@ -103,6 +125,11 @@ public class NPCController : MonoBehaviour
     {
         while (Vector3.Distance(transform.position, target) > 0.05f)
         {
+            Vector3 dir = (target - transform.position).normalized;
+            lastDirection = dir;
+
+            UpdateAnimation(dir);
+
             transform.position = Vector3.MoveTowards(transform.position, target, moveSpeed * Time.deltaTime);
             yield return null;
         }
@@ -154,5 +181,32 @@ public class NPCController : MonoBehaviour
 
             //여기서 NPC 머리위로 포인트 획득 이펙트 띄우기
         }
+    }
+
+    private void UpdateAnimation(Vector3 dir)
+    {
+        if (anim == null) return;
+
+        anim.SetFloat("MoveX", dir.x);
+        anim.SetFloat("MoveY", dir.y);
+        anim.SetBool("isMove", true);
+    }
+
+    private void SetIdleAnimation()
+    {
+        if (anim == null) return;
+
+        anim.SetBool("isMove", false);
+        anim.SetFloat("MoveX", lastDirection.x);
+        anim.SetFloat("MoveY", lastDirection.y);
+    }
+
+    private void PurchaseAnimtion()
+    {
+        if (anim == null) return;
+
+        anim.SetBool("isMove", false);
+        anim.SetFloat("MoveX", 0);
+        anim.SetFloat("MoveY", 1);
     }
 }
