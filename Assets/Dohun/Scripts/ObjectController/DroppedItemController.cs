@@ -168,6 +168,7 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
         {
             // 달걀 우유 등 동물드랍아이템은 로드시 PickUp Task 생성
             Task pickupTask = new Task(TaskType.Pickup, this.transform.position, this.gameObject);
+            sr.enabled = true;
             TaskManager.Instance.AddTask(pickupTask);
         }
         else
