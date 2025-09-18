@@ -2432,7 +2432,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &61706146
 Transform:
   m_ObjectHideFlags: 0
@@ -17084,7 +17084,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &360772034
 Transform:
   m_ObjectHideFlags: 0
@@ -21351,6 +21351,33 @@ MonoBehaviour:
     - {fileID: 1755857457187970150, guid: de42e16222b036c48a7c0620fdcdcae9, type: 3}
     - {fileID: 5451867700340955206, guid: 6a41cf994936982469b4f6e24798ecaf, type: 3}
     - {fileID: 8677246806338242715, guid: c74994d5ebb8e6547874d6eb42cd36dc, type: 3}
+  - characterID: plant
+    emotePrefab:
+    - {fileID: 4417201805213362632, guid: fcd4d8e4fdfc22744849cd2cedb8dc92, type: 3}
+    - {fileID: 388612729433061880, guid: a8fd19953d786c544bbcf328565ebb35, type: 3}
+    - {fileID: 2169289891453754094, guid: e1dadb24b16060047a853204b833ac68, type: 3}
+    - {fileID: 8182562144666696806, guid: 95f817440412ea9489c0e41f156b496c, type: 3}
+    - {fileID: 2027030401858374993, guid: e78d6f66a3d75df4984f12fef21a7f9b, type: 3}
+    - {fileID: 2949187745998901986, guid: 0d66304f82dcc4a4bac4c4494a1cff54, type: 3}
+    - {fileID: 8738521748836389242, guid: 1192358177db2db40ab80c9ce2294f2d, type: 3}
+    - {fileID: 7362534114657768745, guid: 185bb557185be1f489f7d4033ac36231, type: 3}
+    - {fileID: 9195828430808578325, guid: c34a7c5e2ca7fbc4fb6dad45e3dbad44, type: 3}
+    - {fileID: 5881933379853524777, guid: a12e5f8a6c3ab2140affafbfef69937a, type: 3}
+    - {fileID: 922127584938697933, guid: 4aa67fd2ef377d94c89157906c9e6359, type: 3}
+    - {fileID: 1508870264896683871, guid: f8f9bc872eff3bd40a340acf90dcba4b, type: 3}
+    - {fileID: 4609288806943981467, guid: d410bf3d38733cf43afcc7029d14b290, type: 3}
+    - {fileID: 1158374024766056494, guid: 7c08af76e05968c4ea6c10a26f8e7faa, type: 3}
+    - {fileID: 6413412493975538030, guid: 0be417c9f35ee3d49bcf3d0ec294dcbe, type: 3}
+    - {fileID: 2721485122082587365, guid: 6856a4a45f3ec1f4c9588e0ecef61c32, type: 3}
+    - {fileID: 8550643357398600172, guid: ba012f53728cca94aadf5c33bd12b8cf, type: 3}
+    - {fileID: 6661950418804385358, guid: 61adca2138149324f9e12c5bba1be464, type: 3}
+    - {fileID: 690628114803106769, guid: f9f7a47ee80e5b340a4f1cdc263504de, type: 3}
+    - {fileID: 4525454838744985404, guid: e3e4d72cc645b6d4a9758eab9ec1f563, type: 3}
+    - {fileID: 4875658457929936165, guid: edd309f8b0d57f84ba31e73a4289bb87, type: 3}
+    - {fileID: 2894957195394762214, guid: 52d16c24cc12b56459f6147f89997152, type: 3}
+    - {fileID: 1755857457187970150, guid: 1883f0a4ed1fa6645bd130c80cc2dded, type: 3}
+    - {fileID: 5451867700340955206, guid: a0e96c94227fb2a468f43644ebc6d358, type: 3}
+    - {fileID: 8677246806338242715, guid: 73033e9f012279046bf83e7116d9d048, type: 3}
   emoteBaseFolderPath: Assets/Eunju/Prefab/emoteUI
 --- !u!114 &503779312
 MonoBehaviour:
@@ -80411,7 +80438,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1096206041
 Transform:
   m_ObjectHideFlags: 0
@@ -97928,7 +97955,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!50 &1589347501
 Rigidbody2D:
   serializedVersion: 5
