@@ -50,6 +50,8 @@ public class NPCSpawner : MonoBehaviour
         int routeType = Random.Range(0, 4);
         Debug.Log("Route Type: " + routeType);
 
+        float randomY = leftPoint.position.y + Random.Range(-1f, 1f);
+        Vector3 startPos, endPos;
 
         switch (routeType)
         {
@@ -59,12 +61,18 @@ public class NPCSpawner : MonoBehaviour
                     spawnPoint.position, vendingPoint.position, minX.position.x, maxX.position.x, NPCController.NPCType.Vending);
                 break;
             case 2:
+                startPos = new Vector3(leftPoint.position.x, randomY, leftPoint.position.z);
+                endPos = new Vector3(rightPoint.position.x, randomY, rightPoint.position.z);
+
                 npc.GetComponent<NPCController>().Init(
-                    leftPoint.position, rightPoint.position, minX.position.x, maxX.position.x, NPCController.NPCType.Decoration);
+                    startPos, endPos, minX.position.x, maxX.position.x, NPCController.NPCType.Decoration);
                 break;
             case 3:
+                startPos = new Vector3(rightPoint.position.x, randomY, rightPoint.position.z);
+                endPos = new Vector3(leftPoint.position.x, randomY, leftPoint.position.z);
+
                 npc.GetComponent<NPCController>().Init(
-                    rightPoint.position, leftPoint.position, minX.position.x, maxX.position.x, NPCController.NPCType.Decoration);
+                    startPos, endPos, minX.position.x, maxX.position.x, NPCController.NPCType.Decoration);
                 break;
         }
 
