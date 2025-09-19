@@ -26,6 +26,7 @@ public class NPCController : MonoBehaviour
         transform.position = spawnPosition;
         minX = minXPos;
         maxX = maxXPos;
+        npcType = type;
 
         if (npcType == NPCType.Vending)
             StartCoroutine(NPCLifecycle());
@@ -107,9 +108,6 @@ public class NPCController : MonoBehaviour
                 lastPos = pointX;
             }
         }
-
-        //points.Add(new Vector3(target.x, lastPos.y, lastPos.z));
-        //points.Add(new Vector3(target.x, target.y, lastPos.z));
 
         float finalX = Random.Range(target.x - 1.0f, target.x + 1.0f);
         Debug.Log(finalX);
