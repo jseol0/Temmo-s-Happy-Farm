@@ -26,3 +26,4 @@ MonoBehaviour:
   type: 3
   BuildTime: 5
   Prefab: {fileID: 7107260310114038912, guid: 3ce1c3a4cd1906d48aa0fe6c1040a95a, type: 3}
+  IncrementalPriceData: {fileID: 11400000, guid: bf18ae535ce0ffe4cae1ca96ae08ddab, type: 2}

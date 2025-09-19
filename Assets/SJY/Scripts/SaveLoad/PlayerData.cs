@@ -9,10 +9,14 @@ public class PlayerData
     public int gold;
     public int cropPoint;
     public int treePoint;
+    public int characterPoint;
     public List<int> CropCount;
     public List<int> FruitCount;
     public List<int> AnimalItemCount;
     public List<int> PotionCount;
+    public List<int> PotionCost;
+    public List<bool> CreatePotion;
+    public List<bool> SalePotion;
     public List<bool> UnlockedCrops;
     public List<bool> UnlockedFruits;
     public List<AchievementProgress> achievementProgresses;
@@ -23,11 +27,15 @@ public class PlayerData
         gold = 10000;
         cropPoint = 10000;
         treePoint = 10000;
+        characterPoint = 10000;
 
-        CropCount = new List<int>(new int[14]);       // 기본 길이 14, 값 0
+        CropCount = new List<int>(new int[14]);
         FruitCount = new List<int>(new int[4]);
         AnimalItemCount = new List<int>(new int[2]);
-        PotionCount = new List<int>(new int[22]);     // 필요한 길이
+        PotionCount = new List<int>(new int[22]);
+        PotionCost = new List<int> { 10, 15, 23, 29, 35, 39, 46, 51, 59, 65, 90, 180, 270, 345, 435, 585, 630, 690, 918, 1062, 1170, 1620 };
+        SalePotion = new List<bool>(new bool[22]);
+        CreatePotion = new List<bool>(new bool[22]);
         UnlockedCrops = new List<bool> { true, false, false, false, false, false, false, false, false, false, false, false, false, false };
         UnlockedFruits = new List<bool> { true, false, false, false };
         achievementProgresses = new List<AchievementProgress>();

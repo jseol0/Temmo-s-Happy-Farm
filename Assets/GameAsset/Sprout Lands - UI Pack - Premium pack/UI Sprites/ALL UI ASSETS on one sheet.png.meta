@@ -8380,7 +8380,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ALL UI ASSETS on one sheet_206
+      name: SlideBar_FillArea
       rect:
         serializedVersion: 2
         x: 533
@@ -8666,7 +8666,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ALL UI ASSETS on one sheet_219
+      name: SlideBar
       rect:
         serializedVersion: 2
         x: 533
@@ -31524,7 +31524,6 @@ TextureImporter:
       ALL UI ASSETS on one sheet_203: 4511295060189749279
       ALL UI ASSETS on one sheet_204: -7481407965822069821
       ALL UI ASSETS on one sheet_205: 4158979818581026411
-      ALL UI ASSETS on one sheet_206: 5772024167494277468
       ALL UI ASSETS on one sheet_207: -7593674215467363386
       ALL UI ASSETS on one sheet_208: -1368217344750913449
       ALL UI ASSETS on one sheet_209: 4351856693515534364
@@ -31538,7 +31537,6 @@ TextureImporter:
       ALL UI ASSETS on one sheet_216: -5157423788164367562
       ALL UI ASSETS on one sheet_217: -4531538397709754552
       ALL UI ASSETS on one sheet_218: 8243759623941064767
-      ALL UI ASSETS on one sheet_219: -8244638677073380725
       ALL UI ASSETS on one sheet_22: 2868710439779045402
       ALL UI ASSETS on one sheet_220: -6890312165273237712
       ALL UI ASSETS on one sheet_221: -9122435576124721597
@@ -32404,6 +32402,8 @@ TextureImporter:
       ALL UI ASSETS on one sheet_997: -6092674375336124858
       ALL UI ASSETS on one sheet_998: 4551779178565127388
       ALL UI ASSETS on one sheet_999: 1456620599578030125
+      SlideBar: -8244638677073380725
+      SlideBar_FillArea: 5772024167494277468
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

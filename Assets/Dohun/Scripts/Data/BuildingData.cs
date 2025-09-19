@@ -25,6 +25,7 @@ public class BuildingData : BaseData, IDataWithKey<BuildingType>
     public BuildingType type;
     public float BuildTime;
     public GameObject Prefab;
+    public IncrementalPriceData IncrementalPriceData;
 
     public BuildingType GetKey()
     {

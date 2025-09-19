@@ -129,6 +129,12 @@ public class BuildManager : MonoBehaviour
         return controller;
     }
 
+    public ConstructionFieldController Build(out BuildingData buildingdata)
+    {
+        buildingdata = Get(preview.buildingType);
+        return Build();
+    }
+
     public ConstructionFieldController BuildConstructionFieldForMove(BuildingType type, Vector3 pos)
     {
         //type로 건섫

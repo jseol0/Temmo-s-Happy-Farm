@@ -12,7 +12,7 @@ public class SlideToggle : MonoBehaviour
     private Vector2 handleOffPos;
     private float backgroundWidth;
 
-    void Start()
+    void Awake()
     {
         RectTransform bg = GetComponent<RectTransform>();
         backgroundWidth = bg.rect.width;

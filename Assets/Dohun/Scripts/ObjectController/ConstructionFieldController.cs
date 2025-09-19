@@ -86,6 +86,11 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
         this.buildTime = data.BuildTime;
         this.buildingPrefab = data.Prefab;
 
+        if(buildingPrefab.TryGetComponent<BuildingEntity>(out var building))
+        {
+            buildingSprite.transform.localScale = building.sr.transform.localScale;
+        }
+
 
         // 스프라이트 설정
         GameObject original = data.Prefab;

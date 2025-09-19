@@ -36,15 +36,7 @@ public class StoreButton : ItemButton
 
     private void Update()
     {
-        if (saleToggle.isOn)
-        {
-            int count = SaveManager.Instance.nowPlayer.PotionCount[potionData.index];
-            if (count > 0)
-            {
-                SaveManager.Instance.nowPlayer.SpendPotion(potionData.index, count);
-                GameManager.Instance.AddGold(potionData.PriceGold * count);
-            }
-        }
+        ToggleSwitch();
     }
 
     public override void SetData(BaseData data)
@@ -63,6 +55,9 @@ public class StoreButton : ItemButton
 
         if (isLocked)
             lockImage.SetActive(true);
+
+        if (SaveManager.Instance.nowPlayer.SalePotion[potionData.index] && !saleToggle.isOn)
+            saleToggle.Toggle();
     }
 
     private void HandlePlayerDataLoaded(PlayerData playerData)
@@ -79,5 +74,13 @@ public class StoreButton : ItemButton
         {
             currentCount.text = e.newCount.ToString();
         }
+    }
+
+    private void ToggleSwitch()
+    {
+        if (SaveManager.Instance.nowPlayer.SalePotion[potionData.index] && !saleToggle.isOn)
+            SaveManager.Instance.nowPlayer.SalePotion[potionData.index] = false;
+        else if (!SaveManager.Instance.nowPlayer.SalePotion[potionData.index] && saleToggle.isOn)
+            SaveManager.Instance.nowPlayer.SalePotion[potionData.index] = true;
     }
 }

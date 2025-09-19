@@ -12,7 +12,7 @@ public class ToolTip : MonoBehaviour
 
     public void UpdateToolTip(BaseData itemData)
     {
-        DescriptionString.text = itemData.DescriptionString;
+        //DescriptionString.text = itemData.DescriptionString;
     }
 
     public void ShowToolTip()

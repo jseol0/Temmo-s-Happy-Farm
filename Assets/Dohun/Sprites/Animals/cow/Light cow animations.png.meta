@@ -189,7 +189,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 20
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -752,7 +752,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Light cow animations_21
+      name: cow_sleep_0
       rect:
         serializedVersion: 2
         x: 0
@@ -774,7 +774,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Light cow animations_22
+      name: cow_sleep_1
       rect:
         serializedVersion: 2
         x: 32
@@ -796,7 +796,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Light cow animations_23
+      name: cow_sleep_2
       rect:
         serializedVersion: 2
         x: 64
@@ -818,7 +818,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Light cow animations_24
+      name: cow_sleep_3
       rect:
         serializedVersion: 2
         x: 96
@@ -840,7 +840,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Light cow animations_25
+      name: cow_eat_0
       rect:
         serializedVersion: 2
         x: 0
@@ -862,7 +862,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Light cow animations_26
+      name: cow_eat_1
       rect:
         serializedVersion: 2
         x: 32
@@ -884,7 +884,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Light cow animations_27
+      name: cow_eat_2
       rect:
         serializedVersion: 2
         x: 64
@@ -906,7 +906,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Light cow animations_28
+      name: cow_eat_3
       rect:
         serializedVersion: 2
         x: 96
@@ -928,7 +928,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Light cow animations_29
+      name: cow_eat_4
       rect:
         serializedVersion: 2
         x: 128
@@ -950,7 +950,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Light cow animations_30
+      name: cow_eat_5
       rect:
         serializedVersion: 2
         x: 160
@@ -972,7 +972,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Light cow animations_31
+      name: cow_eat_6
       rect:
         serializedVersion: 2
         x: 192
@@ -994,7 +994,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Light cow animations_32
+      name: cow_eat_7
       rect:
         serializedVersion: 2
         x: 0
@@ -1016,7 +1016,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Light cow animations_33
+      name: cow_eat_8
       rect:
         serializedVersion: 2
         x: 32
@@ -1038,7 +1038,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Light cow animations_34
+      name: cow_eat_9
       rect:
         serializedVersion: 2
         x: 64
@@ -1060,7 +1060,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Light cow animations_35
+      name: cow_eat_10
       rect:
         serializedVersion: 2
         x: 96
@@ -1237,27 +1237,23 @@ TextureImporter:
       Light cow animations_18: 898746777970431411
       Light cow animations_19: 5304301018846874304
       Light cow animations_20: 4226293769630735507
-      Light cow animations_21: 925949267892023486
-      Light cow animations_22: -431928436135735218
-      Light cow animations_23: -1534189357279858057
-      Light cow animations_24: -118565819752929306
-      Light cow animations_25: -4097064039905961925
-      Light cow animations_26: -744775510990042172
-      Light cow animations_27: 5175491791391469260
-      Light cow animations_28: -2267745062113111977
-      Light cow animations_29: -3122799999217807367
-      Light cow animations_30: 7515945224227931993
-      Light cow animations_31: 8170680810622475109
-      Light cow animations_32: -1559417494930935252
-      Light cow animations_33: 5974292952979797002
-      Light cow animations_34: -4424711347796938289
-      Light cow animations_35: -7089951758828966018
       Light cow animations_36: 3562273237697511390
       Light cow animations_37: 1627896686233301906
       Light cow animations_38: -6530892032900694220
       Light cow animations_39: -7907129179829953225
       Light cow animations_40: 3176149596932790129
       Light cow animations_41: 4952983464830399401
+      cow_eat_0: -4097064039905961925
+      cow_eat_1: -744775510990042172
+      cow_eat_10: -7089951758828966018
+      cow_eat_2: 5175491791391469260
+      cow_eat_3: -2267745062113111977
+      cow_eat_4: -3122799999217807367
+      cow_eat_5: 7515945224227931993
+      cow_eat_6: 8170680810622475109
+      cow_eat_7: -1559417494930935252
+      cow_eat_8: 5974292952979797002
+      cow_eat_9: -4424711347796938289
       cow_idle_0: -4717620426641519026
       cow_idle_1: -3209512823401179261
       cow_idle_2: -5302405525551438646
@@ -1269,6 +1265,10 @@ TextureImporter:
       cow_move_5: 7462070739591015625
       cow_move_6: 2544464819153180480
       cow_move_7: -2299254242586455680
+      cow_sleep_0: 925949267892023486
+      cow_sleep_1: -431928436135735218
+      cow_sleep_2: -1534189357279858057
+      cow_sleep_3: -118565819752929306
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
