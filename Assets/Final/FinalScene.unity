@@ -6696,6 +6696,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ef4f00cb593227249aa51f6f45b23e3b, type: 2}
   - {fileID: 11400000, guid: f66d18670d1d58c4483285182c4d7999, type: 2}
   achievementProgresses: []
+  fruitAchievements: []
+  cropAchievements: []
 --- !u!4 &202567161
 Transform:
   m_ObjectHideFlags: 0
@@ -17877,13 +17879,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 640a2a3fa56e65941bd49181706c9149, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  npcPrefab: {fileID: 4530223548192609952, guid: 323f7c3638b62b2428b26791cb4fd7e5, type: 3}
+  npcPrefab:
+  - {fileID: 4530223548192609952, guid: e3c754fb10a18344f8a724ca75a789db, type: 3}
+  - {fileID: 4530223548192609952, guid: 323f7c3638b62b2428b26791cb4fd7e5, type: 3}
+  - {fileID: 4530223548192609952, guid: 97ef87639b4337940956983ef0e80686, type: 3}
+  - {fileID: 4530223548192609952, guid: 160d118bbff55384593ad4aa5fc60d11, type: 3}
+  - {fileID: 4530223548192609952, guid: 5e40bab3e7eba52429157c0fd8ee7b5c, type: 3}
+  - {fileID: 4530223548192609952, guid: c2b58151fa1927647af9422864e79058, type: 3}
+  - {fileID: 4530223548192609952, guid: ca0d428c79d28b04da128e01e3c08013, type: 3}
   spawnPoint: {fileID: 415303652}
   vendingPoint: {fileID: 1222966938}
   minX: {fileID: 546013384}
   maxX: {fileID: 739739914}
+  leftPoint: {fileID: 1804238932}
+  rightPoint: {fileID: 1643714346}
   minSpawn: 3
   maxSpawn: 6
+  maxNPCCount: 6
 --- !u!1 &415423793
 GameObject:
   m_ObjectHideFlags: 0
@@ -79175,6 +79187,8 @@ Transform:
   - {fileID: 546013384}
   - {fileID: 739739914}
   - {fileID: 1222966938}
+  - {fileID: 1804238932}
+  - {fileID: 1643714346}
   - {fileID: 652608364}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -96799,6 +96813,37 @@ Transform:
   - {fileID: 1201046509}
   m_Father: {fileID: 1088735290}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1643714345
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1643714346}
+  m_Layer: 0
+  m_Name: RightPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1643714346
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1643714345}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -22.36, y: -5.55, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1194284830}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1655807024
 GameObject:
   m_ObjectHideFlags: 0
@@ -99540,6 +99585,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1791815419}
   m_CullTransparentMesh: 1
+--- !u!1 &1804238931
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1804238932}
+  m_Layer: 0
+  m_Name: LeftPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1804238932
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1804238931}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -30.57, y: -5.55, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1194284830}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1805968763
 GameObject:
   m_ObjectHideFlags: 0
@@ -110512,6 +110588,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   contentParent: {fileID: 2031402183}
   achievementPrefab: {fileID: 4251246174004585123, guid: 0a9faa2fe1c0b6046877087efddf7e13, type: 3}
+  type: 0
   scrollRect: {fileID: 344128363}
   spawnedItems: []
 --- !u!114 &2031402185

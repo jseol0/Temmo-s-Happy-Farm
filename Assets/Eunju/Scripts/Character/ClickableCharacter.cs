@@ -10,7 +10,7 @@ public class ClickableCharacter : MonoBehaviour
     [HideInInspector]
     public CharacterController characterController;
     public CameraMover cameraMover;
-    public UpgradePanelController upgradePanel;
+    public CharacterPanelController upgradePanel;
     public float zoomSize = 7f;
 
     private void Awake()
