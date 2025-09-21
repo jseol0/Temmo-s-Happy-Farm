@@ -17887,6 +17887,10 @@ MonoBehaviour:
   - {fileID: 4530223548192609952, guid: 5e40bab3e7eba52429157c0fd8ee7b5c, type: 3}
   - {fileID: 4530223548192609952, guid: c2b58151fa1927647af9422864e79058, type: 3}
   - {fileID: 4530223548192609952, guid: ca0d428c79d28b04da128e01e3c08013, type: 3}
+  - {fileID: 4530223548192609952, guid: ea30d5b1ff0ef5840a79400f088ca5d3, type: 3}
+  - {fileID: 4530223548192609952, guid: 9f30f21790a878748906883c8fb585bf, type: 3}
+  - {fileID: 4530223548192609952, guid: b5993e8af7f286d419e4ddc5df821e45, type: 3}
+  - {fileID: 4530223548192609952, guid: 6c3b77e6f29fcbf4dae696c7599c4563, type: 3}
   spawnPoint: {fileID: 415303652}
   vendingPoint: {fileID: 1222966938}
   minX: {fileID: 546013384}
