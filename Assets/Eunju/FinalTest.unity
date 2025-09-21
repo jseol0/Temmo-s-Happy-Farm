@@ -2544,9 +2544,9 @@ MonoBehaviour:
   lastMoveDir: {x: 0, y: -1}
   maxWater: 5
   currentWater: 5
-  speedLevel: 0
-  waterLevel: 0
-  carryLevel: 0
+  speedLevel: 1
+  waterLevel: 1
+  carryLevel: 1
   role: 1
   canUseWater: 0
   mySelector: {fileID: 0}
@@ -17750,9 +17750,9 @@ MonoBehaviour:
   lastMoveDir: {x: 0, y: -1}
   maxWater: 5
   currentWater: 5
-  speedLevel: 0
-  waterLevel: 0
-  carryLevel: 0
+  speedLevel: 1
+  waterLevel: 1
+  carryLevel: 1
   role: 1
   canUseWater: 0
   mySelector: {fileID: 0}
@@ -31498,7 +31498,7 @@ MonoBehaviour:
     panel: {fileID: 985221264}
     slots: []
     level: 0
-    maxLevel: 5
+    maxLevel: 4
     upgradeCost: 10
     costText: {fileID: 2065467829}
   - statName: "\uC6B4\uBC18 \uAC1C\uC218"
@@ -33479,9 +33479,9 @@ MonoBehaviour:
   lastMoveDir: {x: 0, y: -1}
   maxWater: 5
   currentWater: 5
-  speedLevel: 0
-  waterLevel: 0
-  carryLevel: 0
+  speedLevel: 1
+  waterLevel: 1
+  carryLevel: 1
   role: 0
   canUseWater: 1
   mySelector: {fileID: 909478134}
@@ -82402,9 +82402,9 @@ MonoBehaviour:
   lastMoveDir: {x: 0, y: -1}
   maxWater: 5
   currentWater: 5
-  speedLevel: 0
-  waterLevel: 0
-  carryLevel: 0
+  speedLevel: 1
+  waterLevel: 1
+  carryLevel: 1
   role: 1
   canUseWater: 1
   mySelector: {fileID: 0}
@@ -94262,8 +94262,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 11.7561035, y: 12.266399}
-  m_SizeDelta: {x: 357.5122, y: 215.4673}
+  m_AnchoredPosition: {x: -2, y: 42}
+  m_SizeDelta: {x: 357, y: 215}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1377222971
 MonoBehaviour:
@@ -94319,14 +94319,14 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
+  m_paragraphSpacing: 15
   m_charWidthMaxAdj: 0
   m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
@@ -101110,9 +101110,9 @@ MonoBehaviour:
   lastMoveDir: {x: 0, y: -1}
   maxWater: 5
   currentWater: 5
-  speedLevel: 0
-  waterLevel: 0
-  carryLevel: 0
+  speedLevel: 1
+  waterLevel: 1
+  carryLevel: 1
   role: 1
   canUseWater: 0
   mySelector: {fileID: 0}

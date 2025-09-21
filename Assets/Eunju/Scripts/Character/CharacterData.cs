@@ -6,4 +6,8 @@ public class CharacterData
     public float moveSpeed;
     public int maxCarryCount;
     public int maxWater;
+
+    public int speedLevel;
+    public int waterLevel;
+    public int carryLevel;
 }

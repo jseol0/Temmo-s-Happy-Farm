@@ -182,29 +182,25 @@ public class CharacterPanelController : MonoBehaviour
         }
 
         string statName = stat.statName;
-        string before = "", after = "";
         System.Action upgradeAction = null;
 
         switch (statIdx)
         {
             case 0: // 속도
-                before = $"{targetCharacter.moveSpeed:F1}";
-                after = $"{targetCharacter.moveSpeed + 0.2f:F1}";
                 upgradeAction = () => targetCharacter.UpgradeMoveSpeed(0.2f);
                 break;
             case 1: // 운반
-                before = $"{targetCharacter.maxCarryCount}";
-                after = $"{targetCharacter.maxCarryCount + 1}";
                 upgradeAction = () => targetCharacter.UpgradeCarryCount(1);
                 break;
             case 2: // 물통
-                before = $"{targetCharacter.maxWater}";
-                after = $"{targetCharacter.maxWater + 3}";
                 upgradeAction = () => targetCharacter.UpgradeMaxWater(3);
                 break;
         }
 
-        string message = $"{statName}을(를) {before} → {after}로 업그레이드 하시겠습니까?\n(비용: {cost} 포인트)";
+        int nextLevel = currentLevel + 1;
+        string message = $"{statName}를 \n{nextLevel}레벨로 업그레이드\n 하시겠습니까?\n(비용: {cost} 포인트)";
+
+
         ShowConfirmation(message, () =>
         {
             GameManager.Instance.SpendCharacterPoint(cost);
