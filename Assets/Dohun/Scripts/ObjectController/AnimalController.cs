@@ -51,11 +51,11 @@ public abstract class AnimalController : MonoBehaviour
         anim = GetComponent<Animator>();
         sr = GetComponent<SpriteRenderer>();
         buildingLayerMask = LayerMask.GetMask("Placeable");
+        groundTile = Pathfinding.Instance.tilemap;
     }
 
     private void Start()
     {
-        groundTile = Pathfinding.Instance.tilemap;
     }
 
     private void OnDestroy()
@@ -232,12 +232,13 @@ public abstract class AnimalController : MonoBehaviour
     protected bool CanMoveToPoint(Vector2 pos)
     {
         var hits = Physics2D.OverlapCircleAll(pos, 0.3f, buildingLayerMask);
+        if (!groundTile) Debug.Log("groundTile is null");
         Vector3Int targetPosV3 = groundTile.WorldToCell(pos);
 
 
         //var hits = Physics2D.OverlapPointAll(pos, buildingLayerMask);
         bool isBuilding = hits.Length > 0;
-        bool isNotGround = !groundTile.HasTile(targetPosV3);
+        bool isNotGround = !(groundTile.HasTile(targetPosV3) || ZoneManager.Instance.HasTile(targetPosV3));
 
 
         return !(isBuilding || isNotGround);
@@ -261,7 +262,6 @@ public abstract class AnimalController : MonoBehaviour
         {
             if (controller.role == CharacterRole.Main)
             {
-                Debug.Log("메인캐릭터 감지");
                 PlayHeartAnimation();
             }
         }

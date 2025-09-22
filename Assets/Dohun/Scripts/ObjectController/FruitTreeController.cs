@@ -193,6 +193,7 @@ public class FruitTreeController : BuildingEntity
         var data = new FruitTreeSaveData();
         data.state = this.state;
         data.growTimer = this.growTimer;
+        data.CommonData = CaptureCommonState();
         return data;
     }
 
@@ -221,6 +222,8 @@ public class FruitTreeController : BuildingEntity
         }
 
         this.state = data.state;
+
+        RestoreCommonState(data.CommonData);
         isSet = true;
     }
 

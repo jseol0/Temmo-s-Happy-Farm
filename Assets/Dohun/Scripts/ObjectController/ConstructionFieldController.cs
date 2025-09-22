@@ -2,7 +2,7 @@
 using UnityEditor;
 using UnityEngine;
 
-public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawned
+public class ConstructionFieldController : PoolableObject ,ISaveable,IDynamicSpawned
 {
     [SerializeField] private float alpha = 0.6f;
     [SerializeField] private SpriteRenderer buildingSprite;
@@ -26,7 +26,7 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
         buildingSprite = GetComponentInChildren<SpriteRenderer>();
     }
 
-    private void OnEnable()
+    protected override void OnEnable()
     {
         isForMove = false;
         buildTimer = 0;
@@ -126,7 +126,7 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
             InitialBuildAndDeactivate();
     }
 
-    public void SetConstructionFieldForMove(BuildingType type, Vector3 pos)
+    public void SetConstructionFieldForMove(BuildingType type, Vector3? pos)
     {
         isForMove = true;
         SetConstruction(type, pos);
@@ -154,6 +154,7 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
         {
             type = buildingType,
             buildTimer = this.buildTimer,
+            IsForMove = this.isForMove,
         };
 
         return data;
@@ -165,7 +166,14 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
 
         buildingType = data.type;
 
-        SetConstruction(data.type, null);
+
+        if (data.IsForMove) // 이동용인경우 로드하지않고 새로 생성
+        {
+            Release();
+            return;
+        }
+        else
+            SetConstruction(data.type, null);
 
         buildTimer = data.buildTimer;
     }
@@ -173,5 +181,12 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
     public void DestroySelf()
     {
         Destroy(gameObject);
+    }
+
+    public override void OnRelease()
+    {
+        base.OnRelease();
+
+
     }
 }

@@ -2,7 +2,8 @@
 
 public class DroppedItemSaveData
 {
-    public ItemData data;
+    public bool IsAnimalItem;
+    public AnimalItemType type;
     public float shakeTimer;
     public int shakeDir;
 }

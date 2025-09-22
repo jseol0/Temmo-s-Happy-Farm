@@ -1,5 +1,6 @@
 ﻿using DG.Tweening;
 using System;
+using Unity.Mathematics;
 using UnityEditor;
 using UnityEngine;
 
@@ -35,7 +36,7 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
     private void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
-        
+
         if (string.IsNullOrEmpty(GetUniqueID()))
         {
             SetUniqueID(Guid.NewGuid().ToString());
@@ -117,7 +118,7 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
     private void Update()
     {
         shakeTimer -= Time.deltaTime;
-        if(shakeTimer < 0)
+        if (shakeTimer < 0)
         {
             shakeTimer = shakeTime;
             Shake();
@@ -147,11 +148,20 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
 
     public object CaptureState()
     {
+        bool isAnimal = false;
+        AnimalItemType type = AnimalItemType.None;
+        if (Data is AnimalItemData)
+        {
+            type = (Data as AnimalItemData).Type;
+            isAnimal = true;
+        }
+
         DroppedItemSaveData data = new()
         {
-            data = this.Data,
-            shakeTimer= this.shakeTimer,
-            shakeDir= this.shakeDir,
+            IsAnimalItem = isAnimal,
+            type = type,
+            shakeTimer = this.shakeTimer,
+            shakeDir = this.shakeDir,
         };
 
         return data;
@@ -160,22 +170,30 @@ public class DroppedItemController : PoolableObject, ISaveable, IDynamicSpawned
     public void RestoreState(object state)
     {
         var data = state as DroppedItemSaveData;
-        this.Data = data.data;
+
+        if (!data.IsAnimalItem)             // 과일, 작물 등의 아이템은 로드시 파괴하고 각 소유주가 다시 드랍함
+        {
+            Release();
+            return;
+        }
+
+        var itemData = DataManager.Instance.GetAnimalItemData(data.type);
+        if (itemData == null)
+        {
+            Debug.LogError($"[DroppedItem] Unknown AnimalItemType: {data.type}");
+            Release();
+            return;
+        }
+
         this.shakeTimer = data.shakeTimer;
         this.shakeDir = data.shakeDir;
 
-        if(this.Data is AnimalItemData)
-        {
-            // 달걀 우유 등 동물드랍아이템은 로드시 PickUp Task 생성
-            Task pickupTask = new Task(TaskType.Pickup, this.transform.position, this.gameObject);
-            sr.enabled = true;
+        SetUp(itemData, transform.position);
+        
+        // 달걀 우유 등 동물드랍아이템은 로드시 PickUp Task 생성
+        Task pickupTask = new Task(TaskType.Pickup, this.transform.position, this.gameObject); 
+        if (TaskManager.Instance != null)
             TaskManager.Instance.AddTask(pickupTask);
-        }
-        else
-        {
-            // 과일, 작물 등의 아이템은 로드시 파괴하고 각 소유주가 다시 드랍함
-            this.Release();
-        }
     }
 
     /// 아이템의 스프라이트 정보를 반환

@@ -50,10 +50,10 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
     public virtual void EnterDestroySequence()
     {
         //if (buildingState != BuildingState.None) return;
-        if(buildingState == BuildingState.MoveQueued)
+        if (buildingState == BuildingState.MoveQueued)
         {
             ExitMoveSequence();
-        }    
+        }
 
         if (marker == null)
         {
@@ -115,7 +115,7 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
         if (placementUI) placementUI.Hide();
     }
 
-    
+
     public void OnPlacementUIHide()
     {
         isPlacementUIOnThis = false;
@@ -123,7 +123,10 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
 
     public virtual void EnterMoveSequence(ConstructionFieldController field)
     {
-        if (buildingState != BuildingState.None) return;
+        if (buildingState == BuildingState.DestroyQueued)
+            ExitDestroySequence();
+        if (buildingState == BuildingState.MoveQueued)
+            fieldToMove.Release();
 
         fieldToMove = field;
 
@@ -146,7 +149,8 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
             marker = null;
         }
 
-        fieldToMove.DestroySelf();
+        if (fieldToMove)
+            fieldToMove.Release();
 
         buildingState = BuildingState.None;
     }
@@ -155,7 +159,7 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
     {
         if (buildingState != BuildingState.MoveQueued) return;
         transform.position = fieldToMove.transform.position;
-        fieldToMove.DestroySelf();
+        fieldToMove.Release();
 
         if (marker != null)
         {
@@ -234,21 +238,21 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
 
     protected virtual void Update()
     {
-        if(isPlacementUIOnThis && Input.GetMouseButtonDown(1))
+        if (isPlacementUIOnThis && Input.GetMouseButtonDown(1))
         {
             Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            var hits = Physics2D.OverlapPointAll(mousePos,layerMask);
+            var hits = Physics2D.OverlapPointAll(mousePos, layerMask);
             bool isOnThis = false;
             foreach (var hit in hits)
             {
-                if( hit.transform == this.transform || hit.transform.IsChildOf(transform))
+                if (hit.transform == this.transform || hit.transform.IsChildOf(transform))
                 {
                     isOnThis = true;
                     break;
                 }
             }
             if (!isOnThis)
-            placementUI.Hide();
+                placementUI.Hide();
         }
     }
 
@@ -272,7 +276,7 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
             marker = null;
         }
 
-        if(placementUI && placementUI.GetTarget() == transform)
+        if (placementUI && placementUI.GetTarget() == transform)
         {
             //파괴될 때 PlacementUI가 이 오브젝트에 표시되고있는 경우
             placementUI.Hide();
@@ -330,7 +334,7 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
         // 우클릭시 상호작용, 자식클래스에서 재정의
         Debug.Log($"{objectName} Right clicked");
 
-        if(isPlacementUIOnThis) // 이미 우클릭해서 배치UI가 있을때 다시 우클릭하면 이동/삭제 대기상태 취소
+        if (isPlacementUIOnThis) // 이미 우클릭해서 배치UI가 있을때 다시 우클릭하면 이동/삭제 대기상태 취소
         {
             if (buildingState == BuildingState.DestroyQueued)
                 ExitDestroySequence();

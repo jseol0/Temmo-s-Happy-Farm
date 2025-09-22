@@ -149,9 +149,11 @@ public class ChickenController : AnimalController
             anim.runtimeAnimatorController = chickenAOC;
         }
 
-        if(data.IsMoving)
+        if (data.IsMoving)
         {
             anim.SetBool("Move", true);
         }
+        else
+            StartMove();
     }
 }

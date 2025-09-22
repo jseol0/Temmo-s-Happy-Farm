@@ -76,6 +76,8 @@ public class CowWaterTroughController : BuildingEntity
     {
         remainingWater = 10;
         ChangeSpriteByRemainingWater();
+
+        if (buildingState == BuildingState.MoveQueued) OnReadyToMove();
         // 물 채워짐 이벤트 트리거
         EventManager.Trigger(new WateredTrough(this.gameObject));
     }
@@ -102,6 +104,8 @@ public class CowWaterTroughController : BuildingEntity
         {
             data.CowSaveDataList.Add((CowSaveData)cow.CaptureState());
         }
+
+        data.CommonData = CaptureCommonState();
         return data;
     }
 
@@ -111,12 +115,22 @@ public class CowWaterTroughController : BuildingEntity
         MarkCompleted();
         CowWaterTroughSaveData data = (CowWaterTroughSaveData)state;
         remainingWater = data.RemainingWater;
+        ChangeSpriteByRemainingWater();
+
+        // 물이 0인 상태였다면 물주기 task 생성
+        if (remainingWater <= 0)
+        {
+            Task fillTroughTask = new Task(TaskType.FillTrough, transform.position, gameObject);
+            TaskManager.Instance.AddTask(fillTroughTask);
+        }
 
         for (int i = 0; i < data.CowSaveDataList.Count; i++)
         {
             TryAddCow();
             cows[i].RestoreState(data.CowSaveDataList[i], gameObject);
         }
+
+        RestoreCommonState(data.CommonData);
     }
 
     protected override void OnDestroy()
@@ -124,8 +138,8 @@ public class CowWaterTroughController : BuildingEntity
         base.OnDestroy();
         foreach (var cow in cows)
         {
-            if(cow.gameObject != null)
-            Destroy(cow.gameObject);
+            if (cow.gameObject != null)
+                Destroy(cow.gameObject);
         }
     }
 
@@ -145,9 +159,16 @@ public class CowWaterTroughController : BuildingEntity
     {
         base.EnterMoveSequence(field);
 
-        OnReadyToMove();
+        if (remainingWater > 0)
+            OnReadyToMove();
 
-        foreach(var cow in cows)
+
+    }
+
+    public override void OnReadyToMove()
+    {
+        base.OnReadyToMove();
+        foreach (var cow in cows)
         {
             cow.UpdateCenterPosition(transform.position);
             cow.ResetPositionToParent();

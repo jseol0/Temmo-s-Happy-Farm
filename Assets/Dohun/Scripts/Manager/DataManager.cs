@@ -115,6 +115,8 @@ public class DataManager : MonoBehaviour
     public CropData GetCropData(CropType type)
     {
         CropData data;
+        if (type == CropType.nothing) return null;
+
         if (cropDataTable.TryGetData(type, out data))
             return data;
 
