@@ -129,6 +129,22 @@ public class CropFieldController : MonoBehaviour
 
     public void DropCrop()
     {
+        if (data == null)
+        {
+            Debug.LogError("[DropCrop] data is NULL (로드/초기화 순서를 확인하세요)");
+            return;
+        }
+        if (data.Prefab == null)
+        {
+            Debug.LogError($"[DropCrop] data.Prefab is NULL (CropData='{data.name}')");
+            return;
+        }
+        if (PoolManager.Instance == null)
+        {
+            Debug.LogError("[DropCrop] PoolManager.Instance is NULL (씬 초기화 순서 확인)");
+            return;
+        }
+
         // 작물의 드랍아이템 생성
         var go = PoolManager.Instance.Get(data.Prefab);
         var obj = go.GetComponent<DroppedItemController>();

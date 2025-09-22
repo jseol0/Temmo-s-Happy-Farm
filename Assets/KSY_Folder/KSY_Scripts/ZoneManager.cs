@@ -88,4 +88,15 @@ public class ZoneManager : MonoBehaviour
         onComplete?.Invoke();
         return true;
     }
+
+    public bool HasTile(Vector3Int v3int)
+    {
+        foreach(var zone in zones)
+        {
+            if (zone.zone.HasTile(v3int))
+                return true;
+        }
+        return false;
+    }
+
 }

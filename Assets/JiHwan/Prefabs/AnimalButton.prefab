@@ -862,6 +862,8 @@ MonoBehaviour:
   followImage: {fileID: 0}
   currentCount: {fileID: 6473376823439008184}
   AnimalItemImage: {fileID: 6750328205959692653}
+  cost_gold: {fileID: 6797731723487742668}
+  cost_crop: {fileID: 4738688305513906215}
 --- !u!1 &2525192384835550276
 GameObject:
   m_ObjectHideFlags: 0
