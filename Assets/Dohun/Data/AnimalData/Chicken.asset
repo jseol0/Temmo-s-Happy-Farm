@@ -20,14 +20,14 @@ MonoBehaviour:
   - 0
   - 3000
   - 0
-  SellPrice: 10
+  SellPrice: 0
   Icon: {fileID: -6174349503739923551, guid: 67b76339c5130294d873b5ce72b31b32, type: 3}
   Type: 0
-  SpawnTime: 5
-  GrowTime: 2
+  SpawnTime: 600
+  GrowTime: 600
   MoveRange: 3
-  MoveSpeed: 3
-  MovePeriod: 5
+  MoveSpeed: 2
+  MovePeriod: 15
   DroppedItemData: {fileID: 11400000, guid: 4f10c3e9f86812741bca01c54a66e042, type: 2}
   Prefab: {fileID: 6424787985396093027, guid: 51f6b10ccf7f8cd42aa6f5e033f6e0fd, type: 3}
   IncrementalPriceData: {fileID: 11400000, guid: acf11e9a7f14cb445a25192a1db92bec, type: 2}

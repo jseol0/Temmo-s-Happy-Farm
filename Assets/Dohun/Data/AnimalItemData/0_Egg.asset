@@ -17,7 +17,7 @@ MonoBehaviour:
   NameString: "\uB2EC\uAC40"
   DescriptionString: egg
   Cost: []
-  SellPrice: 0
+  SellPrice: 500
   Icon: {fileID: -290849068421539609, guid: 80820618c91ee0645ac34c46f61e1e82, type: 3}
   MaxStackSize: 0
   droppedSprite: {fileID: -290849068421539609, guid: 80820618c91ee0645ac34c46f61e1e82, type: 3}
