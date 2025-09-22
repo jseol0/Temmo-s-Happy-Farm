@@ -128,7 +128,7 @@ MonoBehaviour:
   distibutionTimeToWaitAnim: 0.5
   WaitAnimNums: 2
   heartAnimDuration: 2
-  heartAnimCooltime: 1
+  heartAnimCooltime: 60
   adultCowAOC: {fileID: 22100000, guid: e00b95195fb99954d865c20b04ca5d33, type: 2}
   milkData: {fileID: 0}
 --- !u!58 &4054641870855052248
