@@ -103724,6 +103724,7 @@ MonoBehaviour:
   constructionField: {fileID: 5022811215065944454, guid: e5f683ece6feba64aa2dc203866069bf, type: 3}
   cellSize: 1
   FarmCount: 00000000000000000000000000000000
+  FruitTreeCount: 00000000000000000000000000000000
 --- !u!4 &1634862142
 Transform:
   m_ObjectHideFlags: 0

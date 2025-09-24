@@ -187,7 +187,7 @@ public class CharacterPanelController : MonoBehaviour
         switch (statIdx)
         {
             case 0: // 속도
-                upgradeAction = () => targetCharacter.UpgradeMoveSpeed(0.2f);
+                upgradeAction = () => targetCharacter.UpgradeMoveSpeed(0.5f);
                 break;
             case 1: // 운반
                 upgradeAction = () => targetCharacter.UpgradeCarryCount(1);
