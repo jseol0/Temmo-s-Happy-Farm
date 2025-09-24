@@ -48,7 +48,6 @@ public class NPCSpawner : MonoBehaviour
 
         // 0 ~ 1±¸¸Å, 2 ¿Þ->¿À, 3 ¿À->¿Þ
         int routeType = Random.Range(0, 4);
-        Debug.Log("Route Type: " + routeType);
 
         float randomY = leftPoint.position.y + Random.Range(-1f, 1f);
         Vector3 startPos, endPos;

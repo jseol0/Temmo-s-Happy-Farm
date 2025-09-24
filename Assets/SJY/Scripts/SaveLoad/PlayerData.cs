@@ -51,7 +51,7 @@ public class PlayerData
     public void AddFruit(int index)
     {
         FruitCount[index]++;
-        EventManager.Trigger(new FruitCountChanged { index = index, newCount = CropCount[index] });
+        EventManager.Trigger(new FruitCountChanged { index = index, newCount = FruitCount[index] });
     }
 
     public void AddAnimalItem(int index)
@@ -63,14 +63,16 @@ public class PlayerData
     public void AddPotion(int index)
     {
         PotionCount[index]++;
-        EventManager.Trigger(new PotionCountChanged { index = index, newCount = AnimalItemCount[index] });
+        EventManager.Trigger(new PotionCountChanged { index = index, newCount = PotionCount[index] });
     }
 
     public void SpendCrop(int index, int count)
     {
         if (index < 0 || index >= CropCount.Count || CropCount[index] < count)
             return;
+        Debug.Log("SpendCrop Check: " + index + ", " + count + ", OldCount: " + CropCount[index]);
         CropCount[index] -= count;
+        Debug.Log("SpendCrop: " + index + ", " + count + ", NewCount: " + CropCount[index]);
         EventManager.Trigger(new CropCountChanged { index = index, newCount = CropCount[index] });
     }
 
@@ -79,7 +81,7 @@ public class PlayerData
         if (index < 0 || index >= FruitCount.Count || FruitCount[index] < count)
             return;
         FruitCount[index] -= count;
-        EventManager.Trigger(new FruitCountChanged { index = index, newCount = CropCount[index] });
+        EventManager.Trigger(new FruitCountChanged { index = index, newCount = FruitCount[index] });
     }
 
     public void SpendAnimalItem(int index, int count)
@@ -95,6 +97,6 @@ public class PlayerData
         if (index < 0 || index >= PotionCount.Count || PotionCount[index] < count)
             return;
         PotionCount[index] -= count;
-        EventManager.Trigger(new PotionCountChanged { index = index, newCount = AnimalItemCount[index] });
+        EventManager.Trigger(new PotionCountChanged { index = index, newCount = PotionCount[index] });
     }
 }
