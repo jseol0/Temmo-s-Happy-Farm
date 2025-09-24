@@ -276,6 +276,11 @@ public class CharacterController : MonoBehaviour, ISaveable
             this.carryLevel = initialData.carryLevel;
         }
 
+        if (mySelector != null)
+        {
+            mySelector.InitializeMappings();
+        }
+
         currentWater = maxWater;
 
         ChangeState(new IdleState(this));
@@ -319,7 +324,7 @@ public class CharacterController : MonoBehaviour, ISaveable
     public object CaptureState()
     {
         // 현재 캐릭터의 스탯을 CharacterData 객체에 담아서 반환
-        return new CharacterData
+        var data = new CharacterData
         {
             characterID = this.characterID,
             characterName = this.name,
@@ -328,8 +333,19 @@ public class CharacterController : MonoBehaviour, ISaveable
             maxWater = this.maxWater,
             speedLevel = this.speedLevel,
             waterLevel = this.waterLevel,
-            carryLevel = this.carryLevel
+            carryLevel = this.carryLevel,
+            taskPriorities = new List<TaskPriorityData>()
         };
+
+        if (role == CharacterRole.Main && mySelector != null)
+        {
+            foreach (var entry in mySelector.taskGroupPriorities)
+            {
+                data.taskPriorities.Add(new TaskPriorityData { group = entry.Key, priority = entry.Value });
+            }
+        }
+
+        return data;
     }
 
     public void RestoreState(object state)
@@ -346,6 +362,16 @@ public class CharacterController : MonoBehaviour, ISaveable
         this.speedLevel = saveData.speedLevel;
         this.waterLevel = saveData.waterLevel;
         this.carryLevel = saveData.carryLevel;
+
+        if (role == CharacterRole.Main && mySelector != null && saveData.taskPriorities != null && saveData.taskPriorities.Count > 0)
+        {
+            mySelector.taskGroupPriorities.Clear();
+            foreach (var priorityData in saveData.taskPriorities)
+            {
+                mySelector.taskGroupPriorities[priorityData.group] = priorityData.priority;
+            }
+            Debug.Log($"[{characterID}] 캐릭터 우선순위 복원 완료.");
+        }
 
         Debug.Log($"[{characterID}] 캐릭터 데이터 복원 완료. 속도: {moveSpeed} 운반개수: {maxCarryCount} 물통크기: {maxWater}");
     }
