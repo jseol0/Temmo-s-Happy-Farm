@@ -22040,10 +22040,30 @@ MonoBehaviour:
   characterEmotes:
   - characterID: chop
     emotePrefab:
-    - {fileID: 922127584938697933, guid: e49f02048fd17db41981eae58f7582d5, type: 3}
-  - characterID: harvest
-    emotePrefab:
-    - {fileID: 2721485122082587365, guid: ea75674e5cf99474fa858ed80e4e8ae5, type: 3}
+    - {fileID: 4417201805213362632, guid: 70bcc25ebfe7fa248ae637fb8d3ea89f, type: 3}
+    - {fileID: 388612729433061880, guid: cd6c5f8b2889589488b4421d4ca421d9, type: 3}
+    - {fileID: 2169289891453754094, guid: 87b365fe69a5fd24783f5a54900ef213, type: 3}
+    - {fileID: 8182562144666696806, guid: 004afb372e3e5444482b2c1154552276, type: 3}
+    - {fileID: 2027030401858374993, guid: 5ef357412f2ed9f49bfbea4d1681d651, type: 3}
+    - {fileID: 2949187745998901986, guid: 34e009b8fc90eae44a86a099ed167cc8, type: 3}
+    - {fileID: 8738521748836389242, guid: 12d55d1fb778447409891184765a32fa, type: 3}
+    - {fileID: 7362534114657768745, guid: 40053c0a4fea05c4b88247c5a849ea77, type: 3}
+    - {fileID: 9195828430808578325, guid: 60ac9558de619ec499387851e84ca240, type: 3}
+    - {fileID: 5881933379853524777, guid: d98ba9f6d7aa9be4a89acaa80b4ea11e, type: 3}
+    - {fileID: 922127584938697933, guid: 0563a3d614c773a4d9713036413ca3fe, type: 3}
+    - {fileID: 1508870264896683871, guid: 5fda01e350505954580fc625834b1b15, type: 3}
+    - {fileID: 4609288806943981467, guid: 77503bb5d9be17e4494c4d3021755d28, type: 3}
+    - {fileID: 1158374024766056494, guid: 77895d2334fd6de4993da8262884dfc0, type: 3}
+    - {fileID: 6413412493975538030, guid: 77a9c30ae789a27409a4c6e29333467d, type: 3}
+    - {fileID: 2721485122082587365, guid: 410dbb1a20aa05c41b69c7c265ad7e17, type: 3}
+    - {fileID: 8550643357398600172, guid: b9df20ed1efbd684a8a1863ce1731598, type: 3}
+    - {fileID: 6661950418804385358, guid: 7867f567fa9facf48ab34cbbc13bbaba, type: 3}
+    - {fileID: 690628114803106769, guid: 14a0828cbb0b8ed4e8188f76d1cc2c36, type: 3}
+    - {fileID: 4525454838744985404, guid: ce8962dc3c421d84596d9000da0ac99d, type: 3}
+    - {fileID: 2894957195394762214, guid: d12d16c0f0b4e8b4fbb1efcd098ce785, type: 3}
+    - {fileID: 1755857457187970150, guid: 408c2bcc95de1e4468fdd8a8e46e9c52, type: 3}
+    - {fileID: 5451867700340955206, guid: ffd0eb9c9c600144ca8c1762a6c5f843, type: 3}
+    - {fileID: 8677246806338242715, guid: 76bbf33be5e8f9c4d8667ead1bb1716a, type: 3}
   - characterID: main
     emotePrefab:
     - {fileID: 4417201805213362632, guid: 81779f640edd5fd41936eb7d6c2fa9d4, type: 3}
@@ -22068,7 +22088,7 @@ MonoBehaviour:
     - {fileID: 1755857457187970150, guid: de42e16222b036c48a7c0620fdcdcae9, type: 3}
     - {fileID: 5451867700340955206, guid: 6a41cf994936982469b4f6e24798ecaf, type: 3}
     - {fileID: 8677246806338242715, guid: c74994d5ebb8e6547874d6eb42cd36dc, type: 3}
-  - characterID: plan
+  - characterID: plant
     emotePrefab:
     - {fileID: 4417201805213362632, guid: fcd4d8e4fdfc22744849cd2cedb8dc92, type: 3}
     - {fileID: 388612729433061880, guid: a8fd19953d786c544bbcf328565ebb35, type: 3}
@@ -22095,12 +22115,33 @@ MonoBehaviour:
     - {fileID: 1755857457187970150, guid: 1883f0a4ed1fa6645bd130c80cc2dded, type: 3}
     - {fileID: 5451867700340955206, guid: a0e96c94227fb2a468f43644ebc6d358, type: 3}
     - {fileID: 8677246806338242715, guid: 73033e9f012279046bf83e7116d9d048, type: 3}
-  - characterID: plant
-    emotePrefab:
-    - {fileID: 5451867700340955206, guid: 20649ae4252cdaf41aebbcbad1cc9db0, type: 3}
   - characterID: water
     emotePrefab:
-    - {fileID: 7362534114657768745, guid: 9b920d380883b354f8c519efa1953bf1, type: 3}
+    - {fileID: 4417201805213362632, guid: db6debd0a0101b24e9f9f5e6c38bfa68, type: 3}
+    - {fileID: 388612729433061880, guid: 7ca409e3a56e74a4fa826767c440caba, type: 3}
+    - {fileID: 2169289891453754094, guid: d4e78ccae18fa1047803b3129e84ba66, type: 3}
+    - {fileID: 8182562144666696806, guid: c523f143b593fea43bad14a47bfad3d7, type: 3}
+    - {fileID: 2027030401858374993, guid: 54fa67fed2163ed459014f1c0718f35e, type: 3}
+    - {fileID: 2949187745998901986, guid: 27a970f659dc0d64ab95593ec2d5ada7, type: 3}
+    - {fileID: 8738521748836389242, guid: 69c5050c00bc1814bad42e853191d16e, type: 3}
+    - {fileID: 7362534114657768745, guid: 812f3a9a730474d4c8683d745c69fc11, type: 3}
+    - {fileID: 9195828430808578325, guid: 76daf6653d9c4fe44ab85852a51207ca, type: 3}
+    - {fileID: 5881933379853524777, guid: 18669a0acb4636346be39f296d9970e5, type: 3}
+    - {fileID: 922127584938697933, guid: 0d8a0b35b96ad0c428ab93f8e7319587, type: 3}
+    - {fileID: 1508870264896683871, guid: 0e86fc9c967a62a43b0fc6df2f83d252, type: 3}
+    - {fileID: 4609288806943981467, guid: 055fe5e5bbb7feb479b60a98f15212bf, type: 3}
+    - {fileID: 1158374024766056494, guid: 1d7f8affb1c4a1242802522df0b2b869, type: 3}
+    - {fileID: 6413412493975538030, guid: ae99afd9e9be369469130bb1cbe2614e, type: 3}
+    - {fileID: 2721485122082587365, guid: b2ca65ab4ae7c6543bc03be5e030b8f3, type: 3}
+    - {fileID: 8550643357398600172, guid: 139b2319f32c2ad449b8c67f2b4426cc, type: 3}
+    - {fileID: 6661950418804385358, guid: daa986dff1e5f044fa14aecf3149187f, type: 3}
+    - {fileID: 690628114803106769, guid: 278093f594853224ea637877db5a8542, type: 3}
+    - {fileID: 4525454838744985404, guid: 896320c90f1a568429bd2452b3942f7f, type: 3}
+    - {fileID: 4875658457929936165, guid: a47a55047053b6440bfebbd9f281c547, type: 3}
+    - {fileID: 2894957195394762214, guid: 7a6da0e7be6a7b54b84e5d1b0e59959f, type: 3}
+    - {fileID: 1755857457187970150, guid: e818cb775fd08934ba899cada931881b, type: 3}
+    - {fileID: 5451867700340955206, guid: 850a933695326414dae8a8a7ab2232ed, type: 3}
+    - {fileID: 8677246806338242715, guid: 2a5be037a2d192f499603dca2f360883, type: 3}
   emoteBaseFolderPath: Assets/Eunju/Prefab/emoteUI
 --- !u!114 &503779312
 MonoBehaviour:
