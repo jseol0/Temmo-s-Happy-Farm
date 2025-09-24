@@ -51,7 +51,7 @@ public abstract class AnimalController : MonoBehaviour
         anim = GetComponent<Animator>();
         sr = GetComponent<SpriteRenderer>();
         buildingLayerMask = LayerMask.GetMask("Placeable");
-        groundTile = Pathfinding.Instance.tilemap;
+        groundTile = ZoneManager.Instance.baseTilemap;
     }
 
     private void Start()
