@@ -2,7 +2,7 @@
 using UnityEditor;
 using UnityEngine;
 
-public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawned
+public class ConstructionFieldController : PoolableObject ,ISaveable,IDynamicSpawned
 {
     [SerializeField] private float alpha = 0.6f;
     [SerializeField] private SpriteRenderer buildingSprite;
@@ -11,6 +11,7 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
     private float buildTime;
     private float buildPercent;
     private GameObject buildingPrefab;
+    private BuildingEntity buildingScript;
     BuildingType buildingType;
 
     private bool isForMove;
@@ -25,7 +26,7 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
         buildingSprite = GetComponentInChildren<SpriteRenderer>();
     }
 
-    private void OnEnable()
+    protected override void OnEnable()
     {
         isForMove = false;
         buildTimer = 0;
@@ -46,7 +47,7 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
         // 건설 완료시
         if(buildTimer > buildTime)
         {
-            Build();
+            CompleteBuild();
         }
     }
 
@@ -61,13 +62,18 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
     }
 #endif
 
-    private void Build()
+    private void InitialBuildAndDeactivate()
     {
         GameObject building = Instantiate(buildingPrefab, transform.position, Quaternion.identity);
-        var buildingScript = building.GetComponent<BuildingEntity>();
-
+        buildingScript = building.GetComponent<BuildingEntity>();
         buildingScript.SetUp(transform.position);
+        building.SetActive(false);
+    }
 
+    private void CompleteBuild()
+    {
+        buildingScript.gameObject.SetActive(true);
+        buildingScript.MarkCompleted();
         Debug.Log("건설 완료");
         isBuilding = false;
         gameObject.SetActive(false);
@@ -115,9 +121,12 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
         Debug.Log("건설 시작");
         isBuilding = true;
         barObject.gameObject.SetActive(true);
+
+        if(!isForMove)
+            InitialBuildAndDeactivate();
     }
 
-    public void SetConstructionFieldForMove(BuildingType type, Vector3 pos)
+    public void SetConstructionFieldForMove(BuildingType type, Vector3? pos)
     {
         isForMove = true;
         SetConstruction(type, pos);
@@ -145,6 +154,7 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
         {
             type = buildingType,
             buildTimer = this.buildTimer,
+            IsForMove = this.isForMove,
         };
 
         return data;
@@ -156,13 +166,27 @@ public class ConstructionFieldController : MonoBehaviour,ISaveable,IDynamicSpawn
 
         buildingType = data.type;
 
-        SetConstruction(data.type, null);
+
+        if (data.IsForMove) // 이동용인경우 로드하지않고 새로 생성
+        {
+            Release();
+            return;
+        }
+        else
+            SetConstruction(data.type, null);
 
         buildTimer = data.buildTimer;
     }
 
-    public void DestorySelf()
+    public void DestroySelf()
     {
         Destroy(gameObject);
+    }
+
+    public override void OnRelease()
+    {
+        base.OnRelease();
+
+
     }
 }

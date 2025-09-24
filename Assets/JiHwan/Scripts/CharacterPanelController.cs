@@ -36,8 +36,8 @@ public class CharacterPanelController : MonoBehaviour
         public GameObject panel;
         [HideInInspector] public Image[] slots;
         [HideInInspector] public int level = 0;
-        public int maxLevel = 5;
-        public int upgradeCost = 100;
+        public int maxLevel = 4;
+        public int upgradeCost = 10;
         public TextMeshProUGUI costText;
     }
 
@@ -48,7 +48,7 @@ public class CharacterPanelController : MonoBehaviour
     private void Awake()
     {
         if (closeButton) closeButton.onClick.AddListener(Close);
-        //if (backgroundCloseButton) backgroundCloseButton.onClick.AddListener(Close);
+        if (backgroundCloseButton) backgroundCloseButton.onClick.AddListener(Close);
         if (noButton) noButton.onClick.AddListener(HideConfirmation);
         if (yesButton) yesButton.onClick.AddListener(ConfirmYes);
 
@@ -62,7 +62,7 @@ public class CharacterPanelController : MonoBehaviour
 
         if (characterInfoPanel) characterInfoPanel.SetActive(false);
         if (checkPanel) checkPanel.SetActive(false);
-        //if (backgroundCloseButton) backgroundCloseButton.gameObject.SetActive(false);
+        if (backgroundCloseButton) backgroundCloseButton.gameObject.SetActive(false);
         if (emoteAnchor) emoteAnchor.transform.parent.gameObject.SetActive(false);
 
         if (characterNameInput != null)
@@ -77,7 +77,7 @@ public class CharacterPanelController : MonoBehaviour
             if (stat.panel != null)
                 stat.slots = stat.panel.GetComponentsInChildren<Image>(includeInactive: true);
             if (stat.costText != null)
-                stat.costText.text = $"비용: {stat.upgradeCost}골드";
+                stat.costText.text = $"{stat.upgradeCost}P";
         }
     }
 
@@ -94,7 +94,7 @@ public class CharacterPanelController : MonoBehaviour
         characterInfoPanel.SetActive(true);
         checkPanel.SetActive(false);
         emoteAnchor.transform.parent.gameObject.SetActive(true);
-        //StartCoroutine(ActivateBackgroundButtonDelayed());
+        StartCoroutine(ActivateBackgroundButtonDelayed());
         UpdateUI();
         IsOpen = true;
     }
@@ -102,10 +102,10 @@ public class CharacterPanelController : MonoBehaviour
     public void Close()
     {
         if (justOpened) return;
-        cameraMover.isFocusing = false;
+        if (cameraMover != null) cameraMover.isFocusing = false;
         StopAllCoroutines();
         characterInfoPanel.SetActive(false);
-        //backgroundCloseButton.gameObject.SetActive(false);
+        backgroundCloseButton.gameObject.SetActive(false);
         checkPanel.SetActive(false);
         emoteAnchor.transform.parent.gameObject.SetActive(false);
         GameManager.Instance?.SetUIInputState(false);
@@ -122,7 +122,10 @@ public class CharacterPanelController : MonoBehaviour
     private void UpdateUI()
     {
         if (targetCharacter == null) return;
-        characterNameInput.text = targetCharacter.gameObject.name;
+
+        // 이름 로드 수정 (gameObject.name -> name)
+        characterNameInput.text = targetCharacter.name;
+
         if (upgradeButtons.Length > 2 && upgradeButtons[2] != null)
             upgradeButtons[2].transform.parent.gameObject.SetActive(targetCharacter.canUseWater);
 
@@ -130,11 +133,11 @@ public class CharacterPanelController : MonoBehaviour
         if (statGauges != null && statGauges.Length > 0)
         {
             if (statGauges.Length > 0)
-                SetStatLevel(0, Mathf.Clamp(Mathf.RoundToInt((targetCharacter.moveSpeed - 2f) / 0.2f), 0, statGauges[0].slots.Length)); // 속도
+                SetStatLevel(0, targetCharacter.speedLevel); // 속도
             if (statGauges.Length > 1)
-                SetStatLevel(1, Mathf.Clamp(targetCharacter.maxCarryCount - 1, 0, statGauges[1].slots.Length)); // 운반
+                SetStatLevel(1, targetCharacter.carryLevel); // 운반
             if (statGauges.Length > 2)
-                SetStatLevel(2, Mathf.Clamp((targetCharacter.maxWater - 5) / 3, 0, statGauges[2].slots.Length)); // 물통
+                SetStatLevel(2, targetCharacter.waterLevel); // 물통
             RefreshAllGaugeUI();
         }
 
@@ -147,55 +150,61 @@ public class CharacterPanelController : MonoBehaviour
     private void OnNameChanged(string newName)
     {
         if (targetCharacter != null)
-            targetCharacter.name = newName;
+            targetCharacter.name = newName; // 스크립트의 name 변수(저장됨)에 할당
     }
 
     // ====== 업그레이드 버튼 통합 ======
     private void OnUpgradeClicked(int statIdx)
     {
         if (statIdx < 0 || statIdx >= statGauges.Length) return;
+
         var stat = statGauges[statIdx];
-        if (stat.level >= stat.maxLevel)
+
+        int currentLevel = 0;
+        switch (statIdx)
+        {
+            case 0: currentLevel = targetCharacter.speedLevel; break;
+            case 1: currentLevel = targetCharacter.carryLevel; break;
+            case 2: currentLevel = targetCharacter.waterLevel; break;
+        }
+
+        if (currentLevel >= stat.maxLevel)
         {
             Debug.Log("최대 업그레이드 단계입니다.");
             return;
         }
+
         int cost = stat.upgradeCost;
-        if (SaveManager.Instance.nowPlayer.gold < cost)
+        if (SaveManager.Instance.nowPlayer.characterPoint < cost)
         {
-            Debug.Log("골드가 부족합니다.");
+            Debug.Log("캐릭터 포인트가 부족합니다.");
             return;
         }
 
         string statName = stat.statName;
-        string before = "", after = "";
         System.Action upgradeAction = null;
 
         switch (statIdx)
         {
             case 0: // 속도
-                before = $"{targetCharacter.moveSpeed:F1}";
-                after = $"{targetCharacter.moveSpeed + 0.2f:F1}";
-                upgradeAction = () => targetCharacter.UpgradeMoveSpeed(0.2f);
+                upgradeAction = () => targetCharacter.UpgradeMoveSpeed(0.5f);
                 break;
             case 1: // 운반
-                before = $"{targetCharacter.maxCarryCount}";
-                after = $"{targetCharacter.maxCarryCount + 1}";
                 upgradeAction = () => targetCharacter.UpgradeCarryCount(1);
                 break;
             case 2: // 물통
-                before = $"{targetCharacter.maxWater}";
-                after = $"{targetCharacter.maxWater + 3}";
                 upgradeAction = () => targetCharacter.UpgradeMaxWater(3);
                 break;
         }
 
-        string message = $"{statName}을(를) {before} → {after}로 업그레이드 하시겠습니까?\n(비용: {cost} 골드)";
+        int nextLevel = currentLevel + 1;
+        string message = $"{statName}를 \n{nextLevel}레벨로 업그레이드\n 하시겠습니까?\n(비용: {cost} 포인트)";
+
+
         ShowConfirmation(message, () =>
         {
-            GameManager.Instance.SpendGold(cost);
+            GameManager.Instance.SpendCharacterPoint(cost);
             upgradeAction?.Invoke();
-            stat.level++;
             UpdateUI();
         });
     }
@@ -205,7 +214,7 @@ public class CharacterPanelController : MonoBehaviour
     {
         if (statIndex < 0 || statIndex >= statGauges.Length) return;
         var stat = statGauges[statIndex];
-        stat.level = Mathf.Clamp(newLevel, 0, stat.slots.Length);
+        stat.level = Mathf.Clamp(newLevel, 0, stat.maxLevel);
         UpdateGaugeUI(stat);
     }
 

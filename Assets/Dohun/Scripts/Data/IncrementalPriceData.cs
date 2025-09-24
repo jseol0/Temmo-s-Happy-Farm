@@ -5,6 +5,9 @@ public enum CostType { Gold, Crop, Tree }
 [CreateAssetMenu(menuName = "Data/IncrementalPriceData")]
 public class IncrementalPriceData : ScriptableObject
 {
+    [SerializeField] private float GoldMultiplier = 1.5f;
+    [SerializeField] private float CropMultiplier = 1.5f;
+    [SerializeField] private float TreeMultiplier = 1.5f;
     [SerializeField] private List<int> GoldPrice;
     [SerializeField] private List<int> CropPrice;
     [SerializeField] private List<int> TreePrice;
@@ -40,11 +43,19 @@ public class IncrementalPriceData : ScriptableObject
         if (!CostDic.TryGetValue(type, out var list) || list == null || list.Count == 0)
             return 0;
 
-        if (index < 0) index = 0;
-        if(index >= list.Count)
+        float priceMultiplier = type switch
         {
-            float multiplier = Mathf.Pow(1.5f, index - (list.Count - 1));
-            int result = Mathf.RoundToInt(list[^1] * multiplier / 10f ) * 10;
+            CostType.Gold => GoldMultiplier,
+            CostType.Crop => CropMultiplier,
+            CostType.Tree => TreeMultiplier,
+            _ => 1f
+        };
+
+        if (index < 0) index = 0;
+        if (index >= list.Count)
+        {
+            float multiplier = Mathf.Pow(priceMultiplier, index - (list.Count - 1));
+            int result = Mathf.RoundToInt(list[^1] * multiplier);
             return result;
         }
 

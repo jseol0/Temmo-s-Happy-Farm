@@ -17,8 +17,8 @@ MonoBehaviour:
   NameString: "\uBB3C\uD1B5"
   DescriptionString: "\uBB3C"
   Cost:
-  - 1000
   - 0
+  - 1000
   - 0
   SellPrice: 10
   Icon: {fileID: -4081154064787909112, guid: cb38f54f1fdf20f499d54933120731ed, type: 3}
@@ -26,3 +26,4 @@ MonoBehaviour:
   type: 7
   BuildTime: 5
   Prefab: {fileID: 8936123644683583085, guid: 3427d02a43fa3b84e8c14bff8cbe813c, type: 3}
+  IncrementalPriceData: {fileID: 0}

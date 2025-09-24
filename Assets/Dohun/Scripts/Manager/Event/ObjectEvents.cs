@@ -38,7 +38,7 @@ public struct TaskCompletedWellOrStorage
     public CharacterController Character;
 
     public TaskCompletedWellOrStorage(CharacterController character)
-        { this.Character = character; }
+    { this.Character = character; }
 }
 
 public struct CropCountChanged
@@ -63,4 +63,31 @@ public struct PotionCountChanged
 {
     public int index;
     public int newCount;
+}
+
+public struct BuildingCountChanged
+{
+    public BuildingData data;
+
+    public BuildingCountChanged(BuildingData data)
+    { this.data = data; }
+}
+
+public struct AnimalDestroyed
+{
+    public AnimalData data;
+
+    public AnimalDestroyed(AnimalData data) { this.data = data; }
+}
+
+public struct AnimalCountChanged
+{
+    public AnimalType Type;
+    public int Count;
+
+    public AnimalCountChanged(AnimalType type, int count)
+    {
+        this.Type = type;
+        this.Count = count;
+    }
 }

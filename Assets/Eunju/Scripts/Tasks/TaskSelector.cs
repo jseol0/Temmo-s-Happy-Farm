@@ -18,7 +18,7 @@ public class TaskSelector : MonoBehaviour
         InitializeMappings(); // 우선순위 & 그룹 매핑 초기화
     }
 
-    void InitializeMappings()
+    public void InitializeMappings()
     {
         // 그룹 우선순위 기본값 (원하는 순서로 수정 가능)
         taskGroupPriorities = new Dictionary<TaskGroup, int>()

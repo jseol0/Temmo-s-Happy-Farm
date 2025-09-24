@@ -120,6 +120,7 @@ public class FarmController : BuildingEntity
     protected override void Awake()
     {
         base.Awake();
+        barObject.SetBar(false);
     }
 
     protected override void Start()
@@ -356,8 +357,8 @@ public class FarmController : BuildingEntity
     {
 
         var data = new FarmSaveData();
-        data.CurrentCropData = CurrentCropData;
-        data.NextCropData = NextCropData;
+        data.CurrentCropType = CurrentCropData ? CurrentCropData.type : CropType.nothing;
+        data.NextCropType = NextCropData ? NextCropData.type : CropType.nothing;
         data.State = state;
         data.IsTileWet = isTileWet;
         data.GrowTimer = growTimer;
@@ -389,8 +390,8 @@ public class FarmController : BuildingEntity
         Debug.Log("Farm 데이터 로드 시작");
         var data = (FarmSaveData)state;
 
-        CurrentCropData = data.CurrentCropData;
-        NextCropData = data.NextCropData;
+        CurrentCropData = DataManager.Instance.GetCropData(data.CurrentCropType);
+        NextCropData = DataManager.Instance.GetCropData(data.NextCropType);
 
         isTileWet = data.IsTileWet;
         growTimer = data.GrowTimer;
@@ -407,8 +408,6 @@ public class FarmController : BuildingEntity
             crops[i].isWatered = isWateredList[i];
             crops[i].isHarvested = isHarvestedList[i];
             crops[i].isWaitingPickup = isWaitingList[i];
-
-            Debug.Log($"index{i} : isPlanted {isPlantedList[i]}, isWatered {isWateredList[i]}, isHarvested {isHarvestedList[i]}, isWaitingPickUp{isWateredList[i]}");
         }
 
         SetCropData();
@@ -480,6 +479,12 @@ public class FarmController : BuildingEntity
                 crop.SetTileDry();
                 TaskManager.Instance.AddTask(new Task(TaskType.WaterGround, crop.transform.position, crop.gameObject));
             }
+        }
+
+        if(timePerStage <= 0 || growTime <= 0)
+        {
+            Debug.LogWarning($"농장 데이터 로드중 timePerStage = {timePerStage} 또는 growTime = {growTime} 이상: 로드 스킵");
+            return;
         }
 
         // 작물 성장상태 로드

@@ -20,4 +20,5 @@ public class CowWaterTroughSaveData
 {
     public List<CowSaveData> CowSaveDataList;
     public int RemainingWater;
+    public CommonBuildingSaveData CommonData;
 }

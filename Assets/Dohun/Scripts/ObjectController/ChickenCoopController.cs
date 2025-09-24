@@ -8,6 +8,7 @@ public class ChickenCoopController : BuildingEntity
 
     private List<ChickenController> chickens = new();
     private int currentChickens;
+    public int CurrentChickens => currentChickens;
     private AnimalData chickenData;
 
     public override object CaptureState()
@@ -25,6 +26,7 @@ public class ChickenCoopController : BuildingEntity
     public override void RestoreState(object state)
     {
         Initialize();
+        MarkCompleted();
         ChickenCoopSaveData data = (ChickenCoopSaveData)state;
 
         for (int i = 0; i < data.currentChickensNum; i++)
@@ -36,6 +38,8 @@ public class ChickenCoopController : BuildingEntity
 
     public bool TryAddChicken()
     {
+        if (!isBuildCompleted) return false;
+
         if (currentChickens >= maxChickens)
         {
             Debug.Log($"{name} 최대 닭 제한 초과");
@@ -49,6 +53,7 @@ public class ChickenCoopController : BuildingEntity
             chicken.SetUp(gameObject);
             chickens.Add(chicken);
             currentChickens++;
+            BuildManager.Instance.AddChicken();
             return true;
         }
         else
@@ -68,7 +73,7 @@ public class ChickenCoopController : BuildingEntity
     {
         // 데이터매니저에서 닭 데이터 가져오기
         chickenData = DataManager.Instance.GetAnimalData(AnimalType.Chicken);
-        BuildManager.Instance.AddBuildingList(this.gameObject);
+        //BuildManager.Instance.AddBuildingList(this.gameObject);
     }
 
     protected override void Start()

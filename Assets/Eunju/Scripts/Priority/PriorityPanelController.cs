@@ -1,18 +1,37 @@
+using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PriorityPanelController : MonoBehaviour
 {
-    public List<PriorityItemUI> items; // Inspector에서 5개 직접 연결
-    public TaskSelector taskSelector;  // 연결 필요
+    public List<PriorityItemUI> items;
+    public TaskSelector taskSelector;
 
     void Start()
     {
         foreach (var item in items)
         {
             item.Init(this);
-            //Debug.Log($"[Init] {item.taskGroup} 연결됨");
         }
+        
+        SaveManager.Instance.OnPlayerDataLoaded += (playerData) => RefreshUIFromSelector();
+
+        RefreshUIFromSelector();
+    }
+
+    private void OnDestroy()
+    {
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.OnPlayerDataLoaded -= (playerData) => RefreshUIFromSelector();
+        }
+    }
+
+    public void RefreshUIFromSelector()
+    {
+        if (taskSelector == null || taskSelector.taskGroupPriorities.Count == 0) return;
+
+        items = items.OrderBy(item => taskSelector.taskGroupPriorities[item.taskGroup]).ToList();
 
         UpdateUIOrder();
     }
@@ -40,7 +59,7 @@ public class PriorityPanelController : MonoBehaviour
 
     void UpdateSelectorPriorities()
     {
-        Debug.Log("[우선순위 UI] 우선순위 갱신 호출됨");  // 이거 추가
+        Debug.Log("[우선순위 UI] 우선순위 갱신 호출됨");
 
         for (int i = 0; i < items.Count; i++)
         {

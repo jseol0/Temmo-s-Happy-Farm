@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class ZoneManager : MonoBehaviour
 {
@@ -14,6 +15,7 @@ public class ZoneManager : MonoBehaviour
     }
 
     [Header("Zone Map")]
+    public Tilemap baseTilemap;
     public List<ZoneEntry> zones = new List<ZoneEntry>();
 
     private readonly Dictionary<int, ZoneEntry> map = new Dictionary<int, ZoneEntry>();
@@ -88,4 +90,20 @@ public class ZoneManager : MonoBehaviour
         onComplete?.Invoke();
         return true;
     }
+
+    public bool HasTile(Vector3Int v3int)
+    {
+        if (baseTilemap != null && baseTilemap.HasTile(v3int))
+        {
+            return true;
+        }
+
+        foreach (var zone in zones)
+        {
+            if (zone.zone.HasTile(v3int))
+                return true;
+        }
+        return false;
+    }
+
 }

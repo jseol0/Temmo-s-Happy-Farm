@@ -374,7 +374,8 @@ MonoBehaviour:
   followOffset: {x: 50, y: -50}
   followImage: {fileID: 0}
   buildTime: {fileID: 2563802106095689764}
-  cost: {fileID: 6008928395997247668}
+  cost_gold: {fileID: 6008928395997247668}
+  cost_crop: {fileID: 1036649217154853992}
 --- !u!1 &972752242567950227
 GameObject:
   m_ObjectHideFlags: 0

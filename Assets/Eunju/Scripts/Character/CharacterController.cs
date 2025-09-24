@@ -13,7 +13,7 @@ public enum CharacterRole
 /// 현재 상태에 따라 움직이며, 우선순위에 따라 작업을 선택해 수행
 public class CharacterController : MonoBehaviour, ISaveable
 {
-    [Header("캐릭터 식별자")]
+    [Header("캐릭터 ID")]
     [Tooltip("세이브 데이터와 매칭될 이 캐릭터의 고유 ID.")]
     public string characterID;
 
@@ -29,6 +29,17 @@ public class CharacterController : MonoBehaviour, ISaveable
     [HideInInspector] public Animator anim;
     [HideInInspector] public Vector2 lastMoveDir = Vector2.down;
 
+    // 물 시스템 관련
+    [Header("캐릭터 물통")]
+    public int maxWater = 3;
+    public int currentWater = 3;
+
+    // 업그레이드 레벨 변수
+    [Header("업그레이드 레벨")]
+    public int speedLevel = 1;
+    public int waterLevel = 1;
+    public int carryLevel = 1;
+
     // 작업 설정
     [Header("작업 설정")]
     public CharacterRole role = CharacterRole.Main;  // 캐릭터 역할 (기본값은 Main)
@@ -38,10 +49,6 @@ public class CharacterController : MonoBehaviour, ISaveable
     public Queue<Task> taskQueue = new();            // 캐릭터 작업 큐
     public Task currentTask;                         // 현재 수행 중인 작업
 
-    // 물 시스템 관련
-    [Header("캐릭터 물통")]
-    public int maxWater = 3;
-    public int currentWater = 3;
 
     // 아이템 운반
     [Header("아이템 운반")]
@@ -70,7 +77,10 @@ public class CharacterController : MonoBehaviour, ISaveable
             characterName = this.name,
             moveSpeed = this.moveSpeed,
             maxCarryCount = this.maxCarryCount,
-            maxWater = this.maxWater
+            maxWater = this.maxWater,
+            speedLevel = this.speedLevel,
+            waterLevel = this.waterLevel,
+            carryLevel = this.carryLevel
         };
     }
 
@@ -261,6 +271,14 @@ public class CharacterController : MonoBehaviour, ISaveable
             this.moveSpeed = initialData.moveSpeed;
             this.maxCarryCount = initialData.maxCarryCount;
             this.maxWater = initialData.maxWater;
+            this.speedLevel = initialData.speedLevel;
+            this.waterLevel = initialData.waterLevel;
+            this.carryLevel = initialData.carryLevel;
+        }
+
+        if (mySelector != null)
+        {
+            mySelector.InitializeMappings();
         }
 
         currentWater = maxWater;
@@ -276,6 +294,7 @@ public class CharacterController : MonoBehaviour, ISaveable
     public void UpgradeMaxWater(int amount)
     {
         maxWater += amount;
+        waterLevel++;
         Debug.Log($"{gameObject.name}의 물통 크기가 {maxWater}로 업그레이드되었습니다.");
         // 참고: 현재 물 양도 함께 채워줄지 여부는 기획에 따라 결정
         // currentWater = maxWater;
@@ -285,6 +304,7 @@ public class CharacterController : MonoBehaviour, ISaveable
     public void UpgradeMoveSpeed(float amount)
     {
         moveSpeed += amount;
+        speedLevel++;
         Debug.Log($"{gameObject.name}의 이동 속도가 {moveSpeed}로 업그레이드되었습니다.");
     }
 
@@ -292,6 +312,7 @@ public class CharacterController : MonoBehaviour, ISaveable
     public void UpgradeCarryCount(int amount)
     {
         maxCarryCount += amount;
+        carryLevel++;
         Debug.Log($"{gameObject.name}의 운반 가능 개수가 {maxCarryCount}로 업그레이드되었습니다.");
     }
 
@@ -303,14 +324,28 @@ public class CharacterController : MonoBehaviour, ISaveable
     public object CaptureState()
     {
         // 현재 캐릭터의 스탯을 CharacterData 객체에 담아서 반환
-        return new CharacterData
+        var data = new CharacterData
         {
             characterID = this.characterID,
             characterName = this.name,
             moveSpeed = this.moveSpeed,
             maxCarryCount = this.maxCarryCount,
-            maxWater = this.maxWater
+            maxWater = this.maxWater,
+            speedLevel = this.speedLevel,
+            waterLevel = this.waterLevel,
+            carryLevel = this.carryLevel,
+            taskPriorities = new List<TaskPriorityData>()
         };
+
+        if (role == CharacterRole.Main && mySelector != null)
+        {
+            foreach (var entry in mySelector.taskGroupPriorities)
+            {
+                data.taskPriorities.Add(new TaskPriorityData { group = entry.Key, priority = entry.Value });
+            }
+        }
+
+        return data;
     }
 
     public void RestoreState(object state)
@@ -324,6 +359,19 @@ public class CharacterController : MonoBehaviour, ISaveable
         this.moveSpeed = saveData.moveSpeed;
         this.maxCarryCount = saveData.maxCarryCount;
         this.maxWater = saveData.maxWater;
+        this.speedLevel = saveData.speedLevel;
+        this.waterLevel = saveData.waterLevel;
+        this.carryLevel = saveData.carryLevel;
+
+        if (role == CharacterRole.Main && mySelector != null && saveData.taskPriorities != null && saveData.taskPriorities.Count > 0)
+        {
+            mySelector.taskGroupPriorities.Clear();
+            foreach (var priorityData in saveData.taskPriorities)
+            {
+                mySelector.taskGroupPriorities[priorityData.group] = priorityData.priority;
+            }
+            Debug.Log($"[{characterID}] 캐릭터 우선순위 복원 완료.");
+        }
 
         Debug.Log($"[{characterID}] 캐릭터 데이터 복원 완료. 속도: {moveSpeed} 운반개수: {maxCarryCount} 물통크기: {maxWater}");
     }

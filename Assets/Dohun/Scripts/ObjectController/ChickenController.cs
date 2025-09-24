@@ -14,7 +14,6 @@ public class ChickenController : AnimalController
     private ChickenCoopController chickenCoop;
     private ChickenState state = ChickenState.None;
 
-    private AnimalData data;
     public AnimalItemData EggData; // private로 하고 데이터매니저를 통해서 Egg 가져올것
 
     protected override void Update()
@@ -150,9 +149,11 @@ public class ChickenController : AnimalController
             anim.runtimeAnimatorController = chickenAOC;
         }
 
-        if(data.IsMoving)
+        if (data.IsMoving)
         {
             anim.SetBool("Move", true);
         }
+        else
+            StartMove();
     }
 }

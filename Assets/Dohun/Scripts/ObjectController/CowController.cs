@@ -16,7 +16,6 @@ public class CowController : AnimalController
     private bool isGoingToWater = false;
     private bool isWatered = false;
 
-    private AnimalData data;
     public AnimalItemData milkData;
 
 
@@ -110,7 +109,6 @@ public class CowController : AnimalController
         float radius = 0.7f;
 
         Vector2 waterPos = cowWaterTrough.transform.position + randDirVector * radius; // 주변범위로 범위 조정
-        Debug.Log("물통주변으로 이동시작");
         StartMove(waterPos);
     }
 
@@ -200,12 +198,13 @@ public class CowController : AnimalController
 
         if (saveData.IsMoving)
             anim.SetBool("Move", true);
+        else
+            StartMove();
 
-        if(!isWatered && !isGoingToWater) // 로드했을 때 물도 안마셨고 물마시러 가는중도 아니면 물채우기 이벤트 리스너 등록
+        if (!isWatered && !isGoingToWater) // 로드했을 때 물도 안마셨고 물마시러 가는중도 아니면 물채우기 이벤트 리스너 등록
         {
             EventManager.AddListener<WateredTrough>(OnWateredTrough);
         }
-
 
     }
 
