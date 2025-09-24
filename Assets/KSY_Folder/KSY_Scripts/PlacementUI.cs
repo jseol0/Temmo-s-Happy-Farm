@@ -37,6 +37,7 @@ public class PlacementUI : MonoBehaviour
 
     public void FollowTarget(Transform t)
     {
+        Hide(); // 다른 오브젝트에 표시되고있는중에 변경할때 숨김처리 거치고 타겟 변경
         target = t;
         gameObject.SetActive(true);
         UpdateUIPosition();
@@ -105,7 +106,14 @@ public class PlacementUI : MonoBehaviour
 
     public void Hide()
     {
+        if(target && target.gameObject.TryGetComponent<BuildingEntity>(out var building))
+        {
+            building.OnPlacementUIHide();
+        }
+
         target = null;
         gameObject.SetActive(false);
     }
+
+    public Transform GetTarget() => target;
 }

@@ -14,6 +14,8 @@ public class RevealZone : MonoBehaviour
     public int revealedOrder;
     [Tooltip("씬 시작 시 강제로 숨김으로 맞출지 여부")]
     public bool forceHiddenOnAwake = false;
+    private bool isRevealed;
+
 
     void Awake()
     {
@@ -29,6 +31,7 @@ public class RevealZone : MonoBehaviour
     {
         if (!EnsureRenderer()) return;
         overlayRenderer.sortingOrder = revealedOrder;
+        isRevealed = true;
     }
 
     /// <summary>다시 가림</summary>
@@ -36,6 +39,7 @@ public class RevealZone : MonoBehaviour
     {
         if (!EnsureRenderer()) return;
         overlayRenderer.sortingOrder = hiddenOrder;
+        isRevealed = false;
     }
 
     bool EnsureRenderer()
@@ -48,6 +52,12 @@ public class RevealZone : MonoBehaviour
             return false;
         }
         return true;
+    }
+
+    public bool HasTile(Vector3Int v3int)
+    {
+        if (!isRevealed) return false;
+        return overlayTilemap.HasTile(v3int);
     }
 
     // 에디터 테스트용

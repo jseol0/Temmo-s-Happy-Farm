@@ -25,6 +25,8 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     private Vector2 followOffset = new Vector2(50, -50);
     public Image followImage;
 
+    protected float[] oldCost = new float[3];
+
     void Update()
     {
         if (isFollowing)
@@ -83,7 +85,7 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             case DataType.BuildingData:
                 if (CanPurchase(baseData))
                 {
-                    Purchase();
+                    //Purchase(); 실제 건물 건설하면 구입하는걸로 변경
                     var buildingData = baseData as BuildingData;
                     BuildManager.Instance.SetPreview(buildingData.type);
                 }
@@ -91,7 +93,7 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             case DataType.FruitData:
                 if (CanPurchase(baseData))
                 {
-                    Purchase();
+                    //Purchase(); 실제 건물 건설하면 구입하는걸로 변경
                     var fruitData = baseData as FruitData;
                     BuildManager.Instance.SetPreview(fruitData.type);
                 }
@@ -109,7 +111,9 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
                 }
                 break;
             case DataType.AnimalData:
-                TryBuyAnimal();
+                if (CanPurchase(baseData))
+                    if (TryBuyAnimal())
+                        Purchase();
                 break;
         }
     }
@@ -138,7 +142,7 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         return true;
     }
 
-    private void Purchase()
+    protected virtual void Purchase()
     {
         for (int i = 0; i < baseData.Cost.Length; i++)
         {
@@ -155,8 +159,10 @@ public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         }
     }
 
+
     private bool TryBuyAnimal()
     {
         return BuildManager.Instance.TryAddAnimal(baseData);
     }
+
 }

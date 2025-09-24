@@ -115,6 +115,8 @@ public class DataManager : MonoBehaviour
     public CropData GetCropData(CropType type)
     {
         CropData data;
+        if (type == CropType.nothing) return null;
+
         if (cropDataTable.TryGetData(type, out data))
             return data;
 
@@ -169,5 +171,21 @@ public class DataManager : MonoBehaviour
         return null;
     }
     public List<PotionData> GetPotionDataList() => potionDataList;
+
+    public BuildingData GetBuildingDataByFruitType(FruitType type)
+    {
+        switch(type)
+        {
+            case FruitType.Apple:
+                return GetBuildingData(BuildingType.AppleTree);
+            case FruitType.Orange:
+                return GetBuildingData(BuildingType.OrangeTree);
+            case FruitType.Pear:
+                return GetBuildingData(BuildingType.PearTree);
+            case FruitType.Peach:
+                return GetBuildingData(BuildingType.PeachTree);
+            default: return null;
+        }
+    }
 
 }

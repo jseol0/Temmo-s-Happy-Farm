@@ -124,7 +124,7 @@ public class PreviewController : MonoBehaviour
             for (int j = min.y; j <= max.y; j++)
             {
                 var cell = new Vector3Int(i, j, 0);
-                if (!groundTilemap.HasTile(cell)) return false;
+                if (!(groundTilemap.HasTile(cell)|| ZoneManager.Instance.HasTile(cell))) return false;
             }
         }
 

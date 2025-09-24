@@ -16,8 +16,8 @@ MonoBehaviour:
   index: 12
   NameString: "\uB124\uBE14\uB77C"
   DescriptionString: 
-  Cost: 0
-  SellPrice: 0
+  Cost: []
+  SellPrice: 33
   Icon: {fileID: -25512357, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}
   MaxStackSize: 0
   droppedSprite: {fileID: -25512357, guid: f93647124ffd9e14f9abb473bda582a6, type: 3}

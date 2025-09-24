@@ -17,9 +17,9 @@ MonoBehaviour:
   NameString: "\uC6B0\uC720"
   DescriptionString: milk
   Cost: []
-  SellPrice: 0
+  SellPrice: 1200
   Icon: {fileID: 6701704476675762469, guid: 29028d62fe60bcd4e80452dedead10e9, type: 3}
   MaxStackSize: 0
   droppedSprite: {fileID: 6701704476675762469, guid: 29028d62fe60bcd4e80452dedead10e9, type: 3}
   Prefab: {fileID: 1587676880496466085, guid: d082db8547fb7954c9097a7435e0721a, type: 3}
-  Type: 0
+  Type: 2

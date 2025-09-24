@@ -6,8 +6,8 @@ using UnityEngine;
 /// </summary>
 public class FarmSaveData
 {
-    public CropData CurrentCropData;
-    public CropData NextCropData;
+    public CropType CurrentCropType;
+    public CropType NextCropType;
     public FarmState State;
     public bool IsTileWet;
     public float GrowTimer;
