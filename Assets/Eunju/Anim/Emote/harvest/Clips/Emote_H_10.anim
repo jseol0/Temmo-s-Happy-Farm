@@ -21,25 +21,25 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -416383504746984933, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
+      value: {fileID: 131116812, guid: f4816d456162cd647b2b2548b413318d, type: 3}
     - time: 0.3
-      value: {fileID: 7591341156309108014, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
+      value: {fileID: 1904674352, guid: f4816d456162cd647b2b2548b413318d, type: 3}
     - time: 0.4
-      value: {fileID: 4966652209570840978, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
+      value: {fileID: -1838527696, guid: f4816d456162cd647b2b2548b413318d, type: 3}
     - time: 0.5
-      value: {fileID: 2929430211037068521, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
+      value: {fileID: -2054639421, guid: f4816d456162cd647b2b2548b413318d, type: 3}
     - time: 0.6
-      value: {fileID: -7282077062527900018, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
+      value: {fileID: -281309202, guid: f4816d456162cd647b2b2548b413318d, type: 3}
     - time: 0.7
-      value: {fileID: 1863228729696538312, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
+      value: {fileID: 1227449593, guid: f4816d456162cd647b2b2548b413318d, type: 3}
     - time: 0.8
-      value: {fileID: 2256167296720507633, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
+      value: {fileID: -512033185, guid: f4816d456162cd647b2b2548b413318d, type: 3}
     - time: 1
-      value: {fileID: 4340682637293585511, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
+      value: {fileID: -1848644176, guid: f4816d456162cd647b2b2548b413318d, type: 3}
     - time: 1.1
-      value: {fileID: 2771661359211801863, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
+      value: {fileID: 1368668499, guid: f4816d456162cd647b2b2548b413318d, type: 3}
     - time: 1.2
-      value: {fileID: -7050557392922063175, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
+      value: {fileID: 236178665, guid: f4816d456162cd647b2b2548b413318d, type: 3}
     - time: 1.5
       value: {fileID: -8430035470300451252, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
     - time: 1.6
@@ -74,16 +74,16 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: -416383504746984933, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
-    - {fileID: 7591341156309108014, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
-    - {fileID: 4966652209570840978, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
-    - {fileID: 2929430211037068521, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
-    - {fileID: -7282077062527900018, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
-    - {fileID: 1863228729696538312, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
-    - {fileID: 2256167296720507633, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
-    - {fileID: 4340682637293585511, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
-    - {fileID: 2771661359211801863, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
-    - {fileID: -7050557392922063175, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
+    - {fileID: 131116812, guid: f4816d456162cd647b2b2548b413318d, type: 3}
+    - {fileID: 1904674352, guid: f4816d456162cd647b2b2548b413318d, type: 3}
+    - {fileID: -1838527696, guid: f4816d456162cd647b2b2548b413318d, type: 3}
+    - {fileID: -2054639421, guid: f4816d456162cd647b2b2548b413318d, type: 3}
+    - {fileID: -281309202, guid: f4816d456162cd647b2b2548b413318d, type: 3}
+    - {fileID: 1227449593, guid: f4816d456162cd647b2b2548b413318d, type: 3}
+    - {fileID: -512033185, guid: f4816d456162cd647b2b2548b413318d, type: 3}
+    - {fileID: -1848644176, guid: f4816d456162cd647b2b2548b413318d, type: 3}
+    - {fileID: 1368668499, guid: f4816d456162cd647b2b2548b413318d, type: 3}
+    - {fileID: 236178665, guid: f4816d456162cd647b2b2548b413318d, type: 3}
     - {fileID: -8430035470300451252, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
     - {fileID: -1501829625599507973, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
     - {fileID: -1323106631929243832, guid: 9cd8855efdf1c66469f45ba091a563ab, type: 3}
