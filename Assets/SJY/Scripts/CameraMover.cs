@@ -30,6 +30,9 @@ public class CameraMover : MonoBehaviour
     [SerializeField] private float minY = -50f; // 원하는 최소 Y
     [SerializeField] private float maxY = 30f;  // Y는 30까지 허용 (31 이상 불가)
 
+    [Header("입력 방지 UI")]
+    public GameObject inputBlockerPanel;
+
     void Awake()
     {
         cam = GetComponent<Camera>();
@@ -140,14 +143,14 @@ public class CameraMover : MonoBehaviour
 
     public void FocusOnTarget(Transform focusTarget, float duration, float zoomSize)
     {
-        // 이미 다른 연출 중이면 실행하지 않음
-        if (isFocusing) return;
+        if (isFocusing) return;
         StartCoroutine(FocusRoutine(focusTarget, duration, zoomSize));
     }
 
     private IEnumerator FocusRoutine(Transform focusTarget, float duration, float zoomSize)
     {
         isFocusing = true;
+        if (inputBlockerPanel != null) inputBlockerPanel.SetActive(true);
 
         // 연출 전 원래 상태를 기억
         Vector3 originalPosition = transform.position;
@@ -166,30 +169,28 @@ public class CameraMover : MonoBehaviour
         // 지정된 시간(duration) 동안 매 프레임 타겟을 따라감
         while (timer < duration)
         {
-            if (focusTarget != null) // 타겟이 사라지는 경우를 대비
-            {
-                // 목표 위치 계산 (카메라의 z값은 유지)
-                Vector3 targetPos = new Vector3(focusTarget.position.x, focusTarget.position.y, transform.position.z);
-
-                // Lerp를 사용해 부드럽게 타겟의 위치로 이동
-                transform.position = Vector3.Lerp(transform.position, targetPos, followSmoothSpeed);
+            if (focusTarget != null)
+            {
+                Vector3 targetPos = new Vector3(focusTarget.position.x, focusTarget.position.y, transform.position.z);
+                transform.position = Vector3.Lerp(transform.position, targetPos, followSmoothSpeed);
             }
             timer += Time.deltaTime;
 
             yield return null; // 다음 프레임까지 대기
         }
 
-        // 다시 1초 동안 원래 줌으로 복귀
-        transform.DOMove(originalPosition, 1f).SetEase(Ease.OutCubic);
+        // 다시 1초 동안 원래 줌으로 복귀
+        transform.DOMove(originalPosition, 1f).SetEase(Ease.OutCubic);
         DOTween.To(() => windowManager.baseOrthographicSize,
-             x => windowManager.baseOrthographicSize = x,
-             originalSize, 1f)
-             .OnUpdate(() => windowManager.UpdateCameraView())
-             .SetEase(Ease.OutCubic);
+                 x => windowManager.baseOrthographicSize = x,
+                 originalSize, 1f)
+                 .OnUpdate(() => windowManager.UpdateCameraView())
+                 .SetEase(Ease.OutCubic);
 
         // 줌아웃 애니메이션이 끝날 때까지 1초 대기
         yield return new WaitForSeconds(1f);
 
+        if (inputBlockerPanel != null) inputBlockerPanel.SetActive(false);
         isFocusing = false;
     }
 
