@@ -2296,7 +2296,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &61706146
 Transform:
   m_ObjectHideFlags: 0
@@ -16994,7 +16994,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &360772034
 Transform:
   m_ObjectHideFlags: 0
@@ -33738,8 +33738,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.00012207031, y: -340.92}
-  m_SizeDelta: {x: 1080, y: 1929.8}
+  m_AnchoredPosition: {x: -0.00012207031, y: -335.99988}
+  m_SizeDelta: {x: 1080, y: 1920}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1009438184
 MonoBehaviour:
@@ -80408,7 +80408,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1096206041
 Transform:
   m_ObjectHideFlags: 0
@@ -91097,10 +91097,10 @@ RectTransform:
   - {fileID: 787775576}
   m_Father: {fileID: 1336126605}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.1, y: 0.55}
-  m_AnchorMax: {x: 0.9, y: 0.8}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 366}
+  m_SizeDelta: {x: 864, y: 480}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1341647624
 MonoBehaviour:
@@ -98017,7 +98017,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!50 &1589347501
 Rigidbody2D:
   serializedVersion: 5
@@ -107174,11 +107174,11 @@ RectTransform:
   - {fileID: 2027135164}
   m_Father: {fileID: 1336126605}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -16, y: 470}
-  m_SizeDelta: {x: 0, y: 311.9911}
-  m_Pivot: {x: 0.5, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1080, y: 311.9911}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1968549964
 MonoBehaviour:
   m_ObjectHideFlags: 0
