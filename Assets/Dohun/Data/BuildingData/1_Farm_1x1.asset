@@ -17,13 +17,13 @@ MonoBehaviour:
   NameString: "\uBC2D"
   DescriptionString: fARM
   Cost:
-  - 8
   - 0
+  - 8
   - 0
   SellPrice: 5
   Icon: {fileID: 689057910, guid: be95335d47120b94f8ad74c7db710fc2, type: 3}
   IsTrigger_Collider: 0
   type: 1
-  BuildTime: 5
+  BuildTime: 15
   Prefab: {fileID: 3468611237327446864, guid: 2f6d3c9b9ea236940817930d4d8a245d, type: 3}
   IncrementalPriceData: {fileID: 11400000, guid: 4ef2f9d672c114b4aa99363c6a5dcfde, type: 2}

@@ -24,6 +24,6 @@ MonoBehaviour:
   Icon: {fileID: 4185578170567565313, guid: 58815b702231bcd4f940dc7ffa201dcc, type: 3}
   IsTrigger_Collider: 0
   type: 6
-  BuildTime: 5
+  BuildTime: 15
   Prefab: {fileID: 6078239902555643936, guid: d8c04572c9689bc4aac82b6c5b66aa76, type: 3}
   IncrementalPriceData: {fileID: 0}

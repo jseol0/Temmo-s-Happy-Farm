@@ -18,13 +18,13 @@ MonoBehaviour:
   DescriptionString: "\uB0B4\uC77C \uC9C0\uAD6C\uAC00 \uB9DD\uD574\uB3C4 \uD55C \uADF8\uB8E8\uC758
     \uC5B4\uCA4C\uAD6C"
   Cost:
+  - 1000
   - 0
-  - 0
-  - 0
+  - 4500
   SellPrice: 10
   Icon: {fileID: -7374044093685262207, guid: 1e2b91c50f3c4bd46b6fd4be23c37051, type: 3}
   IsTrigger_Collider: 0
   type: 11
-  BuildTime: 5
+  BuildTime: 15
   Prefab: {fileID: 1333900801069534188, guid: c42c32ff3dde2c94ebad78fed837c763, type: 3}
   IncrementalPriceData: {fileID: 11400000, guid: 378ca30c55c1ed144b737ca43dfe3d50, type: 2}
