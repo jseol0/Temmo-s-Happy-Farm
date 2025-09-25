@@ -59,7 +59,7 @@ public class KettleController : MonoBehaviour, ISaveable
         }
         else
         {
-            //Debug.Log("솥 : 휴식중 ");
+            Debug.Log("솥 : 휴식중 ");
             currentSpriteIndex = 0;
             spriteChangeTimer = 0f;
 
@@ -70,7 +70,58 @@ public class KettleController : MonoBehaviour, ISaveable
                 else if (makingSprites != null && makingSprites.Length > 0)
                     spriteRenderer.sprite = makingSprites[0]; // idle이 비었을 때만 대체
             }
+
+            //자동 제작 체크
+            if (potionData != null && SaveManager.Instance.nowPlayer.CreatePotion[potionData.index])
+            {
+                if (CanCraft(potionData))
+                {
+                    SpendPotionRequiredItems(potionData);
+                    StartMakePotion(potionData);
+                }
+            }
         }
+    }
+
+    private bool CanCraft(PotionData potionData)
+    {
+        for (int i = 0; i < potionData.RequiredCrops.Count; i++)
+        {
+            if (potionData.RequiredCrops[i].DataType == DataType.CropData)
+            {
+                if (SaveManager.Instance.nowPlayer.CropCount[potionData.RequiredCrops[i].index] < potionData.UseCropCounts[i])
+                    return false;
+            }
+            else if (potionData.RequiredCrops[i].DataType == DataType.FruitData)
+            {
+                if (SaveManager.Instance.nowPlayer.FruitCount[potionData.RequiredCrops[i].index] < potionData.UseCropCounts[i])
+                    return false;
+            }
+            else if (potionData.RequiredCrops[i].DataType == DataType.AnimalItemData)
+            {
+                if (SaveManager.Instance.nowPlayer.AnimalItemCount[potionData.RequiredCrops[i].index] < potionData.UseCropCounts[i])
+                    return false;
+            }
+        }
+        return true;
+    }
+
+    private void SpendPotionRequiredItems(PotionData potionData)
+    {
+        for (int i = 0; i < potionData.RequiredCrops.Count; i++)
+        {
+            if (potionData.RequiredCrops[i].DataType == DataType.CropData)
+                SaveManager.Instance.nowPlayer.SpendCrop(potionData.RequiredCrops[i].index, potionData.UseCropCounts[i]);
+            else if (potionData.RequiredCrops[i].DataType == DataType.FruitData)
+                SaveManager.Instance.nowPlayer.SpendFruit(potionData.RequiredCrops[i].index, potionData.UseCropCounts[i]);
+            else if (potionData.RequiredCrops[i].DataType == DataType.AnimalItemData)
+                SaveManager.Instance.nowPlayer.SpendAnimalItem(potionData.RequiredCrops[i].index, potionData.UseCropCounts[i]);
+        }
+    }
+
+    public void GetPotionData(PotionData potion)
+    {
+        this.potionData = potion;
     }
 
     // 제작 시작
@@ -79,6 +130,7 @@ public class KettleController : MonoBehaviour, ISaveable
         Debug.Log("솥 : 포션 제작 시작 " + potionData.name);
 
         if (isMaking) return; // 이미 제작 중이면 무시
+
         this.potionData = potionData;
         this.potionIndex = potionData.index;
         targetTime = potionData.TimeToMakeForSeconds;
@@ -104,8 +156,6 @@ public class KettleController : MonoBehaviour, ISaveable
             // 필요시 UI에 진행 상황 표시
             if (slider != null)
                 slider.value = currentTime;
-
-            Debug.Log("진행시간" + currentTime);
         }
         CompletePotion();
     }

@@ -1,26 +1,83 @@
-using System;
-using UnityEngine;
+ï»¿using UnityEngine;
+using System.Collections.Generic;
+using System.Linq;
+
+#if UNITY_EDITOR
+using UnityEditor;
+using System.IO;
+#endif
+
+[System.Serializable]
+public class CharacterEmotePair
+{
+    public string characterID;
+    public List<GameObject> emotePrefab;
+}
 
 public class EmoteController : MonoBehaviour
 {
-    public GameObject[] emoteBubblePrefabs;
+    public List<CharacterEmotePair> characterEmotes;
 
-    public GameObject SpawnEmoteBubble(Transform anchor)
+#if UNITY_EDITOR
+    [SerializeField]
+    private string emoteBaseFolderPath = "Assets/Eunju/Prefab/emoteUI";
+
+    public void LoadAllEmotesFromFolders()
     {
-        if (emoteBubblePrefabs == null || emoteBubblePrefabs.Length == 0)
+        characterEmotes.Clear(); // ë¦¬ìŠ¤íŠ¸ ì´ˆê¸°í™”
+
+        string[] subDirectories = Directory.GetDirectories(emoteBaseFolderPath);
+
+        Debug.Log($"[{subDirectories.Length}]ê°œì˜ ìºë¦­í„° ID í´ë”ë¥¼ ì°¾ì•˜ìŠµë‹ˆë‹¤.");
+
+        foreach (string dirPath in subDirectories)
         {
-            Debug.LogError("ÀÌ¸ğÆ® ÇÁ¸®ÆÕÀÌ ¾ø½À´Ï´Ù!");
+            string charID = new DirectoryInfo(dirPath).Name;
+
+            List<GameObject> prefabsInFolder = CustomLoadAssetFromPath<GameObject>(dirPath);
+
+            if (prefabsInFolder.Count > 0)
+            {
+                characterEmotes.Add(new CharacterEmotePair
+                {
+                    characterID = charID,
+                    emotePrefab = prefabsInFolder
+                });
+            }
+        }
+
+        EditorUtility.SetDirty(this); // ë³€ê²½ì‚¬í•­ ì €ì¥
+        Debug.Log("ëª¨ë“  ì´ëª¨íŠ¸ í”„ë¦¬íŒ¹ ìë™ ë¡œë“œ ì™„ë£Œ!");
+    }
+
+    private List<T> CustomLoadAssetFromPath<T>(string path) where T : UnityEngine.Object
+    {
+        List<T> list = new();
+        list = AssetDatabase.FindAssets($"t:{typeof(T).Name}", new[] { path })
+            .Select(guid => AssetDatabase.LoadAssetAtPath<T>(
+                AssetDatabase.GUIDToAssetPath(guid))).ToList();
+        return list;
+    }
+#endif
+
+    public GameObject SpawnEmoteBubble(Transform anchor, string characterID)
+    {
+        CharacterEmotePair pair = characterEmotes.Find(p => p.characterID == characterID);
+
+        if (pair == null || pair.emotePrefab == null || pair.emotePrefab.Count == 0)
+        {
+            Debug.LogError(characterID + "ì— í•´ë‹¹í•˜ëŠ” ì´ëª¨íŠ¸ í”„ë¦¬íŒ¹ì„ ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤!");
             return null;
         }
 
-        int index = UnityEngine.Random.Range(0, emoteBubblePrefabs.Length);
-        GameObject prefab = emoteBubblePrefabs[index];
+        List<GameObject> specificEmoteList = pair.emotePrefab;
 
-        GameObject emoteBubble = Instantiate(prefab, anchor.position, Quaternion.identity);
-        emoteBubble.transform.SetParent(anchor, worldPositionStays: true);
+        int index = Random.Range(0, specificEmoteList.Count);
 
-        // EmoteBubble ½ºÅ©¸³Æ®¿¡ StartEmote °°Àº Å¸ÀÌ¸Ó ±â´ÉÀÌ ÀÖ´Ù¸é, ±× ½ºÅ©¸³Æ®´Â ÀÌÁ¦ ÇÊ¿ä ¾ø½À´Ï´Ù.
+        GameObject prefab = specificEmoteList[index];
 
-        return emoteBubble; // »ı¼ºµÈ ÀÌ¸ğÆ® ¿ÀºêÁ§Æ®¸¦ ¹İÈ¯
+        GameObject emoteBubble = Instantiate(prefab, anchor);
+
+        return emoteBubble;
     }
 }

@@ -1,6 +1,7 @@
 using DG.Tweening;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class CameraMover : MonoBehaviour
 {
@@ -20,10 +21,32 @@ public class CameraMover : MonoBehaviour
     public bool isFocusing = false;
     public float followSmoothSpeed = 0.125f;
 
+    private Camera cam;
+    public Tilemap mapBoundaryTilemap;
+    private float worldMinX, worldMaxX, worldMinY, worldMaxY; // 타일맵 경계값
+
     /** 2025 08 17 추가 사항 **/
     [SerializeField] private bool lockXToZero = true;
     [SerializeField] private float minY = -50f; // 원하는 최소 Y
     [SerializeField] private float maxY = 30f;  // Y는 30까지 허용 (31 이상 불가)
+
+    [Header("입력 방지 UI")]
+    public GameObject inputBlockerPanel;
+
+    void Awake()
+    {
+        cam = GetComponent<Camera>();
+
+        if (mapBoundaryTilemap != null)
+        {
+            worldMinX = mapBoundaryTilemap.localBounds.min.x;
+            worldMaxX = mapBoundaryTilemap.localBounds.max.x;
+            worldMinY = mapBoundaryTilemap.localBounds.min.y;
+            worldMaxY = mapBoundaryTilemap.localBounds.max.y;
+
+            Debug.Log($"[카메라 경계 자동 계산 완료] X({worldMinX} ~ {worldMaxX}), Y({worldMinY} ~ {worldMaxY})");
+        }
+    }
 
     void Update()
     {
@@ -120,14 +143,14 @@ public class CameraMover : MonoBehaviour
 
     public void FocusOnTarget(Transform focusTarget, float duration, float zoomSize)
     {
-        // 이미 다른 연출 중이면 실행하지 않음
-        if (isFocusing) return;
+        if (isFocusing) return;
         StartCoroutine(FocusRoutine(focusTarget, duration, zoomSize));
     }
 
     private IEnumerator FocusRoutine(Transform focusTarget, float duration, float zoomSize)
     {
         isFocusing = true;
+        if (inputBlockerPanel != null) inputBlockerPanel.SetActive(true);
 
         // 연출 전 원래 상태를 기억
         Vector3 originalPosition = transform.position;
@@ -146,30 +169,28 @@ public class CameraMover : MonoBehaviour
         // 지정된 시간(duration) 동안 매 프레임 타겟을 따라감
         while (timer < duration)
         {
-            if (focusTarget != null) // 타겟이 사라지는 경우를 대비
-            {
-                // 목표 위치 계산 (카메라의 z값은 유지)
-                Vector3 targetPos = new Vector3(focusTarget.position.x, focusTarget.position.y, transform.position.z);
-
-                // Lerp를 사용해 부드럽게 타겟의 위치로 이동
-                transform.position = Vector3.Lerp(transform.position, targetPos, followSmoothSpeed);
+            if (focusTarget != null)
+            {
+                Vector3 targetPos = new Vector3(focusTarget.position.x, focusTarget.position.y, transform.position.z);
+                transform.position = Vector3.Lerp(transform.position, targetPos, followSmoothSpeed);
             }
             timer += Time.deltaTime;
 
             yield return null; // 다음 프레임까지 대기
         }
 
-        // 다시 1초 동안 원래 줌으로 복귀
-        transform.DOMove(originalPosition, 1f).SetEase(Ease.OutCubic);
+        // 다시 1초 동안 원래 줌으로 복귀
+        transform.DOMove(originalPosition, 1f).SetEase(Ease.OutCubic);
         DOTween.To(() => windowManager.baseOrthographicSize,
-             x => windowManager.baseOrthographicSize = x,
-             originalSize, 1f)
-             .OnUpdate(() => windowManager.UpdateCameraView())
-             .SetEase(Ease.OutCubic);
+                 x => windowManager.baseOrthographicSize = x,
+                 originalSize, 1f)
+                 .OnUpdate(() => windowManager.UpdateCameraView())
+                 .SetEase(Ease.OutCubic);
 
         // 줌아웃 애니메이션이 끝날 때까지 1초 대기
         yield return new WaitForSeconds(1f);
 
+        if (inputBlockerPanel != null) inputBlockerPanel.SetActive(false);
         isFocusing = false;
     }
 
@@ -195,6 +216,19 @@ public class CameraMover : MonoBehaviour
         while (isFocusing && focusTarget != null)
         {
             Vector3 targetPos = new Vector3(focusTarget.position.x, focusTarget.position.y, transform.position.z);
+
+            if (mapBoundaryTilemap != null)
+            {
+                float camHalfHeight = cam.orthographicSize;
+                float camHalfWidth = camHalfHeight * cam.aspect;
+
+                if ((worldMaxX - worldMinX) < (camHalfWidth * 2)) { targetPos.x = (worldMaxX + worldMinX) / 2; }
+                else { targetPos.x = Mathf.Clamp(targetPos.x, worldMinX + camHalfWidth, worldMaxX - camHalfWidth); }
+
+                if ((worldMaxY - worldMinY) < (camHalfHeight * 2)) { targetPos.y = (worldMaxY + worldMinY) / 2; }
+                else { targetPos.y = Mathf.Clamp(targetPos.y, worldMinY + camHalfHeight, worldMaxY - camHalfHeight); }
+            }
+
             transform.position = Vector3.Lerp(transform.position, targetPos, followSmoothSpeed);
             yield return null;
         }

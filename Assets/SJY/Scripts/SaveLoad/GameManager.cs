@@ -10,6 +10,8 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
+    [SerializeField] private LayerMask playerLayerMask; // player 레이어 체크
+
     // UI 입력 상태
     public bool IsUIInputActive { get; private set; }
 
@@ -28,6 +30,7 @@ public class GameManager : MonoBehaviour
 
     // UI클릭 체크용 
     private List<RaycastResult> rayResults = new();
+
 
     public void SetCropMode(CropData data)
     {
@@ -108,6 +111,19 @@ public class GameManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Mouse0))
         {
             if (IsPointerOverUI()) return; // UI클릭시 건설하는거 막기
+
+            Vector2 mousePosWorld = mainCamera.ScreenToWorldPoint(Input.mousePosition);
+            RaycastHit2D hit = Physics2D.Raycast(mousePosWorld, Vector2.zero, Mathf.Infinity, playerLayerMask);
+
+            if (hit.collider != null)
+            {
+                if (hit.collider.TryGetComponent<ClickableCharacter>(out var clickableChar))
+                {
+                    clickableChar.HandleClick();
+                }
+
+                return;
+            }
 
             if (isCropMode)
             {

@@ -110,7 +110,6 @@ public class NPCController : MonoBehaviour
         }
 
         float finalX = Random.Range(target.x - 1.0f, target.x + 1.0f);
-        Debug.Log(finalX);
         Vector3 finalPos = new Vector3(finalX, target.y, lastPos.z);
 
         points.Add(new Vector3(finalPos.x, lastPos.y, lastPos.z));
@@ -140,7 +139,7 @@ public class NPCController : MonoBehaviour
 
         for (int i = 0; i < 22; i++)
         {
-            if (SaveManager.Instance.nowPlayer.PotionCount[i] != 0)
+            if (SaveManager.Instance.nowPlayer.SalePotion[i] && SaveManager.Instance.nowPlayer.PotionCount[i] != 0)
             {
                 PotionList.Add(i);
             }
@@ -160,8 +159,13 @@ public class NPCController : MonoBehaviour
             {
                 int purchaseCount = Random.Range(1, count + 1);
                 // count를 랜덤으로 구매
-                SaveManager.Instance.nowPlayer.SpendPotion(potionIndex, purchaseCount);
+                // test용으로 1로 고정
+                Debug.Log(SaveManager.Instance.nowPlayer.PotionCount[potionIndex]);
+                SaveManager.Instance.nowPlayer.SpendPotion(potionIndex, 1);
+                Debug.Log("포션구매 완료!!");
+                Debug.Log(SaveManager.Instance.nowPlayer.PotionCount[potionIndex]);
                 GameManager.Instance.AddGold(SaveManager.Instance.nowPlayer.PotionCost[potionIndex] * purchaseCount);
+
                 // 캐릭터 포인트
                 TryGetCharacterPoint();
             }
