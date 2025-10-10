@@ -8,11 +8,13 @@ public class NPCController : MonoBehaviour
     private NPCType npcType;
 
     public float moveSpeed = 2f;
+
+    [SerializeField] private GameObject emoteObject;
+
     private Vector3 spawnPosition;
     private Vector3 targetPosition;
     private float minX, maxX;
 
-    //추후에 애니메이션 추가
     private Animator anim;
     private Vector3 lastDirection;
 
@@ -160,10 +162,9 @@ public class NPCController : MonoBehaviour
                 int purchaseCount = Random.Range(1, count + 1);
                 // count를 랜덤으로 구매
                 // test용으로 1로 고정
-                Debug.Log(SaveManager.Instance.nowPlayer.PotionCount[potionIndex]);
+
                 SaveManager.Instance.nowPlayer.SpendPotion(potionIndex, 1);
                 Debug.Log("포션구매 완료!!");
-                Debug.Log(SaveManager.Instance.nowPlayer.PotionCount[potionIndex]);
                 GameManager.Instance.AddGold(SaveManager.Instance.nowPlayer.PotionCost[potionIndex] * purchaseCount);
 
                 // 캐릭터 포인트
@@ -181,8 +182,20 @@ public class NPCController : MonoBehaviour
             GameManager.Instance.AddCharacterPoint(value);
             Debug.Log($"포션 판매로 {value} 캐릭터 포인트 획득");
 
-            //여기서 NPC 머리위로 포인트 획득 이펙트 띄우기
+            StartCoroutine(ShowEmote());
         }
+    }
+
+    private IEnumerator ShowEmote()
+    {
+        if (emoteObject == null)
+            yield break;
+
+        emoteObject.SetActive(true);
+
+        yield return new WaitForSeconds(1.5f); // 이모지 표시 시간
+
+        emoteObject.SetActive(false);
     }
 
     private void UpdateAnimation(Vector3 dir)

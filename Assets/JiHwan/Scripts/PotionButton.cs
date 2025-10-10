@@ -91,14 +91,29 @@ public class PotionButton : ItemButton
         }
     }
 
+    //private void ToggleSwitch()
+    //{
+    //    if (SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] && !createToggle.isOn)
+    //        SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] = false;
+    //    else if (!SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] && createToggle.isOn)
+    //    {
+    //        SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] = true;
+    //        KettleController.Instance.GetPotionData(potionData);
+    //    }
+    //}
+
     private void ToggleSwitch()
     {
         if (SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] && !createToggle.isOn)
+        {
             SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] = false;
+            KettleController.Instance.RemovePotion(potionData);
+        }
+
         else if (!SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] && createToggle.isOn)
         {
             SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] = true;
-            KettleController.Instance.GetPotionData(potionData);
+            KettleController.Instance.AddPotion(potionData);
         }
     }
 }
