@@ -19,22 +19,6 @@ public class PotionButton : ItemButton
     private void Update()
     {
         ToggleSwitch();
-
-        //if (createToggle.isOn)
-        //{
-        //    if (potionData == null)
-        //        return;
-
-        //    if (CanCraft(potionData) && !KettleController.Instance.isMaking)
-        //    {
-        //        SpendPotionRequiredItems();
-        //        KettleController.Instance.StartMakePotion(potionData);
-        //    }
-        //    else
-        //    {
-        //        Debug.LogWarning("포션 제작에 필요한 재료가 부족합니다.");
-        //    }
-        //}
     }
 
     private List<Sprite> CropNamesToSprites(List<string> cropNames)
@@ -107,57 +91,29 @@ public class PotionButton : ItemButton
         }
     }
 
-    //private bool CanCraft(PotionData potionData)
+    //private void ToggleSwitch()
     //{
-    //    for (int i = 0; i < potionData.RequiredCrops.Count; i++)
+    //    if (SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] && !createToggle.isOn)
+    //        SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] = false;
+    //    else if (!SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] && createToggle.isOn)
     //    {
-    //        if (potionData.RequiredCrops[i].DataType == DataType.CropData)
-    //        {
-    //            if (SaveManager.Instance.nowPlayer.CropCount[potionData.RequiredCrops[i].index] < potionData.UseCropCounts[i])
-    //                return false;
-    //        }
-    //        else if (potionData.RequiredCrops[i].DataType == DataType.FruitData)
-    //        {
-    //            if (SaveManager.Instance.nowPlayer.FruitCount[potionData.RequiredCrops[i].index] < potionData.UseCropCounts[i])
-    //                return false;
-    //        }
-    //        else if (potionData.RequiredCrops[i].DataType == DataType.AnimalItemData)
-    //        {
-    //            if (SaveManager.Instance.nowPlayer.AnimalItemCount[potionData.RequiredCrops[i].index] < potionData.UseCropCounts[i])
-    //                return false;
-    //        }
-    //    }
-
-    //    return true;
-    //}
-
-    //private void SpendPotionRequiredItems()
-    //{
-    //    for (int i = 0; i < potionData.RequiredCrops.Count; i++)
-    //    {
-    //        if (potionData.RequiredCrops[i].DataType == DataType.CropData)
-    //        {
-    //            SaveManager.Instance.nowPlayer.SpendCrop(potionData.RequiredCrops[i].index, potionData.UseCropCounts[i]);
-    //        }
-    //        else if (potionData.RequiredCrops[i].DataType == DataType.FruitData)
-    //        {
-    //            SaveManager.Instance.nowPlayer.SpendFruit(potionData.RequiredCrops[i].index, potionData.UseCropCounts[i]);
-    //        }
-    //        else if (potionData.RequiredCrops[i].DataType == DataType.AnimalItemData)
-    //        {
-    //            SaveManager.Instance.nowPlayer.SpendAnimalItem(potionData.RequiredCrops[i].index, potionData.UseCropCounts[i]);
-    //        }
+    //        SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] = true;
+    //        KettleController.Instance.GetPotionData(potionData);
     //    }
     //}
 
     private void ToggleSwitch()
     {
         if (SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] && !createToggle.isOn)
+        {
             SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] = false;
+            KettleController.Instance.RemovePotion(potionData);
+        }
+
         else if (!SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] && createToggle.isOn)
         {
             SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] = true;
-            KettleController.Instance.GetPotionData(potionData);
+            KettleController.Instance.AddPotion(potionData);
         }
     }
 }
