@@ -97,7 +97,7 @@ public class CropButton : ItemButton
         var cond = CropUnlockData.Conditions.Find(c => c.cropIndex == cropIndex);
         if (cond == null) return false;
 
-        var counts = SaveManager.Instance.nowPlayer.CropCount;
+        var counts = SaveManager.Instance.nowPlayer.CropHarvestCount;
         foreach (var req in cond.requirements)
         {
             if (req.targetCropIndex >= counts.Count) return false;
