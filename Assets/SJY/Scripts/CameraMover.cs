@@ -14,7 +14,7 @@ public class CameraMover : MonoBehaviour
     private Vector3 lastMousePosition;
     //offset값을 조정해주어야 합니다
     [SerializeField]
-    private Vector3 storePostition = new Vector3(-20.34f, -9.84f, -10f);
+    private Vector3 storePostition = new Vector3(-20.34f, -14.84f, -10f);
     [SerializeField]
     private Vector3 farmPostition = new Vector3(0f, -9.84f, -10f);
 

@@ -3,6 +3,7 @@ using System.Collections;
 using System;
 using DG.Tweening;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 
 public class KettleController : MonoBehaviour, ISaveable
@@ -29,6 +30,8 @@ public class KettleController : MonoBehaviour, ISaveable
 
     private PotionData potionData;
 
+    private List<PotionData> potionQueue = new List<PotionData>();
+
     private void Awake()
     {
         if (Instance == null)
@@ -42,43 +45,81 @@ public class KettleController : MonoBehaviour, ISaveable
         }
     }
 
+    //private void Update()
+    //{
+    //    if (isMaking)
+    //    {
+    //        Debug.Log("솥 : 작동중 ");
+    //        // Sprite 반복 출력
+    //        spriteChangeTimer += Time.deltaTime;
+    //        if (spriteChangeTimer >= spriteChangeInterval)
+    //        {
+    //            spriteChangeTimer = 0f;
+    //            currentSpriteIndex = (currentSpriteIndex + 1) % makingSprites.Length;
+    //            if (spriteRenderer != null && makingSprites.Length > 0)
+    //                spriteRenderer.sprite = makingSprites[currentSpriteIndex];
+    //        }
+    //    }
+    //    else
+    //    {
+    //        Debug.Log("솥 : 휴식중 ");
+    //        currentSpriteIndex = 0;
+    //        spriteChangeTimer = 0f;
+
+    //        if (spriteRenderer != null)
+    //        {
+    //            if (idleSprite != null)
+    //                spriteRenderer.sprite = idleSprite; // idle 우선
+    //            else if (makingSprites != null && makingSprites.Length > 0)
+    //                spriteRenderer.sprite = makingSprites[0]; // idle이 비었을 때만 대체
+    //        }
+
+    //        //자동 제작 체크
+    //        if (potionData != null && SaveManager.Instance.nowPlayer.CreatePotion[potionData.index])
+    //        {
+    //            if (CanCraft(potionData))
+    //            {
+    //                SpendPotionRequiredItems(potionData);
+    //                StartMakePotion(potionData);
+    //            }
+    //        }
+    //    }
+    //}
+
     private void Update()
     {
         if (isMaking)
         {
-            Debug.Log("솥 : 작동중 ");
-            // Sprite 반복 출력
+            // 제작 애니메이션
             spriteChangeTimer += Time.deltaTime;
             if (spriteChangeTimer >= spriteChangeInterval)
             {
                 spriteChangeTimer = 0f;
                 currentSpriteIndex = (currentSpriteIndex + 1) % makingSprites.Length;
-                if (spriteRenderer != null && makingSprites.Length > 0)
-                    spriteRenderer.sprite = makingSprites[currentSpriteIndex];
+                spriteRenderer.sprite = makingSprites[currentSpriteIndex];
             }
+            return;
         }
-        else
+
+        // idle 상태
+        spriteRenderer.sprite = idleSprite;
+        spriteChangeTimer = 0f;
+
+        // 자동 제작 시도
+        TryAutoCraft();
+    }
+
+    private void TryAutoCraft()
+    {
+        if (potionQueue.Count == 0) return;
+
+        foreach (var potion in potionQueue)
         {
-            Debug.Log("솥 : 휴식중 ");
-            currentSpriteIndex = 0;
-            spriteChangeTimer = 0f;
-
-            if (spriteRenderer != null)
+            if (CanCraft(potion))
             {
-                if (idleSprite != null)
-                    spriteRenderer.sprite = idleSprite; // idle 우선
-                else if (makingSprites != null && makingSprites.Length > 0)
-                    spriteRenderer.sprite = makingSprites[0]; // idle이 비었을 때만 대체
-            }
-
-            //자동 제작 체크
-            if (potionData != null && SaveManager.Instance.nowPlayer.CreatePotion[potionData.index])
-            {
-                if (CanCraft(potionData))
-                {
-                    SpendPotionRequiredItems(potionData);
-                    StartMakePotion(potionData);
-                }
+                SpendPotionRequiredItems(potion);
+                StartMakePotion(potion);
+                return;
             }
         }
     }
@@ -117,6 +158,20 @@ public class KettleController : MonoBehaviour, ISaveable
             else if (potionData.RequiredCrops[i].DataType == DataType.AnimalItemData)
                 SaveManager.Instance.nowPlayer.SpendAnimalItem(potionData.RequiredCrops[i].index, potionData.UseCropCounts[i]);
         }
+    }
+
+    public void AddPotion(PotionData potion)
+    {
+        if (!potionQueue.Contains(potion))
+        {
+            potionQueue.Add(potion);
+            potionQueue.Sort((a, b) => b.index.CompareTo(a.index)); // 내림차순
+        }
+    }
+
+    public void RemovePotion(PotionData potion)
+    {
+        potionQueue.Remove(potion);
     }
 
     public void GetPotionData(PotionData potion)
@@ -198,7 +253,9 @@ public class KettleController : MonoBehaviour, ISaveable
             CurrentTime = currentTime,
             TargetTime = targetTime,
             PotionIndex = potionIndex,
-            PotionData = potionData
+            PotionData = potionData,
+
+            ActivePotions = potionQueue
         };
     }
 
@@ -211,6 +268,8 @@ public class KettleController : MonoBehaviour, ISaveable
         targetTime = data.TargetTime;
         potionIndex = data.PotionIndex;
         potionData = data.PotionData;
+
+        potionQueue = data.ActivePotions ?? new List<PotionData>();
 
         // 복원 시 제작 중이었다면 코루틴 재시작
         if (isMaking)
@@ -230,6 +289,9 @@ public class KettleController : MonoBehaviour, ISaveable
         targetTime = 0f;
         potionIndex = 0;
         potionData = null;
+
+        potionQueue.Clear();
+
         if (spriteRenderer != null && idleSprite != null)
             spriteRenderer.sprite = idleSprite; // 초기화 시 idle 스프라이트로 설정
     }
