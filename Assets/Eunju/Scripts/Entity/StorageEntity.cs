@@ -33,6 +33,9 @@ public class StorageEntity : BuildingEntity
         {
             LocationManager.Instance.RemoveStorage(this.transform);
         }
+
+        if (comingCharacters.Count == 0)
+            DestroySelf();
     }
 
     public override void ExitDestroySequence()
@@ -52,7 +55,8 @@ public class StorageEntity : BuildingEntity
         {
             LocationManager.Instance.RemoveStorage(this.transform);
         }
-        OnReadyToMove();
+        if (comingCharacters.Count == 0)
+            OnReadyToMove();
     }
 
     public override void ExitMoveSequence()
@@ -68,7 +72,7 @@ public class StorageEntity : BuildingEntity
     public override void OnReadyToMove()
     {
         base.OnReadyToMove();
-        if (LocationManager.Instance != null)
+        if (LocationManager.Instance != null) 
         {
             LocationManager.Instance.AddStorage(this.transform);
         }
@@ -117,5 +121,20 @@ public class StorageEntity : BuildingEntity
         base.OnDisable();
         EventManager.RemoveListener<TaskEnquedToWellOrStorage>(OnTaskEnqueued);
         EventManager.RemoveListener<TaskCompletedWellOrStorage>(OnTaskCompleted);
+    }
+
+    public override object CaptureState()
+    {
+
+        var data = new CommonBuildingSaveData();
+        data = CaptureCommonState();
+
+        return data;
+    }
+
+    public override void RestoreState(object state)
+    {
+        var data = (CommonBuildingSaveData)state;
+        RestoreCommonState(data);
     }
 }
