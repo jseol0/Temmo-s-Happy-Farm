@@ -104,6 +104,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moveSpeed: 2
   emoteObject: {fileID: 4998014283112756813}
+  emoteImage: {fileID: 7105074892891736232}
 --- !u!95 &-6022642141836818517
 Animator:
   serializedVersion: 7
@@ -195,5 +196,10 @@ Transform:
 --- !u!1 &4998014283112756813 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2094873083835198790, guid: 8bb068c1b615e6845a9f97a4401e3778, type: 3}
+  m_PrefabInstance: {fileID: 6363296530631596811}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7105074892891736232 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4239210522230018979, guid: 8bb068c1b615e6845a9f97a4401e3778, type: 3}
   m_PrefabInstance: {fileID: 6363296530631596811}
   m_PrefabAsset: {fileID: 0}
