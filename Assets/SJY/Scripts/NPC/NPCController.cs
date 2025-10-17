@@ -4,12 +4,16 @@ using UnityEngine;
 
 public class NPCController : MonoBehaviour
 {
+    private static Dictionary<int, Sprite> potionSprites;
+    private static bool spritesLoaded = false;
+
     public enum NPCType { Vending, Decoration }
     private NPCType npcType;
 
     public float moveSpeed = 2f;
 
     [SerializeField] private GameObject emoteObject;
+    [SerializeField] private GameObject emoteImage;
 
     private Vector3 spawnPosition;
     private Vector3 targetPosition;
@@ -18,6 +22,14 @@ public class NPCController : MonoBehaviour
     private Animator anim;
     private Vector3 lastDirection;
 
+    private void Awake()
+    {
+        if (!spritesLoaded)
+        {
+            LoadPotionSprites();
+            spritesLoaded = true;
+        }
+    }
 
     public void Init(Vector3 spawnPos, Vector3 targetPos, float minXPos, float maxXPos, NPCType type = NPCType.Vending)
     {
@@ -34,6 +46,31 @@ public class NPCController : MonoBehaviour
             StartCoroutine(NPCLifecycle());
         else
             StartCoroutine(DecorationLifecycle());
+    }
+
+    private void LoadPotionSprites()
+    {
+        potionSprites = new Dictionary<int, Sprite>();
+
+        Sprite[] allSprites = Resources.LoadAll<Sprite>("Potions");
+
+        foreach (var sprite in allSprites)
+        {
+            string[] parts = sprite.name.Split('_');
+
+            if (parts.Length >= 2 && int.TryParse(parts[1], out int index))
+            {
+                potionSprites[index] = sprite;
+            }
+        }
+    }
+
+    private Sprite GetPotionSprite(int index)
+    {
+        if (potionSprites != null && potionSprites.TryGetValue(index, out Sprite sprite))
+            return sprite;
+
+        return null;
     }
 
     private IEnumerator NPCLifecycle()
@@ -137,7 +174,6 @@ public class NPCController : MonoBehaviour
     private void PurchasePotion()
     {
         List<int> PotionList = new List<int>();
-        int potionIndex;
 
         for (int i = 0; i < 22; i++)
         {
@@ -148,42 +184,45 @@ public class NPCController : MonoBehaviour
         }
 
         if (PotionList.Count == 0)
-        {
             return;
-        }
-        else
+
+        int potionIndex = PotionList[Random.Range(0, PotionList.Count)];
+        int count = SaveManager.Instance.nowPlayer.PotionCount[potionIndex];
+
+        if (count <= 0) return;
+
+        SaveManager.Instance.nowPlayer.SpendPotion(potionIndex, 1);
+        GameManager.Instance.AddGold(SaveManager.Instance.nowPlayer.PotionCost[potionIndex]);
+
+        bool gotPoint = TryGetCharacterPoint();
+
+        // 포인트 못 얻었을 때만 포션 이모트 표시
+        if (!gotPoint)
         {
-            int index = Random.Range(0, PotionList.Count);
-            potionIndex = PotionList[index];
-
-            int count = SaveManager.Instance.nowPlayer.PotionCount[potionIndex];
-            if (count > 0)
+            Sprite potionSprite = GetPotionSprite(potionIndex);
+            if (potionSprite != null)
             {
-                int purchaseCount = Random.Range(1, count + 1);
-                // count를 랜덤으로 구매
-                // test용으로 1로 고정
-
-                SaveManager.Instance.nowPlayer.SpendPotion(potionIndex, 1);
-                Debug.Log("포션구매 완료!!");
-                GameManager.Instance.AddGold(SaveManager.Instance.nowPlayer.PotionCost[potionIndex] * purchaseCount);
-
-                // 캐릭터 포인트
-                TryGetCharacterPoint();
+                // 기본 이미지 변경
+                emoteImage.GetComponent<SpriteRenderer>().sprite = potionSprite;
+                StartCoroutine(ShowEmote());
             }
         }
     }
 
-    private void TryGetCharacterPoint()
+    private bool TryGetCharacterPoint()
     {
         int chance = Random.Range(1, 101);
-        if (chance <= 20) // 20%
+        if (chance <= 20)
         {
-            int value = 1;  // 얻을 포인트       얻을 포인트도 랜덤으로?
+            int value = 1;
             GameManager.Instance.AddCharacterPoint(value);
             Debug.Log($"포션 판매로 {value} 캐릭터 포인트 획득");
 
             StartCoroutine(ShowEmote());
+            return true;
         }
+
+        return false;
     }
 
     private IEnumerator ShowEmote()
