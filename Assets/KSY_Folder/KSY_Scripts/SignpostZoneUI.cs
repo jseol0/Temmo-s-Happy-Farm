@@ -64,7 +64,7 @@ public class SignpostZoneUI : MonoBehaviour
         }
 
         int gold = SaveManager.Instance.nowPlayer.gold;
-        OpenPopup($"이 지역을 해금하시겠습니까?\n비용: {cost}G   보유: {gold}G");
+        OpenPopup($"이 지역을 해금하시겠습니까?\n비용: {cost}G \n 보유: {gold}G");
         SFXManager.Instance?.PlayClick();
     }
 
