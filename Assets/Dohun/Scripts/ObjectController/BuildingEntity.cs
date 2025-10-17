@@ -129,6 +129,7 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
             fieldToMove.Release();
 
         fieldToMove = field;
+        Debug.Log($"Entering movesequence : field ID : {field.GetUniqueID()}");
 
         if (marker == null)
         {
@@ -159,6 +160,8 @@ public abstract class BuildingEntity : MonoBehaviour, IPointerEnterHandler, IPoi
     {
         if (buildingState != BuildingState.MoveQueued) return;
         transform.position = fieldToMove.transform.position;
+
+        Debug.Log($"OnReadyToMove, Releasing field : unique ID : {fieldToMove.GetUniqueID()}");
         fieldToMove.Release();
 
         if (marker != null)
