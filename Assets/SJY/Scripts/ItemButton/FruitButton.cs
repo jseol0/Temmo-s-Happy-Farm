@@ -60,9 +60,9 @@ public class FruitButton : ItemButton
             growTime.text = ((int)fruitData.TimeToGrow / 60).ToString() + "M " + ((int)fruitData.TimeToGrow % 60).ToString() + "S";
 
             treeData = DataManager.Instance.GetBuildingDataByFruitType(fruitData.type);
-            if (treeData.IncrementalPriceData!= null)
+            if (treeData.IncrementalPriceData != null)
             {
-                EventManager.AddListener<BuildingCountChanged>(OnBuildingCostChanged); 
+                EventManager.AddListener<BuildingCountChanged>(OnBuildingCostChanged);
                 for (int i = 0; i < 3; i++)
                 {
                     baseData.Cost[i] = treeData.Cost[i];
@@ -116,7 +116,7 @@ public class FruitButton : ItemButton
         var cond = FruitUnlockData.Conditions.Find(c => c.fruitIndex == fruitIndex);
         if (cond == null) return false;
 
-        var counts = SaveManager.Instance.nowPlayer.FruitCount;
+        var counts = SaveManager.Instance.nowPlayer.FruitHarvestCount;
         foreach (var req in cond.requirements)
         {
             if (req.targetFruitIndex >= counts.Count) return false;
@@ -135,7 +135,7 @@ public class FruitButton : ItemButton
     {
         if (treeData != null && treeData.type == e.data.type)
         {
-            for(int i = 0; i < 3; i ++)
+            for (int i = 0; i < 3; i++)
             {
                 baseData.Cost[i] = treeData.Cost[i];
             }
@@ -205,6 +205,4 @@ public class FruitButton : ItemButton
             iconImage.gameObject.SetActive(false);
         }
     }
-
-
 }

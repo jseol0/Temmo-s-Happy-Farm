@@ -11,7 +11,9 @@ public class PlayerData
     public int treePoint;
     public int characterPoint;
     public List<int> CropCount;
+    public List<int> CropHarvestCount;
     public List<int> FruitCount;
+    public List<int> FruitHarvestCount;
     public List<int> AnimalItemCount;
     public List<int> PotionCount;
     public List<int> PotionCost;
@@ -30,7 +32,9 @@ public class PlayerData
         characterPoint = 10000;
 
         CropCount = new List<int>(new int[14]);
+        CropHarvestCount = new List<int>(new int[14]);
         FruitCount = new List<int>(new int[4]);
+        FruitHarvestCount = new List<int>(new int[4]);
         AnimalItemCount = new List<int>(new int[2]);
         PotionCount = new List<int>(new int[22]);
         PotionCost = new List<int> { 10, 15, 23, 29, 35, 39, 46, 51, 59, 65, 90, 180, 270, 345, 435, 585, 630, 690, 918, 1062, 1170, 1620 };
@@ -45,12 +49,14 @@ public class PlayerData
     public void AddCrop(int index)
     {
         CropCount[index]++;
+        CropHarvestCount[index]++;
         EventManager.Trigger(new CropCountChanged { index = index, newCount = CropCount[index] });
     }
 
     public void AddFruit(int index)
     {
         FruitCount[index]++;
+        FruitHarvestCount[index]++;
         EventManager.Trigger(new FruitCountChanged { index = index, newCount = FruitCount[index] });
     }
 

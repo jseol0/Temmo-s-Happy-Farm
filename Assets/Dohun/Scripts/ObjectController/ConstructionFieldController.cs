@@ -1,4 +1,5 @@
-﻿using System.Xml;
+﻿using System;
+using System.Xml;
 using UnityEditor;
 using UnityEngine;
 
@@ -24,10 +25,16 @@ public class ConstructionFieldController : PoolableObject ,ISaveable,IDynamicSpa
     private void Awake()
     {
         buildingSprite = GetComponentInChildren<SpriteRenderer>();
+
+        if (string.IsNullOrEmpty(GetUniqueID()))
+        {
+            SetUniqueID(Guid.NewGuid().ToString());
+        }
     }
 
     protected override void OnEnable()
     {
+        base.OnEnable();
         isForMove = false;
         buildTimer = 0;
         isBuilding = false;
@@ -75,9 +82,7 @@ public class ConstructionFieldController : PoolableObject ,ISaveable,IDynamicSpa
         buildingScript.gameObject.SetActive(true);
         buildingScript.MarkCompleted();
         Debug.Log("건설 완료");
-        isBuilding = false;
-        gameObject.SetActive(false);
-        barObject.gameObject.SetActive(false);
+        Release();
     }
 
     public void SetConstruction(BuildingType type, Vector3? pos)
@@ -187,6 +192,8 @@ public class ConstructionFieldController : PoolableObject ,ISaveable,IDynamicSpa
     {
         base.OnRelease();
 
+        barObject.gameObject.SetActive(false);
+        isBuilding = false;
 
     }
 }

@@ -7,6 +7,7 @@ public class WellController : BuildingEntity
 
     protected override void Awake()
     {
+        base.Awake();
         sr = GetComponent<SpriteRenderer>();
         baseMat = sr.material;
     }
@@ -124,5 +125,19 @@ public class WellController : BuildingEntity
         base.OnDisable();
         EventManager.RemoveListener<TaskEnquedToWellOrStorage>(OnTaskEnqueued);
         EventManager.RemoveListener<TaskCompletedWellOrStorage>(OnTaskCompleted);
+    }
+
+    public override object CaptureState()
+    {
+        var data = new CommonBuildingSaveData();
+        data = CaptureCommonState();
+
+        return data;
+    }
+
+    public override void RestoreState(object state)
+    {
+        var data = (CommonBuildingSaveData)state;
+        RestoreCommonState(data);
     }
 }
