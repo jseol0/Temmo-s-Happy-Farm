@@ -5,6 +5,8 @@ using System;
 [RequireComponent(typeof(RectTransform))]
 public class PlacementUI : MonoBehaviour
 {
+    public static PlacementUI ActiveInstance; // 현재 띄워진 UI 추적
+
     [Header("Buttons")]
     public Button confirmButton;
     public Button deleteButton;
@@ -20,100 +22,128 @@ public class PlacementUI : MonoBehaviour
 
     private Transform target;
     private RectTransform rect;
+    private Collider2D targetCollider;
+    private Camera cam;
+
+    // 상태
+    private bool isFollowing = false;
+    private Action<GameObject> onConfirm;
+    private Action<GameObject> onDelete;
+    private GameObject targetObject;
 
     void Awake()
     {
         rect = GetComponent<RectTransform>();
+        cam = Camera.main;
 
-        var selfCanvas = GetComponent<Canvas>();
-        if (selfCanvas != null) selfCanvas.enabled = false;
-
-        if (!canvas) canvas = GetComponentInParent<Canvas>();
-        if (!canvas) Debug.LogError("[PlacementUI] No parent Canvas found.");
+        if (canvas == null) canvas = GetComponentInParent<Canvas>();
+        if (canvas == null)
+            Debug.LogError("[PlacementUI] No parent Canvas found.");
 
         rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
         rect.pivot = new Vector2(0.5f, 0.0f);
+
+        if (confirmButton != null)
+            confirmButton.onClick.AddListener(() => HandleConfirm());
+        if (deleteButton != null)
+            deleteButton.onClick.AddListener(() => HandleDelete());
+
+        gameObject.SetActive(false);
     }
 
-    public void FollowTarget(Transform t)
+    void OnDestroy()
     {
-        Hide(); // 다른 오브젝트에 표시되고있는중에 변경할때 숨김처리 거치고 타겟 변경
-        target = t;
-        gameObject.SetActive(true);
-        UpdateUIPosition();
+        if (ActiveInstance == this)
+            ActiveInstance = null;
     }
 
     void Update()
     {
-        // 타겟이 파괴/비활성화되면 자동으로 숨김
-        if (target == null || !target.gameObject || !target.gameObject.activeInHierarchy)
-        {
-            Hide();
-            return;
-        }
+        if (!isFollowing || target == null) return;
+        UpdateUIPosition();
+    }
+
+    /// <summary>
+    /// 대상 오브젝트를 따라다니도록 설정
+    /// </summary>
+    public void FollowTarget(Transform t)
+    {
+        target = t;
+        targetObject = t.gameObject;
+        targetCollider = t.GetComponent<Collider2D>();
+
+        // 다른 UI가 이미 떠 있으면 닫기
+        if (ActiveInstance != null && ActiveInstance != this)
+            ActiveInstance.Hide();
+
+        ActiveInstance = this;
+        isFollowing = true;
+        gameObject.SetActive(true);
+
         UpdateUIPosition();
     }
 
     private void UpdateUIPosition()
     {
-        if (!canvas || !rect || !target) return;
+        if (canvas == null || rect == null || target == null) return;
 
-        float halfH = EstimateHalfHeight(target);
-        Vector3 topWorldPos = target.position + Vector3.up * (halfH + extraWorldOffset);
+        Vector3 topWorldPos;
 
-        Camera cam = (canvas.renderMode == RenderMode.ScreenSpaceOverlay)
+        // Collider 중심 기준으로 상단 좌표 계산
+        if (targetCollider != null)
+        {
+            topWorldPos = targetCollider.bounds.center + Vector3.up * (targetCollider.bounds.extents.y + extraWorldOffset);
+        }
+        else
+        {
+            topWorldPos = target.position + Vector3.up * extraWorldOffset;
+        }
+
+        Camera camToUse = (canvas.renderMode == RenderMode.ScreenSpaceOverlay)
             ? Camera.main
-            : (canvas.worldCamera != null ? canvas.worldCamera : Camera.main);
+            : (canvas.worldCamera ?? Camera.main);
 
-        Vector3 screenPoint = RectTransformUtility.WorldToScreenPoint(cam, topWorldPos);
+        Vector3 screenPoint = RectTransformUtility.WorldToScreenPoint(camToUse, topWorldPos);
 
         RectTransform canvasRect = canvas.transform as RectTransform;
-        Vector2 localPoint;
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
             canvasRect, screenPoint,
-            (canvas.renderMode == RenderMode.ScreenSpaceOverlay) ? null : cam,
-            out localPoint
+            (canvas.renderMode == RenderMode.ScreenSpaceOverlay) ? null : camToUse,
+            out var localPoint
         );
 
         rect.anchoredPosition = localPoint + pixelOffset;
     }
 
-    private float EstimateHalfHeight(Transform t)
-    {
-        var sr = t.GetComponent<SpriteRenderer>();
-        if (sr) return sr.bounds.extents.y;
-
-        var col2d = t.GetComponent<Collider2D>();
-        if (col2d) return col2d.bounds.extents.y;
-
-        var rend = t.GetComponent<Renderer>();
-        if (rend) return rend.bounds.extents.y;
-
-        var col = t.GetComponent<Collider>();
-        if (col) return col.bounds.extents.y;
-
-        return 0.5f;
-    }
-
     public void SetupButtons(GameObject obj, Action<GameObject> onConfirm, Action<GameObject> onDelete)
     {
-        confirmButton.onClick.RemoveAllListeners();
-        deleteButton.onClick.RemoveAllListeners();
+        targetObject = obj;
+        this.onConfirm = onConfirm;
+        this.onDelete = onDelete;
+    }
 
-        if (onConfirm != null) confirmButton.onClick.AddListener(() => onConfirm(obj));
-        if (onDelete != null) deleteButton.onClick.AddListener(() => onDelete(obj));
+    private void HandleConfirm()
+    {
+        SFXManager.Instance?.PlayClick();
+        onConfirm?.Invoke(targetObject);
+        Hide();
+    }
+
+    private void HandleDelete()
+    {
+        SFXManager.Instance?.PlayClick();
+        onDelete?.Invoke(targetObject);
+        Hide();
     }
 
     public void Hide()
     {
-        if(target && target.gameObject.TryGetComponent<BuildingEntity>(out var building))
-        {
-            building.OnPlacementUIHide();
-        }
-
+        isFollowing = false;
         target = null;
         gameObject.SetActive(false);
-    }
 
+        if (ActiveInstance == this)
+            ActiveInstance = null;
+    }
     public Transform GetTarget() => target;
 }
