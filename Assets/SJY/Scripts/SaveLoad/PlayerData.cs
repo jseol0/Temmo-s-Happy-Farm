@@ -16,11 +16,13 @@ public class PlayerData
     public List<int> FruitHarvestCount;
     public List<int> AnimalItemCount;
     public List<int> PotionCount;
+    public List<int> CreatePotionCount;
     public List<int> PotionCost;
     public List<bool> CreatePotion;
     public List<bool> SalePotion;
     public List<bool> UnlockedCrops;
     public List<bool> UnlockedFruits;
+    public List<bool> UnlockedPotions;
     public List<AchievementProgress> achievementProgresses;
     public List<CharacterData> characterDataList;
 
@@ -37,11 +39,13 @@ public class PlayerData
         FruitHarvestCount = new List<int>(new int[4]);
         AnimalItemCount = new List<int>(new int[2]);
         PotionCount = new List<int>(new int[22]);
+        CreatePotionCount = new List<int>(new int[22]);
         PotionCost = new List<int> { 10, 15, 23, 29, 35, 39, 46, 51, 59, 65, 90, 180, 270, 345, 435, 585, 630, 690, 918, 1062, 1170, 1620 };
         SalePotion = new List<bool>(new bool[22]);
         CreatePotion = new List<bool>(new bool[22]);
         UnlockedCrops = new List<bool> { true, false, false, false, false, false, false, false, false, false, false, false, false, false };
         UnlockedFruits = new List<bool> { true, false, false, false };
+        UnlockedPotions = new List<bool> { true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false };
         achievementProgresses = new List<AchievementProgress>();
         characterDataList = new List<CharacterData>();
     }
@@ -69,6 +73,7 @@ public class PlayerData
     public void AddPotion(int index)
     {
         PotionCount[index]++;
+        CreatePotionCount[index]++;
         EventManager.Trigger(new PotionCountChanged { index = index, newCount = PotionCount[index] });
     }
 

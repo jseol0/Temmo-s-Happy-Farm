@@ -26,6 +26,10 @@ public class StoreButton : ItemButton
         if (baseData == null) return;
 
         EventManager.AddListener<PotionCountChanged>(HandlePotionCountChanged);
+
+        if (CanUnlock(potionData.index))
+            Unlock();
+
         currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[baseData.index].ToString();
     }
 
@@ -53,8 +57,9 @@ public class StoreButton : ItemButton
             Debug.LogError("PotionButton can only handle PotionData.");
         }
 
-        if (isLocked)
-            lockImage.SetActive(true);
+        bool unlocked = SaveManager.Instance.nowPlayer.UnlockedPotions[baseData.index];
+        isLocked = !unlocked;
+        lockImage.SetActive(!unlocked);
 
         if (SaveManager.Instance.nowPlayer.SalePotion[potionData.index] && !saleToggle.isOn)
             saleToggle.Toggle();
@@ -64,8 +69,10 @@ public class StoreButton : ItemButton
     {
         EventManager.AddListener<PotionCountChanged>(HandlePotionCountChanged);
 
-        // 최신 값 갱신
         currentCount.text = SaveManager.Instance.nowPlayer.PotionCount[baseData.index].ToString();
+        bool unlocked = playerData.UnlockedPotions[baseData.index];
+        isLocked = !unlocked;
+        lockImage.SetActive(!unlocked);
     }
 
     private void HandlePotionCountChanged(PotionCountChanged e)
@@ -74,6 +81,33 @@ public class StoreButton : ItemButton
         {
             currentCount.text = e.newCount.ToString();
         }
+
+        if (!SaveManager.Instance.nowPlayer.UnlockedPotions[baseData.index] && CanUnlock(baseData.index))
+        {
+            Unlock();
+            SaveManager.Instance.nowPlayer.UnlockedPotions[baseData.index] = true;
+        }
+    }
+
+    private bool CanUnlock(int potionIndex)
+    {
+        var cond = PotionUnlockData.Conditions.Find(c => c.potionIndex == potionIndex);
+        if (cond == null) return false;
+
+        var counts = SaveManager.Instance.nowPlayer.CreatePotionCount;
+        foreach (var req in cond.requirements)
+        {
+            if (req.targetPotionIndex >= counts.Count) return false;
+            if (counts[req.targetPotionIndex] < req.requiredCount) return false;
+        }
+        return true;
+    }
+
+    private void Unlock()
+    {
+        isLocked = false;
+        lockImage.SetActive(false);
+        SaveManager.Instance.nowPlayer.UnlockedPotions[potionData.index] = true;
     }
 
     private void ToggleSwitch()

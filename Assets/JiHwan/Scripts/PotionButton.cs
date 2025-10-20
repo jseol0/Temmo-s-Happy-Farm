@@ -16,9 +16,73 @@ public class PotionButton : ItemButton
 
     private PotionData potionData;
 
+    private void Awake()
+    {
+        SaveManager.Instance.OnPlayerDataLoaded += HandlePlayerDataLoaded;
+    }
+
+    private void OnDestroy()
+    {
+        if (SaveManager.Instance != null)
+            SaveManager.Instance.OnPlayerDataLoaded -= HandlePlayerDataLoaded;
+    }
+
+    private void OnEnable()
+    {
+        if (baseData == null) return;
+
+        EventManager.AddListener<PotionCountChanged>(HandlePotionCountChanged);
+
+        if (CanUnlock(potionData.index))
+            Unlock();
+    }
+
+    private void OnDisable()
+    {
+        EventManager.RemoveListener<PotionCountChanged>(HandlePotionCountChanged);
+    }
+
     private void Update()
     {
         ToggleSwitch();
+    }
+
+    public override void SetData(BaseData data)
+    {
+        base.SetData(data);
+        if (data.DataType == DataType.PotionData)
+        {
+            potionData = (PotionData)data;
+
+            madeTime.text = ((int)potionData.TimeToMakeForSeconds / 60).ToString() + "M " +
+                ((int)potionData.TimeToMakeForSeconds % 60).ToString() + "S";
+            ingredientSprites = CropNamesToSprites(potionData.CropNames);
+
+            for (int i = 0; i < ingredients.Count; i++) // Set up ingredients
+            {
+                if (i < potionData.CropNames.Count)
+                {
+                    ingredients[i].sprite = ingredientSprites[i];
+                    ingredientCounts[i].text = potionData.UseCropCounts[i].ToString();
+                    ingredients[i].gameObject.SetActive(true);
+                }
+                else
+                {
+                    ingredients[i].gameObject.SetActive(false);
+                }
+            }
+
+            bool unlocked = SaveManager.Instance.nowPlayer.UnlockedPotions[baseData.index];
+            isLocked = !unlocked;
+            lockImage.SetActive(!unlocked);
+
+            if (SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] && !createToggle.isOn)
+                createToggle.Toggle();
+        }
+        else
+        {
+            Debug.LogError("PotionButton can only handle PotionData.");
+        }
     }
 
     private List<Sprite> CropNamesToSprites(List<string> cropNames)
@@ -57,50 +121,44 @@ public class PotionButton : ItemButton
         return sprites;
     }
 
-    public override void SetData(BaseData data)
+    private void HandlePlayerDataLoaded(PlayerData playerData)
     {
-        base.SetData(data);
-        if (data.DataType == DataType.PotionData)
+        EventManager.AddListener<PotionCountChanged>(HandlePotionCountChanged);
+
+        bool unlocked = playerData.UnlockedPotions[baseData.index];
+        isLocked = !unlocked;
+        lockImage.SetActive(!unlocked);
+    }
+
+    private void HandlePotionCountChanged(PotionCountChanged e)
+    {
+        if (!SaveManager.Instance.nowPlayer.UnlockedPotions[baseData.index] && CanUnlock(baseData.index))
         {
-            potionData = (PotionData)data;
-
-            madeTime.text = ((int)potionData.TimeToMakeForSeconds / 60).ToString() + "M " +
-                ((int)potionData.TimeToMakeForSeconds % 60).ToString() + "S";
-            ingredientSprites = CropNamesToSprites(potionData.CropNames);
-
-            for (int i = 0; i < ingredients.Count; i++) // Set up ingredients
-            {
-                if (i < potionData.CropNames.Count)
-                {
-                    ingredients[i].sprite = ingredientSprites[i];
-                    ingredientCounts[i].text = potionData.UseCropCounts[i].ToString();
-                    ingredients[i].gameObject.SetActive(true);
-                }
-                else
-                {
-                    ingredients[i].gameObject.SetActive(false);
-                }
-            }
-
-            if (SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] && !createToggle.isOn)
-                createToggle.Toggle();
-        }
-        else
-        {
-            Debug.LogError("PotionButton can only handle PotionData.");
+            Unlock();
+            SaveManager.Instance.nowPlayer.UnlockedPotions[baseData.index] = true;
         }
     }
 
-    //private void ToggleSwitch()
-    //{
-    //    if (SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] && !createToggle.isOn)
-    //        SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] = false;
-    //    else if (!SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] && createToggle.isOn)
-    //    {
-    //        SaveManager.Instance.nowPlayer.CreatePotion[potionData.index] = true;
-    //        KettleController.Instance.GetPotionData(potionData);
-    //    }
-    //}
+    private bool CanUnlock(int potionIndex)
+    {
+        var cond = PotionUnlockData.Conditions.Find(c => c.potionIndex == potionIndex);
+        if (cond == null) return false;
+
+        var counts = SaveManager.Instance.nowPlayer.CreatePotionCount;
+        foreach (var req in cond.requirements)
+        {
+            if (req.targetPotionIndex >= counts.Count) return false;
+            if (counts[req.targetPotionIndex] < req.requiredCount) return false;
+        }
+        return true;
+    }
+
+    private void Unlock()
+    {
+        isLocked = false;
+        lockImage.SetActive(false);
+        SaveManager.Instance.nowPlayer.UnlockedPotions[potionData.index] = true;
+    }
 
     private void ToggleSwitch()
     {
