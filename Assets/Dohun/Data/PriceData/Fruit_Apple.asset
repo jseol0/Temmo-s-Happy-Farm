@@ -15,6 +15,6 @@ MonoBehaviour:
   GoldMultiplier: 1.5
   CropMultiplier: 1.5
   TreeMultiplier: 1.5
-  GoldPrice: fa00000077010000
+  GoldPrice: 64000000fa000000
   CropPrice: 
   TreePrice: 00000000
