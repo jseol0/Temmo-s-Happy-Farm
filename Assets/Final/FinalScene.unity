@@ -2399,7 +2399,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterID: plant
-  name: "\uD2F0\uBAA8"
+  name: "\uB8E8\uBBF8"
   startingPoint: {fileID: 711570124}
   moveSpeed: 2
   stopDistance: 0.1
@@ -17097,7 +17097,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterID: harvest
-  name: "\uD2F0\uBAA8"
+  name: "\uD0C0\uB2C8"
   startingPoint: {fileID: 711570124}
   moveSpeed: 2
   stopDistance: 0.1
@@ -80375,7 +80375,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterID: water
-  name: "\uD2F0\uBAA8"
+  name: "\uCFE0\uB85C"
   startingPoint: {fileID: 711570124}
   moveSpeed: 2
   stopDistance: 0.1
@@ -97838,7 +97838,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterID: chop
-  name: "\uD2F0\uBAA8"
+  name: "\uBAA8\uCE74"
   startingPoint: {fileID: 711570124}
   moveSpeed: 2
   stopDistance: 0.1
