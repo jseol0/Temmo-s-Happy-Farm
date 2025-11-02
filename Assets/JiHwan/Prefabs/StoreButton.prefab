@@ -916,8 +916,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e25c55eff920b6b4480de4aa107f293b, type: 2}
-  m_sharedMaterial: {fileID: -1826074076906454839, guid: e25c55eff920b6b4480de4aa107f293b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: dbb9281119056004a92272bd7dfb7f68, type: 2}
+  m_sharedMaterial: {fileID: 6038840113817148033, guid: dbb9281119056004a92272bd7dfb7f68, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1052,8 +1052,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uD310\uB9E4"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e25c55eff920b6b4480de4aa107f293b, type: 2}
-  m_sharedMaterial: {fileID: -1826074076906454839, guid: e25c55eff920b6b4480de4aa107f293b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: dbb9281119056004a92272bd7dfb7f68, type: 2}
+  m_sharedMaterial: {fileID: 6038840113817148033, guid: dbb9281119056004a92272bd7dfb7f68, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1077,8 +1077,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30
-  m_fontSizeBase: 30
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1338,8 +1338,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uAC80\uC740 \uBB3C\uC57D"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e25c55eff920b6b4480de4aa107f293b, type: 2}
-  m_sharedMaterial: {fileID: -1826074076906454839, guid: e25c55eff920b6b4480de4aa107f293b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: dbb9281119056004a92272bd7dfb7f68, type: 2}
+  m_sharedMaterial: {fileID: 6038840113817148033, guid: dbb9281119056004a92272bd7dfb7f68, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
