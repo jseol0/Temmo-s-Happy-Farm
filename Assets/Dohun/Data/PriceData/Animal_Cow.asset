@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Animal_Cow
   m_EditorClassIdentifier: 
   GoldMultiplier: 1.5
-  CropMultiplier: 1.2
+  CropMultiplier: 2
   TreeMultiplier: 1.5
-  GoldPrice: 00000000d0070000b80b0000941100005e1a0000
-  CropPrice: a00f0000c012000080160000001b000066200000
+  GoldPrice: 00000000d0070000
+  CropPrice: 96000000a00f0000
   TreePrice: 

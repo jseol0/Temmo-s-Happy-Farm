@@ -23,7 +23,7 @@ public class PreviewController : MonoBehaviour
         cam = Camera.main;
         sr = GetComponentInChildren<SpriteRenderer>();
         col = GetComponent<BoxCollider2D>();
-        layerMask = LayerMask.GetMask("Placeable");
+        layerMask = LayerMask.GetMask("Placeable") + LayerMask.GetMask("CannotBuild");
 
         gameObject.SetActive(false);
     }

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Building_Farm_2x2
   m_EditorClassIdentifier: 
   GoldMultiplier: 1.5
-  CropMultiplier: 1.5
+  CropMultiplier: 2
   TreeMultiplier: 1.5
   GoldPrice: 00000000000000000000000000000000c80000002c010000c2010000a3020000
-  CropPrice: 2000000030000000480000006c000000a2000000f30000006c01000022020000
+  CropPrice: 19000000
   TreePrice: 

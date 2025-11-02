@@ -52,9 +52,11 @@ public class IncrementalPriceData : ScriptableObject
         };
 
         if (index < 0) index = 0;
+        // 가격 리스트에 없는부분은 multiplier만큼 곱해서 가격 반환
         if (index >= list.Count)
         {
             float multiplier = Mathf.Pow(priceMultiplier, index - (list.Count - 1));
+            //1의자릿수 반올림
             int result = Mathf.RoundToInt(list[^1] * multiplier);
             return result;
         }
