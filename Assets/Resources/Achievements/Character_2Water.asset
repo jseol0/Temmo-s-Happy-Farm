@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b16f5dad0a16e224c833efacf04d18b4, type: 3}
   m_Name: Character_2Water
   m_EditorClassIdentifier: 
+  type: 0
   achievementName: "\uBC2D\uC5D0 \uBB3C 50\uBC88 \uC8FC\uAE30"
-  achievementDescription: "\uBB3C \uCE90\uB9AD\uD130\uB97C \uD574\uAE08\uD569\uB2C8\uB2E4!"
+  achievementDescription: "\uCE90\uB9AD\uD130 \uCFE0\uB85C\uB97C \uD574\uAE08\uD569\uB2C8\uB2E4!"
   requiredCount: 9
   rewardType: 4
   rewardValue: "\uBB3C"
