@@ -23,6 +23,7 @@ public class PlayerData
     public List<bool> UnlockedCrops;
     public List<bool> UnlockedFruits;
     public List<bool> UnlockedPotions;
+    public List<bool> UnlockedAnimalItem;
     public List<AchievementProgress> achievementProgresses;
     public List<CharacterData> characterDataList;
 
@@ -46,6 +47,7 @@ public class PlayerData
         UnlockedCrops = new List<bool> { true, false, false, false, false, false, false, false, false, false, false, false, false, false };
         UnlockedFruits = new List<bool> { true, false, false, false };
         UnlockedPotions = new List<bool> { true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false };
+        UnlockedAnimalItem = new List<bool> { false, false };
         achievementProgresses = new List<AchievementProgress>();
         characterDataList = new List<CharacterData>();
     }
@@ -67,6 +69,7 @@ public class PlayerData
     public void AddAnimalItem(int index)
     {
         AnimalItemCount[index]++;
+        UnlockedAnimalItem[index] = true;
         EventManager.Trigger(new AnimalItemCountChanged { index = index, newCount = AnimalItemCount[index] });
     }
 

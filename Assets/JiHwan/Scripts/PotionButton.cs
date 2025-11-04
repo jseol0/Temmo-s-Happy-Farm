@@ -33,7 +33,7 @@ public class PotionButton : ItemButton
 
         EventManager.AddListener<PotionCountChanged>(HandlePotionCountChanged);
 
-        if (CanUnlock(potionData.index))
+        if (PotionUnlockData.CanUnlock(potionData.index))
             Unlock();
     }
 
@@ -132,26 +132,26 @@ public class PotionButton : ItemButton
 
     private void HandlePotionCountChanged(PotionCountChanged e)
     {
-        if (!SaveManager.Instance.nowPlayer.UnlockedPotions[baseData.index] && CanUnlock(baseData.index))
+        if (!SaveManager.Instance.nowPlayer.UnlockedPotions[baseData.index] && PotionUnlockData.CanUnlock(baseData.index))
         {
             Unlock();
             SaveManager.Instance.nowPlayer.UnlockedPotions[baseData.index] = true;
         }
     }
 
-    private bool CanUnlock(int potionIndex)
-    {
-        var cond = PotionUnlockData.Conditions.Find(c => c.potionIndex == potionIndex);
-        if (cond == null) return false;
+    //private bool CanUnlock(int potionIndex)
+    //{
+    //    var cond = PotionUnlockData.Conditions.Find(c => c.potionIndex == potionIndex);
+    //    if (cond == null) return false;
 
-        var counts = SaveManager.Instance.nowPlayer.CreatePotionCount;
-        foreach (var req in cond.requirements)
-        {
-            if (req.targetPotionIndex >= counts.Count) return false;
-            if (counts[req.targetPotionIndex] < req.requiredCount) return false;
-        }
-        return true;
-    }
+    //    var counts = SaveManager.Instance.nowPlayer.CreatePotionCount;
+    //    foreach (var req in cond.requirements)
+    //    {
+    //        if (req.targetPotionIndex >= counts.Count) return false;
+    //        if (counts[req.targetPotionIndex] < req.requiredCount) return false;
+    //    }
+    //    return true;
+    //}
 
     private void Unlock()
     {
