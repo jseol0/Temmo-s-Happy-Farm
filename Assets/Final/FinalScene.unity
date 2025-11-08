@@ -21306,13 +21306,13 @@ MonoBehaviour:
   focusDuration: 3
   zoomSize: 7
   unlockableCharacters:
-  - characterName: "\uC528\uC557"
+  - characterName: "\uB8E8\uBBF8 \uD68D\uB4DD"
     characterObject: {fileID: 61706145}
-  - characterName: "\uBB3C"
+  - characterName: "\uCFE0\uB85C \uD68D\uB4DD"
     characterObject: {fileID: 1096206040}
-  - characterName: "\uC218\uD655"
+  - characterName: "\uD0C0\uB2C8 \uD68D\uB4DD"
     characterObject: {fileID: 360772033}
-  - characterName: "\uBC8C\uBAA9"
+  - characterName: "\uBAA8\uCE74 \uD68D\uB4DD"
     characterObject: {fileID: 1589347500}
 --- !u!114 &503779311
 MonoBehaviour:
