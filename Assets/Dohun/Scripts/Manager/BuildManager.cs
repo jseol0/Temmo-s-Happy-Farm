@@ -15,6 +15,7 @@ public class BuildManager : MonoBehaviour
     [SerializeField] private GameObject destructionMarker;
     [SerializeField] private GameObject constructionField;
     [SerializeField] private float cellSize;
+    [SerializeField] private FarmIconDisplay farmIconDisplay;
 
     private List<CowWaterTroughController> cowBuildings = new();
     private List<ChickenCoopController> chickenBuildings = new();
@@ -418,4 +419,6 @@ public class BuildManager : MonoBehaviour
                 return 0;
         }
     }
+
+    public FarmIconDisplay GetFarmIconDisplay() => farmIconDisplay;
 }
