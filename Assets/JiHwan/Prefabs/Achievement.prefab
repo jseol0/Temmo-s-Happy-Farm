@@ -766,6 +766,7 @@ MonoBehaviour:
   tabRect: {fileID: 2085072567080816602}
   contentRect: {fileID: 7493559546394361786}
   toggleButton: {fileID: 0}
+  toggleButtonImage: {fileID: 1582738069953385090}
 --- !u!114 &3124920981514166203
 MonoBehaviour:
   m_ObjectHideFlags: 0

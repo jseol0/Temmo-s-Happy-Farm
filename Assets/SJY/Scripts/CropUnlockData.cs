@@ -28,9 +28,12 @@ public static class CropUnlockData
         {
             var cond = new CropUnlockCondition { cropIndex = i };
 
-            if (i >= 1) cond.requirements.Insert(0, new CropRequirement { targetCropIndex = i - 1, requiredCount = 50 });
-            if (i >= 2) cond.requirements.Insert(0, new CropRequirement { targetCropIndex = i - 2, requiredCount = 150 });
-            if (i >= 3) cond.requirements.Insert(0, new CropRequirement { targetCropIndex = i - 3, requiredCount = 300 });
+            //if (i >= 1) cond.requirements.Insert(0, new CropRequirement { targetCropIndex = i - 1, requiredCount = 50 });
+            //if (i >= 2) cond.requirements.Insert(0, new CropRequirement { targetCropIndex = i - 2, requiredCount = 150 });
+            //if (i >= 3) cond.requirements.Insert(0, new CropRequirement { targetCropIndex = i - 3, requiredCount = 300 });
+
+            //테스트를 위해 해금조건 수정
+            cond.requirements.Insert(0, new CropRequirement { targetCropIndex = i - 1, requiredCount = 1 });
 
             list.Add(cond);
         }

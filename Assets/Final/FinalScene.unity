@@ -16281,7 +16281,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uC544\uB2C8\uC624"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e25c55eff920b6b4480de4aa107f293b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: dbb9281119056004a92272bd7dfb7f68, type: 2}
   m_sharedMaterial: {fileID: -1826074076906454839, guid: e25c55eff920b6b4480de4aa107f293b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -16347,7 +16347,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &338871279
@@ -80145,6 +80145,7 @@ Transform:
   - {fileID: 1256404479}
   - {fileID: 121758885}
   - {fileID: 990429839}
+  - {fileID: 1509851272}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1091550905
@@ -91806,7 +91807,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uBB3C\uD1B5 \uD06C\uAE30 5 \u2192 8\n\uC18C\uBAA8 \uC7AC\uB8CC : \n"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e25c55eff920b6b4480de4aa107f293b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: dbb9281119056004a92272bd7dfb7f68, type: 2}
   m_sharedMaterial: {fileID: -1826074076906454839, guid: e25c55eff920b6b4480de4aa107f293b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -91872,7 +91873,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1377222972
@@ -92885,7 +92886,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uC608"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e25c55eff920b6b4480de4aa107f293b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: dbb9281119056004a92272bd7dfb7f68, type: 2}
   m_sharedMaterial: {fileID: -1826074076906454839, guid: e25c55eff920b6b4480de4aa107f293b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -92951,7 +92952,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1412369570
@@ -94871,6 +94872,73 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1509851271
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1509851272}
+  - component: {fileID: 1509851273}
+  m_Layer: 0
+  m_Name: PotionDataManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1509851272
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1509851271}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1088735290}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1509851273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1509851271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ca434a5b6f2867439701e65625ab658, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  potionDataList:
+  - {fileID: 11400000, guid: bb1c6e265a8f5794497c94c9e4e68a27, type: 2}
+  - {fileID: 11400000, guid: d202b3d7efb443b49a8871c3784243f7, type: 2}
+  - {fileID: 11400000, guid: 3876178e49906394dbdc408af0b52a87, type: 2}
+  - {fileID: 11400000, guid: cfef7eecf657b4e48b1a2cea328dc570, type: 2}
+  - {fileID: 11400000, guid: c08a6b66a73b1594d9ea862ce6646cf0, type: 2}
+  - {fileID: 11400000, guid: 6b5bc99da1b53dd4a90cf8dfe2372060, type: 2}
+  - {fileID: 11400000, guid: fe0c3f7d4c8b7c1478b1d99727905790, type: 2}
+  - {fileID: 11400000, guid: da050019e368f154e8631b89ac2db15a, type: 2}
+  - {fileID: 11400000, guid: 6258ec9757c8dbc48945811d01f2ce80, type: 2}
+  - {fileID: 11400000, guid: 9810c3de9951a2049ac4f7d5184c563f, type: 2}
+  - {fileID: 11400000, guid: 9f30318de30c9e44a9387b506c162ce5, type: 2}
+  - {fileID: 11400000, guid: 05a0eec9098aaf34d92ed62ca80917f3, type: 2}
+  - {fileID: 11400000, guid: bcbf533de9227e6468bd86bc8c5a830c, type: 2}
+  - {fileID: 11400000, guid: 2807e8e5ea9a04b47af55e8418e29e55, type: 2}
+  - {fileID: 11400000, guid: cfd6ab23022d1eb4aa1489fc8cc45f57, type: 2}
+  - {fileID: 11400000, guid: d30063580929e1145b7581dd49c057b6, type: 2}
+  - {fileID: 11400000, guid: 54956dc1a80c29248b7180cf8042f0d7, type: 2}
+  - {fileID: 11400000, guid: 5325016b5007b99478a7249f225a3834, type: 2}
+  - {fileID: 11400000, guid: 5868b6a03b296c249b2309a95a9b31c9, type: 2}
+  - {fileID: 11400000, guid: ac4b26ac987c61248b5a01e51e569286, type: 2}
+  - {fileID: 11400000, guid: 42f25a4d121d56745aa4d551a8906fe6, type: 2}
+  - {fileID: 11400000, guid: 1e2db52a9b9ec98469b91a9c45a59519, type: 2}
 --- !u!1 &1512687976
 GameObject:
   m_ObjectHideFlags: 0

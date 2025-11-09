@@ -112,6 +112,10 @@ public class KettleController : MonoBehaviour, ISaveable
     private void TryAutoCraft()
     {
         if (potionQueue.Count == 0) return;
+        else
+        {
+            Debug.Log("솥 : 자동 제작 시도 " + potionQueue.Count + "개의 포션 대기열");
+        }
 
         foreach (var potion in potionQueue)
         {
@@ -126,6 +130,8 @@ public class KettleController : MonoBehaviour, ISaveable
 
     private bool CanCraft(PotionData potionData)
     {
+        if (potionData == null)
+            Debug.LogError("CanCraft 호출 시 potionData가 null입니다.");
         for (int i = 0; i < potionData.RequiredCrops.Count; i++)
         {
             if (potionData.RequiredCrops[i].DataType == DataType.CropData)
@@ -171,7 +177,8 @@ public class KettleController : MonoBehaviour, ISaveable
 
     public void RemovePotion(PotionData potion)
     {
-        potionQueue.Remove(potion);
+        if (potionQueue.Remove(potion) == false)
+            Debug.Log("솥 : 포션 제거 실패 " + potion.name);
     }
 
     public void GetPotionData(PotionData potion)

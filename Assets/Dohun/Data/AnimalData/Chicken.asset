@@ -18,7 +18,7 @@ MonoBehaviour:
   DescriptionString: 
   Cost:
   - 0
-  - 3000
+  - 100
   - 0
   SellPrice: 0
   Icon: {fileID: -6174349503739923551, guid: 67b76339c5130294d873b5ce72b31b32, type: 3}
