@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b16f5dad0a16e224c833efacf04d18b4, type: 3}
   m_Name: Character_3Harvest
   m_EditorClassIdentifier: 
+  type: 0
   achievementName: "\uC218\uD655\uC744 50\uBC88 \uD558\uAE30"
-  achievementDescription: "\uC218\uD655 \uCE90\uB9AD\uD130\uB97C \uD574\uAE08\uD569\uB2C8\uB2E4!"
+  achievementDescription: "\uCE90\uB9AD\uD130 \uD0C0\uB2C8\uB97C \uD574\uAE08\uD569\uB2C8\uB2E4!"
   requiredCount: 9
   rewardType: 4
   rewardValue: "\uC218\uD655"
