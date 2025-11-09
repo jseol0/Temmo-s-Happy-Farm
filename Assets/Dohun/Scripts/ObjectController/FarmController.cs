@@ -28,6 +28,7 @@ public class FarmController : BuildingEntity
     [Header("밭 속성")]
     [SerializeField] private ProgressBarController barObject;
     [SerializeField] private List<CropFieldController> crops;  // 밭 안에서 작물이 심어지는 타일 숫자만큼, 왼쪽위에서 오른쪽 순서로
+    [SerializeField] private Transform iconAnchor;
 
 
 
@@ -54,6 +55,8 @@ public class FarmController : BuildingEntity
     // 드롭된 아이템을 추적하기 위한 리스트 추가
     private List<DroppedItemController> droppedItems = new();
     private int activePickupTasksCount = 0;
+
+    private FarmIconDisplay farmIconDisplay;
 
     public void SetNextCrop(CropType type)
     {
@@ -126,6 +129,7 @@ public class FarmController : BuildingEntity
     protected override void Start()
     {
         base.Start();
+        farmIconDisplay = BuildManager.Instance.GetFarmIconDisplay();
     }
 
     protected override void Initialize()
@@ -148,12 +152,39 @@ public class FarmController : BuildingEntity
         //}
     }
 
+    private void SetCropIcon()
+    {
+        if (farmIconDisplay == null)
+        {
+            return;
+        }
+
+        if (NextCropData == CurrentCropData) // 작물 변경예정이 없을떄
+            farmIconDisplay.SetIcon(iconAnchor.position, CurrentCropData.Icon);
+        else if (NextCropData == null) // 작물이 변경될 예정일때, 다음작물이 없으면(아마 없을것)
+        {
+            Debug.Log("작물 설정 이상?");
+        }
+        else
+        {
+            Debug.Log("3칸 디스플레이");
+            farmIconDisplay.SetIcon(iconAnchor.position, CurrentCropData.Icon, NextCropData.Icon);
+        }
+
+    }
+
     protected override void OnPointerEnterEvent()
     {
         base.OnPointerEnterEvent();
 
         if (state == FarmState.Growing)
+        {
             barObject.SetBar(true);
+        }
+        if (CurrentCropData != null)
+        {
+            SetCropIcon();
+        }
     }
 
     protected override void OnPointerExitEvent()
@@ -161,6 +192,8 @@ public class FarmController : BuildingEntity
         base.OnPointerExitEvent();
         if (barObject.enabled)
             barObject.SetBar(false);
+        if (farmIconDisplay != null)
+            farmIconDisplay.TurnOffIcon();
     }
 
     protected override void Update()
