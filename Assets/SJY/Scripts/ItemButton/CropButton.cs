@@ -95,7 +95,11 @@ public class CropButton : ItemButton
     private bool CanUnlock(int cropIndex)
     {
         var cond = CropUnlockData.Conditions.Find(c => c.cropIndex == cropIndex);
-        if (cond == null) return false;
+        if (cond == null)
+        {
+            Debug.Log("No unlock condition found for crop index " + cropIndex);
+            return false;
+        }
 
         var counts = SaveManager.Instance.nowPlayer.CropHarvestCount;
         foreach (var req in cond.requirements)

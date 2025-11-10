@@ -23,6 +23,7 @@ public class FruitTreeController : BuildingEntity
     [SerializeField] private GameObject TreeAnimationObj;
     [SerializeField] private ProgressBarController barObject;
     [SerializeField] private FruitType type;
+    [SerializeField] private Transform iconAnchor;
 
     private FruitData fruit;
     private FruitTreeState state;
@@ -33,6 +34,8 @@ public class FruitTreeController : BuildingEntity
 
     // 드롭된 아이템을 추적하고, 픽업되면 나무가 다시 자라게 하는 리스트
     private List<DroppedItemController> droppedItems = new List<DroppedItemController>();
+
+    private FarmIconDisplay farmIconDisplay;
 
     public override void SetUp(Vector2 offset)
     {
@@ -57,6 +60,7 @@ public class FruitTreeController : BuildingEntity
         //SetFruitData();
         //SetGrow();
         //isSet = true;
+        farmIconDisplay = BuildManager.Instance.GetFarmIconDisplay();
         Debug.Log("start 끝");
     }
 
@@ -239,11 +243,23 @@ public class FruitTreeController : BuildingEntity
         }
     }
 
+    private void SetFruitIcon()
+    {
+        if (farmIconDisplay == null)
+        {
+            return;
+        }
+        if(fruit != null)
+            farmIconDisplay.SetIcon(iconAnchor.position, fruit.Icon);
+    }
+
     protected override void OnPointerEnterEvent()
     {
         base.OnPointerEnterEvent();
         if (state == FruitTreeState.Grow)
             barObject.SetBar(true);
+        if(fruit != null)
+            SetFruitIcon();
     }
 
     protected override void OnPointerExitEvent()
@@ -251,6 +267,8 @@ public class FruitTreeController : BuildingEntity
         base.OnPointerExitEvent();
         if (barObject.enabled)
             barObject.SetBar(false);
+        if(farmIconDisplay != null)
+            farmIconDisplay.TurnOffIcon();
     }
 
     public override void EnterDestroySequence()
