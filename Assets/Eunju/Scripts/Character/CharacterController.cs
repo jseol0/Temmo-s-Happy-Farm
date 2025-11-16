@@ -64,6 +64,7 @@ public class CharacterController : MonoBehaviour, ISaveable
     public float randomMoveRadius = 5f;              // 랜덤 이동 범위
 
     private IState currentState;
+    private float taskFindCooldown = 0f;
 
     void Start()
     {
@@ -90,6 +91,11 @@ public class CharacterController : MonoBehaviour, ISaveable
         //Debug.Log($"현재 캐릭터 [{characterID}]의 실제 이름: {this.name}");
         currentState?.Update();
 
+        if (taskFindCooldown > 0f)
+        {
+            taskFindCooldown -= Time.deltaTime;
+        }
+
         // Idle 상태이고 작업이 없을 때 → 작업 선택
         if (currentState is IdleState && taskQueue.Count == 0)
         {
@@ -101,6 +107,12 @@ public class CharacterController : MonoBehaviour, ISaveable
                 task.reservedBy = this;
                 task.isAssigned = true;
                 EnqueueTask(task);
+            }
+            else
+            {
+                // 작업 찾기 실패 (갇힌 캐릭터 또는 할 일 없음)
+                // 1초 동안 작업 탐색을 멈추기(낭비 방지)
+                taskFindCooldown = 1.0f;
             }
         }
     }
@@ -149,20 +161,33 @@ public class CharacterController : MonoBehaviour, ISaveable
             // Worker는 allowedTaskTypes 리스트 순서대로 태스크를 찾기(우선순위)
             foreach (TaskType allowedType in allowedTaskTypes)
             {
-                Task task = TaskManager.Instance.allTasks
-                    .FirstOrDefault(t => !t.IsReservedOrAssigned() && t.type == allowedType);
-
-                if (task != null)
+                // 물이 없으면 다음 작업으로
+                if ((allowedType == TaskType.WaterGround || allowedType == TaskType.FillTrough) && currentWater <= 0)
                 {
-                    // 유효한 태스크를 찾으면 바로 반환
-                    if ((task.type == TaskType.WaterGround || task.type == TaskType.FillTrough) && currentWater <= 0)
-                    {
-                        // 물이 없으므로 다음 태스크 타입으로 넘어감
-                        continue;
-                    }
-
-                    return task;
+                    continue;
                 }
+
+                var tasksOfType = TaskManager.Instance.allTasks
+                    .Where(t => !t.IsReservedOrAssigned() && t.type == allowedType)
+                    .OrderBy(t => Vector3.Distance(transform.position, t.targetPosition));
+
+                if (!tasksOfType.Any())
+                {
+                    continue; // 이 타입의 작업이 없으면 다음 타입 검사
+                }
+
+                // 경로 찾기
+                foreach (var task in tasksOfType)
+                {
+                    var path = Pathfinding.Instance.FindPath(transform.position, task.targetPosition, this);
+                    
+                    if (path != null && path.Count > 0)
+                    {
+                        // 경로가 작업 반환
+                        return task;
+                    }
+                }
+                // (이 타입의 모든 작업 후보를 검사했지만, 경로가 있는 작업이 하나도 없었음)
             }
         }
 
