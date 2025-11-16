@@ -26,7 +26,7 @@ public class CameraMover : MonoBehaviour
     private float worldMinX, worldMaxX, worldMinY, worldMaxY; // 타일맵 경계값
 
     /** 2025 08 17 추가 사항 **/
-    [SerializeField] private bool lockXToZero = true;
+    //[SerializeField] private bool lockXToZero = true;
     [SerializeField] private float minY = -50f; // 원하는 최소 Y
     [SerializeField] private float maxY = 30f;  // Y는 30까지 허용 (31 이상 불가)
 
