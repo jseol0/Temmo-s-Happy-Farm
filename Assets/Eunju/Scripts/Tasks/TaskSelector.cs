@@ -44,46 +44,59 @@ public class TaskSelector : MonoBehaviour
         };
     }
 
-    /// 현재 캐릭터 위치에서 가장 적절한 작업을 선택 (예약되지 않은 작업만)
+    /// 현재 캐릭터 위치에서 가장 적절한 작업을 선택 (예약되지 않은 + 갈 수 있는)
     public Task GetBestTask(CharacterController self)
     {
-        Task bestTask = null;
-        float bestDist = float.MaxValue;
-        int bestPriority = int.MaxValue;
-
+        // 예약 안 되고, 캐릭터가 할 수 있는 작업만 후보로
+        var candidates = new List<Task>();
         foreach (var task in TaskManager.Instance.allTasks)
         {
             if (task.isAssigned || task.reservedBy != null)
                 continue;
 
-            // 1. 캐릭터가 허용하지 않은 작업은 스킵
             if (!self.allowedTaskTypes.Contains(task.type))
                 continue;
 
-            // 2. 그룹 매핑 안 되어있으면 스킵
             if (!typeToGroup.ContainsKey(task.type))
                 continue;
 
-            var group = typeToGroup[task.type];
-            int priority = taskGroupPriorities.ContainsKey(group) ? taskGroupPriorities[group] : 99;
-            float dist = Vector3.Distance(self.transform.position, task.targetPosition);
+            candidates.Add(task);
+        }
 
-            //Debug.Log($"[Selector] 후보: {task.type} | 그룹: {group} | 우선순위: {priority} | 거리: {dist}");
+        if (candidates.Count == 0)
+            return null; // 할 수 있는 작업이 아예 없음
 
-            if (priority < bestPriority || (priority == bestPriority && dist < bestDist))
+        // 우선순위, 거리순으로 후보 정렬
+        candidates.Sort((a, b) =>
+        {
+            // 우선순위 비교
+            int priorityA = taskGroupPriorities.ContainsKey(typeToGroup[a.type]) ? taskGroupPriorities[typeToGroup[a.type]] : 99;
+            int priorityB = taskGroupPriorities.ContainsKey(typeToGroup[b.type]) ? taskGroupPriorities[typeToGroup[b.type]] : 99;
+
+            int priorityCompare = priorityA.CompareTo(priorityB);
+            if (priorityCompare != 0)
+                return priorityCompare; // 우선순위가 다르면 그걸로 정렬
+
+            // 우선순위가 같으면 거리 비교
+            float distA = Vector3.Distance(self.transform.position, a.targetPosition);
+            float distB = Vector3.Distance(self.transform.position, b.targetPosition);
+            return distA.CompareTo(distB);
+        });
+
+        // 정렬된 후보 중, '실제로 경로가 있는' 첫 번째 작업을 선택
+        foreach (var bestCandidate in candidates)
+        {
+            // 경로 탐색
+            var path = Pathfinding.Instance.FindPath(self.transform.position, bestCandidate.targetPosition, self);
+
+            if (path != null && path.Count > 0)
             {
-                bestTask = task;
-                bestDist = dist;
-                bestPriority = priority;
+                //최종 반환 (찜 허용)
+                return bestCandidate;
             }
         }
 
-        if (bestTask != null)
-        {
-            var group = typeToGroup[bestTask.type];
-            //Debug.Log($"선택됨: {bestTask.type} @ {bestTask.targetPosition} | 그룹: {group} | 우선순위: {taskGroupPriorities[group]}");
-        }
-
-        return bestTask;
+        // 정렬된 모든 후보가 경로 탐색에 실패함
+        return null;
     }
 }

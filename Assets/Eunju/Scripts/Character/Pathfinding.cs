@@ -7,18 +7,15 @@ using UnityEngine.Tilemaps;
 /// </summary>
 public class Pathfinding : MonoBehaviour
 {
-    // ============== Singleton & Public Fields ==============
     public static Pathfinding Instance;
     private ZoneManager zoneManager;
 
-    // ================== Debugging Tools ==================
+    private int cannotBuildLayerIndex;
+
     public bool showDebugGizmos = false;
     [HideInInspector] public Dictionary<Vector3Int, Color> debugPathCells = new();
 
-    // ===================================================================
-    //                         Unity Methods
-    // ===================================================================
-
+    
     private void Awake()
     {
         if (Instance == null)
@@ -29,11 +26,11 @@ public class Pathfinding : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        cannotBuildLayerIndex = LayerMask.NameToLayer("CannotBuild");
     }
 
-    // ===================================================================
-    //                         Public Methods
-    // ===================================================================
+    
 
     /// <summary>
     /// 지정된 시작 위치에서 목표 위치까지의 경로 찾기
@@ -81,9 +78,7 @@ public class Pathfinding : MonoBehaviour
     }
 
 
-    // ===================================================================
-    //                        A* Core Algorithm
-    // ===================================================================
+    
 
     /// <summary>
     /// A* 알고리즘의 핵심 로직을 수행
@@ -154,9 +149,7 @@ public class Pathfinding : MonoBehaviour
     }
 
 
-    // ===================================================================
-    //                  Obstacle & Tile Analysis Methods
-    // ===================================================================
+    
 
     /// <summary>
     /// 특정 셀이 이동 가능한지 판단 (A* 알고리즘의 경로 계산 시 사용)
@@ -174,12 +167,18 @@ public class Pathfinding : MonoBehaviour
         {
             if (hit.CompareTag("Player")) continue;
 
+            if (hit.gameObject.layer == cannotBuildLayerIndex)
+            {
+                continue; // "CannotBuild" 레이어는 길찾기 시 무시
+            }
+
             if (hit.gameObject.GetComponent<FarmController>() != null ||
                 hit.gameObject.GetComponent<CropFieldController>() != null ||
                 hit.gameObject.GetComponent<ConstructionFieldController>() != null)
             {
                 continue;
             }
+
 
             if (!hit.isTrigger) return false;
         }
@@ -201,6 +200,11 @@ public class Pathfinding : MonoBehaviour
 
         foreach (var hit in hits)
         {
+            if (hit.gameObject.layer == cannotBuildLayerIndex)
+            {
+                continue;
+            }
+
             if (hit.gameObject.GetComponent<FarmController>() != null ||
                 hit.gameObject.GetComponent<CropFieldController>() != null ||
                 hit.gameObject.GetComponent<ConstructionFieldController>() != null)
@@ -294,9 +298,7 @@ public class Pathfinding : MonoBehaviour
     }
 
 
-    // ===================================================================
-    //                      A* Helper Methods & Class
-    // ===================================================================
+    
 
     /// <summary>
     /// 현재 셀의 상하좌우 이웃 셀들을 반환
