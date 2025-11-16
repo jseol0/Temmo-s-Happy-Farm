@@ -17904,6 +17904,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2160528395993537015, guid: ce679999798aa9c47a013894aefed8c0, type: 3}
   m_PrefabInstance: {fileID: 1441741491}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &391981317 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8670557832127786962, guid: ce679999798aa9c47a013894aefed8c0, type: 3}
+  m_PrefabInstance: {fileID: 1441741491}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14ff94f25cb0ce8438c2fad9a735f2ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &393607814
 GameObject:
   m_ObjectHideFlags: 0
@@ -100207,7 +100218,7 @@ MonoBehaviour:
   destructionMarker: {fileID: 4469414709359100375, guid: 221edc2ba49404148ad574f4ea8bad79, type: 3}
   constructionField: {fileID: 5022811215065944454, guid: e5f683ece6feba64aa2dc203866069bf, type: 3}
   cellSize: 1
-  farmIconDisplay: {fileID: 0}
+  farmIconDisplay: {fileID: 391981317}
   FarmCount: 00000000000000000000000000000000
   FruitTreeCount: 00000000000000000000000000000000
 --- !u!4 &1634862142
