@@ -22,11 +22,12 @@ public class AchievementUI : MonoBehaviour
 
     private AchievementProgress progress;
 
-    public void Awake()
+    /*public void Awake()
     {
         achievedImage.gameObject.SetActive(false);
         claimedImage.gameObject.SetActive(false);
-    }
+    }*/
+
     public void SetData(AchievementProgress data)
     {
         var sprites = AchievementManager.Instance.rewardSprites;

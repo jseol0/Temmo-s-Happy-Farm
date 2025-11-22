@@ -32,7 +32,7 @@ public class AnimalButton : ItemButton
         if (baseData == null) return;
 
         EventManager.AddListener<AnimalItemCountChanged>(HandleAnimalItemCountChanged);
-        currentCount.text = SaveManager.Instance.nowPlayer.CropCount[baseData.index].ToString();
+        currentCount.text = SaveManager.Instance.nowPlayer.AnimalItemCount[baseData.index].ToString();
     }
 
     private void OnDisable()
@@ -132,11 +132,11 @@ public class AnimalButton : ItemButton
         EventManager.AddListener<AnimalItemCountChanged>(HandleAnimalItemCountChanged);
 
         // 최신 값 갱신
-        currentCount.text = playerData.CropCount[baseData.index].ToString();
+        currentCount.text = playerData.AnimalItemCount[baseData.index].ToString();
 
-        bool unlocked = playerData.UnlockedCrops[baseData.index];
-        isLocked = !unlocked;
-        lockImage.SetActive(!unlocked);
+        //bool unlocked = playerData.UnlockedCrops[baseData.index];
+        //isLocked = !unlocked;
+        //lockImage.SetActive(!unlocked);
     }
 
     private void HandleAnimalItemCountChanged(AnimalItemCountChanged e)
@@ -146,6 +146,4 @@ public class AnimalButton : ItemButton
             currentCount.text = e.newCount.ToString();
         }
     }
-
-
 }
