@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b16f5dad0a16e224c833efacf04d18b4, type: 3}
   m_Name: Character_4Chop
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   achievementName: "\uBC8C\uBAA9\uC744 50\uBC88 \uD558\uAE30"
   achievementDescription: "\uCE90\uB9AD\uD130 \uBAA8\uCE74\uB97C \uD574\uAE08\uD569\uB2C8\uB2E4!"
   requiredCount: 1
