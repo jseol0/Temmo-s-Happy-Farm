@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Character_3Harvest
   m_EditorClassIdentifier: 
   type: 0
-  achievementName: "\uC218\uD655\uC744 50\uBC88 \uD558\uAE30"
+  achievementName: "\uC791\uBB3C \uC218\uD655\uC744 50\uBC88 \uD558\uAE30"
   achievementDescription: "\uCE90\uB9AD\uD130 \uD0C0\uB2C8\uB97C \uD574\uAE08\uD569\uB2C8\uB2E4!"
-  requiredCount: 9
+  requiredCount: 50
   rewardType: 4
   rewardValue: "\uD0C0\uB2C8 \uD68D\uB4DD"

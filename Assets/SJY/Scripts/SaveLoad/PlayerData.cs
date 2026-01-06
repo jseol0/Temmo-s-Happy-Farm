@@ -29,10 +29,10 @@ public class PlayerData
 
     public PlayerData()
     {
-        gold = 10000;
-        cropPoint = 10000;
-        treePoint = 10000;
-        characterPoint = 10000;
+        gold = 0;
+        cropPoint = 500;
+        treePoint = 0;
+        characterPoint = 0;
 
         CropCount = new List<int>(new int[14]);
         CropHarvestCount = new List<int>(new int[14]);

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Character_4Chop
   m_EditorClassIdentifier: 
   type: 1
-  achievementName: "\uBC8C\uBAA9\uC744 50\uBC88 \uD558\uAE30"
+  achievementName: "\uACFC\uC77C \uC218\uD655\uC744 50\uBC88 \uD558\uAE30"
   achievementDescription: "\uCE90\uB9AD\uD130 \uBAA8\uCE74\uB97C \uD574\uAE08\uD569\uB2C8\uB2E4!"
-  requiredCount: 1
+  requiredCount: 50
   rewardType: 4
   rewardValue: "\uBAA8\uCE74 \uD68D\uB4DD"
