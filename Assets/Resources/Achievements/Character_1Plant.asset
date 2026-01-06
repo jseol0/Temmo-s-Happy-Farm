@@ -15,6 +15,6 @@ MonoBehaviour:
   type: 0
   achievementName: "\uC528\uC557\uC744 50\uBC88 \uC2EC\uAE30"
   achievementDescription: "\uCE90\uB9AD\uD130 \uB8E8\uBBF8\uB97C \uD574\uAE08\uD569\uB2C8\uB2E4!"
-  requiredCount: 2
+  requiredCount: 50
   rewardType: 4
   rewardValue: "\uB8E8\uBBF8 \uD68D\uB4DD"
