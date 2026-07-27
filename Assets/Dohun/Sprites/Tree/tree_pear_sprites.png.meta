@@ -803,7 +803,30 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      tree_pear_appear_0: -1466396983430825781
+      tree_pear_appear_1: -2576876587323242872
+      tree_pear_appear_2: -5486274675318159353
+      tree_pear_appear_3: -5030473598515811793
       tree_pear_base: -3382875989805855704
+      tree_pear_base_0: -3382875989805855704
+      tree_pear_fall_0: -242058518975220385
+      tree_pear_fall_1: -1812592266290016672
+      tree_pear_fall_10: 1404385437669400111
+      tree_pear_fall_11: -1432113287635906948
+      tree_pear_fall_2: 6984403119013532561
+      tree_pear_fall_3: -1454763994062706499
+      tree_pear_fall_4: 7049679630916776366
+      tree_pear_fall_5: 6473599314938016142
+      tree_pear_fall_6: 2676269165818108495
+      tree_pear_fall_7: -8237772294504057994
+      tree_pear_fall_8: 2375586684764483249
+      tree_pear_fall_9: -3574976880409169412
+      tree_pear_shake_0: 6984263382370943473
+      tree_pear_shake_1: 168879816228447687
+      tree_pear_shake_2: -2378869281634234278
+      tree_pear_shake_3: -5909312343686836045
+      tree_pear_shake_4: 6081615336440949724
+      tree_pear_shake_5: 3641038649600609630
       tree_pear_sprites_1: -1466396983430825781
       tree_pear_sprites_10: 3641038649600609630
       tree_pear_sprites_11: -242058518975220385

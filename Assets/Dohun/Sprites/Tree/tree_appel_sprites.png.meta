@@ -829,6 +829,29 @@ TextureImporter:
       tree_appel_sprites_7: 7841931429512176213
       tree_appel_sprites_8: 5525602730103282841
       tree_appel_sprites_9: -5101855000142854945
+      tree_apple_appear_0: 7115099834709799489
+      tree_apple_appear_1: 6680045060089195604
+      tree_apple_appear_2: 524057821707937404
+      tree_apple_appear_3: -1589260191774029476
+      tree_apple_base_0: 1520821671283474480
+      tree_apple_fall_0: 8646841200065627649
+      tree_apple_fall_1: 5831008797476736579
+      tree_apple_fall_10: -4218043082006103423
+      tree_apple_fall_11: 2486230270408468660
+      tree_apple_fall_2: 4175424512516281422
+      tree_apple_fall_3: -3798166032458573542
+      tree_apple_fall_4: -3974413512688358553
+      tree_apple_fall_5: 5053349617364000284
+      tree_apple_fall_6: 185886637148851462
+      tree_apple_fall_7: -3356138644989882056
+      tree_apple_fall_8: -582034182090612042
+      tree_apple_fall_9: 6906973517227266791
+      tree_apple_shake_0: -7112247861801856222
+      tree_apple_shake_1: 6752566460636089361
+      tree_apple_shake_2: 7841931429512176213
+      tree_apple_shake_3: 5525602730103282841
+      tree_apple_shake_4: -5101855000142854945
+      tree_apple_shake_5: -5399298773132475051
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

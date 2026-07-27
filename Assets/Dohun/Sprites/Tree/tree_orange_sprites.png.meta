@@ -803,7 +803,30 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      tree_orange_appear_0: -3254703697769189501
+      tree_orange_appear_1: 2540442437980290092
+      tree_orange_appear_2: 4789718670594057128
+      tree_orange_appear_3: -1376020423526588605
       tree_orange_base: 6138285599415411096
+      tree_orange_base_0: 6138285599415411096
+      tree_orange_fall_0: 1818726325398277049
+      tree_orange_fall_1: 436017017128703250
+      tree_orange_fall_10: 3968324382671968278
+      tree_orange_fall_11: -188541131939127945
+      tree_orange_fall_2: -5716131683013254426
+      tree_orange_fall_3: -8400580483037767269
+      tree_orange_fall_4: 338067431663505755
+      tree_orange_fall_5: 8177004326325784532
+      tree_orange_fall_6: -7849703234694331639
+      tree_orange_fall_7: 4309376314480206537
+      tree_orange_fall_8: -532650903672297986
+      tree_orange_fall_9: -345027621820043657
+      tree_orange_shake_0: -8950030848513379018
+      tree_orange_shake_1: -5486002979106788036
+      tree_orange_shake_2: -8832307832100674819
+      tree_orange_shake_3: 1910784964704630891
+      tree_orange_shake_4: 3019871017012757708
+      tree_orange_shake_5: 743529917628311631
       tree_orange_sprites_1: -3254703697769189501
       tree_orange_sprites_10: 743529917628311631
       tree_orange_sprites_11: 1818726325398277049

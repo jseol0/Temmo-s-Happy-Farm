@@ -803,7 +803,30 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      tree_peach_appear_0: 7093018385764158334
+      tree_peach_appear_1: 5933320916911376265
+      tree_peach_appear_2: 7165233850043934070
+      tree_peach_appear_3: -1144931616894402774
       tree_peach_base: 2082452873430758970
+      tree_peach_base_0: 2082452873430758970
+      tree_peach_fall_0: 7587966593520806699
+      tree_peach_fall_1: -4997401322325538732
+      tree_peach_fall_10: 56841813677157115
+      tree_peach_fall_11: -4305048850853230566
+      tree_peach_fall_2: -670093474389117773
+      tree_peach_fall_3: -896226135530244754
+      tree_peach_fall_4: -877413405983282481
+      tree_peach_fall_5: 1183547441090274867
+      tree_peach_fall_6: -4453171238386755681
+      tree_peach_fall_7: -8579615982666263641
+      tree_peach_fall_8: 5970092447315609801
+      tree_peach_fall_9: -2078766134632973048
+      tree_peach_shake_0: 3338769964660334094
+      tree_peach_shake_1: 5486688089198358494
+      tree_peach_shake_2: -1014727706534640774
+      tree_peach_shake_3: 5271592910300329118
+      tree_peach_shake_4: -7895355208592168176
+      tree_peach_shake_5: -296714533779418178
       tree_peach_sprites_1: 7093018385764158334
       tree_peach_sprites_10: -296714533779418178
       tree_peach_sprites_11: 7587966593520806699

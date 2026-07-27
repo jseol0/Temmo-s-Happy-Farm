@@ -45,47 +45,6 @@ public class KettleController : MonoBehaviour, ISaveable
         }
     }
 
-    //private void Update()
-    //{
-    //    if (isMaking)
-    //    {
-    //        Debug.Log("솥 : 작동중 ");
-    //        // Sprite 반복 출력
-    //        spriteChangeTimer += Time.deltaTime;
-    //        if (spriteChangeTimer >= spriteChangeInterval)
-    //        {
-    //            spriteChangeTimer = 0f;
-    //            currentSpriteIndex = (currentSpriteIndex + 1) % makingSprites.Length;
-    //            if (spriteRenderer != null && makingSprites.Length > 0)
-    //                spriteRenderer.sprite = makingSprites[currentSpriteIndex];
-    //        }
-    //    }
-    //    else
-    //    {
-    //        Debug.Log("솥 : 휴식중 ");
-    //        currentSpriteIndex = 0;
-    //        spriteChangeTimer = 0f;
-
-    //        if (spriteRenderer != null)
-    //        {
-    //            if (idleSprite != null)
-    //                spriteRenderer.sprite = idleSprite; // idle 우선
-    //            else if (makingSprites != null && makingSprites.Length > 0)
-    //                spriteRenderer.sprite = makingSprites[0]; // idle이 비었을 때만 대체
-    //        }
-
-    //        //자동 제작 체크
-    //        if (potionData != null && SaveManager.Instance.nowPlayer.CreatePotion[potionData.index])
-    //        {
-    //            if (CanCraft(potionData))
-    //            {
-    //                SpendPotionRequiredItems(potionData);
-    //                StartMakePotion(potionData);
-    //            }
-    //        }
-    //    }
-    //}
-
     private void Update()
     {
         if (isMaking)
